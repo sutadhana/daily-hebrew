@@ -254,7 +254,16 @@ body.rev #a2bar,body.modal-open #a2bar,#a2ov~#a2bar{display:none}body.has-a2{pad
 .grbar,.grhd{align-items:center}.pnh{display:block;margin-top:2px;font-size:.78rem;color:var(--mut);opacity:.85}
 .rvc .rb{border-top:1px solid var(--bd);margin-top:16px;padding-top:14px}.rvs{margin-top:18px}.rvs #rskip{margin-top:20px}.prevrow{margin-top:14px;text-align:left}.prevrow .link{font-size:.95rem}.rvs .btn{min-width:200px;padding:14px 22px;font-size:1.05rem}
 .ra{text-align:center;margin-bottom:10px}.rah{font:700 2.1rem/1.3 Heebo,"Arial Hebrew",Arial,sans-serif;color:var(--ac)}.rat{color:var(--mut);font-size:1rem}.ram{font-size:.9rem;color:var(--mut);margin-top:4px}
-.rfull{text-align:center}.rfull .rtr{font-size:.9rem;color:var(--mut);margin:2px 0 6px}.rfull .en{margin-top:6px}
+.rfull{text-align:center}
+.aub{appearance:none;border:0;background:rgba(94,110,88,.15);color:var(--ac);width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:0 0 auto;transition:background .15s,color .15s,transform .1s}
+.aub svg{width:20px;height:20px;display:block}
+.aub:active{transform:scale(.94)}
+.aub.on{background:var(--ac);color:var(--acfg)}
+.aub[hidden]{display:none}
+.auw{margin:10px 0 2px}
+.auw .aub{width:46px;height:46px}
+.auw .aub svg{width:23px;height:23px}
+.grn{display:flex;align-items:center;justify-content:space-between;gap:10px}.rfull .rtr{font-size:.9rem;color:var(--mut);margin:2px 0 6px}.rfull .en{margin-top:6px}
 .grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}.grades button{border:1.5px solid var(--bd);background:var(--card);color:var(--fg);border-radius:12px;padding:10px 4px;cursor:pointer;font:600 .95rem system-ui;display:flex;flex-direction:column;align-items:center;gap:2px}.grades button small{font:500 .75rem system-ui;color:var(--mut)}.grades button.good{background:var(--ac);color:var(--acfg);border-color:var(--ac)}.grades button.good small{color:inherit;opacity:.85}.grades button:hover{border-color:var(--ac)}
 .hw.hl{background:color-mix(in srgb,var(--ac) 22%,transparent)}
 .hw.hl{margin:0 3px;line-height:1.3}
@@ -2583,6 +2592,22 @@ const ALLOW=(v,t)=>{if(t=="imperative")return v.imp?[0,1,2]:[];const n=SIZE[t];c
 const TM={present:["עכשיו","now"],past:["אתמול","yesterday"],future:["מחר","tomorrow"]};
 const TML={past:[["אתמול","yesterday"],["אתמול","yesterday"],["אתמול בערב","last night"],["לפני יומיים","two days ago"],["לפני כמה ימים","a few days ago"],["בשבוע שעבר","last week"],["לפני שבוע","a week ago"],["בחודש שעבר","last month"],["לפני חודש","a month ago"],["בשנה שעברה","last year"],["הבוקר","this morning"],["לפני שעה","an hour ago"],["שלשום","the day before yesterday"]],
 future:[["מחר","tomorrow"],["מחר","tomorrow"],["מחר בערב","tomorrow evening"],["בעוד יומיים","in two days"],["בעוד כמה ימים","in a few days"],["בשבוע הבא","next week"],["בעוד שבוע","in a week"],["בחודש הבא","next month"],["בשנה הבאה","next year"],["בעוד שעה","in an hour"],["בקרוב","soon"]]};
+// ======== Audio: pre-recorded sentence clips (audio/<key>.mp3). A button shows only where a clip exists. ========
+const AU={set:null,el:null,btn:null};
+const auNorm=s=>String(s).replace(/[\u0591-\u05C7]/g,'').replace(/\s+/g,' ').trim();
+const auH=(s,h)=>{for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(16).padStart(8,'0')};
+const auKey=s=>{const n=auNorm(s);return auH(n,2166136261)+auH(n,0x9747b28c)};
+const AU_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+function auBtn(he,big){const k=auKey(he),b=`<button type=button class=aub data-au=${k} aria-label="Listen to the sentence"${AU.set&&AU.set.has(k)?'':' hidden'}>${AU_IC}</button>`;return big?`<div class=auw>${b}</div>`:b}
+function auStop(){if(AU.el){AU.el.pause();AU.el.currentTime=0}if(AU.btn)AU.btn.classList.remove('on');AU.btn=null}
+function auPlay(b){
+ const same=AU.btn===b;auStop();if(same)return;
+ if(!AU.el){AU.el=new Audio();AU.el.addEventListener('ended',auStop);AU.el.addEventListener('error',auStop)}
+ AU.el.src='audio/'+b.dataset.au+'.mp3';AU.btn=b;b.classList.add('on');
+ const p=AU.el.play();if(p&&p.catch)p.catch(auStop);
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.aub');if(b){e.stopPropagation();auPlay(b)}else if(AU.btn&&e.target.closest&&e.target.closest('button'))auStop()},true);
+if(location.protocol.startsWith('http'))fetch('audio-index.txt').then(r=>r.ok?r.text():'').then(x=>{AU.set=new Set(x.match(/[0-9a-f]{16}/g)||[]);document.querySelectorAll('.aub[hidden]').forEach(b=>{if(AU.set.has(b.dataset.au))b.hidden=false})}).catch(()=>{});
 function S(v,t,i,lv){
  const inf=t=="infinitive",c=rnd(CX[v.id]||[C[v.id]]),cap=s=>s[0].toUpperCase()+s.slice(1);
  let pro=inf?null:rnd(PRON[t][i]),f=inf?v.infinitive:t=="imperative"?v.imp[i]:v[t][i],sg=!inf&&/^(he|she)$/.test(pro[1]);
@@ -2659,13 +2684,13 @@ function rvStart(src,o){
 function rvVerb(id){
  const[vid,t,ix]=id.split(":"),v=V.find(x=>x.id==vid),i=+ix,inf=t=="infinitive",lv=rnd([...sel.l]),s=S(v,t,i,lv),ans=s.f,tn=TENSES.find(x=>x[0]==t)[1];
  const front=`<div class=he dir=rtl>${(s.hp+" ____"+s.hq).trim()}</div><div class=en>${s.en}</div><div class=hint dir=rtl>${inf?"":`(${v.infinitive.h}<span class=trx> · ${v.infinitive.t}</span>)`}${s.dp?`<span class=pnh dir=rtl>(${s.dp})</span>`:""}</div><div class=vmean>${v.en[0]}</div>`;
- const back=`<div class=rfull><div class=he dir=rtl>${s.he}</div><div class=en>${s.en}</div></div>`;
+ const back=`<div class=rfull><div class=he dir=rtl>${s.he}</div>${auBtn(s.he,1)}<div class=en>${s.en}</div></div>`;
  return{at:ans.t,meta:`${v.n} · ${tn} · ${(LV.find(x=>x[0]==lv)||[0,"Level "+lv])[1]}`,front,back,v,t,i,hl:ans.h,log:{he:s.he,en:s.en,a:ans.h+" · "+ans.t}};
 }
 function rvWord(id){
  const m=wMake(id),a=m.ans||{},f=m.full,form=a.h&&a.h!=f.he;
  const front=`<div class=ln>${f.en}</div>`;
- const back=`<div class="rfull${m.nk?" les":""}"><div class=he dir=rtl>${f.he}</div>${!form&&a.t&&id.split(":")[1]!="adj"?`<div class="rtr trx">${a.t}</div>`:""}<div class=en>${f.en}</div>${a.m?`<div class=ram>${a.m}</div>`:""}</div>`;
+ const back=`<div class="rfull${m.nk?" les":""}"><div class=he dir=rtl>${f.he}</div>${!form&&a.t&&id.split(":")[1]!="adj"?`<div class="rtr trx">${a.t}</div>`:""}${auBtn(f.he,1)}<div class=en>${f.en}</div>${a.m?`<div class=ram>${a.m}</div>`:""}</div>`;
  return{meta:m.meta,nk:m.nk,front,back,v:null,hl:form?a.h:"",log:{he:f.he,en:f.en,a:a.t||""}};
 }
 function rvAsk(){
@@ -6276,7 +6301,7 @@ function reader(){
   return;
  }
  const lines=d.lines.map((l,li)=>{const sp=d.sp[l.s];
-  return `<div class="grl ${l.s?'grb':'gra'}"><div class=grn>${grWord(sp.he)} <small>${sp.en}</small></div><p class=grt dir=rtl lang=he>${l.w.map((w,wi)=>`<button class=gw data-gw="${li}.${wi}"><span class=gwh>${grWord(w.v,w.pl)}${w.p}</span><span class=gwt>${grEsc(w.tr||'')}</span></button>`).join(' ')}</p></div>`}).join('');
+  return `<div class="grl ${l.s?'grb':'gra'}"><div class=grn><span>${grWord(sp.he)} <small>${sp.en}</small></span>${auBtn(l.w.map(w=>(w.pl||grPlain(w.v))+w.p).join(" "))}</div><p class=grt dir=rtl lang=he>${l.w.map((w,wi)=>`<button class=gw data-gw="${li}.${wi}"><span class=gwh>${grWord(w.v,w.pl)}${w.p}</span><span class=gwt>${grEsc(w.tr||'')}</span></button>`).join(' ')}</p></div>`}).join('');
  $('#app').innerHTML=`${tabs('read')}<div class=grhd><button class="btn alt back" data-gb=1>← Dialogues</button>${nikBtn} ${trBtn()}</div>
  <p class=meta>${GR_LEVELS.find(l=>l[0]==d.lv)[1]}</p><h1 dir=rtl class=grh>${grWord(d.he)}</h1><p class=sub>${grEsc(d.en)}</p>
  <p class=note>Tap any word for its transliteration and meaning.</p><div class=grd>${lines}</div>
