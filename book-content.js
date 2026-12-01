@@ -1007,6 +1007,48 @@ const BKLEX = `סטודנטית|studentit|student (f.)
 שקלים|shkalim|shekels
 למרכז|lamerkaz|to the center
 איזו|eizo|which (f.)
+ואתה|ve'ata|and you (to a man)
+מקנדה|mikanada|from Canada
+וחברות|vechaverot|and friends (f.)
+ומי|umi|and who
+והספר|vehasefer|and the book
+ואת|ve'at|and you (to a woman)
+ואיפה|ve'eifo|and where
+מצוין|metsuyan|excellent
+מותר|mutar|allowed
+הסוף|hasof|the end
+ומה|uma|and what
+ומחר|umachar|and tomorrow
+והדירה|vehadira|and the apartment
+חצי|chetsi|half
+בתשע|betesha|at nine
+רבע|reva|a quarter
+לארבע|le'arba|to four
+ואחות|ve'achot|and a sister
+רופאה|rof'a|doctor (f.)
+וזאת|vezot|and this (f.)
+ולך|velecha / velach|and you
+שיש|sheyesh|that there is
+כואב|ko'ev|hurts
+המסיבה|hamesiba|the party
+והייתה|vehayta|and there was (f.)
+הראשון|harishon|the first (m.)
+ראשונה|rishona|first (f.)
+הקומה|hakoma|the floor
+השני|hasheni|the second (m.)
+שנייה|shniya|second (f.)
+השלישי|hashlishi|the third (m.)
+האחרונה|ha'achrona|the last (f.)
+אחרון|acharon|last (m.)
+אחרונה|achrona|last (f.)
+קומה|koma|floor, storey
+ומתי|umatai|and when
+מזומן|mezuman|cash
+מפה|mipo|from here
+ואז|ve'az|and then
+תלמיד|talmid|student, pupil
+כתובת|ktovet|address
+ספרייה|sifriya|library
 השבוע|hashavua|the week, this week
 דירות|dirot|apartments
 שיעורים|shi'urim|lessons
@@ -1030,5 +1072,380 @@ const BKTR = {
  "זה יותר מדי רחוק": "ze yoter midai rachok",
  "נדבר אחר כך": "nedaber achar kach",
  "ילדות טובות": "yeladot tovot",
- "ילדות קטנות": "yeladot ktanot"
+ "ילדות קטנות": "yeladot ktanot",
+ "אמא שלי מורה": "ima sheli mora",
+ "נראה לי שכן": "nir'e li sheken",
+ "זה יקר מדי בשבילי": "ze yakar midai bishvili",
+ "קר לך": "kar lach",
+ "בא לך תה חם": "ba lach te cham",
+ "זאת הפעם הראשונה שלך בישראל": "zot hapa'am harishona shelach beyisrael",
+ "ומתי השיעור הראשון שלך": "umatai hashi'ur harishon shelach",
+ "בטח רוצה קבלה": "betach rotsa kabala",
+ "יש הרבה מקום רוצה עוד קפה": "yesh harbe makom rotsa od kafe",
+ "אני רוצה ללכת לים אתה יכול לבוא": "ani rotsa lalechet layam ata yachol lavo",
+ "אני יוסי את מישראל": "ani yosi at miyisrael",
+ "ומה את עושה בסוף השבוע": "uma at osa besof hashavua",
+ "ומה את עושה ביום שישי בערב": "uma at osa beyom shishi ba'erev",
+ "אין בעיה יש לך זמן עכשיו": "ein be'aya yesh lach zman achshav",
+ "זאת הדירה שלך": "zot hadira shelach",
+ "יש לך חברים טובים פה": "yesh lach chaverim tovim po",
+ "איפה היית אתמול": "eifo hayita etmol",
+ "כן ואת את קוראת ספר": "ken ve'at at kor'et sefer"
 };
+
+/* ---- more hand-written chapters ---- */
+Object.assign(BKC, {
+fam: { t: "My family", he: "אמא · אבא · אח", sub: "Family words, and how to say my, your, his.",
+ learn: [
+  ["tbl", "The family", `אמא|ima|mom
+אבא|aba|dad
+אח|ach|brother
+אחות|achot|sister
+בן|ben|son
+בת|bat|daughter
+סבא|saba|grandpa
+סבתא|savta|grandma
+הורים|horim|parents
+ילדים|yeladim|children
+משפחה|mishpacha|family`],
+  ["p", "For <i>my</i>, say the family word and then {שלי|sheli|my, mine}."],
+  ["ex", `אמא *שלי|my mom
+אחות *שלו|his sister
+ההורים *שלנו|our parents
+יש לי אח ואחות|I have a brother and a sister`],
+  ["more", "short forms you will hear", [
+   ["p", "Some family words can also take the ending directly: {אחי|achi|my brother}, {אחותי|achoti|my sister}, {בעלי|ba'ali|my husband}, {אשתי|ishti|my wife}."],
+   ["p", "They mean the same as the long form. The long form is always fine."]
+  ]]
+ ],
+ secs: [
+  { t: "Who is it?", lead: "Read the Hebrew and choose the English.", type: "pick", rows: `סבתא|grandma|grandpa; sister; mom|
+אח|brother|sister; son; dad|
+בת|daughter|son; sister; mom|
+הורים|parents|children; brothers; family|
+אחות|sister|brother; daughter; grandma|
+סבא|grandpa|grandma; dad; son|
+בן|son|daughter; brother; dad|
+משפחה|family|parents; children; friends|` },
+  { t: "My, his, our", lead: "Choose the right word.", type: "mc", rows: `My mom is a teacher.|אמא ____ מורה.|שלי|שלו; שלנו|my → שלי
+His sister lives in Haifa.|אחות ____ גרה בחיפה.|שלו|שלה; שלי|his → שלו
+Our parents are at home.|ההורים ____ בבית.|שלנו|שלהם; שלי|our → שלנו
+I have two brothers.|יש לי שני ____.|אחים|אחיות; אח|brothers → אחים
+She has a daughter.|יש לה ____.|בת|בן; אח|daughter → בת
+Her grandpa is from Jerusalem.|סבא ____ מירושלים.|שלה|שלו; שלי|her → שלה
+Their children are small.|הילדים ____ קטנים.|שלהם|שלנו; שלכם|their → שלהם
+Is this your brother? (to a woman)|זה אח ____?|שלך|שלי; שלו|your → שלך` },
+  { t: "Build the sentence", lead: "Tap the words in the right order. Some words are traps.", type: "build", rows: `I have a brother and a sister.|יש לי אח ואחות|אין; אחים
+My dad is a doctor.|אבא שלי רופא|שלו; רופאה
+This is my family.|זאת המשפחה שלי|זה; שלו` }
+ ],
+ talk: `דנה|זאת המשפחה שלך?|Is this your family?
+יוסי|כן. זה אבא שלי, וזאת אמא שלי.|Yes. This is my dad, and this is my mom.
+דנה|יש לך אחים?|Do you have brothers and sisters?
+יוסי|יש לי אח ואחות.|I have a brother and a sister.
+דנה|איפה הם גרים?|Where do they live?
+יוסי|אח שלי גר בחיפה, ואחות שלי גרה בתל אביב.|My brother lives in Haifa, and my sister lives in Tel Aviv.` },
+
+feel: { t: "I'm cold, I feel like…", he: "קר לי · בא לי", sub: "Hebrew says “it is cold to me”.",
+ learn: [
+  ["p", "For many feelings, Hebrew doesn't say <i>I am</i>. It says <i>it is … to me</i>, with {לי|li|to me}."],
+  ["tbl", "Feelings with לי", `קר לי|kar li|I'm cold
+חם לי|cham li|I'm hot
+קשה לי|kashe li|it's hard for me
+טוב לי|tov li|I feel good
+כואב לי|ko'ev li|it hurts
+בא לי|ba li|I feel like (something)
+נראה לי|nir'e li|it seems to me, I think
+לא אכפת לי|lo ichpat li|I don't mind`],
+  ["rule", "Good to know", "Change לי to change the person", [
+   ["ex", `קר *לו|He is cold
+חם *לנו|We are hot
+קשה *לה|It's hard for her
+בא *לך קפה?|Do you feel like coffee?`]
+  ]],
+  ["p", "Other feelings are plain adjectives, as usual: {אני עייף|ani ayef|I am tired}."]
+ ],
+ secs: [
+  { t: "Choose the right word", lead: "Who feels it?", type: "mc", rows: `I'm cold.|קר ____.|לי|אני; שלי|it is cold to me → לי
+He is hot.|חם ____.|לו|הוא; לה|to him → לו
+It's hard for us.|קשה ____.|לנו|אנחנו; להם|to us → לנו
+Do you feel like tea? (to a man)|בא ____ תה?|לך|אתה; לי|to you → לך
+I think so.|____ לי שכן.|נראה|בא; קר|it seems to me → נראה לי
+I don't mind.|לא ____ לי.|אכפת|בא; קר|I don't mind → לא אכפת לי
+She is cold.|קר ____.|לה|היא; לו|to her → לה
+I feel like sleeping.|____ לי לישון.|בא|קר; חם|I feel like → בא לי` },
+  { t: "Build the sentence", lead: "Tap the words in the right order. Some words are traps.", type: "build", rows: `I'm very cold.|קר לי מאוד // מאוד קר לי|אני; חם
+Do you feel like coffee? (to a woman)|בא לך קפה?|את; לי
+It's hard for me to get up in the morning.|קשה לי לקום בבוקר|אני; קם` }
+ ],
+ talk: `יוסי|קר לך?|Are you cold?
+דנה|כן, קצת קר לי.|Yes, I'm a bit cold.
+יוסי|בא לך תה חם?|Do you feel like hot tea?
+דנה|כן, תודה. ולך?|Yes, thanks. And you?
+יוסי|לי בא קפה.|I feel like coffee.
+דנה|נראה לי שיש פה בית קפה טוב.|I think there is a good café here.` },
+
+was: { t: "There was, there will be", he: "היה · יהיה", sub: "יש and אין in the past and the future.",
+ learn: [
+  ["p", "{יש|yesh|there is} and {אין|ein|there isn't} only live in the present. In the past and the future, the verb <i>to be</i> takes over."],
+  ["pills", `יש ← היה ← יהיה|there is → there was → there will be
+אין ← לא היה ← לא יהיה|there isn't → there wasn't → there won't be`],
+  ["ex", `*היה גשם|There was rain
+*יהיה זמן|There will be time
+*לא היה מקום|There was no room`],
+  ["rule", "The tricky part", "The verb copies the thing", [
+   ["p", "Masculine, feminine or plural: the verb follows the thing that was there."],
+   ["ex", `*היה שיעור|There was a lesson
+*הייתה מסיבה|There was a party
+*היו הרבה אנשים|There were a lot of people`]
+  ]]
+ ],
+ secs: [
+  { t: "Choose the right form", lead: "Past or future? Masculine, feminine or plural?", type: "mc", rows: `There was a lesson yesterday.|אתמול ____ שיעור.|היה|הייתה; יהיה|שיעור is masculine, past → היה
+There will be a party tomorrow.|מחר ____ מסיבה.|תהיה|יהיה; הייתה|מסיבה is feminine, future → תהיה
+There were a lot of people.|____ הרבה אנשים.|היו|היה; יהיו|Plural, past → היו
+There was no time.|לא ____ זמן.|היה|הייתה; יש|זמן is masculine, past → לא היה
+There will be rain tomorrow.|מחר ____ גשם.|יהיה|תהיה; היה|גשם is masculine, future → יהיה
+There was a problem.|____ בעיה.|הייתה|היה; תהיה|בעיה is feminine, past → הייתה
+There won't be room.|לא ____ מקום.|יהיה|היה; תהיה|מקום is masculine, future → לא יהיה
+There will be guests on Saturday.|בשבת ____ אורחים.|יהיו|היו; יהיה|Plural, future → יהיו` },
+  { t: "Flip it", lead: "Say the second sentence out loud. Then tap to check yourself.", type: "flip", labs: ["Now", "Then"], rows: `יש זמן.|היה זמן.|There is time → There was time.
+אין בעיה.|לא הייתה בעיה.|There is no problem → There was no problem.
+יש הרבה אנשים.|היו הרבה אנשים.|There are a lot of people → There were a lot of people.
+יש שיעור היום.|יהיה שיעור מחר.|There is a lesson today → There will be a lesson tomorrow.` }
+ ],
+ talk: `דנה|איך הייתה המסיבה?|How was the party?
+יוסי|הייתה מסיבה טובה. היו הרבה אנשים.|It was a good party. There were a lot of people.
+דנה|היה אוכל טוב?|Was there good food?
+יוסי|כן, והייתה מוזיקה טובה.|Yes, and there was good music.
+דנה|מתי תהיה עוד מסיבה?|When will there be another party?
+יוסי|בשבוע הבא, ואת באה!|Next week, and you are coming!` },
+
+ord: { t: "First, second, last", he: "ראשון · שני · שלישי", sub: "The first day, the second floor, the last lesson.",
+ learn: [
+  ["tbl", "Masculine · feminine", `ראשון · ראשונה|rishon · rishona|first
+שני · שנייה|sheni · shniya|second
+שלישי · שלישית|shlishi · shlishit|third
+רביעי · רביעית|revi'i · revi'it|fourth
+חמישי · חמישית|chamishi · chamishit|fifth
+אחרון · אחרונה|acharon · achrona|last`, "pairs"],
+  ["p", "They are adjectives: they come after the noun and copy it."],
+  ["ex", `היום *הראשון|the first day
+הפעם *הראשונה|the first time
+הקומה *השנייה|the second floor
+השיעור *האחרון|the last lesson`]
+ ],
+ secs: [
+  { t: "Choose the right form", lead: "Is the noun masculine or feminine?", type: "mc", rows: `the first day|היום ____|הראשון|הראשונה; ראשון|יום is masculine.
+the first time|הפעם ____|הראשונה|הראשון; ראשונה|פעם is feminine.
+the second floor|הקומה ____|השנייה|השני; שנייה|קומה is feminine.
+the third lesson|השיעור ____|השלישי|השלישית; שלישי|שיעור is masculine.
+the last week|השבוע ____|האחרון|האחרונה; אחרון|שבוע is masculine.
+the last year|השנה ____|האחרונה|האחרון; אחרונה|שנה is feminine.
+the second day|היום ____|השני|השנייה; שני|יום is masculine.
+This is my first time in Israel.|זאת הפעם ____ שלי בישראל.|הראשונה|הראשון; ראשון|פעם is feminine.` },
+  { t: "Build the sentence", lead: "Tap the words in the right order. Some words are traps.", type: "build", rows: `This is the first lesson.|זה השיעור הראשון|הראשונה; זאת
+I live on the third floor.|אני גר בקומה השלישית|השלישי; קומה` }
+ ],
+ talk: `יוסי|זאת הפעם הראשונה שלך בישראל?|Is this your first time in Israel?
+דנה|לא, זאת הפעם השנייה.|No, it's the second time.
+יוסי|איפה את גרה?|Where do you live?
+דנה|בתל אביב, בקומה השלישית.|In Tel Aviv, on the third floor.
+יוסי|ומתי השיעור הראשון שלך?|And when is your first lesson?
+דנה|ביום ראשון בבוקר.|On Sunday morning.` },
+
+shop: { t: "Prices and shopping", he: "כמה זה עולה?", sub: "Asking, paying, and the words you really need.",
+ learn: [
+  ["tbl", "In the shop", `כמה זה עולה?|kama ze ole?|How much does it cost?
+זה עולה עשרים שקל|ze ole esrim shekel|It costs twenty shekels
+יקר|yakar|expensive
+זול|zol|cheap
+אפשר לשלם בכרטיס?|efshar leshalem bekartis?|Can I pay by card?
+מזומן|mezuman|cash
+קבלה|kabala|a receipt
+יש לכם…?|yesh lachem…?|Do you have…?`],
+  ["rule", "Good to know", "שקל stays singular", [
+   ["p", "After a number, Israelis usually say {שקל|shekel|shekel}, not {שקלים|shkalim|shekels}: {עשרים שקל|esrim shekel|twenty shekels}."]
+  ]]
+ ],
+ secs: [
+  { t: "Choose the right word", lead: "In the shop.", type: "mc", rows: `How much does it cost?|כמה זה ____?|עולה|יקר; שקל|costs → עולה
+It's too expensive.|זה ____ מדי.|יקר|זול; עולה|expensive → יקר
+Can I pay by card?|אפשר ____ בכרטיס?|לשלם|משלם; שילמתי|After אפשר → the infinitive
+Do you have a bigger size?|יש לכם מידה יותר ____?|גדולה|גדול; גדולים|מידה is feminine.
+It costs fifty shekels.|זה עולה ____ שקל.|חמישים|חמש; חמישה|fifty → חמישים
+This is cheap.|זה ____.|זול|יקר; עולה|cheap → זול
+Can I get a receipt?|אפשר לקבל ____?|קבלה|מזומן; כרטיס|a receipt → קבלה
+Thirty shekels, please.|שלושים ____, בבקשה.|שקל|שקלים; כסף|After a number, usually שקל.` },
+  { t: "Build the sentence", lead: "Tap the words in the right order. Some words are traps.", type: "build", rows: `How much does it cost?|כמה זה עולה?|יקר; איפה
+Can I pay in cash?|אפשר לשלם במזומן?|משלם; כרטיס
+It's too expensive for me.|זה יקר מדי בשבילי|זול; שלי` }
+ ],
+ talk: `דנה|סליחה, כמה זה עולה?|Excuse me, how much does this cost?
+מוכר|שלושים שקל.|Thirty shekels.
+דנה|יש לכם מידה יותר גדולה?|Do you have a bigger size?
+מוכר|כן, בבקשה.|Yes, here you are.
+דנה|אפשר לשלם בכרטיס?|Can I pay by card?
+מוכר|בטח. רוצה קבלה?|Sure. Would you like a receipt?
+דנה|כן, תודה רבה.|Yes, thank you very much.` },
+
+dir: { t: "Directions", he: "ימינה · שמאלה · ישר", sub: "Where is it, and how do I get there?",
+ learn: [
+  ["tbl", "Finding the way", `איפה…?|eifo…?|Where is…?
+איך מגיעים ל…?|eich magi'im le…?|How do you get to…?
+ימינה|yamina|to the right
+שמאלה|smola|to the left
+ישר|yashar|straight
+קרוב|karov|near
+רחוק|rachok|far
+ליד|leyad|next to
+מול|mul|opposite
+ברגל|baregel|on foot`],
+  ["ex", `איפה התחנה?|Where is the station?
+לך *ישר ואז *ימינה|Go straight and then right (to a man)
+זה *קרוב, חמש דקות ברגל|It's near, five minutes on foot
+זה *ליד הבנק|It's next to the bank`]
+ ],
+ secs: [
+  { t: "Choose the right word", lead: "On the street.", type: "mc", rows: `Go straight. (to a man)|לך ____.|ישר|ימינה; רחוק|straight → ישר
+It's far from here.|זה ____ מפה.|רחוק|קרוב; ישר|far → רחוק
+How do you get to the sea?|איך ____ לים?|מגיעים|הולך; איפה|How do you get to = איך מגיעים ל
+It's next to the bank.|זה ____ הבנק.|ליד|ישר; פה|next to → ליד
+Where is the bus station?|____ תחנת האוטובוס?|איפה|לאן; מתי|where → איפה
+Go straight and then left. (to a man)|לך ישר ואז ____.|שמאלה|ימינה; רחוק|to the left → שמאלה
+It's very near.|זה ____ מאוד.|קרוב|רחוק; ימינה|near → קרוב
+Five minutes on foot.|חמש דקות ____.|ברגל|ישר; רחוק|on foot → ברגל` },
+  { t: "Build the sentence", lead: "Tap the words in the right order. Some words are traps.", type: "build", rows: `Where is the station?|איפה התחנה?|לאן; מתי
+It's five minutes on foot.|זה חמש דקות ברגל|רחוק; שעה
+Go straight and then left. (to a man)|לך ישר ואז שמאלה|ימינה; לכי` }
+ ],
+ talk: `דנה|סליחה, איפה תחנת האוטובוס?|Excuse me, where is the bus station?
+יוסי|זה לא רחוק. לכי ישר, ואז ימינה.|It's not far. Go straight, and then right.
+דנה|זה ליד הבנק?|Is it next to the bank?
+יוסי|כן, מול הבנק.|Yes, opposite the bank.
+דנה|כמה זמן זה ברגל?|How long is it on foot?
+יוסי|חמש דקות.|Five minutes.
+דנה|תודה רבה!|Thank you very much!` },
+
+root: { t: "Word families", he: "כ · ת · ב", sub: "One root, many words.",
+ learn: [
+  ["p", "Most Hebrew words grow from a root of three letters. When you know the root, you can often guess a new word."],
+  ["tbl", "The root כ־ת־ב · writing", `לכתוב|lichtov|to write
+מכתב|michtav|a letter
+כתובת|ktovet|an address`],
+  ["tbl", "The root ל־מ־ד · learning", `ללמוד|lilmod|to learn
+תלמיד|talmid|a student, a pupil
+לימודים|limudim|studies`],
+  ["tbl", "The root ע־ב־ד · working", `לעבוד|la'avod|to work
+עבודה|avoda|work, a job
+עובד|oved|works · a worker`],
+  ["tbl", "The root ס־פ־ר · telling", `ספר|sefer|a book
+סיפור|sipur|a story
+ספרייה|sifriya|a library`],
+  ["rule", "Good to know", "Look for the three letters", [
+   ["p", "The letters around the root change, but the three root letters stay in the same order."]
+  ]]
+ ],
+ secs: [
+  { t: "Which root?", lead: "Find the three letters.", type: "pick", plain: 1, rows: `מכתב|כ־ת־ב|ל־מ־ד; ס־פ־ר|a letter
+תלמיד|ל־מ־ד|כ־ת־ב; ע־ב־ד|a student
+עבודה|ע־ב־ד|ס־פ־ר; ל־מ־ד|work, a job
+סיפור|ס־פ־ר|כ־ת־ב; ע־ב־ד|a story
+כתובת|כ־ת־ב|ס־פ־ר; ל־מ־ד|an address
+לימודים|ל־מ־ד|ע־ב־ד; כ־ת־ב|studies
+ספרייה|ס־פ־ר|ל־מ־ד; ע־ב־ד|a library
+עובד|ע־ב־ד|כ־ת־ב; ס־פ־ר|a worker` },
+  { t: "Guess the meaning", lead: "Use the root to help you.", type: "pick", rows: `מכתב|a letter|a book; a lesson|From כ־ת־ב, writing.
+תלמיד|a student|a teacher; a worker|From ל־מ־ד, learning.
+סיפור|a story|a letter; a job|From ס־פ־ר, telling.
+כתובת|an address|a library; a story|From כ־ת־ב, writing.
+ספרייה|a library|a school; an address|From ס־פ־ר: a place of books.
+לימודים|studies|work; stories|From ל־מ־ד, learning.` }
+ ],
+ talk: `יוסי|מה את עושה?|What are you doing?
+דנה|אני כותבת מכתב לסבתא שלי.|I am writing a letter to my grandma.
+יוסי|יפה! יש לך את הכתובת שלה?|Nice! Do you have her address?
+דנה|כן. ומה אתה עושה?|Yes. And what are you doing?
+יוסי|אני קורא סיפור בעברית. זה בשביל הלימודים.|I am reading a story in Hebrew. It's for my studies.` }
+});
+
+/* ---- a short conversation for each chapter: speaker|Hebrew|English ---- */
+const BKTALK = {
+alef: `דנה|שלום!|Hello!
+יוסי|שלום! מה נשמע?|Hello! How are you?
+דנה|טוב, תודה. ואתה?|Good, thanks. And you?
+יוסי|הכול טוב.|All good.`,
+pron: `דנה|שלום, אני דנה. מי אתה?|Hello, I'm Dana. Who are you?
+יוסי|אני יוסי. את מישראל?|I'm Yossi. Are you from Israel?
+דנה|לא, אני מקנדה. ואתה?|No, I'm from Canada. And you?
+יוסי|אני מחיפה.|I'm from Haifa.
+דנה|נעים מאוד!|Nice to meet you!`,
+gender: `יוסי|זאת הדירה שלך?|Is this your apartment?
+דנה|כן. דירה קטנה, אבל טובה.|Yes. A small apartment, but a good one.
+יוסי|יש לך חברים טובים פה?|Do you have good friends here?
+דנה|כן, יש לי חברים טובים וחברות טובות.|Yes, I have good friends, men and women.`,
+ze: `יוסי|מה זה?|What is this?
+דנה|זה ספר חדש.|This is a new book.
+יוסי|ומי זאת?|And who is this?
+דנה|זאת אחות שלי.|This is my sister.
+יוסי|והספר הזה טוב?|And is this book good?
+דנה|כן, הספר הזה טוב מאוד.|Yes, this book is very good.`,
+ha: `דנה|איפה אתה?|Where are you?
+יוסי|אני בבית. ואת?|I'm at home. And you?
+דנה|אני בעבודה, בתל אביב.|I'm at work, in Tel Aviv.
+יוסי|ואיפה הילדים?|And where are the children?
+דנה|הילדים בבית הספר.|The children are at school.
+יוסי|אני הולך לים. את באה?|I'm going to the sea. Are you coming?`,
+yesh: `יוסי|יש קפה?|Is there coffee?
+דנה|יש קפה, אבל אין סוכר.|There is coffee, but there is no sugar.
+יוסי|אין בעיה. יש לך זמן עכשיו?|No problem. Do you have time now?
+דנה|כן, יש לי קצת זמן.|Yes, I have a little time.`,
+neg: `דנה|אתה בא מחר?|Are you coming tomorrow?
+יוסי|לא, אני לא יכול. אין לי זמן.|No, I can't. I don't have time.
+דנה|אל תדאג, זה בסדר.|Don't worry, it's fine.
+יוסי|אני לא עובד ביום שישי.|I don't work on Friday.
+דנה|טוב. אל תשכח!|Good. Don't forget!`,
+et: `דנה|אתה מכיר את תל אביב?|Do you know Tel Aviv?
+יוסי|כן, אני אוהב את העיר הזאת.|Yes, I love this city.
+דנה|ראית את הים?|Did you see the sea?
+יוסי|כן. ואת? את קוראת ספר?|Yes. And you? Are you reading a book?
+דנה|כן, אני קוראת את הספר החדש שלי.|Yes, I'm reading my new book.`,
+inf: `יוסי|מה את רוצה לעשות היום?|What do you want to do today?
+דנה|אני רוצה ללכת לים. אתה יכול לבוא?|I want to go to the sea. Can you come?
+יוסי|אני צריך לעבוד עד שלוש.|I need to work until three.
+דנה|אפשר ללכת אחרי שלוש.|We can go after three.
+יוסי|מצוין. אני אוהב לשבת ליד הים.|Excellent. I love to sit by the sea.`,
+conn: `דנה|אתה בא לשיעור?|Are you coming to the lesson?
+יוסי|אני רוצה לבוא, אבל אני עייף.|I want to come, but I'm tired.
+דנה|אז אולי מחר?|So maybe tomorrow?
+יוסי|כן, כי מחר יש לי זמן.|Yes, because tomorrow I have time.
+דנה|אני חושבת שזה רעיון טוב.|I think that's a good idea.`,
+smi: `יוסי|איפה בית הספר?|Where is the school?
+דנה|ליד בית הקפה.|Next to the café.
+יוסי|ומה את עושה בסוף השבוע?|And what are you doing on the weekend?
+דנה|יש לי יום הולדת!|I have a birthday!
+יוסי|מזל טוב!|Congratulations!`,
+haya: `דנה|איפה היית אתמול?|Where were you yesterday?
+יוסי|הייתי בירושלים. היה לי יום טוב.|I was in Jerusalem. I had a good day.
+דנה|היה חם?|Was it hot?
+יוסי|כן, היה חם מאוד. ומחר?|Yes, it was very hot. And tomorrow?
+דנה|מחר אני אהיה בבית. יהיו לנו אורחים.|Tomorrow I will be at home. We will have guests.`,
+cmp: `יוסי|איזו דירה יותר טובה?|Which apartment is better?
+דנה|הדירה הזאת יותר גדולה, אבל היא יקרה מדי.|This apartment is bigger, but it is too expensive.
+יוסי|והדירה השנייה?|And the second apartment?
+דנה|היא קטנה, אבל היא הכי קרובה לים.|It is small, but it is the closest to the sea.
+יוסי|זה חשוב מאוד!|That is very important!`,
+kol: `דנה|כולם פה?|Is everyone here?
+יוסי|כן, כל החברים פה.|Yes, all the friends are here.
+דנה|יש מספיק מקום?|Is there enough room?
+יוסי|יש הרבה מקום. רוצה עוד קפה?|There is a lot of room. Want more coffee?
+דנה|רק קצת, תודה.|Just a little, thanks.`,
+time: `יוסי|מה השעה?|What time is it?
+דנה|השעה שמונה וחצי.|It's half past eight.
+יוסי|מתי השיעור?|When is the lesson?
+דנה|בעוד חצי שעה, בתשע.|In half an hour, at nine.
+יוסי|ומה את עושה ביום שישי בערב?|And what are you doing on Friday evening?
+דנה|אני אצל ההורים שלי.|I'm at my parents' place.`
+};
+/* ---- the path: lessons in a good order for a new learner; "cp" = a checkpoint ---- */
+const BKPATHDEF = ["alef","pron","gender","ze","ha","ph-gr","cp","yesh","pr-shel","pr-yesh","fam","qw","nm-n1","cp","vintro","vg0","inf","neg","et","pr-l","cp","aj-adj1","vg2","conn","tp-pl","time","feel","cp","vg1","pr-im","pr-et","haya","was","kol","cp","cmp","smi","ord","shop","dir","vg3","root","cp"];
