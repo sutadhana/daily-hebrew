@@ -185,6 +185,7 @@ body.notr .bktbl td.t{display:none}
 .bkvh .bkhe{font-size:1.9rem;color:var(--bkgold);line-height:1.2}
 .bknote{font-size:.8rem;color:var(--mut);margin:10px 0 0}
 .bkmob{display:none}
+.bkpart{border-top:2px solid var(--bkgold);padding-top:22px;margin-bottom:14px}.bkpart h3{font-size:1.5rem;margin-top:4px}
 .bklrow{display:flex;align-items:center;gap:10px;direction:rtl;margin:2px 0}
 .bklrow .bql{margin:0}.bklrow .bklt{direction:ltr;color:var(--mut);font-size:.74rem;margin-inline-start:auto;white-space:nowrap}
 .bklrow .aub{width:34px;height:34px}.bklrow .aub svg{width:17px;height:17px}
@@ -328,11 +329,12 @@ function bkChapters(){
  groups.forEach((g,gi)=>{const vs=V.filter(v=>v.n==g);vch.push({id:"vg"+gi,t:g+" verbs",he:vs.slice(0,3).map(v=>v.infinitive.h).join(" · "),sub:vs.length+" verbs. Choose a verb, then practice it tense by tense.",verbs:vs,grp:g})});
  G.push({t:"Verbs",ch:vch});
  // ---- prepositions with endings ----
- G.push({t:"Prepositions: to me, with me, mine",ch:WPR.map(p=>{const n=BKN.prep[p.k]||[p.en,"",""],id="pr-"+p.k;
+ G.push({t:"Prepositions: to me, with me, mine",ch:WPR.map(p=>{const n=BKN.prep[p.k]||[p.en,"",""],id="pr-"+p.k,P1=typeof BKP1!="undefined"&&BKP1[p.k],part2=()=>bkBlocks([...(P1?[]:[["p",n[1]]]),["tbl",p.he+" + ending",p.F.map((f,i)=>f.h+"|"+f.t+"|"+f.m+(i==1?" (to one person)":"")).join("\n")],["rule","The tricky part",n[0],[["p",n[2]]]],["html",`<div class=bkpills>${p.s.slice(0,4).map((s,i)=>{const pi=[0,2,4,7][i%4],f=p.F[pi],he=s[0].replace("{X}",f.h),lab=p.o=="pos"?WP[pi][2]:p.o=="sub"?WP[pi][1]:WP[pi][3],en=wcap(s[1].replace("{E}",lab).replace("{have}",[2,3].includes(pi)?"has":"have").replace("{don't}",[2,3].includes(pi)?"doesn't":"don't"));return `<div class=bkpill><div class=bkrow><span class=bkhe>${bkS(he,"",en)}</span>${auBtn(he)}</div><small>${esc(en)}</small></div>`}).join("")}</div>`]]);
   return{id,t:p.he.replace("־","")+" · "+n[0],he:p.F.slice(0,3).map(f=>f.h).join(" · "),sub:"“"+p.en+"” with the endings for me, you, him, her…",
-   learn:()=>bkBlocks([["p",n[1]],["tbl",p.he+" + ending",p.F.map((f,i)=>f.h+"|"+f.t+"|"+f.m+(i==1?" (to one person)":"")).join("\n")],["rule","The tricky part",n[0],[["p",n[2]]]],["html",`<div class=bkpills>${p.s.slice(0,4).map((s,i)=>{const pi=[0,2,4,7][i%4],f=p.F[pi],he=s[0].replace("{X}",f.h),lab=p.o=="pos"?WP[pi][2]:p.o=="sub"?WP[pi][1]:WP[pi][3],en=wcap(s[1].replace("{E}",lab).replace("{have}",[2,3].includes(pi)?"has":"have").replace("{don't}",[2,3].includes(pi)?"doesn't":"don't"));return `<div class=bkpill><div class=bkrow><span class=bkhe>${bkS(he,"",en)}</span>${auBtn(he)}</div><small>${esc(en)}</small></div>`}).join("")}</div>`]]),
-   secs:()=>[wsec(id,"a","Choose the right form","Read the English, look at who it is about, and choose.",WP.map((_,i)=>wkey("prep",p.k,i)),["Choose the right word"]),
-    wsec(id,"b","What does it mean?","Read the Hebrew and choose the English.",WP.map((_,i)=>wkey("prep",p.k,i)),["Choose the English"]),
+   learn:()=>P1?bkBlocks([["p",n[1]],...(P1.note?[["p",P1.note]]:[]),["ex",P1.ex]]):(p.k=="et"?`<p class=bkp>This is the second part of the lesson <button type=button class="bkbtn gh sm" data-bk="ch:et">The little word את</button>. There you met את by itself. Here it takes endings.</p>`:"")+part2(),
+   secs:()=>[...(P1?[extra(id,"p","Part 1 · "+p.he.replace("־","")+" by itself","With a noun or a name. Choose the right word.",P1.rows)]:[]),
+    Object.assign(wsec(id,"a",(P1?"Part 2 · ":"")+"Choose the right form","Read the English, look at who it is about, and choose.",WP.map((_,i)=>wkey("prep",p.k,i)),["Choose the right word"]),P1?{pre:()=>`<div class=bkpart><span class=bktag>Part 2</span><h3>${esc(p.he.replace("־",""))} with endings: me, you, him, her…</h3></div>${part2()}`}:{}),
+    wsec(id,"b",(P1?"Part 2 · ":"")+"What does it mean?","Read the Hebrew and choose the English.",WP.map((_,i)=>wkey("prep",p.k,i)),["Choose the English"]),
     ...(p.k=="shel"?[wsec(id,"c","My book, your books","The owner comes after the thing.",bkPossIds(),null)]:[])]}})});
  // ---- adjectives ----
  G.push({t:"Adjectives",ch:ADJG.map(([g,t,d])=>{const idx=ADJ.map((a,i)=>a.g==g?i:-1).filter(i=>i>=0),id="aj-"+g;
@@ -548,7 +550,7 @@ function bkRev(){const all=bkMiss().sort((a,b)=>(b[1].l||0)-(a[1].l||0)),open=al
  return `<div class=bkhero style="padding:26px 30px"><div class=bkkick>${who?esc(who):"Your book"}</div><h2>To review</h2><p>Every sentence that needed another try, and every sentence marked with the flag. Try each one again until it feels easy.</p></div>
  ${open.length?`<div class=bkrev>${open.map(x=>row(x,0)).join("")}</div>`:`<div class=bkleft><h3>Nothing to review</h3><p class=bkp style="color:var(--mut)">When an answer needs another try, it appears here with the right answer and a short explanation.</p></div>`}
  ${fixed.length?`<div class=bkgt>Fixed</div><div class=bkrev>${fixed.slice(0,30).map(x=>row(x,1)).join("")}</div>`:""}`}
-function bkSecHtml(secs,start){let h="",n=start||0;secs.forEach(s=>{if(!s.keys.length)return;n++;h+=`<section class=bksec><div class=bksh2><span class=bknum data-nonk=1>${n}</span><h3>${esc(s.t)}</h3></div><p class=bklead>${esc(s.lead||"")}</p><div class=bkex>${s.keys.map((k,i)=>bkCard(bkItem(s,k),i+1)).join("")}</div></section>`});return h}
+function bkSecHtml(secs,start){let h="",n=start||0;secs.forEach(s=>{if(!s.keys.length)return;n++;if(s.pre)h+=`<section class=bksec>${s.pre()}</section>`;h+=`<section class=bksec><div class=bksh2><span class=bknum data-nonk=1>${n}</span><h3>${esc(s.t)}</h3></div><p class=bklead>${esc(s.lead||"")}</p><div class=bkex>${s.keys.map((k,i)=>bkCard(bkItem(s,k),i+1)).join("")}</div></section>`});return h}
 function bkChap(ch){const G=bkChapters(),pi=BKPATH.indexOf(ch),flat=ch.lt?BKLTC:pi>=0?BKPATH:G.flatMap(g=>g.ch),ix=flat.indexOf(ch),prev=flat[ix-1],next=flat[ix+1];
  const prac=bkPracIds(ch).length?`<div class=bkprac><div><b>Keep it in your memory</b><small>${ch.verbs?"Practice this verb":"Practice this topic"} with review cards. They come back just before you forget.</small></div><button type=button class=bkbtn data-bk=prac>🎯 Practice with review cards</button></div>`:"";
  const hero=`<div class=bkhero><div class=bkdeco>${esc((ch.he||"").split(" · ")[0])}</div><div class=bkkick>${ch.lt?"Let's talk":ch.cp?"The path":(ch.ln?"Lesson "+ch.ln+" · ":"")+esc(G[ch.g].t)}</div><div class=bkbig data-nonk=1>${esc(ch.he||"")}</div><h2>${esc(ch.t)}</h2><p>${esc(ch.sub||"")}</p><div class=bktip>👆 Tap any Hebrew word to see how it sounds and what it means</div></div>`;

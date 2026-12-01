@@ -1007,6 +1007,12 @@ const BKLEX = `סטודנטית|studentit|student (f.)
 שקלים|shkalim|shekels
 למרכז|lamerkaz|to the center
 איזו|eizo|which (f.)
+לדנה|ledana|to Dana
+ליוסי|leyosi|to Yossi
+לתל|letel|to Tel (Aviv)
+מדנה|midana|from Dana
+לתשע|letesha|to nine
+ישראל|yisra'el|Israel
 ינואר|yanuar|January
 פברואר|februar|February
 מרץ|merts|March
@@ -1551,9 +1557,9 @@ time: `יוסי|מה השעה?|What time is it?
 /* ---- the path: lessons in a good order for a new learner; "cp" = a checkpoint ---- */
 const BKPATHDEF = ["alef","pron","ph-gr","gender","ze","ha","cp",
  "yesh","pr-shel","pr-yesh","pr-ein","fam","qw","nm-n1","cp",
- "vintro","vg0","inf","neg","et","pr-l","ph-t1","cp",
+ "vintro","vg0","inf","neg","et","pr-et","pr-l","ph-t1","cp",
  "aj-adj1","vg2","conn","tp-pl","time","nm-n2","feel","cp",
- "vg1","pr-im","pr-et","haya","was","kol","ph-ev","cp",
+ "vg1","pr-im","haya","was","kol","ph-ev","cp",
  "cmp","smi","ord","date","shop","dir","nm-n3","cp",
  "vg3","pr-b","pr-m","aj-adj2","aj-adj3","tp-tm","imp","cp",
  "vg4","pr-al","pr-el","root","aj-adj4","nm-n4","ph-go","cp",
@@ -1838,3 +1844,99 @@ What do you recommend?|מה אתה ממליץ?
 Tell me about your day.|ספר לי על היום שלך.
 What would you do if you had a free day?|מה היית עושה אם היה לך יום חופשי?` }
 ];
+
+/* ---- Part 1 of each preposition chapter: the word by itself, with a noun or a name ---- */
+const BKP1 = {
+shel: { ex: `הספר *של דנה|Dana's book
+הבית *של ההורים שלי|my parents' house
+זה התיק *של יוסי|This is Yossi's bag`, rows: `Dana's car.|המכונית ____ דנה.|של|עם; על|of → של
+This is Yossi's phone.|זה הטלפון ____ יוסי.|של|על; עם|
+The teacher's book.|הספר ____ המורה.|של|את; על|
+Whose bag is this?|____ מי התיק הזה?|של|עם; על|whose = של מי
+My friend's apartment.|הדירה ____ חבר שלי.|של|עם; אצל|
+The children's room.|החדר ____ הילדים.|של|על; את|` },
+yesh: { ex: `*לדנה יש כלב|Dana has a dog
+*ליוסי יש מכונית|Yossi has a car
+*לילדים יש שיעור|The children have a lesson`, rows: `Dana has a brother.|____ יש אח.|לדנה|דנה; של דנה|With a name, ל is glued to the name.
+Yossi has time.|____ יש זמן.|ליוסי|יוסי; עם יוסי|
+The children have a lesson today.|____ יש שיעור היום.|לילדים|הילדים; של הילדים|
+My mom has a new car.|____ שלי יש מכונית חדשה.|לאמא|אמא; את אמא|
+Does Dana have a dog?|____ יש כלב?|לדנה|דנה; עם דנה|
+The teacher has a question.|____ יש שאלה.|למורה|המורה; של המורה|` },
+ein: { ex: `*לדנה אין זמן|Dana has no time
+*ליוסי אין מכונית|Yossi doesn't have a car`, rows: `Dana doesn't have a car.|____ אין מכונית.|לדנה|דנה; של דנה|With a name, ל is glued to the name.
+Yossi has no time today.|____ אין זמן היום.|ליוסי|יוסי; עם יוסי|
+The children have no classes today.|____ אין לימודים היום.|לילדים|הילדים; את הילדים|
+My dad doesn't have a phone.|____ שלי אין טלפון.|לאבא|אבא; של אבא|
+Dana has no brothers.|לדנה ____ אחים.|אין|לא; יש|doesn't have → אין
+Yossi has no problem.|ליוסי ____ בעיה.|אין|לא; אל|` },
+l: { ex: `אני הולך *לעבודה|I'm going to work
+נתתי את הספר *לדנה|I gave the book to Dana
+זה *לילדים|This is for the children`, rows: `I'm going to the sea.|אני הולך ____.|לים|בים; מהים|to → ל
+I gave the book to Dana.|נתתי את הספר ____.|לדנה|את דנה; עם דנה|
+We're travelling to Haifa.|אנחנו נוסעים ____.|לחיפה|בחיפה; מחיפה|
+I'm helping mom.|אני עוזר ____.|לאמא|את אמא; עם אמא|לעזור comes with ל.
+She said hello to Yossi.|היא אמרה שלום ____.|ליוסי|את יוסי; של יוסי|
+I'm waiting for the bus.|אני מחכה ____.|לאוטובוס|את האוטובוס; באוטובוס|לחכות comes with ל.` },
+im: { ex: `אני מדבר *עם דנה|I'm talking with Dana
+קפה *עם סוכר|coffee with sugar
+אני גר *עם חברים|I live with friends`, rows: `I'm talking with Yossi.|אני מדבר ____ יוסי.|עם|של; את|with → עם
+Tea with lemon.|תה ____ לימון.|עם|על; של|
+She lives with her parents.|היא גרה ____ ההורים שלה.|עם|של; את|
+I'm going with friends.|אני הולך ____ חברים.|עם|על; של|
+Coffee with sugar.|קפה ____ סוכר.|עם|בלי; של|
+Who are you going with? (to a man)|____ מי אתה הולך?|עם|של; את|with whom = עם מי` },
+b: { ex: `אני גר *בחיפה|I live in Haifa
+אני *בבית|I'm at home
+אני נוסע *באוטובוס|I travel by bus`, rows: `I live in Jerusalem.|אני גר ____.|בירושלים|לירושלים; מירושלים|in → ב
+She is at work.|היא ____.|בעבודה|לעבודה; מהעבודה|at → ב
+We travel by bus.|אנחנו נוסעים ____.|באוטובוס|לאוטובוס; את האוטובוס|by bus → באוטובוס
+The keys are in the bag.|המפתחות ____.|בתיק|לתיק; של התיק|
+See you on Saturday.|נתראה ____.|בשבת|לשבת; שבת|on Saturday → בשבת
+I work in Tel Aviv.|אני עובד ____.|בתל אביב|לתל אביב; מתל אביב|` },
+m: { ex: `אני *מישראל|I'm from Israel
+חזרתי *מהעבודה|I came back from work
+מתנה *מדנה|a gift from Dana`, rows: `I'm from Haifa.|אני ____.|מחיפה|בחיפה; לחיפה|from → מ
+He came back from work.|הוא חזר ____.|מהעבודה|בעבודה; לעבודה|
+A message from Dana.|הודעה ____.|מדנה|לדנה; עם דנה|
+Where are you from? (to a woman)|____ את?|מאיפה|איפה; לאן|
+From nine to five.|____ עד חמש.|מתשע|בתשע; לתשע|
+She is from Jerusalem.|היא ____.|מירושלים|בירושלים; לירושלים|` },
+al: { ex: `הספר *על השולחן|The book is on the table
+אני חושב *על העבודה|I'm thinking about work
+ספר *על ישראל|a book about Israel`, rows: `The keys are on the table.|המפתחות ____ השולחן.|על|עם; של|on → על
+We're talking about the lesson.|אנחנו מדברים ____ השיעור.|על|את; עם|about → על
+A book about Israel.|ספר ____ ישראל.|על|עם; אצל|
+I'm thinking about the weekend.|אני חושב ____ סוף השבוע.|על|את; של|
+The cat is on the chair.|החתול ____ הכיסא.|על|עם; אצל|
+What are you talking about? (to a group)|____ מה אתם מדברים?|על|של; את|about what = על מה` },
+etsel: { ex: `אני *אצל דנה|I'm at Dana's place
+הייתי *אצל הרופא|I was at the doctor's
+המפתחות *אצל יוסי|Yossi has the keys`, rows: `I'm at my parents' place.|אני ____ ההורים שלי.|אצל|על; את|at someone's place → אצל
+She was at the doctor's.|היא הייתה ____ הרופא.|אצל|על; את|
+Dinner at grandma's.|ארוחת ערב ____ סבתא.|אצל|על; את|
+Yossi has the keys.|המפתחות ____ יוסי.|אצל|על; את|
+We were at friends' place.|היינו ____ חברים.|אצל|על; את|
+I'm at Dana's place.|אני ____ דנה.|אצל|על; את|` },
+bish: { ex: `זה *בשביל דנה|This is for Dana
+מתנה *בשביל הילדים|a gift for the children
+קפה *בשביל אבא|coffee for dad`, rows: `This is for Yossi.|זה ____ יוסי.|בשביל|עם; על|for → בשביל
+A gift for mom.|מתנה ____ אמא.|בשביל|על; אצל|
+I bought it for the children.|קניתי את זה ____ הילדים.|בשביל|על; את|
+Is this for Dana?|זה ____ דנה?|בשביל|אצל; על|
+Tea for grandma.|תה ____ סבתא.|בשביל|על; אצל|
+It's good for the family.|זה טוב ____ המשפחה.|בשביל|את; אצל|` },
+el: { note: "Before a name or a place, everyday Hebrew usually says ל instead. You will hear אל mostly with endings, in Part 2.", ex: `התקשרתי *לדנה|I called Dana
+בוא *אל השולחן|Come to the table (to a man)`, rows: `I called Dana.|התקשרתי ____.|לדנה|את דנה; עם דנה|Before a name, everyday Hebrew uses ל.
+Come to the table. (to a man)|בוא ____ השולחן.|אל|על; של|toward → אל
+I called mom.|התקשרתי ____.|לאמא|את אמא; של אמא|
+We're going to grandma.|אנחנו הולכים ____.|לסבתא|את סבתא; של סבתא|` },
+yad: { ex: `אני גר *ליד הים|I live next to the sea
+התחנה *ליד הבנק|The station is next to the bank
+שב *ליד דנה|Sit next to Dana (to a man)`, rows: `I live next to the park.|אני גר ____ הפארק.|ליד|על; של|next to → ליד
+The café is next to the school.|בית הקפה ____ בית הספר.|ליד|את; עם|
+Sit next to Yossi. (to a woman)|שבי ____ יוסי.|ליד|את; של|
+The chair is next to the window.|הכיסא ____ החלון.|ליד|את; של|
+We're next to the station.|אנחנו ____ התחנה.|ליד|את; של|
+A house next to the sea.|בית ____ הים.|ליד|את; עם|` }
+};
