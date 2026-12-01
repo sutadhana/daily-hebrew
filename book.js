@@ -186,7 +186,7 @@ body.notr .bktbl td.t{display:none}
 .bkvh .bkhe{font-size:1.9rem;color:var(--bkgold);line-height:1.2}
 .bknote{font-size:.8rem;color:var(--mut);margin:10px 0 0}
 .bkmob{display:none}
-.bks .bkgh{font-family:Calibri,"Segoe UI",system-ui,sans-serif;font-weight:700;color:color-mix(in srgb,var(--ac) 80%,#000);letter-spacing:.05em}
+.bks .bkgh{font-family:Assistant,"Segoe UI",system-ui,sans-serif;font-weight:700;color:color-mix(in srgb,var(--ac) 80%,#000);letter-spacing:.05em}
 .bks .bkgh:hover{background:color-mix(in srgb,var(--ac) 18%,var(--card))}
 .bks .bkall{margin-top:18px}
 .bks .bkci:hover{border-color:color-mix(in srgb,var(--ac) 40%,var(--bd))!important}
