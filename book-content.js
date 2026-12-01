@@ -2045,7 +2045,7 @@ BKC.oops = { t: "Common mistakes", he: "✗ ← ✓", sub: "The mistakes English
 אני גר פה לשנתיים|אני גר פה כבר שנתיים|I've lived here for two years. Hebrew says “already two years”.`]
  ],
  secs: [
-  { t: "Which is right?", lead: "Read the English and choose the correct Hebrew.", type: "mc", nohw: 1, rows: `I have a dog.|____|יש לי כלב|אני יש כלב|Hebrew says “there is to me”.
+  { t: "Which is right?", lead: "Read the English and choose the correct Hebrew.", type: "mc", rows: `I have a dog.|____|יש לי כלב|אני יש כלב|Hebrew says “there is to me”.
 I don't have time.|____|אין לי זמן|לא יש לי זמן|The opposite of יש is אין.
 I'm twenty.|____|אני בן עשרים|אני עשרים|Age: בן עשרים, בת עשרים.
 I'm cold.|____|קר לי|אני קר|“It is cold to me.”

@@ -336,7 +336,7 @@ function bkTblV(title,rows){return `<div class="bkcard bktbl"><h4>${esc(title)}<
 function bkMkRow(ch,si,sec,i){const k=ch.id+"|"+si+":"+i,row=sec._rows[i].split("|").map(x=>x.trim());
  if(sec.type=="mc"){const[en,he,a,ds,why]=row,o=[a,...ds.split(";").map(x=>x.trim()).filter(Boolean)];
   const full=a=="—"?he.replace(/_{3,} ?/,""):he.replace(/_{3,}/,a);
-  const pre=he.split(/_{3,}/)[0].trim().split(/\s+/).filter(Boolean).length,ctr=x=>{if(sec.nohw||!/[\u05D0-\u05EA]/.test(x))return"";if(sec.otr&&sec.otr[x])return sec.otr[x];const m=bkTrMap(he.replace(/_{3,}/,x),x==a?en:"").slice(pre,pre+x.split(/\s+/).length);return m.length&&m.every(y=>y)?m.join(" "):""};
+  const pre=he.split(/_{3,}/)[0].trim().split(/\s+/).filter(Boolean).length,ctr=x=>{if(sec.nohw||!/[\u05D0-\u05EA]/.test(x))return"";if(sec.otr&&sec.otr[x])return sec.otr[x];const m=bkTrMap(he.replace(/_{3,}/,x),x==a?en:"").slice(pre,pre+x.split(/\s+/).length);return m.length&&m.every(y=>y)?m.join(" "):bkTrOf(x)};
   const ft=typeof BKTR!="undefined"&&BKTR[bkPlain(full)],ptr=ft&&a!="—"?ft.split(/\s+/).filter((_,i)=>i<pre||i>=pre+a.split(/\s+/).length).join(" "):"";
   return{k,type:"mc",en,he,ptr,nohw:sec.nohw,o:bkOrder(o.map(t=>({t,ok:t==a,r:/[\u05D0-\u05EA]/.test(t),tr:ctr(t)}))),a,why,full:sec.nohw?null:{he:full,en}}}
  if(sec.type=="pick"){const[he,a,ds,why]=row,o=[a,...ds.split(";").map(x=>x.trim()).filter(Boolean)];
@@ -516,7 +516,8 @@ function bkVerbSecs(ch,v,t){
    bkShuf(others()).forEach(x=>{if(o.length<4&&!seen.has(x.h)){seen.add(x.h);o.push({t:x.h,tr:x.t,r:1,ok:false})}});
    const who=s.pro?s.pro[0]+" ("+s.pro[1]+(s.pro[2]?", "+s.pro[2]:"")+")":"";
    return{k,type:"mc",en:s.en,he:(s.hp+" ____"+s.hq).trim(),o:bkOrder(o),a:f.h,why:(who?who+" + ":"")+(BKTN.find(x=>x[0]==t)[1]).toLowerCase()+" → "+f.h+" · "+f.t,whyhe:1,full:{he:s.he,en:s.en}}}});
- if(t!="infinitive")secs.push({t:"Who is it?",lead:"Read the form and choose who it is about.",keys:al.filter((i,n,a)=>a.findIndex(x=>forms[x].h==forms[i].h)==n).map(i=>pre+"w"+i),make:k=>{const i=+k.split(":w").pop(),f=forms[i];
+ const labs=new Set(al.map(i=>vgloss({v,t,i})));
+ if(t!="infinitive"&&labs.size>=3)secs.push({t:"Who is it?",lead:"Read the form and choose who it is about.",keys:al.filter((i,n,a)=>a.findIndex(x=>forms[x].h==forms[i].h)==n).map(i=>pre+"w"+i),make:k=>{const i=+k.split(":w").pop(),f=forms[i];
    const same=al.filter(x=>forms[x].h==f.h),lab=same.map(x=>vgloss({v,t,i:x})).join(" / "),seen=new Set([f.h]),o=[{t:lab,ok:true}];
    bkShuf(al).forEach(x=>{if(o.length<4&&!seen.has(forms[x].h)){seen.add(forms[x].h);o.push({t:al.filter(y=>forms[y].h==forms[x].h).map(y=>vgloss({v,t,i:y})).join(" / "),ok:false})}});
    if(o.length<3)bkShuf(["present","past","future"].filter(x=>x!=t)).forEach(x=>{const j=Math.random()*v[x].length|0;if(o.length<4&&!seen.has(v[x][j].h)){seen.add(v[x][j].h);o.push({t:vgloss({v,t:x,i:j}),ok:false})}});
@@ -643,7 +644,7 @@ function bkChap(ch){const G=bkChapters(),pi=BKPATH.indexOf(ch),flat=ch.lt?BKLTC:
  return `${hero}${body}${prac}<div class=bkend>${prev?`<button type=button class="bkbtn gh" data-bk="ch:${prev.id}">← ${esc(prev.t)}</button>`:"<span></span>"}${ch.verbs?"":`<button type=button class="bkbtn gh" data-bk=reset>Start this chapter again</button>`}${next?`<button type=button class=bkbtn data-bk="ch:${next.id}">${pi>=0?(next.cp?"Next: ":"Next lesson: "):""}${esc(next.t)} →</button>`:""}</div>`}
 function bkVerbPage(ch){
  const sel=BK.vs[ch.id]||(BK.vs[ch.id]={v:ch.verbs[0].id,t:"present"}),v=ch.verbs.find(x=>x.id==sel.v)||ch.verbs[0];sel.v=v.id;
- const ts=BKTN.filter(([t])=>t=="infinitive"||(t=="imperative"?v.imp&&v.imp.length:ALLOW(v,t).length));if(!ts.some(x=>x[0]==sel.t))sel.t=ts[0][0];
+ const ts=BKTN.filter(([t])=>t=="infinitive"||(t=="present"&&v.np?false:t=="imperative"?v.imp&&v.imp.length:ALLOW(v,t).length));if(!ts.some(x=>x[0]==sel.t))sel.t=ts[0][0];
  const t=sel.t,G=BKV.grp[ch.grp]||[],gi={present:1,past:2,future:3,imperative:4}[t];
  const has=new Set(Object.keys(BK.st).filter(k=>k.startsWith(ch.id+"|")).map(k=>k.split("|")[1].split(":")[0]));
  const q=(BK.vq||"").toLowerCase(),list=ch.verbs.filter(x=>!q||x.en[0].toLowerCase().includes(q)||x.infinitive.h.includes(q)||x.infinitive.t.toLowerCase().includes(q));
