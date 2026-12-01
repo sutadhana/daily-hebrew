@@ -336,6 +336,7 @@ body.rev #a2bar,body.modal-open #a2bar,#a2ov~#a2bar{display:none}body.has-a2{pad
 <p><noscript>This app needs JavaScript to run. Please turn it on in your browser.</noscript></p>
 </section></main><div id="ov"></div>
 <footer class=appcredit><a href="https://resightit.com/?utm_source=practice-app&utm_medium=footer&utm_campaign=website-credit" target="_blank" rel="noopener"><svg width=18 height=18 viewBox="0 0 64 64" fill=none aria-hidden=true><circle cx=32 cy=32 r=29 fill="#E9E3DC" stroke="currentColor" stroke-width=3 /><path d="M23 46V18h10.5a8 8 0 0 1 0 16H23M33.5 34l8.5 12" stroke="currentColor" stroke-width=5 stroke-linecap=round stroke-linejoin=round /><circle cx=48.5 cy=45.5 r=4.5 fill="#B47B5E"/></svg><span>Website by <b>ReSight·it</b></span></a></footer>
+<script src="book-content.js?v=1"></script><script src="book.js?v=1"></script>
 <script>
 // ---- teacher mode: practise as one of my students; each profile keeps its own progress on this device ----
 const PROFS=[["david","David"],["diana","Diana"],["ezra","Ezra"],["sarah","Sarah"],["sarai","Sarai"],["valeria","Valeria"]];
@@ -3330,7 +3331,7 @@ const LEXS=`הזה|haze|this (m.)
 הגופן|hagufan|the font
 הגינה|hagina|the garden
 הגלגל|hagalgal|the wheel
-הגשם|hagshem|the rain
+הגשם|hageshem|the rain
 הדבר|hadavar|the thing
 הדברים|hadvarim|the things (pl.)
 הדובי|hadubi|the teddy bear
@@ -3712,7 +3713,7 @@ const LEXS=`הזה|haze|this (m.)
 יכול|yachol|can (m.)
 ילד|yeled|child, boy
 ילדה|yalda|girl
-ילדות|yaldot|girls (pl.)
+ילדות|yeladot|girls (pl.)
 ילדים|yeladim|children (pl.)
 ימים|yamim|days (pl.)
 ימינה|yamina|to the right
@@ -4576,13 +4577,13 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-trt]");if(
 try{if(localStorage.getItem("hvp_tr")==="0"){opt.tr=false;document.body.classList.add("notr")}}catch(e){}
 let syT=0;
 function sync(){if(!DB||!UID||PROF)return;clearTimeout(syT);syT=setTimeout(()=>{DB.doc('progress/'+UID).set({name:NAME||'Student',store,u:Date.now(),sum:mkSum()}).catch(()=>{})},1500)}
-const show=()=>tab=='read'?reader():tab=='words'?words():tab=='prog'?prog():tab=='stu'?stu():tab=='hist'?hist():home();
+const show=()=>tab=='book'&&typeof book=='function'?book():tab=='read'?reader():tab=='words'?words():tab=='prog'?prog():tab=='stu'?stu():tab=='hist'?hist():home();
 const APPN="Daily Hebrew";
 function profBar(){return `<div class="profbar${PROF?" on":""}"><label>Practicing as <select id=profsel><option value="">Me (my own progress)</option>${PROFS.map(p=>`<option value="${p[0]}"${p[0]==PROF?" selected":""}>${p[1]}</option>`).join("")}</select></label>${PROF?`<span>${PROFS.find(p=>p[0]==PROF)[1]}'s own progress is saved separately on this device</span>`:""}</div>`}
 function tabs(cur){
- document.body.classList.remove('rev');
+ document.body.classList.remove('rev');document.body.classList.toggle('bkm',cur=='book');
  const o=document.getElementById('bnav');if(o)o.remove();
- const L=[['home','🎯','Practice'],['read','📖','Reader'],['prog','📈','Progress'],...(TEACH&&DB?[['stu','👥','Students']]:[]),...(TCH?[['hist','📋','History']]:[])];
+ const L=[...(typeof book=='function'?[['book','📘','Book']]:[]),['home','🎯','Practice'],['read','📖','Reader'],['prog','📈','Progress'],...(TEACH&&DB?[['stu','👥','Students']]:[]),...(TCH?[['hist','📋','History']]:[])];
  return `<div class=mkh><div><h1 class=apt>${APPN}</h1><small>Hebrew practice by Mor</small><button class="tourbtn tb-n" type=button data-tour=1><svg width=12 height=12 viewBox="0 0 24 24" fill=currentColor aria-hidden=true><polygon points="7 4 20 12 7 20 7 4"/></svg>Take a tour</button></div><div class=mki><button class="chip tourbtn tb-w" type=button data-tour=1><svg width=13 height=13 viewBox="0 0 24 24" fill=currentColor aria-hidden=true><polygon points="7 4 20 12 7 20 7 4"/></svg>Take a tour</button>${acIcon()}<button class=chip data-srch=1 aria-label="Search a word" data-tip="Search a word">🔍</button><button class=chip data-ro=1 aria-label="Verb tables" data-tip="Verb tables">📚</button></div></div>${TCH||TEACH?profBar():""}<nav class=tnav aria-label="Main">${L.map(([k,e,l])=>`<button data-tab=${k} aria-pressed=${cur==k}><i>${e}</i>${l}</button>`).join('')}</nav>`}
 (async()=>{try{if(!window.claude)return;const u=await claude.use('user');DB=await claude.use('db');if(u){UID=await u.id();TEACH=await u.isOwner();if(!NAME){const me=await u.me();NAME=(me&&me.name)||''}}if(!R)show()}catch(e){}})();
 function prog(){
@@ -4807,7 +4808,7 @@ const WPR=[
  {k:"etsel",he:"אצל",en:"at (someone's place)",o:"pos",f:"אצלי|etsli,אצלך|etslecha / etslech,אצלו|etslo,אצלה|etsla,אצלנו|etslenu,אצלכם|etslechem,אצלכן|etslechen,אצלם|etslam,אצלן|etslan",s:[["הוא ישן {X}","He sleeps at {E} place"],["הם גרים {X}","They live at {E} place"]]},
  {k:"bish",he:"בשביל",en:"for",o:"obj",f:"בשבילי|bishvili,בשבילך|bishvilcha / bishvilech,בשבילו|bishvilo,בשבילה|bishvila,בשבילנו|bishvilenu,בשבילכם|bishvilchem,בשבילכן|bishvilchen,בשבילם|bishvilam,בשבילן|bishvilan",s:[["קניתי את זה {X}","I bought this for {E}"],["הכנתי ארוחה {X}","I made a meal for {E}"]]},
  {k:"el",he:"אל",en:"to / toward",o:"obj",f:"אליי|elay,אליך|elecha / elayich,אליו|elav,אליה|eleha,אלינו|eleinu,אליכם|alechem,אליכן|alechen,אליהם|aleihem,אליהן|aleihen",s:[["היא התקשרה {X} אתמול","She called {E} yesterday"],["היא שלחה {X} הודעה","She sent a message to {E}"],["הוא בא {X} הביתה","He came over to {E}"]]},
- {k:"yad",he:"ליד",en:"next to",o:"obj",f:"לידי|yadi,לידך|lidcha / lidech,לידו|lido,לידה|lida,לידנו|lidenu,לידכם|lidchem,לידכן|lidchen,לידם|lidam,לידן|lidan",s:[["הוא יושב {X}","He sits next to {E}"],["היא עומדת {X}","She stands next to {E}"],["הכיסא הזה {X}","This chair is next to {E}"]]}
+ {k:"yad",he:"ליד",en:"next to",o:"obj",f:"לידי|leyadi,לידך|leyadcha / leyadech,לידו|leyado,לידה|leyada,לידנו|leyadenu,לידכם|leyadchem,לידכן|leyadchen,לידם|leyadam,לידן|leyadan",s:[["הוא יושב {X}","He sits next to {E}"],["היא עומדת {X}","She stands next to {E}"],["הכיסא הזה {X}","This chair is next to {E}"]]}
 ];
 WPR.forEach(p=>p.F=pf(p.f));
 // English meaning of every form, e.g. יש לי = I have, לי = to me
