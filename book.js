@@ -26,7 +26,7 @@ body.bkm main{max-width:1260px}
 .bks .bktop:hover,.bks .bkci:hover,.bks .bkgh:hover{background:var(--chip)}
 .bks .bktop.on:hover,.bks .bkci.on:hover{background:var(--ac)}
 .bks .bktop i{font-style:normal;margin-left:auto;font-size:.78rem;background:var(--nobg);color:var(--no);border-radius:99px;padding:0 8px;font-weight:600}
-.bkgh{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;margin-top:12px;font-size:.84rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ac);font-weight:700;background:color-mix(in srgb,var(--ac) 10%,var(--card));border:1px solid color-mix(in srgb,var(--ac) 38%,var(--bd))!important;border-radius:12px!important;font-weight:700}
+.bks .bkgh{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;margin-top:12px;font-size:.84rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ac);font-weight:700;background:color-mix(in srgb,var(--ac) 10%,var(--card));border:1px solid color-mix(in srgb,var(--ac) 38%,var(--bd))!important;border-radius:12px!important;font-weight:700}
 .bkgh::after{content:"▾";font-size:.8rem;transition:transform .15s}
 .bkgh[aria-expanded=false]::after{transform:rotate(-90deg)}
 .bkgh[aria-expanded=false]+.bkgl{display:none}
@@ -186,7 +186,8 @@ body.notr .bktbl td.t{display:none}
 .bkvh .bkhe{font-size:1.9rem;color:var(--bkgold);line-height:1.2}
 .bknote{font-size:.8rem;color:var(--mut);margin:10px 0 0}
 .bkmob{display:none}
-.bks .bkgh:hover{background:color-mix(in srgb,var(--ac) 16%,var(--card))}
+.bks .bkgh:hover{background:color-mix(in srgb,var(--ac) 18%,var(--card))}
+.bks .bkall{margin-top:18px}
 .bks .bkci:hover{border-color:color-mix(in srgb,var(--ac) 40%,var(--bd))!important}
 .bks .bkci.on{border-color:var(--ac)!important}
 .bkab{display:grid;gap:10px;margin:4px 0 18px;max-width:760px}
