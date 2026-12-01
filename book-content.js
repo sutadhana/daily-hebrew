@@ -1031,6 +1031,57 @@ const BKLEX = `סטודנטית|studentit|student (f.)
 שקלים|shkalim|shekels
 למרכז|lamerkaz|to the center
 איזו|eizo|which (f.)
+לשלוש|lishlosh|for three
+באסה|basa|a bummer, too bad
+וואלה|wala|really? · wow
+בקטנה|bektana|no big deal
+מגניב|magniv|cool
+תכלס|tachles|the bottom line
+שבאת|shebat|that you came (to a woman)
+מעולה|me'ule|excellent
+שיהיה|sheyihye|whatever, fine
+ואני|va'ani|and I
+ושתי|ushtei|and two (f.)
+בטורונטו|betoronto|in Toronto
+והאחיות|vehaachayot|and the sisters
+בוונקובר|bevankuver|in Vancouver
+ונועם|venoam|and Noam
+והיא|vehi|and she, and it (f.)
+מוותרת|mevateret|gives up (f.)
+ויוסי|veyosi|and Yossi
+ולחם|velechem|and bread
+ודיברו|vedibru|and they talked
+נהדר|nehedar|wonderful
+החמישה|hachamisha|the fifth
+לשוק|lashuk|to the market
+אישה|isha|a woman
+דוכנים|duchanim|stalls
+וירקות|virakot|and vegetables
+התפוזים|hatapuzim|the oranges
+לקילו|lakilo|a kilo, per kilo
+בדוכן|baduchan|at the stall
+הביקור|habikur|the visit
+ודנה|vedana|and Dana
+ומשם|umisham|and from there
+ושקט|veshaket|and quiet
+והאוויר|veha'avir|and the air
+נחל|nachal|a stream
+ושמחים|usmechim|and happy (pl.)
+לחוצה|lechutsa|stressed (f.)
+המנהלת|hamenahelet|the manager (f.)
+לקפה|lekafe|for coffee
+וסיפרה|vesipra|and she told
+ואף|ve'af|and no-
+לרינה|lerina|to Rina
+צעיף|tsa'if|a scarf
+מוצאים|mots'im|find (pl.)
+ויפה|veyafe|and nice
+מתלבט|mitlabet|can't decide (m.)
+בטוחה|betucha|sure (f.)
+שדנה|shedana|that Dana
+הקבוע|hakavu'a|the usual
+והייתי|vehayiti|and I was
+ישראלית|yisre'elit|an Israeli (f.)
 לדנה|ledana|to Dana
 ליוסי|leyosi|to Yossi
 לתל|letel|to Tel (Aviv)
@@ -1168,6 +1219,15 @@ const BKLEX = `סטודנטית|studentit|student (f.)
 
 /* ---- sentences where one word needs a different reading than the app's first choice: sentence → transliteration ---- */
 const BKTR = {
+ "הוא אוהב את הדירה והיא לא יקרה": "hu ohev et hadira vehi lo yekara",
+ "היא נפגשת עם יוסי בבית הקפה הקבוע שלהם": "hi nifgeshet im yosi beveit hakafe hakavu'a shelahem",
+ "את זוכרת את היום הראשון שלך פה שואל יוסי": "at zocheret et hayom harishon shelach po sho'el yosi",
+ "ועכשיו את מדברת עברית כמו ישראלית": "ve'achshav at medaberet ivrit kmo yisre'elit",
+ "לפני הארוחה הם קנו פרחים ולחם": "lifnei ha'arucha hem kanu prachim velechem",
+ "סליחה איך מגיעים לשוק היא שאלה אישה ברחוב": "slicha eich magi'im lashuk hi sha'ala isha barechov",
+ "נו את באה": "nu at ba'a",
+ "אחרי השיעור היא עובדת בבית קפה": "acharei hashi'ur hi ovedet beveit kafe",
+ "בערב היא עייפה אבל היא כותבת מילים חדשות במחברת": "ba'erev hi ayefa aval hi kotevet milim chadashot bamachberet",
  "את תהיי מורה טובה": "at tihyi mora tova",
  "אני אהיה מורה": "ani ehye mora",
  "תהיה לך דירה יפה": "tihye lecha dira yafa",
@@ -1579,16 +1639,16 @@ time: `יוסי|מה השעה?|What time is it?
 דנה|אני אצל ההורים שלי.|I'm at my parents' place.`
 };
 /* ---- the path: lessons in a good order for a new learner; "cp" = a checkpoint ---- */
-const BKPATHDEF = ["alef","pron","ph-gr","gender","ze","ha","cp",
- "yesh","pr-shel","pr-yesh","pr-ein","fam","qw","nm-n1","cp",
- "vintro","vg0","inf","neg","et","pr-et","pr-l","ph-t1","cp",
- "aj-adj1","vg2","conn","tp-pl","time","nm-n2","feel","cp",
- "vg1","pr-im","haya","was","kol","ph-ev","cp",
- "cmp","smi","ord","date","shop","dir","nm-n3","cp",
- "vg3","pr-b","pr-m","aj-adj2","aj-adj3","tp-tm","imp","cp",
- "vg4","pr-al","pr-el","root","aj-adj4","nm-n4","ph-go","cp",
- "vg5","pr-etsel","pr-bish","pr-yad","aj-adj5","ph-fe","ph-cn","cp",
- "vg6","ph-t2","ph-t3","ph-t4","ph-cl","ph-qu","ph-tm","ph-fa","ph-fd","cp"];
+const BKPATHDEF = ["alef","pron","ph-gr","gender","ze","ha","cp","st1",
+ "yesh","pr-shel","pr-yesh","pr-ein","fam","qw","nm-n1","cp","st2",
+ "vintro","vg0","inf","neg","et","pr-et","pr-l","ph-t1","cp","st3",
+ "aj-adj1","vg2","conn","tp-pl","time","nm-n2","feel","oops","cp","st4",
+ "vg1","pr-im","haya","was","kol","ph-ev","cp","st5",
+ "cmp","smi","ord","date","shop","dir","nm-n3","slang","cp","st6",
+ "vg3","pr-b","pr-m","aj-adj2","aj-adj3","tp-tm","imp","cp","st7",
+ "vg4","pr-al","pr-el","root","aj-adj4","nm-n4","ph-go","cp","st8",
+ "vg5","pr-etsel","pr-bish","pr-yad","aj-adj5","ph-fe","ph-cn","cp","st9",
+ "vg6","ph-t2","ph-t3","ph-t4","ph-cl","ph-qu","ph-tm","ph-fa","ph-fd","cp","st10"];
 
 /* ---- months and dates ---- */
 BKC.date = { t: "Months and dates", he: "מה התאריך?", sub: "The months, the seasons, and how to say a date.",
@@ -1964,3 +2024,204 @@ The chair is next to the window.|הכיסא ____ החלון.|ליד|את; של|
 We're next to the station.|אנחנו ____ התחנה.|ליד|את; של|
 A house next to the sea.|בית ____ הים.|ליד|את; עם|` }
 };
+
+/* ---- Common mistakes ---- */
+BKC.oops = { t: "Common mistakes", he: "✗ ← ✓", sub: "The mistakes English speakers make most, and the right way to say it.",
+ learn: [
+  ["p", "Every learner makes these. They come from thinking in English. Read each pair, and notice the small change."],
+  ["mx", `אני יש כלב|יש לי כלב|I have a dog. Hebrew says “there is to me”: יש לי.
+לא יש לי זמן|אין לי זמן|I don't have time. The opposite of יש is always אין.
+אני עשרים|אני בן עשרים|I'm twenty. Age is “son of” or “daughter of”: בן עשרים, בת עשרים.
+אני קר|קר לי|I'm cold. Hebrew says “it is cold to me”. אני קר sounds like “I am a cold person”.
+אני רוצה את קפה|אני רוצה קפה|I want coffee. את comes only before definite things: the coffee, a name, my…
+אני אוהב הספר הזה|אני אוהב את הספר הזה|I love this book. Before a definite object, you need את.
+עזרתי אותו|עזרתי לו|I helped him. לעזור comes with ל, not with את.
+אני מחכה את האוטובוס|אני מחכה לאוטובוס|I'm waiting for the bus. לחכות comes with ל.
+אני חושב זה טוב|אני חושב שזה טוב|I think it's good. Hebrew can't drop “that”: ש.
+אני נוסע עם אוטובוס|אני נוסע באוטובוס|I travel by bus. By bus, by train, by car: ב.
+אתמול אני הולך לים|אתמול הלכתי לים|Yesterday I went to the sea. After אתמול, use the past.
+הבית גדולה|הבית גדול|The house is big. בית is masculine, so the adjective is too.
+תודה הרבה|תודה רבה|Thank you very much. The fixed phrase is תודה רבה.
+אני גר פה לשנתיים|אני גר פה כבר שנתיים|I've lived here for two years. Hebrew says “already two years”.`]
+ ],
+ secs: [
+  { t: "Which is right?", lead: "Read the English and choose the correct Hebrew.", type: "mc", nohw: 1, rows: `I have a dog.|____|יש לי כלב|אני יש כלב|Hebrew says “there is to me”.
+I don't have time.|____|אין לי זמן|לא יש לי זמן|The opposite of יש is אין.
+I'm twenty.|____|אני בן עשרים|אני עשרים|Age: בן עשרים, בת עשרים.
+I'm cold.|____|קר לי|אני קר|“It is cold to me.”
+I want coffee.|____|אני רוצה קפה|אני רוצה את קפה|No את before “coffee”.
+I love this book.|____|אני אוהב את הספר הזה|אני אוהב הספר הזה|A definite object needs את.
+I helped him.|____|עזרתי לו|עזרתי אותו|לעזור comes with ל.
+I think it's good.|____|אני חושב שזה טוב|אני חושב זה טוב|Hebrew can't drop “that”.
+I travel by bus.|____|אני נוסע באוטובוס|אני נוסע עם אוטובוס|By bus = באוטובוס.
+Yesterday I went to the sea.|____|אתמול הלכתי לים|אתמול אני הולך לים|After אתמול, use the past.
+The house is big.|____|הבית גדול|הבית גדולה|בית is masculine.
+Thank you very much.|____|תודה רבה|תודה הרבה|The fixed phrase is תודה רבה.` },
+  { t: "Fix it", lead: "Each sentence has a mistake. Say it correctly, out loud. Then tap to check.", type: "flip", labs: ["Wrong", "Right"], rows: `אני יש אח.|יש לי אח.|I have a brother.
+היא שלושים.|היא בת שלושים.|She is thirty.
+אני חם.|חם לי.|I'm hot.
+אני מחכה את דנה.|אני מחכה לדנה.|I'm waiting for Dana.
+אני גר בחיפה לשלוש שנים.|אני גר בחיפה כבר שלוש שנים.|I've lived in Haifa for three years.` }
+ ],
+ talk: `דנה|יש לך זמן מחר?|Do you have time tomorrow?
+יוסי|אין לי זמן בבוקר, אבל בערב כן.|I don't have time in the morning, but in the evening yes.
+דנה|אתה גר פה הרבה זמן?|Have you lived here long?
+יוסי|כבר חמש שנים. ואת?|Five years already. And you?
+דנה|רק שנה. אני חושבת שזה מקום טוב.|Only a year. I think it's a good place.` };
+
+/* ---- Street Hebrew ---- */
+BKC.slang = { t: "Street Hebrew", he: "יאללה · סבבה · בכיף", sub: "The words Israelis use all day, and books leave out.",
+ learn: [
+  ["p", "These words are everywhere: in the street, in the shop, on the phone. You will hear them from everyone."],
+  ["tbl", "Everyday words", `יאללה|yalla|come on, let's go
+סבבה|sababa|cool, OK, fine
+בכיף|bekef|with pleasure, gladly
+אחלה|achla|great, excellent
+תכלס|tachles|in practice, the bottom line
+נו|nu|so? come on!
+וואלה|wala|really? · wow
+בקטנה|bektana|no big deal
+מגניב|magniv|cool
+באסה|basa|a bummer, too bad
+סתם|stam|just kidding · just because
+כאילו|ke'ilu|like (a filler word)
+שיהיה|sheyihye|whatever, fine
+אין מצב|ein matsav|no way!
+חבל על הזמן|chaval al hazman|amazing!`],
+  ["ex", `*יאללה, הולכים!|Come on, let's go!
+נפגשים בשש? *סבבה.|Meet at six? OK.
+תודה! *בכיף.|Thanks! With pleasure.
+היה *חבל על הזמן!|It was amazing!
+*אין מצב, באמת?|No way, really?`],
+  ["rule", "Good to know", "One word, two meanings", [
+   ["p", "{חבל על הזמן|chaval al hazman|amazing!} literally means “a waste of time”. In speech it usually means the opposite: amazing! The tone tells you which."],
+   ["p", "{סתם|stam|just kidding} after a joke means “just kidding”. Before a word it means “just”: {סתם שאלה|stam she'ela|just a question}."]
+  ]]
+ ],
+ secs: [
+  { t: "What does it mean?", lead: "Read the word and choose the meaning.", type: "pick", rows: `יאללה|come on, let's go|thank you; no way|
+סבבה|OK, fine|too bad; really?|
+בכיף|with pleasure|a bummer; just kidding|
+אחלה|great|slowly; whatever|
+באסה|a bummer, too bad|cool; let's go|
+וואלה|really? wow|OK, fine; no big deal|
+בקטנה|no big deal|amazing; no way|
+אין מצב|no way!|with pleasure; let's go|
+מגניב|cool|a bummer; whatever|
+תכלס|the bottom line|like; just kidding|` },
+  { t: "What would you say?", lead: "Choose the word that fits.", type: "mc", rows: `Your friend says: “Thanks for the help!” You answer: with pleasure.|____!|בכיף|באסה; יאללה|
+The bus left without you. Too bad.|____.|באסה|סבבה; בכיף|
+You're late. Come on, let's go!|____, הולכים!|יאללה|באסה; וואלה|
+Meet at eight? OK.|נפגשים בשמונה? ____.|סבבה|באסה; נו|
+The trip was amazing!|הטיול היה ____!|חבל על הזמן|באסה; בקטנה|
+You won the lottery? No way!|____!|אין מצב|בכיף; סבבה|` }
+ ],
+ talk: `יוסי|נו, את באה?|So, are you coming?
+דנה|רגע, אני מוכנה. יאללה!|One moment, I'm ready. Let's go!
+יוסי|אחלה. תודה שבאת איתי.|Great. Thanks for coming with me.
+דנה|בכיף! איך היה הסרט אתמול?|With pleasure! How was the movie yesterday?
+יוסי|חבל על הזמן! וואלה, סרט מעולה.|Amazing! Really, an excellent movie.
+דנה|באסה שלא הייתי שם.|Too bad I wasn't there.
+יוסי|בקטנה, נלך שוב.|No big deal, we'll go again.` };
+
+/* ---- Stories: one after each checkpoint. lines: Hebrew|English · q: question|answer|wrong; wrong ---- */
+const BKSTORY = [
+ { t: "Dana in Tel Aviv", lines: `שלום! אני דנה.|Hello! I'm Dana.
+אני מקנדה, ועכשיו אני בתל אביב.|I'm from Canada, and now I'm in Tel Aviv.
+זה יוסי. הוא חבר טוב.|This is Yossi. He is a good friend.
+יוסי מחיפה.|Yossi is from Haifa.
+הוא מורה, ואני סטודנטית.|He is a teacher, and I am a student.
+הדירה בתל אביב קטנה, אבל היא טובה.|The apartment in Tel Aviv is small, but it is good.
+אנחנו בבית עכשיו.|We are at home now.`, q: `Where is Dana from?|From Canada|From Haifa; From Tel Aviv
+Who is Yossi?|A good friend|Her brother; Her teacher
+What does Yossi do?|He is a teacher|He is a student; He is a doctor
+What is the apartment like?|Small, but good|Big and nice; Small and old` },
+ { t: "Dana's family", lines: `לדנה יש משפחה גדולה.|Dana has a big family.
+יש לה אח ושתי אחיות.|She has a brother and two sisters.
+האח שלה בטורונטו, והאחיות שלה בוונקובר.|Her brother is in Toronto, and her sisters are in Vancouver.
+בישראל אין לה משפחה, אבל יש לה חברים טובים.|In Israel she has no family, but she has good friends.
+כמה חברים? שלושה: יוסי, רינה ונועם.|How many friends? Three: Yossi, Rina and Noam.
+של מי הכלב הזה? הכלב של רינה.|Whose dog is this? It's Rina's dog.`, q: `How many sisters does Dana have?|Two|One; Three
+Where is her brother?|In Toronto|In Vancouver; In Tel Aviv
+Does she have family in Israel?|No, but she has good friends|Yes, a brother; Yes, her parents
+Whose dog is it?|Rina's|Yossi's; Dana's` },
+ { t: "A new apartment", lines: `יוסי גר בחיפה.|Yossi lives in Haifa.
+הוא רוצה לגור בתל אביב.|He wants to live in Tel Aviv.
+הוא צריך דירה, אבל אין לו הרבה כסף.|He needs an apartment, but he doesn't have much money.
+דנה אומרת לו: "יש דירה קטנה ליד הבית שלי."|Dana tells him: "There is a small apartment near my house."
+יוסי בא לראות את הדירה.|Yossi comes to see the apartment.
+הוא אוהב את הדירה, והיא לא יקרה.|He loves the apartment, and it isn't expensive.
+"אני רוצה אותה!" הוא אומר.|"I want it!" he says.`, q: `Where does Yossi live now?|In Haifa|In Tel Aviv; In Jerusalem
+What does he need?|An apartment|A car; A job
+Is the apartment expensive?|No|Yes, very; Dana doesn't know
+Where is the apartment?|Near Dana's house|Near the sea; In Haifa` },
+ { t: "A day at the ulpan", lines: `כל בוקר דנה לומדת עברית באולפן.|Every morning Dana studies Hebrew at the ulpan.
+השיעור בשמונה, והוא נגמר בעשר.|The lesson is at eight, and it ends at ten.
+אחרי השיעור היא עובדת בבית קפה.|After the lesson she works in a café.
+היא אוהבת את העבודה, כי האנשים נחמדים.|She loves the job, because the people are nice.
+בערב היא עייפה, אבל היא כותבת מילים חדשות במחברת.|In the evening she is tired, but she writes new words in a notebook.
+קשה לה, אבל היא לא מוותרת.|It's hard for her, but she doesn't give up.`, q: `Where does Dana study Hebrew?|At the ulpan|At home; At the café
+When does the lesson end?|At ten|At eight; At noon
+Why does she love her job?|The people are nice|It's near her home; The pay is good
+What does she do in the evening?|She writes new words|She goes to the sea; She sleeps` },
+ { t: "Friday dinner", lines: `ביום שישי דנה ויוסי היו אצל סבתא של יוסי.|On Friday Dana and Yossi were at Yossi's grandma's.
+לפני הארוחה הם קנו פרחים ולחם.|Before the meal they bought flowers and bread.
+היו שם הרבה אנשים: כל המשפחה!|There were a lot of people there: the whole family!
+סבתא הכינה מרק ירקות, סלטים ואורז.|Grandma made vegetable soup, salads and rice.
+כולם שתו מיץ ודיברו הרבה.|Everyone drank juice and talked a lot.
+דנה לא הבינה הכול, אבל היה לה ערב נהדר.|Dana didn't understand everything, but she had a wonderful evening.
+"תודה רבה, היה טעים מאוד!" היא אמרה.|"Thank you very much, it was very tasty!" she said.`, q: `Where were they on Friday?|At Yossi's grandma's|At a restaurant; At Dana's
+What did they buy?|Flowers and bread|Juice and cake; A gift
+Who was there?|The whole family|Only grandma; Rina and Noam
+Did Dana understand everything?|No, but she had a wonderful evening|Yes, everything; No, and she was sad` },
+ { t: "At the market", lines: `ביום שלישי, החמישה בדצמבר, דנה הלכה לשוק.|On Tuesday, the fifth of December, Dana went to the market.
+"סליחה, איך מגיעים לשוק?" היא שאלה אישה ברחוב.|"Excuse me, how do I get to the market?" she asked a woman in the street.
+"ישר, ואז שמאלה. זה קרוב."|"Straight, and then left. It's near."
+בשוק היו הרבה דוכנים של פירות וירקות.|At the market there were a lot of fruit and vegetable stalls.
+"כמה עולים התפוזים?" "עשרה שקל לקילו."|"How much are the oranges?" "Ten shekels a kilo."
+בדוכן השני התפוזים היו יותר זולים, אז היא קנתה שם.|At the second stall the oranges were cheaper, so she bought there.
+זה היה הביקור הראשון שלה בשוק, אבל לא האחרון!|It was her first visit to the market, but not the last!`, q: `When did Dana go to the market?|Tuesday, the fifth of December|Friday, the fifth of December; Tuesday, the first of December
+How do you get to the market?|Straight, then left|Left, then right; Straight, then right
+How much were the oranges at the first stall?|Ten shekels a kilo|Five shekels a kilo; Twenty shekels a kilo
+Where did she buy the oranges?|At the second stall|At the first stall; At the supermarket` },
+ { t: "A trip to the north", lines: `בסוף השבוע יוסי ודנה טיילו בצפון.|On the weekend Yossi and Dana travelled in the north.
+הם נסעו ברכבת לחיפה, ומשם באוטובוס.|They went by train to Haifa, and from there by bus.
+בדרך הם דיברו עברית כל הזמן.|On the way they spoke Hebrew the whole time.
+בצפון היה ירוק ושקט, והאוויר היה נקי.|In the north it was green and quiet, and the air was clean.
+הם הלכו ברגל ליד נחל קטן.|They walked next to a small stream.
+"תסתכלי, איזה יופי!" אמר יוסי.|"Look, how beautiful!" said Yossi.
+בערב הם חזרו הביתה עייפים ושמחים.|In the evening they came back home tired and happy.`, q: `How did they get to Haifa?|By train|By bus; By car
+Which language did they speak?|Hebrew|English; French
+What was the north like?|Green and quiet|Hot and noisy; Cold and rainy
+How did they feel in the evening?|Tired and happy|Sad; Hungry` },
+ { t: "The first day at work", lines: `היום דנה התחילה עבודה חדשה במשרד.|Today Dana started a new job in an office.
+בבוקר היא הרגישה קצת לחוצה.|In the morning she felt a bit stressed.
+המנהלת הזמינה אותה לקפה וסיפרה לה על העבודה.|The manager invited her for coffee and told her about the work.
+כולם היו נחמדים, ואף אחד לא דיבר איתה באנגלית.|Everyone was nice, and nobody spoke English with her.
+בצהריים היא התקשרה ליוסי.|At noon she called Yossi.
+"איך היה?" הוא שאל.|"How was it?" he asked.
+"מצוין! אני מרגישה שזה המקום בשבילי."|"Excellent! I feel this is the place for me."`, q: `Where is Dana's new job?|In an office|In a café; At a school
+How did she feel in the morning?|A bit stressed|Very happy; Tired
+Who invited her for coffee?|The manager|Yossi; A new friend
+Did people speak English with her?|No, nobody did|Yes, everyone; Only the manager` },
+ { t: "A gift for Rina", lines: `בשבוע הבא יש לרינה יום הולדת.|Next week Rina has a birthday.
+דנה ויוסי מחפשים מתנה בשבילה.|Dana and Yossi are looking for a gift for her.
+"היא אוהבת צבעים", אומרת דנה. "אולי צעיף אדום?"|"She loves colors," says Dana. "Maybe a red scarf?"
+בחנות ליד התחנה הם מוצאים צעיף כחול ויפה.|In the shop next to the station they find a nice blue scarf.
+יוסי מתלבט, אבל בסוף הם קונים אותו.|Yossi can't decide, but in the end they buy it.
+המסיבה תהיה אצל רינה, ביום שישי בערב.|The party will be at Rina's place, on Friday evening.
+"אני בטוחה שהיא תשמח", אומרת דנה.|"I'm sure she will be happy," says Dana.`, q: `Whose birthday is it?|Rina's|Dana's; Yossi's
+Which scarf do they buy?|A blue one|A red one; A green one
+Where is the shop?|Next to the station|Next to the sea; At the market
+Where will the party be?|At Rina's place|At Dana's; At a café` },
+ { t: "A year in Israel", lines: `עברה שנה מאז שדנה הגיעה לישראל.|A year has passed since Dana arrived in Israel.
+היא נפגשת עם יוסי בבית הקפה הקבוע שלהם.|She meets Yossi at their usual café.
+"את זוכרת את היום הראשון שלך פה?" שואל יוסי.|"Do you remember your first day here?" asks Yossi.
+"בטח! לא הבנתי כלום, והייתי צריכה עזרה בכל דבר."|"Sure! I didn't understand anything, and I needed help with everything."
+"ועכשיו את מדברת עברית כמו ישראלית!"|"And now you speak Hebrew like an Israeli!"
+דנה צוחקת: "לא בדיוק, אבל לאט לאט."|Dana laughs: "Not exactly, but little by little."
+היא נשארת בישראל עוד שנה, ויש לה הרבה תוכניות.|She is staying in Israel another year, and she has a lot of plans.`, q: `How long has Dana been in Israel?|A year|A month; Two years
+Where do they meet?|At their usual café|At the market; At the office
+What was her first day like?|She didn't understand anything|It was easy; It was boring
+Is Dana staying in Israel?|Yes, another year|No, she is going back; She doesn't know yet` }
+];

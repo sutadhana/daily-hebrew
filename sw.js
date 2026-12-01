@@ -1,9 +1,9 @@
 // Offline support. Bump VERSION whenever you publish a new index.html.
-const VERSION = "v50";
+const VERSION = "v51";
 const CACHE = "daily-hebrew-" + VERSION;
 // Sentence audio: kept in its own store that survives app updates, so a clip played once works offline.
 const AUDIO = "daily-hebrew-audio-2"; // raise the number whenever clips are re-recorded, so phones drop the old ones
-const SHELL = ["./", "index.html", "book.js?v=11", "book-content.js?v=6", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon.png"];
+const SHELL = ["./", "index.html", "book.js?v=12", "book-content.js?v=7", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== AUDIO).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
@@ -15,7 +15,9 @@ self.addEventListener("fetch", e => {
   if (u.origin === location.origin && /\.mp4$/.test(u.pathname)) return;
   if (u.origin === location.origin && /\/audio\/[0-9a-f]+\.mp3$/.test(u.pathname)) { e.respondWith(clip(r)); return; }
   if (u.origin === location.origin) {
-    e.respondWith(fetch(r).then(res => { const c = res.clone(); caches.open(CACHE).then(x => x.put(r, c)); return res; }).catch(() => caches.match(r).then(m => m || caches.match("index.html"))));
+    // version.txt is never kept; everything else is checked with the server first (no stale copies after an update).
+    if (/\/version\.txt$/.test(u.pathname)) return;
+    e.respondWith(fetch(r.mode === "navigate" ? r : new Request(r, { cache: "no-cache" })).then(res => { const c = res.clone(); caches.open(CACHE).then(x => x.put(r, c)); return res; }).catch(() => caches.match(r).then(m => m || caches.match("index.html"))));
     return;
   }
   // Sign-in and database traffic (Firebase, Google) always goes straight to the network.
