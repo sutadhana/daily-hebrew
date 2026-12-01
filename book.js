@@ -185,6 +185,9 @@ body.notr .bktbl td.t{display:none}
 .bkvh .bkhe{font-size:1.9rem;color:var(--bkgold);line-height:1.2}
 .bknote{font-size:.8rem;color:var(--mut);margin:10px 0 0}
 .bkmob{display:none}
+.bklrow{display:flex;align-items:center;gap:10px;direction:rtl;margin:2px 0}
+.bklrow .bql{margin:0}.bklrow .bklt{direction:ltr;color:var(--mut);font-size:.74rem;margin-inline-start:auto;white-space:nowrap}
+.bklrow .aub{width:34px;height:34px}.bklrow .aub svg{width:17px;height:17px}
 .bkln{font-style:normal;display:inline-block;min-width:1.5em;color:var(--bkgold);font-weight:600;font-size:.82em}
 .bkci.on .bkln{color:inherit}.bkci.cp{color:var(--mut);font-size:.86rem}.bkci.cp.on{color:var(--acfg)}
 .bkall{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600;margin:14px 10px 0;padding-top:10px;border-top:1px solid var(--bd)}
@@ -318,7 +321,7 @@ function bkChapters(){
  const G=[];
  G.push({t:"First steps",ch:["alef","pron","gender","ze","ha"].map(hand)});
  G.push({t:"Building sentences",ch:["yesh","neg","et","inf","conn","smi","haya","was","feel","cmp","kol","time","root"].map(hand)});
- G.push({t:"Everyday life",ch:["fam","ord","shop","dir"].map(hand)});
+ G.push({t:"Everyday life",ch:["fam","ord","date","shop","dir"].map(hand)});
  // ---- verbs ----
  const groups=[...new Set(V.map(v=>v.n))];
  const vch=[{id:"vintro",t:"How Hebrew verbs work",he:"שורש · בניין · זמן",sub:"Roots, patterns, and how to spot the tense and the person.",learn:()=>bkBlocks(BKV.intro),secs:()=>bkVintro()}];
@@ -365,6 +368,16 @@ function bkChapters(){
  G.push({t:"Useful phrases",ch:ph});
  try{NKFIX["הייתה"]="הָיְתָה";NKV.set("הייתה",["הָיְתָה"])}catch(e){}
  BKG=G;BKMAP=new Map();G.forEach((g,gi)=>g.ch.forEach(c=>{c.g=gi;BKMAP.set(c.id,c)}));
+ // chapters built from the app's lists also get a Listen exercise and a conversation
+ G.forEach(g=>g.ch.forEach(c=>{if(c.hand)return;const tk=typeof BKTALK!="undefined"&&BKTALK[c.id];if(tk)c.talk=()=>bkTalk(tk);
+  if(c.verbs||!c.secs)return;const s0=c.secs;c.secs=()=>{const S=s0(),L=bkListenW(c);if(L)S.push(L);return S}}));
+ // Let's talk: conversation starters in five levels
+ BKLTC=(typeof BKLT!="undefined"?BKLT:[]).map((L,n)=>{const id="lt"+(n+1),A=L.ask.split("\n"),Y=L.you.split("\n"),
+   c={id,t:L.t,he:["מה נשמע?","מה אתה עושה?","מה עשית?","מה התוכניות?","מה חדש?"][n]||"",sub:L.sub,lt:1,g:-2,
+    learn:()=>`<div class=bkcard><p class=bkp><b>How to use it:</b> start the lesson here. First I ask and you answer, then you ask me.</p><p class=bkp style="color:var(--mut)">There is no single right answer. The answer shown is only one possibility. Say your own.</p></div>`,
+    secs:()=>[{t:"I ask, you answer",lead:"Listen to the question and answer out loud. Then look at one possible answer.",keys:A.map((_,i)=>id+"|a:"+i),make:k=>{const f=A[+k.split(":").pop()].split("|");return{k,type:"flip",p:f[0],f:f[1],en:f[2]+" → "+f[3],pen:f[2],labs:["Question","A possible answer"],btn:"Show a possible answer"}}},
+     {t:"Your turn: ask me",lead:"Ask the question in Hebrew, out loud. Then tap to check yourself.",keys:Y.map((_,i)=>id+"|y:"+i),make:k=>{const f=Y[+k.split(":").pop()].split("|");return{k,type:"flip",pe:f[0],f:f[1],en:"",fen:f[0],labs:["Ask in Hebrew","Hebrew"]}}}]};
+   BKMAP.set(id,c);return c});
  // the path: lessons in order, with a checkpoint after every few
  BKPATH=[];let seg=[],ln=0,cn=0;
  (typeof BKPATHDEF!="undefined"?BKPATHDEF:[]).forEach(id=>{
@@ -375,7 +388,14 @@ function bkChapters(){
  // review cards made from a chapter's own words and sentences
  if(typeof wMake=="function"&&!wMake._bk){const w0=wMake;wMake=function(id){if(id.startsWith("w:bk:")){const p=id.split(":"),x=bkCards(p[2])[+p[3]];return{meta:"From the Book · "+BKMAP.get(p[2]).t,full:{he:x.he,en:x.en},ans:{t:x.t}}}return w0(id)};wMake._bk=1;try{HDECK.bk="From the Book"}catch(e){}}
  return G}
-let BKPATH=[];
+let BKPATH=[],BKLTC=[];
+// a Listen exercise from a topic's own sentences (the app's word lists)
+function bkListenW(c){const ids=bkPracIds(c);if(ids.length<4)return null;const n=Math.min(5,ids.length),st=ids.length/n,pick=[...Array(n)].map((_,i)=>ids[Math.floor(i*st+st/2)]);
+ return{t:"Listen",lead:"Play it and choose what it means. Try it without looking at the Hebrew.",keys:pick.map((_,i)=>c.id+"|L:"+i),make:k=>{const m=wMake(pick[+k.split(":").pop()]),he=m.full.he,en=m.full.en,o=[{t:en,ok:true}],seen=new Set([en]);
+   for(const x of bkShuf(ids)){if(o.length>=3)break;let e="";try{e=wMake(x).full.en}catch(z){}if(e&&!seen.has(e)){seen.add(e);o.push({t:e,ok:false})}}
+   return{k,type:"mc",listen:he,ins:"What does it mean?",o:bkOrder(o),a:en,why:"",full:{he,en},rev:1}}}}
+// one or two versions of a line ("to a man // to a woman"), each with its own audio
+function bkLines(txt,en,tags){const a=String(txt).split(" // ");return a.map((x,i)=>`<div class=bklrow><span class="bql bkhe" dir=rtl>${bkS(x,"",en||"")}</span>${a.length>1?`<small class=bklt>${tags[i]||""}</small>`:""}${/…/.test(x)?"":auBtn(x)}</div>`).join("")}
 addEventListener("load",()=>{try{bkChapters()}catch(e){}});
 // five sentences of the chapter to listen to
 function bkListen(c,id){const all=[];c.secs.forEach(s=>{if(s.nohw||s.plain||/^For later/.test(s.t))return;s._rows.forEach(r=>{const f=r.split("|").map(x=>x.trim());
@@ -471,7 +491,7 @@ function bkCard(it,n){const r=BK.st[it.k]||null,done=r&&r.d,cls=`bq${done?" done
   return `<div class="${cls}" data-bq="${bkAttr(it.k)}"><div class=bqt><div>${num}<span class="bqe big">${esc(it.en)}</span></div>${bkTools(it,r)}</div><div class=bkline></div><div class=bktiles>${it._w.map((x,j)=>`<button type=button class="hw bktile" data-bk=tile data-k="${bkAttr(it.k)}" data-j=${j}><span>${esc(x.w)}</span>${x.tr?`<small class=hwt>${esc(x.tr)}</small>`:""}<small class=bkg>${esc(bkGloss(x.w))}</small></button>`).join("")}</div><div class=bkbtns><button type=button class=bkbtn data-bk=bchk data-k="${bkAttr(it.k)}">Check</button><button type=button class="bkbtn gh" data-bk=bclr data-k="${bkAttr(it.k)}">Clear</button><button type=button class="bkbtn gh" data-bk=bshow data-k="${bkAttr(it.k)}">Show answer</button></div>${r&&r.w&&r.w.length?`<div class="bqw bad">Almost! Check the word order and the forms.</div>`:""}</div>`}
  // flip
  const open=done||it._open;
- return `<div class="${cls} bkflip" data-bq="${bkAttr(it.k)}"><div class=bqt><div>${num}<span class=bklab>${esc(it.labs[0])}</span></div>${bkTools(it,r,it.p?auBtn(it.p):"")}</div>${it.p?`<div class="bql bkhe" dir=rtl>${bkS(it.p)}</div>`:`<div class="bqe big" style="margin:4px 0 8px">${esc(it.pe)}</div>`}${open?`<div class=bkans><div class=bqt><span class=bklab>${esc(it.labs[1])}</span><span class=bqtools>${auBtn(it.f)}</span></div><div class="bql bkhe" dir=rtl>${bkS(it.f,"",it.fen||"")}</div>${it.en?`<div class=bqe style="margin-bottom:8px">${esc(it.en)}</div>`:""}<div class=bkbtns><button type=button class="bkbtn${done&&r.r?"":" gh"}" data-bk=fgot data-k="${bkAttr(it.k)}"${done?" disabled":""}>I got it ✓</button><button type=button class="bkbtn gh" data-bk=fmiss data-k="${bkAttr(it.k)}"${done?" disabled":""}>Not yet</button></div></div>`:`<div class=bkbtns><button type=button class=bkbtn data-bk=frev data-k="${bkAttr(it.k)}">Show the ${esc(it.labs[1]=="Hebrew"?"Hebrew":(it.labs[1]||"answer").toLowerCase())}</button></div>`}</div>`}
+ return `<div class="${cls} bkflip" data-bq="${bkAttr(it.k)}"><div class=bqt><div>${num}<span class=bklab>${esc(it.labs[0])}</span></div>${bkTools(it,r)}</div>${it.p?bkLines(it.p,it.pen||"",["to a man","to a woman"]):`<div class="bqe big" style="margin:4px 0 8px">${esc(it.pe)}</div>`}${open?`<div class=bkans><div class=bqt><span class=bklab>${esc(it.labs[1])}</span></div>${bkLines(it.f,it.fen||"",["a man says","a woman says"])}${it.en?`<div class=bqe style="margin:4px 0 8px">${esc(it.en)}</div>`:""}<div class=bkbtns><button type=button class="bkbtn${done&&r.r?"":" gh"}" data-bk=fgot data-k="${bkAttr(it.k)}"${done?" disabled":""}>${it.btn?"That went well ✓":"I got it ✓"}</button><button type=button class="bkbtn gh" data-bk=fmiss data-k="${bkAttr(it.k)}"${done?" disabled":""}>${it.btn?"Needs more practice":"Not yet"}</button></div></div>`:`<div class=bkbtns><button type=button class=bkbtn data-bk=frev data-k="${bkAttr(it.k)}">${it.btn||"Show the "+esc(it.labs[1]=="Hebrew"?"Hebrew":(it.labs[1]||"answer").toLowerCase())}</button></div>`}</div>`}
 const bkWhy=s=>esc(s).replace(/[\u05D0-\u05EA][\u05D0-\u05EA\u0591-\u05C7־'׳ ]*[\u05D0-\u05EA]|[\u05D0-\u05EA]/g,m=>`<span class=bkin dir=rtl>${m}</span>`);
 function bkGloss(w){const k=hwKey(w),e=LEX.get(k);let g=e?(e.alts?e.alts[0].g:e.g):"";if(!g){const vs=vfm().get(k);if(vs&&vs.length)g=vgloss(vs[0])}return (g||"").split(/ — | · |, |;|\/| \(/)[0].trim().replace(/^(We|You|They) was\b/,"$1 were").slice(0,22)}
 function bkRedraw(k){const it=BK.items.get(k);if(!it)return;document.querySelectorAll(".bq").forEach(el=>{if(el.dataset.bq===k){const n=(el.querySelector(".bqn")||{}).textContent||"";const d=document.createElement("div");d.innerHTML=bkCard(it,parseInt(n)||"");el.replaceWith(d.firstChild)}});bkProgDraw()}
@@ -484,6 +504,7 @@ function bkSide(){const G=bkChapters(),mi=bkMiss().filter(([k,r])=>!(r.d&&r.r&&!
  return `<aside class=bks aria-label="Book contents"><div class=bksh><b>Contents</b><button type=button class=bkhide data-bk=side>Hide</button></div>
  <button type=button class="bktop${BK.view=="home"?" on":""}" data-bk=home>📘 Overview</button>
  <button type=button class="bktop${BK.view=="rev"?" on":""}" data-bk=rev>↺ To review${mi?`<i>${mi}</i>`:""}</button>
+ <button type=button class=bkgh data-bk="grp:t" aria-expanded=${BK.ui.open.t===false?"false":"true"}>💬 Let's talk</button><div class=bkgl>${BKLTC.map(c=>{const n=bkCount(c);return `<button type=button class="bkci${BK.view=="ch"&&BK.ch==c.id?" on":""}${n.n&&n.d>=n.n?" full":""}" data-bk="ch:${c.id}"><span>${esc(c.t)}</span><small>${n.d?(n.d>=n.n?"✓":n.d+"/"+n.n):""}</small></button>`}).join("")}</div>
  <button type=button class=bkgh data-bk="grp:p" aria-expanded=${BK.ui.open.p===false?"false":"true"}>The path</button><div class=bkgl>${BKPATH.map(c=>{const n=bkCount(c);return `<button type=button class="bkci${BK.view=="ch"&&BK.ch==c.id?" on":""}${n.n&&n.d>=n.n?" full":""}${c.cp?" cp":""}" data-bk="ch:${c.id}"><span>${c.cp?"✓ ":`<i class=bkln>${c.ln}</i>`}${esc(c.t)}</span><small>${c.verbs?(n.d||""):n.d?(n.d>=n.n?"✓":n.d+"/"+n.n):""}</small></button>`}).join("")}</div>
  <div class=bkall>All topics</div>
  ${G.map((g,gi)=>{const open=BK.ui.open[gi]!==undefined?BK.ui.open[gi]:false;
@@ -513,6 +534,7 @@ function bkHome(){const G=bkChapters();
  const signin=typeof ACCT!="undefined"&&ACCT&&!(typeof AC!="undefined"&&AC.user)&&bkGet("hvacct:on")!=="1"&&!(typeof TCH!="undefined"&&TCH)?`<p class=bknote>Tip: <button type=button class=link data-ac=1 style="font:inherit;color:var(--ac);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline">sign in</button> to keep your book on every device, and to see what you did in your lessons.</p>`:"";
  return `<div class=bkhero><div class=bkdeco>עברית</div><div class=bkkick>Daily Hebrew</div><div class=bkbig>הספר</div><h2>The Daily Hebrew Book</h2><p>All the basics of everyday Hebrew, one short chapter at a time. Read the explanation, then practice.</p><div class=bktip>👆 Tap any Hebrew word to see how it sounds and what it means</div></div>
  ${bkSummary()}${signin}
+ <div class=bkgt>Let's talk · to open every lesson</div><div class="bktoc bkpath">${BKLTC.map(c=>{const n=bkCount(c);return `<button type=button class=bktc data-bk="ch:${c.id}"><span class=bktn>${esc(c.t.split(" · ")[0])}</span><b>${esc(c.t.split(" · ")[1]||"")}</b><small>${esc(c.sub)}</small><span class=bkmeter><i style="width:${n.n?n.d/n.n*100:0}%"></i></span></button>`}).join("")}</div>
  <div class=bkgt>The path · lesson by lesson</div><div class="bktoc bkpath">${BKPATH.map(c=>{const n=bkCount(c);return `<button type=button class="bktc${c.cp?" cp":""}" data-bk="ch:${c.id}"><span class=bktn>${c.cp?"Checkpoint":"Lesson "+c.ln}</span><b>${esc(c.cp?c.t.replace("Checkpoint ","Mixed questions "):c.t)}</b>${c.verbs?(n.d?`<small style="color:var(--ac)">${n.d} done</small>`:""):`<span class=bkmeter><i style="width:${n.n?n.d/n.n*100:0}%"></i></span>`}</button>`}).join("")}</div>
  <div class=bkgt style="margin-top:38px;font-size:.95rem;color:var(--fg)">All topics</div>
  ${G.map(g=>`<div class=bkgt>${esc(g.t)}</div><div class=bktoc>${g.ch.map(c=>{const n=bkCount(c);return `<button type=button class=bktc data-bk="ch:${c.id}"><span class=bkth data-nonk=1>${esc(c.he||"")}</span><b>${esc(c.t)}</b><small>${esc(c.sub||"")}</small>${c.verbs?(n.d?`<small style="color:var(--ac)">${n.d} done</small>`:""):`<span class=bkmeter><i style="width:${n.n?n.d/n.n*100:0}%"></i></span>`}</button>`}).join("")}</div>`).join("")}`}
@@ -527,12 +549,12 @@ function bkRev(){const all=bkMiss().sort((a,b)=>(b[1].l||0)-(a[1].l||0)),open=al
  ${open.length?`<div class=bkrev>${open.map(x=>row(x,0)).join("")}</div>`:`<div class=bkleft><h3>Nothing to review</h3><p class=bkp style="color:var(--mut)">When an answer needs another try, it appears here with the right answer and a short explanation.</p></div>`}
  ${fixed.length?`<div class=bkgt>Fixed</div><div class=bkrev>${fixed.slice(0,30).map(x=>row(x,1)).join("")}</div>`:""}`}
 function bkSecHtml(secs,start){let h="",n=start||0;secs.forEach(s=>{if(!s.keys.length)return;n++;h+=`<section class=bksec><div class=bksh2><span class=bknum data-nonk=1>${n}</span><h3>${esc(s.t)}</h3></div><p class=bklead>${esc(s.lead||"")}</p><div class=bkex>${s.keys.map((k,i)=>bkCard(bkItem(s,k),i+1)).join("")}</div></section>`});return h}
-function bkChap(ch){const G=bkChapters(),pi=BKPATH.indexOf(ch),flat=pi>=0?BKPATH:G.flatMap(g=>g.ch),ix=flat.indexOf(ch),prev=flat[ix-1],next=flat[ix+1];
+function bkChap(ch){const G=bkChapters(),pi=BKPATH.indexOf(ch),flat=ch.lt?BKLTC:pi>=0?BKPATH:G.flatMap(g=>g.ch),ix=flat.indexOf(ch),prev=flat[ix-1],next=flat[ix+1];
  const prac=bkPracIds(ch).length?`<div class=bkprac><div><b>Keep it in your memory</b><small>${ch.verbs?"Practice this verb":"Practice this topic"} with review cards. They come back just before you forget.</small></div><button type=button class=bkbtn data-bk=prac>🎯 Practice with review cards</button></div>`:"";
- const hero=`<div class=bkhero><div class=bkdeco>${esc((ch.he||"").split(" · ")[0])}</div><div class=bkkick>${ch.cp?"The path":(ch.ln?"Lesson "+ch.ln+" · ":"")+esc(G[ch.g].t)}</div><div class=bkbig data-nonk=1>${esc(ch.he||"")}</div><h2>${esc(ch.t)}</h2><p>${esc(ch.sub||"")}</p><div class=bktip>👆 Tap any Hebrew word to see how it sounds and what it means</div></div>`;
+ const hero=`<div class=bkhero><div class=bkdeco>${esc((ch.he||"").split(" · ")[0])}</div><div class=bkkick>${ch.lt?"Let's talk":ch.cp?"The path":(ch.ln?"Lesson "+ch.ln+" · ":"")+esc(G[ch.g].t)}</div><div class=bkbig data-nonk=1>${esc(ch.he||"")}</div><h2>${esc(ch.t)}</h2><p>${esc(ch.sub||"")}</p><div class=bktip>👆 Tap any Hebrew word to see how it sounds and what it means</div></div>`;
  let body="";
- if(ch.verbs)body=bkVerbPage(ch);
- else body=`<section class=bksec style="margin-top:26px"><div class=bksh2><span class=bknum data-nonk=1>א</span><h3>${ch.cp?"What is in it":ch.id.startsWith("ph-")?"The phrases":"Quick overview"}</h3></div><div style="margin-top:12px">${ch.learn()}</div></section>${bkSecHtml(bkSecs(ch))}${ch.talk?ch.talk():""}`;
+ if(ch.verbs)body=bkVerbPage(ch)+(ch.talk?ch.talk():"");
+ else body=`<section class=bksec style="margin-top:26px"><div class=bksh2><span class=bknum data-nonk=1>א</span><h3>${ch.lt?"Before you start":ch.cp?"What is in it":ch.id.startsWith("ph-")?"The phrases":"Quick overview"}</h3></div><div style="margin-top:12px">${ch.learn()}</div></section>${bkSecHtml(bkSecs(ch))}${ch.talk?ch.talk():""}`;
  return `${hero}${body}${prac}<div class=bkend>${prev?`<button type=button class="bkbtn gh" data-bk="ch:${prev.id}">← ${esc(prev.t)}</button>`:"<span></span>"}${ch.verbs?"":`<button type=button class="bkbtn gh" data-bk=reset>Start this chapter again</button>`}${next?`<button type=button class=bkbtn data-bk="ch:${next.id}">${pi>=0?(next.cp?"Next: ":"Next lesson: "):""}${esc(next.t)} →</button>`:""}</div>`}
 function bkVerbPage(ch){
  const sel=BK.vs[ch.id]||(BK.vs[ch.id]={v:ch.verbs[0].id,t:"present"}),v=ch.verbs.find(x=>x.id==sel.v)||ch.verbs[0];sel.v=v.id;

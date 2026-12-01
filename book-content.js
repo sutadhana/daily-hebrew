@@ -1007,6 +1007,81 @@ const BKLEX = `סטודנטית|studentit|student (f.)
 שקלים|shkalim|shekels
 למרכז|lamerkaz|to the center
 איזו|eizo|which (f.)
+ינואר|yanuar|January
+פברואר|februar|February
+מרץ|merts|March
+אפריל|april|April
+מאי|mai|May
+יוני|yuni|June
+יולי|yuli|July
+אוגוסט|ogust|August
+ספטמבר|september|September
+אוקטובר|oktober|October
+נובמבר|november|November
+דצמבר|detsember|December
+חורף|choref|winter
+קיץ|kayits|summer
+סתיו|stav|autumn
+במאי|bemai|in May
+באוגוסט|be'ogust|in August
+בינואר|beyanuar|in January
+ביולי|beyuli|in July
+ביוני|beyuni|in June
+בדצמבר|bedetsember|in December
+בעשרים|be'esrim|on the twentieth
+ושלך|veshelcha / veshelach|and yours
+והתיק|vehatik|and the bag
+שאני|she'ani|that I
+רינה|rina|Rina (a woman's name)
+מרינה|merina|from Rina
+ויש|veyesh|and there is
+והוא|vehu|and he
+והשכנים|vehashchenim|and the neighbors
+שכנים|shchenim|neighbors
+והדרך|vehaderech|and the way
+וטעים|veta'im|and tasty
+והחנות|vehachanut|and the store
+והחולצה|vehachultsa|and the shirt
+הלבנה|halevana|the white (f.)
+האדומה|ha'aduma|the red (f.)
+ועשר|va'eser|and ten
+הבת|habat|the daughter
+והבן|vehaben|and the son
+וזה|veze|and this
+שישים|shishim|sixty
+ושמונה|ushmone|and eight
+וחמש|vechamesh|and five
+ולמה|velama|and why
+ועכשיו|ve'achshav|and now
+ואיך|ve'eich|and how
+ולקרוא|velikro|and to read
+ויורד|veyored|and it comes down · יורד גשם = it is raining
+ובערב|uva'erev|and in the evening
+ונחתי|venachti|and I rested
+ואורז|ve'orez|and rice
+שנתיים|shnatayim|two years
+לסוף|lesof|for the end of
+שנצא|shenetse|that we will go out
+ליפן|leyapan|to Japan
+שהם|shehem|that they
+ים|yam|sea
+הפעלים|hape'alim|the verbs
+תוכניות|tochniyot|plans
+להיום|lehayom|for today
+לקניות|likniyot|shopping, to the shops
+כרגיל|karagil|as usual
+עמוס|amus|busy, packed
+שלא|shelo|that … not
+ולפעמים|velif'amim|and sometimes
+סתם|stam|just, simply
+חופשי|chofshi|free
+שאתה|she'ata|that you (to a man)
+שאת|she'at|that you (to a woman)
+ושקטה|veshketa|and quiet (f.)
+ממליץ|mamlits|recommend (m.)
+ממליצה|mamlitsa|recommend (f.)
+השוק|hashuk|the market
+הפנוי|hapanuy|the free
 ואתה|ve'ata|and you (to a man)
 מקנדה|mikanada|from Canada
 וחברות|vechaverot|and friends (f.)
@@ -1090,7 +1165,33 @@ const BKTR = {
  "זאת הדירה שלך": "zot hadira shelach",
  "יש לך חברים טובים פה": "yesh lach chaverim tovim po",
  "איפה היית אתמול": "eifo hayita etmol",
- "כן ואת את קוראת ספר": "ken ve'at at kor'et sefer"
+ "כן ואת את קוראת ספר": "ken ve'at at kor'et sefer",
+ "מה שלומך": "ma shlomcha",
+ "מה את מעדיפה ים או הרים": "ma at ma'adifa yam o harim",
+ "מה אתה מעדיף ים או הרים": "ma ata ma'adif yam o harim",
+ "אני רוצה תה ואתה": "ani rotsa te ve'ata",
+ "אז יום ההולדת שלך בקרוב": "az yom hahuledet shelach bekarov",
+ "התקשרת לאמא": "hitkashart le'ima",
+ "התקשרת אליו": "hitkashart elav",
+ "טיילת בישראל": "tiyalt beyisrael",
+ "ראית את דני": "ra'it et dani",
+ "קיבלת הודעה מרינה": "kibalt hoda'a merina",
+ "מה היא רוצה ממך": "ma hi rotsa mimech",
+ "מה אמרת לה": "ma amart la",
+ "יש לך זמן היום": "yesh lach zman hayom",
+ "כן אני בא איתך": "ken ani ba itach",
+ "הדירה החדשה שלך גדולה": "hadira hachadasha shelach gdola",
+ "בת כמה הבת שלך": "bat kama habat shelach",
+ "בן כמה אבא שלך": "ben kama aba shelach",
+ "אבל את שמחה": "aval at smecha",
+ "איזה צבע את אוהבת": "eize tseva at ohevet",
+ "בני כמה הם": "bnei kama hem",
+ "בני שלוש חמש ועשר": "bnei shalosh chamesh va'eser",
+ "היא בת שתים עשרה": "hi bat shteim esre",
+ "הוא בן חמש עשרה": "hu ben chamesh esre",
+ "היא יפה אבל אני רוצה את האדומה": "hi yafa aval ani rotsa et ha'aduma",
+ "ואיפה את בערב": "ve'eifo at ba'erev",
+ "ומה את עושה אחרי העבודה": "uma at osa acharei ha'avoda"
 };
 
 /* ---- more hand-written chapters ---- */
@@ -1448,4 +1549,292 @@ time: `יוסי|מה השעה?|What time is it?
 דנה|אני אצל ההורים שלי.|I'm at my parents' place.`
 };
 /* ---- the path: lessons in a good order for a new learner; "cp" = a checkpoint ---- */
-const BKPATHDEF = ["alef","pron","gender","ze","ha","ph-gr","cp","yesh","pr-shel","pr-yesh","fam","qw","nm-n1","cp","vintro","vg0","inf","neg","et","pr-l","cp","aj-adj1","vg2","conn","tp-pl","time","feel","cp","vg1","pr-im","pr-et","haya","was","kol","cp","cmp","smi","ord","shop","dir","vg3","root","cp"];
+const BKPATHDEF = ["alef","pron","ph-gr","gender","ze","ha","cp",
+ "yesh","pr-shel","pr-yesh","pr-ein","fam","qw","nm-n1","cp",
+ "vintro","vg0","inf","neg","et","pr-l","ph-t1","cp",
+ "aj-adj1","vg2","conn","tp-pl","time","nm-n2","feel","cp",
+ "vg1","pr-im","pr-et","haya","was","kol","ph-ev","cp",
+ "cmp","smi","ord","date","shop","dir","nm-n3","cp",
+ "vg3","pr-b","pr-m","aj-adj2","aj-adj3","tp-tm","imp","cp",
+ "vg4","pr-al","pr-el","root","aj-adj4","nm-n4","ph-go","cp",
+ "vg5","pr-etsel","pr-bish","pr-yad","aj-adj5","ph-fe","ph-cn","cp",
+ "vg6","ph-t2","ph-t3","ph-t4","ph-cl","ph-qu","ph-tm","ph-fa","ph-fd","cp"];
+
+/* ---- months and dates ---- */
+BKC.date = { t: "Months and dates", he: "מה התאריך?", sub: "The months, the seasons, and how to say a date.",
+ learn: [
+  ["p", "Good news: the months sound almost like English."],
+  ["tbl", "The months", `ינואר|yanuar|January
+פברואר|februar|February
+מרץ|merts|March
+אפריל|april|April
+מאי|mai|May
+יוני|yuni|June
+יולי|yuli|July
+אוגוסט|ogust|August
+ספטמבר|september|September
+אוקטובר|oktober|October
+נובמבר|november|November
+דצמבר|detsember|December`],
+  ["tbl", "The seasons", `קיץ|kayits|summer
+חורף|choref|winter
+אביב|aviv|spring
+סתיו|stav|autumn`],
+  ["p", "For a date, say the number, then {ב|be|in, of}, then the month."],
+  ["ex", `עשרים *במאי|the twentieth of May
+חמישה *ביוני|the fifth of June
+הראשון *בינואר|the first of January`],
+  ["tbl", "Useful questions", `מה התאריך היום?|ma hata'arich hayom?|What is the date today?
+מתי יום ההולדת שלך?|matai yom hahuledet shelcha?|When is your birthday?
+בקיץ|bakayits|in the summer
+בחורף|bachoref|in the winter`]
+ ],
+ secs: [
+  { t: "Which month? Which season?", lead: "Read the Hebrew and choose the English.", type: "pick", rows: `מרץ|March|May; April|
+יולי|July|June; January|
+אוגוסט|August|April; October|
+דצמבר|December|September; November|
+ינואר|January|June; July|
+יוני|June|July; January|
+חורף|winter|summer; spring|
+קיץ|summer|winter; autumn|` },
+  { t: "Choose the right word", lead: "Dates and seasons.", type: "mc", rows: `What is the date today?|מה ____ היום?|התאריך|השעה; השבוע|the date → התאריך
+My birthday is in May.|יום ההולדת שלי ב____.|מאי|יום; חורף|
+In the summer it is hot.|____ חם.|בקיץ|בחורף; בלילה|in the summer → בקיץ
+In the winter it is cold.|____ קר.|בחורף|בקיץ; בבוקר|in the winter → בחורף
+I am travelling in August.|אני נוסע ב____.|אוגוסט|אביב; ראשון|
+the twentieth of May|____ במאי|עשרים|עשר; שתיים|twenty → עשרים
+When is your birthday? (to a man)|____ יום ההולדת שלך?|מתי|איפה; כמה|when → מתי
+the first of January|הראשון ב____|ינואר|יוני; יולי|` },
+  { t: "Build the sentence", lead: "Tap the words in the right order. Some words are traps.", type: "build", rows: `What is the date today?|מה התאריך היום?|השעה; מתי
+My birthday is in July.|יום ההולדת שלי ביולי|שלך; ביוני` }
+ ],
+ talk: `דנה|מתי יום ההולדת שלך?|When is your birthday?
+יוסי|בעשרים במאי. ושלך?|On the twentieth of May. And yours?
+דנה|שלי בחורף, בדצמבר.|Mine is in winter, in December.
+יוסי|ומה התאריך היום?|And what is the date today?
+דנה|היום הראשון בדצמבר!|Today is the first of December!
+יוסי|אז יום ההולדת שלך בקרוב!|So your birthday is soon!` };
+
+/* ---- conversations for the chapters that are built from the app's lists ---- */
+Object.assign(BKTALK, {
+"pr-shel": `דנה|של מי הספר הזה?|Whose book is this?
+יוסי|הוא שלי.|It's mine.
+דנה|והתיק?|And the bag?
+יוסי|התיק לא שלי. אולי הוא שלה.|The bag isn't mine. Maybe it's hers.`,
+"pr-yesh": `יוסי|יש לך זמן היום?|Do you have time today?
+דנה|יש לי זמן אחרי העבודה.|I have time after work.
+יוסי|מצוין. יש לי רעיון חדש.|Excellent. I have a new idea.
+דנה|יופי, יש לי שאלות!|Great, I have questions!`,
+"pr-ein": `דנה|יש לך מכונית?|Do you have a car?
+יוסי|לא, אין לי מכונית.|No, I don't have a car.
+דנה|אין בעיה. יש אוטובוס.|No problem. There is a bus.
+יוסי|אבל אין לנו הרבה זמן!|But we don't have much time!`,
+"pr-l": `יוסי|מה אמרת לה?|What did you tell her?
+דנה|אמרתי לה שאני באה מחר.|I told her that I'm coming tomorrow.
+יוסי|את יכולה לעזור לי?|Can you help me?
+דנה|בטח. תן לי דקה.|Sure. Give me a minute.`,
+"pr-im": `דנה|אתה בא איתי לים?|Are you coming with me to the sea?
+יוסי|כן, אני בא איתך.|Yes, I'm coming with you.
+דנה|גם דני בא איתנו?|Is Dani coming with us too?
+יוסי|לא, דיברתי איתו. הוא עובד.|No, I spoke with him. He is working.`,
+"pr-et": `יוסי|ראית את דני?|Did you see Dani?
+דנה|כן, ראיתי אותו בבוקר.|Yes, I saw him in the morning.
+יוסי|ואת רינה?|And Rina?
+דנה|לא ראיתי אותה היום.|I haven't seen her today.`,
+"pr-b": `דנה|אתה משתמש במחשב הזה?|Are you using this computer?
+יוסי|כן, אני משתמש בו כל יום.|Yes, I use it every day.
+דנה|ומה יש בתיק?|And what is in the bag?
+יוסי|יש בו ספרים.|There are books in it.`,
+"pr-m": `יוסי|קיבלת הודעה מרינה?|Did you get a message from Rina?
+דנה|כן, קיבלתי ממנה הודעה בבוקר.|Yes, I got a message from her in the morning.
+יוסי|מה היא רוצה ממך?|What does she want from you?
+דנה|היא רוצה ממני את הספר.|She wants the book from me.`,
+"pr-al": `דנה|על מה אתה חושב?|What are you thinking about?
+יוסי|אני חושב על העבודה.|I'm thinking about work.
+דנה|אל תחשוב עליה עכשיו.|Don't think about it now.
+יוסי|טוב. הקפה עליי!|OK. The coffee is on me!`,
+"pr-etsel": `יוסי|איפה המפתחות?|Where are the keys?
+דנה|הם אצלי.|I have them.
+יוסי|ואיפה את בערב?|And where are you in the evening?
+דנה|אני אצל ההורים שלי. בוא אלינו!|I'm at my parents' place. Come to us!`,
+"pr-bish": `דנה|זה בשבילך.|This is for you.
+יוסי|בשבילי? תודה רבה!|For me? Thank you very much!
+דנה|ויש לי משהו גם בשביל הילדים.|And I also have something for the children.
+יוסי|הם ישמחו מאוד.|They will be very happy.`,
+"pr-el": `יוסי|התקשרת אליו?|Did you call him?
+דנה|כן, התקשרתי אליו אתמול.|Yes, I called him yesterday.
+יוסי|והוא בא אלינו?|And is he coming to us?
+דנה|כן, הוא בא אלינו בשבת.|Yes, he is coming to us on Saturday.`,
+"pr-yad": `דנה|אפשר לשבת לידך?|May I sit next to you?
+יוסי|בטח, שבי.|Sure, sit down.
+דנה|מי יושב לידנו?|Who is sitting next to us?
+יוסי|זה דני. הוא גר ליד הבית שלי.|That's Dani. He lives next to my house.`,
+"aj-adj1": `יוסי|הדירה החדשה שלך גדולה?|Is your new apartment big?
+דנה|לא, היא קטנה, אבל טובה.|No, it's small, but good.
+יוסי|והשכנים?|And the neighbors?
+דנה|יש לי שכנים טובים.|I have good neighbors.`,
+"aj-adj2": `דנה|התחנה רחוקה?|Is the station far?
+יוסי|לא, היא קרובה.|No, it's near.
+דנה|והדרך ארוכה?|And is the way long?
+יוסי|לא, הדרך קצרה.|No, the way is short.`,
+"aj-adj3": `יוסי|את עייפה?|Are you tired?
+דנה|קצת. הייתי עסוקה כל היום.|A bit. I was busy all day.
+יוסי|אבל את שמחה?|But are you happy?
+דנה|כן, אני שמחה מאוד.|Yes, I'm very happy.`,
+"aj-adj4": `דנה|התה חם?|Is the tea hot?
+יוסי|כן, הוא חם וטעים.|Yes, it's hot and tasty.
+דנה|והחנות פתוחה?|And is the store open?
+יוסי|לא, היא סגורה עכשיו.|No, it's closed now.`,
+"aj-adj5": `יוסי|איזה צבע את אוהבת?|Which color do you like?
+דנה|אני אוהבת כחול.|I like blue.
+יוסי|והחולצה הלבנה?|And the white shirt?
+דנה|היא יפה, אבל אני רוצה את האדומה.|It's nice, but I want the red one.`,
+"tp-pl": `דנה|איפה המפתחות שלי?|Where are my keys?
+יוסי|הם על השולחן.|They are on the table.
+דנה|לא, הם לא שם.|No, they are not there.
+יוסי|אז אולי הם בתוך התיק.|So maybe they are inside the bag.`,
+"tp-tm": `יוסי|מתי את עובדת?|When do you work?
+דנה|אני עובדת מתשע עד חמש.|I work from nine to five.
+יוסי|ומה את עושה אחרי העבודה?|And what do you do after work?
+דנה|אני הולכת הביתה.|I go home.`,
+"nm-n1": `דנה|כמה ילדים יש לך?|How many children do you have?
+יוסי|יש לי שלושה ילדים.|I have three children.
+דנה|בני כמה הם?|How old are they?
+יוסי|בני שלוש, חמש ועשר.|They are three, five and ten.`,
+"nm-n2": `יוסי|בת כמה הבת שלך?|How old is your daughter?
+דנה|היא בת שתים עשרה.|She is twelve.
+יוסי|והבן?|And the son?
+דנה|הוא בן חמש עשרה.|He is fifteen.`,
+"nm-n3": `דנה|כמה זה עולה?|How much does it cost?
+יוסי|חמישים שקל.|Fifty shekels.
+דנה|וזה?|And this?
+יוסי|מאה שקל.|A hundred shekels.`,
+"nm-n4": `יוסי|בן כמה אבא שלך?|How old is your dad?
+דנה|הוא בן שישים ושמונה.|He is sixty-eight.
+יוסי|ואמא?|And mom?
+דנה|היא בת שישים וחמש.|She is sixty-five.`,
+qw: `דנה|מי זה?|Who is this?
+יוסי|זה חבר שלי.|This is my friend.
+דנה|מאיפה הוא?|Where is he from?
+יוסי|הוא מירושלים.|He is from Jerusalem.
+דנה|ולמה הוא פה?|And why is he here?
+יוסי|הוא לומד פה.|He studies here.`,
+imp: `יוסי|בואי, שבי!|Come, sit down!
+דנה|תודה. תן לי בבקשה מים.|Thanks. Please give me water.
+יוסי|בבקשה. קחי.|Here you are. Take it.
+דנה|תודה רבה!|Thank you very much!`,
+vg0: `דנה|איפה אתה גר?|Where do you live?
+יוסי|אני גר בחיפה. ואת?|I live in Haifa. And you?
+דנה|גרתי בירושלים, ועכשיו אני גרה בתל אביב.|I lived in Jerusalem, and now I live in Tel Aviv.
+יוסי|מתי את באה לחיפה?|When are you coming to Haifa?
+דנה|אני באה בשבת.|I'm coming on Saturday.`,
+vg1: `יוסי|מה את רוצה לשתות?|What do you want to drink?
+דנה|אני רוצה תה. ואתה?|I want tea. And you?
+יוסי|אני שותה קפה.|I'm drinking coffee.
+דנה|קנית לחם?|Did you buy bread?
+יוסי|כן, קניתי בבוקר.|Yes, I bought some in the morning.`,
+vg2: `דנה|מה אתה לומד?|What are you learning?
+יוסי|אני לומד עברית.|I'm learning Hebrew.
+דנה|אתה כותב בעברית?|Do you write in Hebrew?
+יוסי|כן, אתמול כתבתי מכתב.|Yes, yesterday I wrote a letter.
+דנה|יפה! ואיפה אתה עובד?|Nice! And where do you work?
+יוסי|אני עובד בתל אביב.|I work in Tel Aviv.`,
+vg3: `יוסי|את מדברת עברית?|Do you speak Hebrew?
+דנה|כן, אני מדברת קצת.|Yes, I speak a little.
+יוסי|טיילת בישראל?|Have you travelled in Israel?
+דנה|כן, טיילתי בצפון.|Yes, I travelled in the north.`,
+vg4: `דנה|מתי אתה מתחיל לעבוד?|When do you start working?
+יוסי|אני מתחיל בשמונה.|I start at eight.
+דנה|ואיך אתה מרגיש היום?|And how do you feel today?
+יוסי|אני מרגיש טוב, תודה.|I feel good, thanks.`,
+vg5: `יוסי|התקשרת לאמא?|Did you call mom?
+דנה|כן, התקשרתי אליה בבוקר.|Yes, I called her in the morning.
+יוסי|את משתמשת בטלפון החדש?|Are you using the new phone?
+דנה|כן, אני משתמשת בו כל יום.|Yes, I use it every day.`,
+vg6: `דנה|מתי נפגשים?|When are we meeting?
+יוסי|נפגשים בשש, ליד בית הקפה.|We're meeting at six, next to the café.
+דנה|אתה נשאר עד מאוחר?|Are you staying until late?
+יוסי|לא, אני נשאר רק שעה.|No, I'm staying only an hour.`
+});
+
+/* ---- Let's talk: conversation starters in five levels ----
+   ask: question (to a man // to a woman) | a possible answer (a man // a woman) | English of the question | English of the answer
+   you: English | the Hebrew question the student asks the teacher */
+const BKLT = [
+ { t: "Level 1 · First words", sub: "Hello, how are you, who are you.",
+  ask: `מה נשמע?|הכול טוב, תודה.|How are you?|All good, thanks.
+מה שלומך?|בסדר גמור, תודה.|How are you? (a little more polite)|Just fine, thanks.
+איך קוראים לך?|קוראים לי…|What's your name?|My name is…
+מאיפה אתה? // מאיפה את?|אני מ…|Where are you from?|I'm from…
+איפה אתה גר? // איפה את גרה?|אני גר ב… // אני גרה ב…|Where do you live?|I live in…
+אתה מדבר עברית? // את מדברת עברית?|קצת. אני לומד עברית. // קצת. אני לומדת עברית.|Do you speak Hebrew?|A little. I'm learning Hebrew.
+הכול בסדר?|כן, הכול בסדר.|Is everything OK?|Yes, everything is OK.
+אתה עייף היום? // את עייפה היום?|קצת, אבל זה בסדר.|Are you tired today?|A bit, but it's fine.`,
+  you: `How are you?|מה נשמע?
+What's your name?|איך קוראים לך?
+Where are you from?|מאיפה אתה?
+Where do you live?|איפה אתה גר?
+And you?|ואתה?
+Is everything OK?|הכול בסדר?` },
+ { t: "Level 2 · Everyday life", sub: "Work, family, what you like, the weather.",
+  ask: `מה אתה עושה היום? // מה את עושה היום?|היום אני עובד. // היום אני עובדת.|What are you doing today?|Today I'm working.
+איפה אתה עובד? // איפה את עובדת?|אני עובד ב… // אני עובדת ב…|Where do you work?|I work at…
+יש לך משפחה גדולה?|יש לי אח ואחות.|Do you have a big family?|I have a brother and a sister.
+מה אתה אוהב לעשות? // מה את אוהבת לעשות?|אני אוהב לטייל ולקרוא. // אני אוהבת לטייל ולקרוא.|What do you like to do?|I like to travel and to read.
+למה אתה לומד עברית? // למה את לומדת עברית?|כי אני רוצה לדבר עם המשפחה.|Why are you learning Hebrew?|Because I want to talk with the family.
+מה השעה אצלך עכשיו?|עכשיו שמונה בערב.|What time is it where you are?|It's eight in the evening now.
+איך מזג האוויר אצלך?|קר היום, ויורד גשם.|How is the weather where you are?|It's cold today, and it's raining.
+אתה שותה קפה בבוקר? // את שותה קפה בבוקר?|כן, כל בוקר.|Do you drink coffee in the morning?|Yes, every morning.`,
+  you: `What are you doing today?|מה אתה עושה היום?
+Where do you work?|איפה אתה עובד?
+Do you have brothers and sisters?|יש לך אחים?
+What do you like to do?|מה אתה אוהב לעשות?
+What time is it where you are?|מה השעה אצלך?
+How is the weather?|איך מזג האוויר?` },
+ { t: "Level 3 · Yesterday and the weekend", sub: "Talking about what happened.",
+  ask: `מה עשית אתמול?|עבדתי, ובערב נחתי בבית.|What did you do yesterday?|I worked, and in the evening I rested at home.
+איך היה סוף השבוע?|היה מצוין. היינו אצל חברים.|How was the weekend?|It was excellent. We were at friends' place.
+מה עשית בסוף השבוע?|טיילתי קצת ונחתי.|What did you do on the weekend?|I walked around a bit and rested.
+ישנת טוב?|כן, ישנתי מצוין.|Did you sleep well?|Yes, I slept very well.
+מה אכלת היום?|אכלתי סלט ואורז.|What did you eat today?|I ate a salad and rice.
+איך היה היום שלך?|היה יום ארוך, אבל טוב.|How was your day?|It was a long day, but a good one.
+היית פעם בישראל?|כן, הייתי שם לפני שנתיים.|Have you ever been to Israel?|Yes, I was there two years ago.
+מה למדת השבוע?|למדתי הרבה מילים חדשות.|What did you learn this week?|I learned a lot of new words.`,
+  you: `What did you do yesterday?|מה עשית אתמול?
+How was the weekend?|איך היה סוף השבוע?
+Did you sleep well?|ישנת טוב?
+How was your day?|איך היה היום שלך?
+Where were you last week?|איפה היית בשבוע שעבר?
+What did you eat today?|מה אכלת היום?` },
+ { t: "Level 4 · Plans and opinions", sub: "Tomorrow, the weekend, what you think.",
+  ask: `מה התוכניות שלך לסוף השבוע?|אני חושב שנצא לטייל. // אני חושבת שנצא לטייל.|What are your plans for the weekend?|I think we'll go out for a trip.
+מה תעשה מחר? // מה תעשי מחר?|מחר אני אעבוד, ובערב אפגוש חברים.|What will you do tomorrow?|Tomorrow I'll work, and in the evening I'll meet friends.
+לאן אתה רוצה לנסוע? // לאן את רוצה לנסוע?|אני רוצה לנסוע ליפן.|Where do you want to travel?|I want to travel to Japan.
+מה אתה חושב על השיעורים? // מה את חושבת על השיעורים?|אני חושב שהם עוזרים לי מאוד. // אני חושבת שהם עוזרים לי מאוד.|What do you think about the lessons?|I think they help me a lot.
+מתי אתה מגיע לישראל? // מתי את מגיעה לישראל?|אני מקווה להגיע בקיץ.|When are you coming to Israel?|I hope to come in the summer.
+מה אתה מעדיף, ים או הרים? // מה את מעדיפה, ים או הרים?|אני מעדיף את הים. // אני מעדיפה את הים.|What do you prefer, sea or mountains?|I prefer the sea.
+מה קשה לך בעברית?|קשה לי לזכור את הפעלים.|What is hard for you in Hebrew?|It's hard for me to remember the verbs.
+יש לך תוכניות להיום?|כן, אחרי השיעור אני הולך לקניות. // כן, אחרי השיעור אני הולכת לקניות.|Do you have plans for today?|Yes, after the lesson I'm going shopping.`,
+  you: `What are your plans for the weekend?|מה התוכניות שלך לסוף השבוע?
+What will you do tomorrow?|מה תעשה מחר?
+Where do you want to travel?|לאן אתה רוצה לנסוע?
+What do you think about it?|מה אתה חושב על זה?
+What do you prefer, coffee or tea?|מה אתה מעדיף, קפה או תה?
+When are you coming to Israel?|מתי אתה מגיע לישראל?` },
+ { t: "Level 5 · Free talk", sub: "The way friends really ask.",
+  ask: `מה חדש?|אין הרבה חדש. הכול כרגיל.|What's new?|Not much. Everything as usual.
+מה קורה?|הכול טוב, עסוק קצת. // הכול טוב, עסוקה קצת.|What's going on?|All good, a bit busy.
+איך עבר עליך השבוע?|עבר מהר! היה שבוע עמוס.|How was your week?|It went fast! It was a busy week.
+מה היה הדבר הכי טוב השבוע?|נפגשתי עם חבר שלא ראיתי הרבה זמן.|What was the best thing this week?|I met a friend I hadn't seen for a long time.
+מה אתה עושה כשיש לך זמן פנוי? // מה את עושה כשיש לך זמן פנוי?|אני קורא, מטייל, ולפעמים סתם נח. // אני קוראת, מטיילת, ולפעמים סתם נחה.|What do you do when you have free time?|I read, walk around, and sometimes just rest.
+אם היה לך יום חופשי מחר, מה היית עושה?|הייתי נוסע לים. // הייתי נוסעת לים.|If you had a free day tomorrow, what would you do?|I would go to the sea.
+ספר לי על המקום שאתה גר בו. // ספרי לי על המקום שאת גרה בו.|אני גר בעיר קטנה ושקטה, ליד הים. // אני גרה בעיר קטנה ושקטה, ליד הים.|Tell me about the place where you live.|I live in a small, quiet town, next to the sea.
+מה אתה ממליץ לראות בעיר שלך? // מה את ממליצה לראות בעיר שלך?|כדאי לראות את העיר העתיקה ואת השוק.|What do you recommend seeing in your city?|It's worth seeing the old city and the market.`,
+  you: `What's new?|מה חדש?
+How was your week?|איך עבר עליך השבוע?
+What do you do in your free time?|מה אתה עושה בזמן הפנוי?
+What do you recommend?|מה אתה ממליץ?
+Tell me about your day.|ספר לי על היום שלך.
+What would you do if you had a free day?|מה היית עושה אם היה לך יום חופשי?` }
+];
