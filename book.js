@@ -26,11 +26,12 @@ body.bkm main{max-width:1260px}
 .bks .bktop:hover,.bks .bkci:hover,.bks .bkgh:hover{background:var(--chip)}
 .bks .bktop.on:hover,.bks .bkci.on:hover{background:var(--ac)}
 .bks .bktop i{font-style:normal;margin-left:auto;font-size:.78rem;background:var(--nobg);color:var(--no);border-radius:99px;padding:0 8px;font-weight:600}
-.bkgh{display:flex;align-items:center;justify-content:space-between;padding:9px 10px 7px;margin-top:6px;font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.bkgh{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;margin-top:12px;font-size:.84rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ac);font-weight:700;background:color-mix(in srgb,var(--ac) 10%,var(--card));border:1px solid color-mix(in srgb,var(--ac) 38%,var(--bd))!important;border-radius:12px!important;font-weight:700}
 .bkgh::after{content:"▾";font-size:.8rem;transition:transform .15s}
 .bkgh[aria-expanded=false]::after{transform:rotate(-90deg)}
 .bkgh[aria-expanded=false]+.bkgl{display:none}
-.bkci{display:flex;align-items:baseline;gap:8px;padding:6px 10px;font-size:.93rem;line-height:1.3}
+.bkci{display:flex;align-items:baseline;gap:8px;padding:7px 10px;font-size:.93rem;line-height:1.3;border:1px solid var(--bd)!important;border-radius:10px!important;background:var(--card);margin:5px 0}
+.bkgl{padding:2px 0 4px 10px}
 .bkci span{flex:1;min-width:0}
 .bkci small{font-size:.72rem;color:var(--mut);white-space:nowrap}
 .bkci.on small{color:inherit;opacity:.85}
@@ -63,9 +64,9 @@ body.bkm main{max-width:1260px}
 .bktbl table{width:100%;border-collapse:collapse}
 .bktbl td{padding:5px 8px;border-bottom:1px solid var(--bd);vertical-align:middle}
 .bktbl tr:last-child td{border-bottom:0}
-.bktbl td.h{direction:rtl;text-align:right;font:600 1.18rem/1.5 Heebo,"Noto Sans Hebrew","Arial Hebrew",Arial,sans-serif;white-space:nowrap}
+.bktbl td.h{direction:rtl;text-align:right;font:600 1.18rem/1.5 Assistant,Heebo,"Noto Sans Hebrew","Arial Hebrew",Arial,sans-serif;white-space:nowrap}
 .bktbl td.h.wr{white-space:normal}
-.bktbl td.pr{direction:rtl;text-align:right;color:var(--mut);font:400 1rem Heebo,"Noto Sans Hebrew",Arial,sans-serif;white-space:nowrap}
+.bktbl td.pr{direction:rtl;text-align:right;color:var(--mut);font:400 1rem Assistant,Heebo,"Noto Sans Hebrew",Arial,sans-serif;white-space:nowrap}
 .bktbl td.t{color:var(--mut);font-size:.85rem;font-style:italic}
 .bktbl td.e{font-size:.9rem}.bktbl td.e small{display:block;font-size:.78rem;color:var(--mut)}
 body.notr .bktbl td.t{display:none}
@@ -86,11 +87,11 @@ body.notr .bktbl td.t{display:none}
 .bkrule .bkpill{border-color:var(--bkrl)}
 .bkpill small{display:block;font-size:.82rem;color:var(--mut)}
 .bkpill .bkrow{display:flex;align-items:center;justify-content:space-between;gap:8px;direction:rtl}
-.bkhe{direction:rtl;unicode-bidi:isolate;font:600 1.25rem/1.6 Heebo,"Noto Sans Hebrew","Arial Hebrew",Arial,sans-serif}
-.bkin{font:600 1.08em/1.3 Heebo,"Noto Sans Hebrew","Arial Hebrew",Arial,sans-serif;unicode-bidi:isolate}
+.bkhe{direction:rtl;unicode-bidi:isolate;font:600 1.25rem/1.6 Assistant,Heebo,"Noto Sans Hebrew","Arial Hebrew",Arial,sans-serif}
+.bkin{font:600 1.08em/1.3 Assistant,Heebo,"Noto Sans Hebrew","Arial Hebrew",Arial,sans-serif;unicode-bidi:isolate}
 .bkin .hw{border-bottom:1px dotted var(--bkgold);border-radius:6px 6px 0 0}
 .bk .hw .hwt{font-family:"Calibri Light",Calibri,system-ui,sans-serif;font-weight:400}
-.bkbig{font:600 2.3rem/1.3 Heebo,"Noto Sans Hebrew",Arial,sans-serif;direction:rtl;text-align:center;margin:2px 0 8px}
+.bkbig{font:600 2.3rem/1.3 Assistant,Heebo,"Noto Sans Hebrew",Arial,sans-serif;direction:rtl;text-align:center;margin:2px 0 8px}
 .bkex{display:grid;gap:14px}
 .bq{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px 16px 13px;position:relative;transition:border-color .3s;scroll-margin-top:90px}
 .bq.done{border-color:color-mix(in srgb,var(--ok) 45%,var(--bd))}
@@ -111,7 +112,7 @@ body.notr .bktbl td.t{display:none}
 .bkblank{display:inline-block;min-width:78px;border-bottom:2px solid var(--ac);margin:0 5px;height:1.3em;vertical-align:baseline}
 .bqc{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .bqc[dir=rtl]{justify-content:flex-start}
-.bk .bkchip{display:inline-flex;flex-direction:column;align-items:center;font:600 1.12rem/1.3 Heebo,"Noto Sans Hebrew","Arial Hebrew",Arial,sans-serif;border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:5px 15px;border-radius:12px;cursor:pointer;transition:background .15s,border-color .15s;margin:0;vertical-align:top}
+.bk .bkchip{display:inline-flex;flex-direction:column;align-items:center;font:600 1.12rem/1.3 Assistant,Heebo,"Noto Sans Hebrew","Arial Hebrew",Arial,sans-serif;border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:5px 15px;border-radius:12px;cursor:pointer;transition:background .15s,border-color .15s;margin:0;vertical-align:top}
 .bk .bkchip.en{font:400 .95rem/1.35 "Calibri Light",Calibri,system-ui,sans-serif;text-align:left;align-items:flex-start}
 .bk .bkchip:hover{border-color:var(--ac);background:var(--chip)}
 .bk .bkchip.bad{background:var(--nobg);border-color:color-mix(in srgb,var(--no) 50%,var(--bd));color:var(--no)}
@@ -129,7 +130,7 @@ body.notr .bktbl td.t{display:none}
 .bkline.bad{border-color:color-mix(in srgb,var(--no) 50%,var(--bd));background:var(--nobg)}
 .bkline:empty::before{content:"tap the words below ↓";direction:ltr;color:var(--mut);font-size:.85rem;margin:auto;opacity:.8}
 .bktiles{display:flex;flex-wrap:wrap;gap:8px;direction:rtl}
-.bk .bktile{display:inline-flex;flex-direction:column;align-items:center;font:600 1.1rem/1.25 Heebo,"Noto Sans Hebrew",Arial,sans-serif;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:12px;padding:6px 12px 4px;margin:0;cursor:pointer;text-align:center;transition:transform .12s,box-shadow .12s}
+.bk .bktile{display:inline-flex;flex-direction:column;align-items:center;font:600 1.1rem/1.25 Assistant,Heebo,"Noto Sans Hebrew",Arial,sans-serif;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:12px;padding:6px 12px 4px;margin:0;cursor:pointer;text-align:center;transition:transform .12s,box-shadow .12s}
 .bktile small.bkg{display:block;font:300 .68rem/1.3 "Calibri Light",Calibri,system-ui,sans-serif;color:var(--mut);direction:ltr;max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bktile:hover{transform:translateY(-2px);box-shadow:0 6px 14px -8px rgba(0,0,0,.3)}
 .bktile.used{visibility:hidden}
@@ -157,7 +158,7 @@ body.notr .bktbl td.t{display:none}
 .bktoc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:10px 0 26px}
 .bktc{font:inherit;text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;cursor:pointer;color:var(--fg);display:flex;flex-direction:column;gap:4px;transition:transform .12s,box-shadow .12s,border-color .12s}
 .bktc:hover{transform:translateY(-2px);border-color:var(--ac);box-shadow:0 10px 22px -14px rgba(0,0,0,.35)}
-.bktc .bkth{font:600 1.3rem/1.3 Heebo,"Noto Sans Hebrew",Arial,sans-serif;direction:rtl;text-align:right;color:var(--bkgold)}
+.bktc .bkth{font:600 1.3rem/1.3 Assistant,Heebo,"Noto Sans Hebrew",Arial,sans-serif;direction:rtl;text-align:right;color:var(--bkgold)}
 .bktc b{font-weight:600}
 .bktc small{color:var(--mut);font-size:.8rem;line-height:1.35}
 .bktc .bkmeter{width:100%;height:5px;margin-top:6px}
@@ -168,23 +169,36 @@ body.notr .bktbl td.t{display:none}
 .bkri .bkrm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.78rem;color:var(--mut);margin-bottom:4px}
 .bkri .bkrx{color:var(--no)}.bkri .bkrv{color:var(--ok)}
 .bkri .bkra{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:.95rem;margin-top:4px}
-.bkri .bkra span[dir=rtl]{font:600 1.05rem Heebo,"Noto Sans Hebrew",Arial,sans-serif}
+.bkri .bkra span[dir=rtl]{font:600 1.05rem Assistant,Heebo,"Noto Sans Hebrew",Arial,sans-serif}
 .bkvs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;max-height:210px;overflow:auto;padding:2px}
 .bkvs.all{max-height:none}
 .bkv{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:10px;padding:4px 10px;cursor:pointer;display:inline-flex;gap:8px;align-items:baseline;font-size:.82rem}
-.bkv b{font:600 1rem Heebo,"Noto Sans Hebrew",Arial,sans-serif}
+.bkv b{font:600 1rem Assistant,Heebo,"Noto Sans Hebrew",Arial,sans-serif}
 .bkv.on{background:var(--ac);color:var(--acfg);border-color:var(--ac)}
 .bkv.has{border-color:var(--bkgold)}
 .bkvf{font:inherit;width:100%;max-width:340px;padding:8px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--fg)}
 .bktabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 12px;position:sticky;top:62px;z-index:5;background:var(--bg);padding:8px 0}
 .bktab{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:999px;padding:7px 16px;cursor:pointer;font-size:.92rem;display:inline-flex;gap:8px;align-items:baseline}
-.bktab span{font:600 .9rem Heebo,"Noto Sans Hebrew",Arial,sans-serif;opacity:.8}
+.bktab span{font:600 .9rem Assistant,Heebo,"Noto Sans Hebrew",Arial,sans-serif;opacity:.8}
 .bktab.on{background:var(--ac);color:var(--acfg);border-color:var(--ac)}
 .bktab small{font-size:.7rem;opacity:.8}
 .bkvh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:20px 0 0}
 .bkvh .bkhe{font-size:1.9rem;color:var(--bkgold);line-height:1.2}
 .bknote{font-size:.8rem;color:var(--mut);margin:10px 0 0}
 .bkmob{display:none}
+.bks .bkgh:hover{background:color-mix(in srgb,var(--ac) 16%,var(--card))}
+.bks .bkci:hover{border-color:color-mix(in srgb,var(--ac) 40%,var(--bd))!important}
+.bks .bkci.on{border-color:var(--ac)!important}
+.bkab{display:grid;gap:10px;margin:4px 0 18px;max-width:760px}
+.bkabc{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px 16px}
+.bkabh{display:flex;align-items:center;gap:14px}
+.bkabn{font-size:.75rem;color:var(--mut);min-width:1.4em}
+.bkabL{font:600 2.4rem/1 Assistant,Heebo,"Noto Sans Hebrew",Arial,sans-serif;color:var(--bkgold);min-width:1.3em;text-align:center;direction:rtl}
+.bkabL i{font-style:normal;font-size:.62em;margin-right:8px;opacity:.85}
+.bkabi{flex:1;display:flex;flex-direction:column;line-height:1.3}.bkabi b{font-size:1.05rem}.bkabi small{color:var(--mut);font-size:.84rem}
+.bkabw{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--bd)}
+.bkabx{display:inline-flex;flex-direction:column;align-items:center;font:600 1.3rem/1.4 Assistant,Heebo,"Noto Sans Hebrew",Arial,sans-serif}
+.bkabx>small{font:300 .74rem/1.2 "Calibri Light",Calibri,system-ui,sans-serif;color:var(--mut);direction:ltr;max-width:120px;text-align:center}
 .bkpart{border-top:2px solid var(--bkgold);padding-top:22px;margin-bottom:14px}.bkpart h3{font-size:1.5rem;margin-top:4px}
 .bklrow{display:flex;align-items:center;gap:10px;direction:rtl;margin:2px 0}
 .bklrow .bql{margin:0}.bklrow .bklt{direction:ltr;color:var(--mut);font-size:.74rem;margin-inline-start:auto;white-space:nowrap}
@@ -200,7 +214,7 @@ body.notr .bktbl td.t{display:none}
 .bklisten .aub[hidden]~.bkhe,.bklisten .auw:has(.aub[hidden])~.bkhe{display:inline}
 .bktalk{display:grid;gap:12px;max-width:680px}
 .bktl{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;align-items:start}
-.bktw{font:600 .95rem Heebo,"Noto Sans Hebrew",Arial,sans-serif;color:var(--bkgold);direction:rtl;text-align:right;padding-top:9px}
+.bktw{font:600 .95rem Assistant,Heebo,"Noto Sans Hebrew",Arial,sans-serif;color:var(--bkgold);direction:rtl;text-align:right;padding-top:9px}
 .bktb small{display:block;color:var(--mut);font-size:.84rem}
 .bktb .bkrow{display:flex;align-items:center;justify-content:space-between;gap:8px;direction:rtl}
 .bkprac{margin-top:40px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px 22px;box-shadow:var(--sh)}
@@ -275,8 +289,13 @@ function bkBlocks(bs){let out="",grid=[];const flush=()=>{if(grid.length){out+=`
   else if(k=="pills")out+=`<div class=bkpills>${b[1].split("\n").map(r=>{const[h,e]=r.split("|");return `<div class=bkpill><div class=bkhe>${/[=←+·]/.test(h)?bkParts(h):bkS(h,"",e)}</div><small>${esc(e)}</small></div>`}).join("")}</div>`;
   else if(k=="rule")out+=`<div class=bkrule><span class=bktag>${esc(b[1])}</span><h4>${bkT(b[2])}</h4>${bkBlocks(b[3])}</div>`;
   else if(k=="more")out+=`<details class=bkmore><summary><span class=bktag>When you're ready</span><b>${bkT(b[1])}</b></summary><div class=bkmb>${bkBlocks(b[2])}</div></details>`;
+  else if(k=="ab")out+=bkAB(b[1]);
   else if(k=="html")out+=b[1];
  });flush();return out}
+// the alphabet, letter by letter, each with words made from the letters learned so far
+function bkAB(data){return `<div class=bkab>${data.split("\n").map((r,n)=>{const f=r.split("|"),L=f[0],F=f[1],ws=[];for(let i=4;i+2<f.length+1;i+=3)if(f[i])ws.push([f[i],f[i+1],f[i+2]]);
+  const rx=new RegExp("(["+L+(F||"")+"])([\\u0591-\\u05C7]*)","g"),au=ws.map(w=>w[0]).join(", ");
+  return `<div class=bkabc><div class=bkabh><span class=bkabn>${n+1}</span><span class=bkabL data-nonk=1>${L}${F?`<i>${F}</i>`:""}</span><span class=bkabi><b>${esc(f[2])}</b><small>${esc(f[3])}</small></span>${auBtn(au)}</div><div class=bkabw dir=rtl>${ws.map(w=>`<span class=bkabx>${bkW(w[0].replace(rx,"[$1$2]"),w[1],w[2])}<small>${esc(w[2])}</small></span>`).join("")}</div></div>`}).join("")}</div>`}
 // "ב + הבית = בבית": each Hebrew chunk tappable, the signs kept
 const bkParts=h=>h.split(/(\s[=←+·]\s)/).map(x=>/^\s[=←+·]\s$/.test(x)?`<span style="color:var(--bkgold);font-weight:400"> ${x.trim()} </span>`:(/^[\u05D0-\u05EA]$/.test(x.trim())||/־/.test(x)||/^no ending$/.test(x.trim())?`<span data-nonk=1>${esc(x)}</span>`:/\[/.test(x)?bkW(x.trim(),"",""):bkS(x))).join("");
 function bkTbl(title,rows,mode){

@@ -7,37 +7,49 @@
 const BKC = {
 
 /* ------------------------------------------------------------------ */
-alef: { t: "The alphabet", he: "א ב ג", sub: "22 letters, written from right to left.",
+alef: { t: "The alphabet", he: "א ב ג", sub: "22 letters, learned through real words.",
  learn: [
-  ["p", "Hebrew is written from right to left. It has 22 letters, and all of them are consonants. There are no capital letters."],
+  ["p", "Hebrew is written from right to left. It has 22 letters, and they are all consonants. There are no capital letters."],
   ["p", "The vowels are small dots and lines around the letters. In this app you can switch them on and off with the <b>Vowels</b> switch."],
-  ["tbl", "The letters", `א|alef|silent: it only carries a vowel
-ב|bet|b or v
-ג|gimel|g, as in "good"
-ד|dalet|d
-ה|he|h (silent at the end of a word)
-ו|vav|v, or the vowels o and u
-ז|zayin|z
-ח|chet|ch, as in "Bach"
-ט|tet|t
-י|yod|y, or the vowel i
-כ|kaf|k or ch
-ל|lamed|l
-מ|mem|m
-נ|nun|n
-ס|samech|s
-ע|ayin|silent: it only carries a vowel
-פ|pe|p or f
-צ|tsadi|ts, as in "cats"
-ק|kuf|k
-ר|resh|r
-ש|shin|sh or s
-ת|tav|t`, "letters"],
-  ["tbl", "Five letters change shape at the end of a word", `ך|final kaf|כ at the end: {דרך|derech|way, road}
-ם|final mem|מ at the end: {שלום|shalom|hello, peace}
-ן|final nun|נ at the end: {כן|ken|yes}
-ף|final pe|פ at the end: {כסף|kesef|money}
-ץ|final tsadi|צ at the end: {ארץ|erets|country, land}`, "letters"],
+  ["p", "Each letter below comes with a few words. The words use only letters you have already met, so from the second letter on, you are reading real Hebrew. The new letter is in gold."],
+  ["ab", `א||alef|silent: it only carries a vowel|אֲנִי|ani|I
+ב||bet|b or v|בָּא|ba|comes (m.)|אַבָּא|aba|dad
+ג||gimel|g, as in "good"|גַּב|gav|back (of the body)|גַּג|gag|roof
+ד||dalet|d|בֶּגֶד|beged|a piece of clothing|אֶגֶד|eged|Egged (the bus company)
+ה||he|h, silent at the end of a word|בָּאָה|ba'a|comes (f.)|הַבָּא|haba|the next|אַהֲבָה|ahava|love|הַגַּג|hagag|the roof
+ו||vav|v, or the vowels o and u|דּוֹד|dod|uncle|הוּא|hu|he|אוֹ|o|or|אוֹהֵב|ohev|loves (m.)|וְהָאַבָּא|veha'aba|and the dad
+ז||zayin|z|זֶה|ze|this (m.)|אָז|az|then, so|זָז|zaz|moves (m.)|זָזָה|zaza|moves (f.)
+ח||chet|ch, as in "Bach"|אָח|ach|brother|חַג|chag|holiday|חָגַג|chagag|he celebrated|חָגְגָה|chagega|she celebrated
+ט||tet|t|טוֹב|tov|good (m.)|טוֹבָה|tova|good (f.)|בֶּטַח|betach|sure!|בָּטוּחַ|batu'ach|sure, safe
+י||yod|y, or the vowel i|הִיא|hi|she|חַי|chai|alive|הָיָה|haya|he was|הֵי|hey|hey!|אֵיזֶה|eize|which (m.)
+כ|ך|kaf|k or ch|כִּי|ki|because|כָּךְ|kach|so, this way|חִיּוּךְ|chiyuch|a smile|כּוֹחַ|ko'ach|strength
+ל||lamed|l|אֲבָל|aval|but|לִי|li|to me|לְךָ|lecha|to you (to a man)|לָךְ|lach|to you (to a woman)|לָבוֹא|lavo|to come|לֶאֱהוֹב|le'ehov|to love
+מ|ם|mem|m|אִמָּא|ima|mom|מָה|ma|what|מַיִם|mayim|water|יָם|yam|sea|יוֹם|yom|day|חַם|cham|hot
+נ|ן|nun|n|כֵּן|ken|yes|נָכוֹן|nachon|right, true|מֵבִין|mevin|understands (m.)|מְבִינָה|mevina|understands (f.)
+ס||samech|s|כּוֹס|kos|a cup, a glass|טָס|tas|flies (m.)|מָטוֹס|matos|an airplane|טַיָּס|tayas|a pilot|חַסָּה|chasa|lettuce
+ע||ayin|silent: it only carries a vowel|עִם|im|with|עָנִי|ani|poor|טַעַם|ta'am|taste|טָעִים|ta'im|tasty|טוֹעֵם|to'em|tastes (m.)
+פ|ף|pe|p or f|פֹּה|po|here|יָפֶה|yafe|beautiful (m.)|סוֹף|sof|end|פַּחַד|pachad|fear|מְפַחֵד|mefached|is afraid (m.)
+צ|ץ|tsadi|ts, as in "cats"|עֵץ|ets|a tree|צֶמַח|tsemach|a plant|יוֹצֵא|yotse|goes out (m.)|מְצוּיָּן|metsuyan|excellent
+ק||kuf|k|קַל|kal|easy|קַיִץ|kayits|summer|קָם|kam|gets up (m.)|קָמָה|kama|gets up (f.)|לָקוּם|lakum|to get up
+ר||resh|r|רוֹצֶה|rotse|wants (m.)|רוֹצָה|rotsa|wants (f.)|אוֹמֵר|omer|says (m.)|קוֹרֵא|kore|reads (m.)
+ש||shin|sh, or s with the dot on the left|שָׁלוֹם|shalom|hello, peace|יֵשׁ|yesh|there is|שְׁאֵלָה|she'ela|a question|לִשְׁאוֹל|lish'ol|to ask
+ת||tav|t|תּוֹדָה|toda|thank you|בַּיִת|bayit|a house, home|אַתָּה|ata|you (to a man)|אַתְּ|at|you (to a woman)`],
+  ["rule", "Good to know", "Five letters change shape at the end of a word", [
+   ["tbl", "", `כ ← ך|final kaf|{כָּךְ|kach|so, this way}
+מ ← ם|final mem|{יוֹם|yom|day}
+נ ← ן|final nun|{כֵּן|ken|yes}
+פ ← ף|final pe|{סוֹף|sof|end}
+צ ← ץ|final tsadi|{עֵץ|ets|a tree}`, "letters"]
+  ]],
+  ["more", "letters that look alike", [
+   ["p", "These letters are easy to mix up at first. Look at the small difference."],
+   ["pills", `ב · כ · נ|ב has a small tail at the bottom right. כ is round. נ is narrow.
+ה · ח · ת|ה is open at the top left. ח is closed. ת has a small foot on the left.
+ד · ר|ד has a sharp corner. ר is round.
+ו · ז · ן|ו is a plain line. ז has a small head. ן goes down below the line.
+ך · ן|Both go down below the line. ך has a roof.
+ס · ם|ס is round. ם is square.`]
+  ]],
   ["more", "letters that share a sound", [
    ["p", "Three letters have two sounds each: ב is b or v, כ is k or ch, and פ is p or f. At the beginning of a word they are usually b, k and p."],
    ["p", "And some sounds have two letters. You learn the spelling word by word, like <i>see</i> and <i>sea</i> in English."],
@@ -50,35 +62,47 @@ alef: { t: "The alphabet", he: "א ב ג", sub: "22 letters, written from right 
   ]]
  ],
  secs: [
-  { t: "Which sound?", lead: "Look at the letter and choose its sound.", type: "pick", plain: 1, rows: `ש|sh or s|ch|ts|The dot on the right makes it sh, the dot on the left makes it s.
-ל|l|r|n|ל is the tallest letter. It rises above the line.
-ח|ch|h|t|ח sounds like the ch in "Bach".
-מ|m|s|t|
-ר|r|d|k|ר is round at the corner. ד has a sharp corner.
-צ|ts|z|s|
-ד|d|r|ch|
-נ|n|g|v|
-ק|k|p|h|ק goes down below the line.
-ג|g|n|z|
-ז|z|v|n|
-פ|p or f|b or v|k or ch|` },
-  { t: "Final letters", lead: "Which letter is this, when it stands at the end of a word?", type: "pick", plain: 1, rows: `ם|מ|ס|ט|
-ן|נ|ו|ז|
-ך|כ|ד|ר|
-ף|פ|ק|כ|
-ץ|צ|ע|ש|` },
-  { t: "Read the word", lead: "Read the Hebrew word and choose how it sounds.", type: "pick", plain: 1, rows: `שלום|shalom|shalem|salim|hello, goodbye, peace
-תודה|toda|tuda|tova|thank you
-כן|ken|kan|chen|yes
-לא|lo|la|el|no
-מים|mayim|mim|yamim|water
-בית|bayit|bat|beit|house, home
-אבא|aba|ava|ebo|dad
-אמא|ima|ama|em|mom
-ספר|sefer|safar|sapir|book
-בוקר|boker|bakar|voker|morning
-לילה|laila|lila|lilu|night
-ישראל|yisra'el|yashar|sar'el|Israel` }
+  { t: "Which sound?", lead: "Look at the letter and choose its sound.", type: "pick", plain: 1, rows: `ש|sh or s|ch; ts|The dot on the right makes it sh, the dot on the left makes it s.
+ל|l|r; n|ל is the tallest letter. It rises above the line.
+ח|ch|h; t|ח sounds like the ch in "Bach".
+מ|m|s; t|
+ר|r|d; k|ר is round at the corner. ד has a sharp corner.
+צ|ts|z; s|
+ד|d|r; ch|
+נ|n|g; v|
+ק|k|p; h|ק goes down below the line.
+ג|g|n; z|
+ז|z|v; n|
+פ|p or f|b or v; k or ch|` },
+  { t: "Which letter is it?", lead: "These letters look alike. Choose the name.", type: "pick", plain: 1, rows: `ה|he|chet; tav|ה is open at the top left.
+ח|chet|he; tav|ח is closed all around the top.
+ת|tav|he; chet|ת has a small foot on the left.
+ד|dalet|resh; kaf|ד has a sharp corner.
+ר|resh|dalet; vav|ר is round at the corner.
+ב|bet|kaf; nun|ב has a small tail at the bottom right.
+כ|kaf|bet; nun|כ is round, with no tail.
+ו|vav|zayin; final nun|ו is a plain line.
+ז|zayin|vav; final nun|ז has a small head.
+ס|samech|final mem; tet|ס is round.
+ם|final mem|samech; tet|ם is square.` },
+  { t: "Final letters", lead: "Which letter is this, when it stands at the end of a word?", type: "pick", plain: 1, rows: `ם|מ|ס; ט|
+ן|נ|ו; ז|
+ך|כ|ד; ר|
+ף|פ|ק; כ|
+ץ|צ|ע; ש|` },
+  { t: "Read the word", lead: "Read the Hebrew word and choose how it sounds.", type: "pick", plain: 1, rows: `אבא|aba|ava; ebo|dad
+דוד|dod|dad; dud|uncle
+אהבה|ahava|ohava; ahiva|love
+חג|chag|hag; chug|holiday
+טוב|tov|tuv; tav|good
+מים|mayim|mim; yamim|water
+כן|ken|kan; chen|yes
+מטוס|matos|metos; matus|an airplane
+טעים|ta'im|tamim; te'em|tasty
+יפה|yafe|yofi; yefa|beautiful
+קיץ|kayits|kits; kayats|summer
+שלום|shalom|shalem; salim|hello, peace
+תודה|toda|tuda; tova|thank you` }
  ] },
 
 /* ------------------------------------------------------------------ */
