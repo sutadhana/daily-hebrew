@@ -10,7 +10,7 @@ const BKC = {
 alef: { t: "The alphabet", he: "א ב ג", sub: "22 letters, written from right to left.",
  learn: [
   ["p", "Hebrew is written from right to left. It has 22 letters, and all of them are consonants. There are no capital letters."],
-  ["p", "The vowels are small dots and lines around the letters, called <i>nikud</i>. Books for adults and street signs leave them out. In this app you can switch them on and off with the <b>Vowels</b> switch."],
+  ["p", "The vowels are small dots and lines around the letters. In this app you can switch them on and off with the <b>Vowels</b> switch."],
   ["tbl", "The letters", `א|alef|silent: it only carries a vowel
 ב|bet|b or v
 ג|gimel|g, as in "good"
@@ -38,9 +38,9 @@ alef: { t: "The alphabet", he: "א ב ג", sub: "22 letters, written from right 
 ן|final nun|נ at the end: {כן|ken|yes}
 ף|final pe|פ at the end: {כסף|kesef|money}
 ץ|final tsadi|צ at the end: {ארץ|erets|country, land}`, "letters"],
-  ["rule", "The tricky part", "Some letters share a sound", [
-   ["p", "Three letters have two sounds each: {ב|b / v|bet} , {כ|k / ch|kaf} and {פ|p / f|pe}. At the beginning of a word they are usually b, k and p."],
-   ["p", "And some sounds have two letters. You simply learn the spelling of each word, the same way you learn <i>see</i> and <i>sea</i> in English."],
+  ["more", "letters that share a sound", [
+   ["p", "Three letters have two sounds each: ב is b or v, כ is k or ch, and פ is p or f. At the beginning of a word they are usually b, k and p."],
+   ["p", "And some sounds have two letters. You learn the spelling word by word, like <i>see</i> and <i>sea</i> in English."],
    ["pills", `ט · ת|both sound like t
 כ · ק|both can sound like k
 ח · כ|both can sound like ch
@@ -94,15 +94,14 @@ pron: { t: "I, you, he, she", he: "אני · אתה · את", sub: "The pronouns
 אתן|aten|you (to a group of women)
 הם|hem|they
 הן|hen|they (women only)`],
-  ["p", "In the present, Hebrew has no word for <i>am</i>, <i>is</i> or <i>are</i>. You just put the two parts next to each other. There is no <i>a</i> or <i>an</i> either."],
+  ["p", "Hebrew has no word for <i>am</i>, <i>is</i> or <i>are</i>, and no <i>a</i>. Just put the two words together."],
   ["ex", `אני דנה|I am Dana
 הוא מורה|He is a teacher
 אנחנו חברים|We are friends
 הם בבית|They are at home`],
-  ["rule", "The tricky part", "“You” depends on who you are talking to", [
-   ["p", "English has one <i>you</i>. Hebrew has four. Say {אתה|ata|you, to a man} to a man and {את|at|you, to a woman} to a woman."],
-   ["p", "A mixed group is always masculine: {אתם|atem|you, to a group} and {הם|hem|they}. Even one man in a group of a hundred women makes it {הם}."],
-   ["p", "In everyday speech, many Israelis say {אתם} and {הם} for groups of women too. You will hear both."]
+  ["rule", "Good to know", "“You” depends on who you talk to", [
+   ["p", "Say {אתה|ata|you, to a man} to a man, and {את|at|you, to a woman} to a woman."],
+   ["p", "A mixed group is masculine: {אתם|atem|you, to a group} and {הם|hem|they}."]
   ]]
  ],
  secs: [
@@ -131,21 +130,33 @@ They are at home.|הם בבית|הן; אנחנו` }
 /* ------------------------------------------------------------------ */
 gender: { t: "Masculine, feminine and plural", he: "ילד · ילדה · ילדים", sub: "Every noun has a gender, even a table.",
  learn: [
-  ["p", "Every Hebrew noun is masculine or feminine, including things. It matters, because adjectives, verbs and numbers all follow the noun."],
-  ["p", "The ending usually tells you. A noun that ends in {־ה|-a|the usual feminine ending} or {־ת|-t|another feminine ending} is usually feminine. Most other nouns are masculine."],
+  ["p", "Every Hebrew noun is masculine or feminine. Things too."],
+  ["p", "The ending usually tells you. A noun that ends in ־ה or ־ת is feminine. Other nouns are masculine."],
+  ["ex", `ילד|a boy · masculine
+ילדה|a girl · feminine
+ספר|a book · masculine
+מכונית|a car · feminine`],
+  ["p", "For <i>many</i>, a masculine noun adds ־ים, and a feminine noun adds ־ות."],
   ["tbl", "One and many", `ילד ← ילדים|yeled ← yeladim|boy, child → children
 ספר ← ספרים|sefer ← sfarim|book → books
 חבר ← חברים|chaver ← chaverim|friend → friends
 ילדה ← ילדות|yalda ← yeladot|girl → girls
 חברה ← חברות|chavera ← chaverot|friend (f.) → friends (f.)
 מכונית ← מכוניות|mechonit ← mechoniyot|car → cars`, "pairs"],
-  ["p", "The masculine plural ends in {־ים|-im|masculine plural ending}. The feminine plural ends in {־ות|-ot|feminine plural ending}."],
-  ["rule", "The tricky part", "Some very common words break the rule", [
-   ["p", "<b>Feminine without a feminine ending:</b> {עיר|ir|city (f.)}, {ארץ|erets|country (f.)}, {דרך|derech|way, road (f.)}, {כוס|kos|glass, cup (f.)}, {יד|yad|hand (f.)}, {שמש|shemesh|sun (f.)}."],
+  ["rule", "Good to know", "The adjective copies the noun", [
+   ["p", "An adjective comes after the noun and takes the same ending."],
+   ["ex", `ילד טוב|a good boy
+ילדה טובה|a good girl
+ילדים טובים|good boys
+ילדות טובות|good girls`]
+  ]],
+  ["more", "a few common exceptions", [
+   ["p", "Some very common words don't follow the ending. You learn them one by one."],
+   ["p", "<b>Feminine, without a feminine ending:</b> {עיר|ir|city (f.)}, {ארץ|erets|country (f.)}, {כוס|kos|glass, cup (f.)}, {יד|yad|hand (f.)}."],
    ["p", "<b>Masculine, although they look feminine:</b> {לילה|laila|night (m.)}, {בית|bayit|house (m.)}."],
-   ["p", "<b>Masculine with a plural in ־ות:</b> {שולחנות|shulchanot|tables (m.)}, {רחובות|rechovot|streets (m.)}, {מקומות|mekomot|places (m.)}, {חלונות|chalonot|windows (m.)}."],
-   ["p", "<b>Feminine with a plural in ־ים:</b> {שנים|shanim|years (f.)}, {מילים|milim|words (f.)}, {נשים|nashim|women}, {ערים|arim|cities (f.)}."],
-   ["p", "The adjective follows the real gender, not the ending:"],
+   ["p", "<b>Masculine, with a plural in ־ות:</b> {שולחנות|shulchanot|tables (m.)}, {רחובות|rechovot|streets (m.)}, {מקומות|mekomot|places (m.)}."],
+   ["p", "<b>Feminine, with a plural in ־ים:</b> {שנים|shanim|years (f.)}, {מילים|milim|words (f.)}, {נשים|nashim|women}."],
+   ["p", "The adjective follows the real gender:"],
    ["ex", `שולחנות גדולים|big tables
 שנים טובות|good years
 עיר גדולה|a big city
@@ -153,61 +164,61 @@ gender: { t: "Masculine, feminine and plural", he: "ילד · ילדה · ילד
   ]]
  ],
  secs: [
-  { t: "Masculine or feminine?", lead: "Choose the gender of each noun.", type: "pick", rows: `ספר|masculine|feminine|No feminine ending → masculine.
+  { t: "Masculine or feminine?", lead: "Look at the ending.", type: "pick", rows: `ספר|masculine|feminine|No feminine ending → masculine.
 מכונית|feminine|masculine|Ends in ־ת → feminine.
-עיר|feminine|masculine|An exception: עיר is feminine. We say עיר גדולה.
-בית|masculine|feminine|An exception: בית is masculine. We say בית גדול.
 משפחה|feminine|masculine|Ends in ־ה → feminine.
-שולחן|masculine|feminine|Masculine, even though the plural is שולחנות.
-לילה|masculine|feminine|An exception: לילה is masculine. That is why we say לילה טוב.
+שולחן|masculine|feminine|No feminine ending → masculine.
 דלת|feminine|masculine|Ends in ־ת → feminine.
-חבר|masculine|feminine|
-ארץ|feminine|masculine|An exception: ארץ is feminine.
-כוס|feminine|masculine|An exception: כוס is feminine. We say כוס גדולה.
-חלון|masculine|feminine|Masculine, even though the plural is חלונות.` },
+חבר|masculine|feminine|No feminine ending → masculine.
+ילדה|feminine|masculine|Ends in ־ה → feminine.
+חלון|masculine|feminine|No feminine ending → masculine.
+דירה|feminine|masculine|Ends in ־ה → feminine.
+יום|masculine|feminine|No feminine ending → masculine.` },
   { t: "One → many", lead: "Choose the plural.", type: "mc", nohw: 1, rows: `children|ילד ← ____|ילדים|ילדות; ילדה|Masculine → ־ים
 friends (women)|חברה ← ____|חברות|חברים; חברה|Feminine → ־ות
-tables|שולחן ← ____|שולחנות|שולחנים; שולחנה|An exception: masculine, but the plural ends in ־ות.
-years|שנה ← ____|שנים|שנות; שנה|An exception: feminine, but the plural ends in ־ים.
 books|ספר ← ____|ספרים|ספרות; ספרה|Masculine → ־ים
 cars|מכונית ← ____|מכוניות|מכוניתים; מכונים|Feminine → ־ות
-streets|רחוב ← ____|רחובות|רחובים; רחובה|An exception: masculine, but the plural ends in ־ות.
-cities|עיר ← ____|ערים|עירות; עירים|An exception: עיר is feminine, and the plural is ערים.
-words|מילה ← ____|מילים|מילות; מילה|An exception: feminine, but the plural ends in ־ים.
-days|יום ← ____|ימים|יומים; יומות|A special plural: יום ← ימים.
-women|אישה ← ____|נשים|אישות; אישים|A special plural: אישה ← נשים.
-places|מקום ← ____|מקומות|מקומים; מקומה|An exception: masculine, but the plural ends in ־ות.` },
-  { t: "Make it agree", lead: "The adjective follows the real gender of the noun. Choose the right form.", type: "mc", rows: `big tables|שולחנות ____|גדולים|גדולות; גדול|שולחן is masculine, even though its plural ends in ־ות.
+friends|חבר ← ____|חברים|חברות; חברה|Masculine → ־ים
+girls|ילדה ← ____|ילדות|ילדים; ילדה|Feminine → ־ות
+apartments|דירה ← ____|דירות|דירים; דירה|Feminine → ־ות
+lessons|שיעור ← ____|שיעורים|שיעורות; שיעורה|Masculine → ־ים` },
+  { t: "Make it agree", lead: "The adjective takes the same ending as the noun.", type: "mc", rows: `a good book|ספר ____|טוב|טובה; טובים|ספר is masculine.
+a big apartment|דירה ____|גדולה|גדול; גדולים|דירה is feminine.
+new friends|חברים ____|חדשים|חדשות; חדש|חברים is masculine plural.
+small girls|ילדות ____|קטנות|קטנים; קטנה|ילדות is feminine plural.
+a new car|מכונית ____|חדשה|חדש; חדשים|מכונית is feminine.
+big children|ילדים ____|גדולים|גדולות; גדול|ילדים is masculine plural.` },
+  { t: "For later: the exceptions", lead: "Come back to this one when the rule feels easy. Masculine or feminine?", type: "pick", rows: `עיר|feminine|masculine|An exception: עיר is feminine. We say עיר גדולה.
+בית|masculine|feminine|An exception: בית is masculine. We say בית גדול.
+לילה|masculine|feminine|An exception: לילה is masculine. That is why we say לילה טוב.
+ארץ|feminine|masculine|An exception: ארץ is feminine.
+כוס|feminine|masculine|An exception: כוס is feminine. We say כוס גדולה.` },
+  { t: "For later: exceptions that agree", lead: "The adjective follows the real gender of the noun.", type: "mc", rows: `big tables|שולחנות ____|גדולים|גדולות; גדול|שולחן is masculine, even though its plural ends in ־ות.
 a big city|עיר ____|גדולה|גדול; גדולים|עיר is feminine.
 good years|שנים ____|טובות|טובים; טובה|שנה is feminine, even though its plural ends in ־ים.
 good night|לילה ____|טוב|טובה; טובים|לילה is masculine.
 new words|מילים ____|חדשות|חדשים; חדשה|מילה is feminine.
-a small house|בית ____|קטן|קטנה; קטנים|בית is masculine.
-nice streets|רחובות ____|יפים|יפות; יפה|רחוב is masculine.
-a new glass|כוס ____|חדשה|חדש; חדשים|כוס is feminine.` }
+nice streets|רחובות ____|יפים|יפות; יפה|רחוב is masculine.` }
  ] },
-
 /* ------------------------------------------------------------------ */
 ze: { t: "This and these", he: "זה · זאת · אלה", sub: "“This is a book” and “this book”.",
  learn: [
   ["tbl", "Three words", `זה|ze|this (masculine)
 זאת|zot|this (feminine)
 אלה|ele|these`],
-  ["p", "To say <i>this is…</i>, put the word first. Remember, there is no <i>is</i>."],
-  ["ex", `זה ספר|This is a book
-זאת מכונית|This is a car
-אלה החברים שלי|These are my friends
-מה זה?|What is this?
-מי זה?|Who is this?`],
+  ["p", "To say <i>this is…</i>, start with the word. Remember: there is no <i>is</i>."],
+  ["ex", `*זה ספר|This is a book
+*זאת מכונית|This is a car
+*אלה החברים שלי|These are my friends
+מה *זה?|What is this?`],
   ["rule", "The tricky part", "“This book” is “the book the this”", [
-   ["p", "To say <i>this book</i>, the word comes <b>after</b> the noun, and both get {ה|ha|the}:"],
-   ["ex", `הספר הזה|this book
-העיר הזאת|this city
-הילדים האלה|these children`],
-   ["p", "So the word order changes the meaning:"],
+   ["p", "For <i>this book</i>, the word comes <b>after</b> the noun, and both get {ה|ha|the}."],
+   ["ex", `הספר *הזה|this book
+העיר *הזאת|this city
+הילדים *האלה|these children`],
+   ["p", "So the order changes the meaning:"],
    ["ex", `זה ספר טוב|This is a good book
-הספר הזה טוב|This book is good`],
-   ["p", "You will also hear {זו|zo|this (feminine), the same as זאת} and {אלו|elu|these, the same as אלה}. They mean the same."]
+הספר הזה טוב|This book is good`]
   ]]
  ],
  secs: [
@@ -237,22 +248,23 @@ What is this?|מה זה?|מי; אלה` }
 /* ------------------------------------------------------------------ */
 ha: { t: "The, and, in, to, from", he: "ה · ו · ב · ל · מ", sub: "Short words that are glued to the next word.",
  learn: [
-  ["p", "Hebrew has no word for <i>a</i>. {ספר|sefer|a book} means <i>a book</i>. To say <i>the</i>, glue {ה|ha|the} to the front: {הספר|hasefer|the book}."],
-  ["p", "Several other short words are also glued to the next word:"],
-  ["tbl", "One-letter words", `ו|ve|and: {אבא ואמא|aba ve'ima|dad and mom}
-ב|be|in, at: {בתל אביב|betel aviv|in Tel Aviv}
-ל|le|to, for: {לחיפה|lechaifa|to Haifa}
-מ|mi|from: {מישראל|miyisra'el|from Israel}
-ש|she|that: {אני חושב שכן|ani choshev sheken|I think so}`],
+  ["p", "Hebrew has no word for <i>a</i>. {ספר|sefer|a book} is <i>a book</i>."],
+  ["p", "For <i>the</i>, add {ה|ha|the} to the front of the word: {[הַ]סֵּפֶר|hasefer|the book}."],
+  ["p", "A few more one-letter words are glued to the next word in the same way:"],
+  ["tbl", "One-letter words", `ו|ve|and: {אַבָּא [וְ]אִמָּא|aba ve'ima|dad and mom}
+ב|be|in, at: {[בְּ]תֵל אָבִיב|betel aviv|in Tel Aviv}
+ל|le|to, for: {[לְ]חֵיפָה|lechaifa|to Haifa}
+מ|mi|from: {[מִ]יִּשְׂרָאֵל|miyisra'el|from Israel}`],
   ["rule", "The tricky part", "ב and ל swallow the ה", [
-   ["p", "When {ב|be|in} or {ל|le|to} meets {ה|ha|the}, the ה disappears and only its sound stays:"],
-   ["pills", `ב + הבית = בבית|babayit · in the house, at home
-ל + הים = לים|layam · to the sea`],
-   ["p", "So <i>in a house</i> and <i>in the house</i> are spelled the same. Only the vowel is different: <b>be</b>vayit is <i>in a house</i>, <b>ba</b>bayit is <i>in the house</i>."],
-   ["p", "{מ|mi|from} does not swallow the ה: {מהבית|mehabayit|from the house}."],
-   ["p", "An adjective gets ה too. Without it, you get a full sentence:"],
-   ["ex", `הבית הגדול|the big house
-הבית גדול|The house is big`]
+   ["p", "<i>In the</i> and <i>to the</i> become one short sound: <b>ba</b> and <b>la</b>."],
+   ["pills", `ב + הַבַּיִת = [בַּ]בַּיִת|babayit · in the house, at home
+ל + הַיָּם = [לַ]יָּם|layam · to the sea`],
+   ["p", "{מ|mi|from} keeps the ה: {[מֵהַ]בַּיִת|mehabayit|from the house}."]
+  ]],
+  ["rule", "Good to know", "The adjective gets ה too", [
+   ["ex", `הבית *הגדול|the big house
+הבית גדול|The house is big`],
+   ["p", "Without ה on the adjective, you get a full sentence."]
   ]]
  ],
  secs: [
@@ -281,10 +293,10 @@ Mom and dad are in Haifa.|אמא ואבא בחיפה|לחיפה; מחיפה` }
 yesh: { t: "There is, there isn't", he: "יש · אין", sub: "Two short words you will use all day.",
  learn: [
   ["p", "{יש|yesh|there is, there are} means <i>there is</i> or <i>there are</i>. {אין|ein|there isn't, there aren't} is its opposite. Neither of them ever changes."],
-  ["ex", `יש זמן|There is time
-אין בעיה|No problem
-יש פארק ליד הבית|There is a park next to the house
-אין אוטובוס בשבת|There is no bus on Saturday`],
+  ["ex", `*יש זמן|There is time
+*אין בעיה|No problem
+*יש פארק ליד הבית|There is a park next to the house
+*אין אוטובוס בשבת|There is no bus on Saturday`],
   ["p", "A question sounds the same, only with a rising voice: {יש קפה?|yesh kafe?|Is there coffee?} A short answer can be just {יש!|yesh!|There is!} or {אין.|ein.|There isn't.}"],
   ["rule", "The tricky part", "Never say “לא יש”", [
    ["p", "The opposite of {יש} is always {אין}. And this is also how Hebrew says <i>have</i>: {יש לי|yesh li|I have (there is to me)} is <i>I have</i>, and {אין לי|ein li|I don't have} is <i>I don't have</i>."],
@@ -314,17 +326,17 @@ There are a lot of people here.|יש פה הרבה אנשים // יש הרבה �
  ] },
 
 /* ------------------------------------------------------------------ */
-neg: { t: "Saying no", he: "לא · אין · אל", sub: "Not, don't, never, nothing, nobody.",
+neg: { t: "Saying no", he: "לא · אין · אל", sub: "Not, don't, and later: never, nothing, nobody.",
  learn: [
   ["tbl", "Three ways to say no", `לא|lo|no, not. It comes before the verb or the adjective.
 אין|ein|there isn't, don't have
 אל|al|don't! It comes before a future verb.`],
-  ["ex", `אני לא יודע|I don't know
-היא לא בבית|She is not at home
-אין לי זמן|I don't have time
-אל תדאג!|Don't worry! (to a man)`],
-  ["rule", "The tricky part", "Hebrew needs a double negative", [
-   ["p", "In English you say <i>I never drink coffee</i>. In Hebrew you must add {לא|lo|not} as well: <i>I never don't drink</i>."],
+  ["ex", `אני *לא יודע|I don't know
+היא *לא בבית|She is not at home
+*אין לי זמן|I don't have time
+*אל תדאג!|Don't worry! (to a man)`],
+  ["more", "never, nobody, nothing", [
+   ["p", "In English you say <i>I never drink coffee</i>. In Hebrew you add {לא|lo|not} as well: <i>I never don't drink</i>."],
    ["tbl", "", `אף פעם לא|af pa'am lo|never
 אף אחד לא|af echad lo|nobody
 שום דבר לא|shum davar lo|nothing
@@ -341,39 +353,38 @@ Don't worry! (to a man)|____ תדאג!|אל|לא; אין|Don't! → אל + a fut
 We don't have time.|____ לנו זמן.|אין|לא; אל|don't have → אין
 She is not at home.|היא ____ בבית.|לא|אין; אל|
 Don't forget! (to a woman)|____ תשכחי!|אל|לא; אין|Don't! → אל + a future verb
-I never drink coffee in the evening.|אני ____ לא שותה קפה בערב.|אף פעם|שום דבר; אף אחד|never = אף פעם לא
+It's not far.|זה ____ רחוק.|לא|אין; אל|Before an adjective → לא
+Don't be late! (to a group)|____ תאחרו!|אל|לא; אין|Don't! → אל + a future verb
+There is no problem.|____ בעיה.|אין|לא; אל|there isn't → אין` },
+  { t: "Flip it to the negative", lead: "Say each sentence in the negative, out loud. Then tap to check yourself.", type: "flip", labs: ["Positive", "Negative"], rows: `אני מבין.|אני לא מבין.|I understand → I don't understand.
+יש לי זמן.|אין לי זמן.|I have time → I don't have time.
+תבוא מחר!|אל תבוא מחר!|Come tomorrow! → Don't come tomorrow!` },
+  { t: "Build the sentence", lead: "Tap the words in the right order. Some words are traps.", type: "build", rows: `I don't understand.|אני לא מבין|אין; אל
+Don't worry. (to a man)|אל תדאג|לא; אין
+She is not at home.|היא לא בבית|אין; אל` },
+  { t: "For later: never, nobody, nothing", lead: "Remember: Hebrew adds לא as well.", type: "mc", rows: `I never drink coffee in the evening.|אני ____ לא שותה קפה בערב.|אף פעם|שום דבר; אף אחד|never = אף פעם לא
 Nobody knows.|____ לא יודע.|אף אחד|אף פעם; שום דבר|nobody = אף אחד לא
 I don't want anything.|אני לא רוצה ____.|שום דבר|אף פעם; אף אחד|nothing = שום דבר, together with לא
 Nothing happened.|לא קרה ____.|כלום|אף אחד; אף פעם|לא … כלום = nothing
-It's not far.|זה ____ רחוק.|לא|אין; אל|Before an adjective → לא
-Don't be late! (to a group)|____ תאחרו!|אל|לא; אין|Don't! → אל + a future verb
-There is nobody here.|____ פה אף אחד.|אין|לא; אל|there isn't → אין` },
-  { t: "Flip it to the negative", lead: "Say each sentence in the negative, out loud. Then tap to check yourself.", type: "flip", labs: ["Positive", "Negative"], rows: `אני מבין.|אני לא מבין.|I understand → I don't understand.
-יש לי זמן.|אין לי זמן.|I have time → I don't have time.
-תבוא מחר!|אל תבוא מחר!|Come tomorrow! → Don't come tomorrow!
-היא תמיד מאחרת.|היא אף פעם לא מאחרת.|She is always late → She is never late.
-מישהו בבית.|אף אחד לא בבית.|Somebody is at home → Nobody is at home.` },
-  { t: "Build the sentence", lead: "Tap the words in the right order. Some words are traps.", type: "build", rows: `I don't understand.|אני לא מבין|אין; אל
-Don't worry. (to a man)|אל תדאג|לא; אין
-Nobody is at home.|אף אחד לא בבית|פעם; אין
+There is nobody here.|____ פה אף אחד.|אין|לא; אל|there isn't → אין
+She is never late.|היא ____ לא מאחרת.|אף פעם|אף אחד; שום דבר|never = אף פעם לא` },
+  { t: "For later: build the sentence", lead: "Tap the words in the right order. Some words are traps.", type: "build", rows: `Nobody is at home.|אף אחד לא בבית|פעם; אין
 I never travel by bus.|אני אף פעם לא נוסע באוטובוס|אחד; אין` }
  ] },
-
 /* ------------------------------------------------------------------ */
 et: { t: "The little word את", he: "אֶת", sub: "A word English doesn't have.",
  learn: [
-  ["p", "{את|et|marks a definite direct object; it has no English translation} comes before the thing you do something to, but <b>only when that thing is definite</b>: it has {ה|ha|the}, or it is a name, or it is <i>my…</i>, <i>this…</i>"],
+  ["p", "{את|et|marks a definite object; it has no English translation} is a small word that English doesn't have. It comes before the thing you do something to, when that thing is <b>definite</b>: <i>the</i> book, a name, <i>my</i> bag, <i>this</i> city."],
   ["ex", `אני קורא ספר|I am reading a book
-אני קורא את הספר|I am reading the book
-אני מכיר את דנה|I know Dana
-אני אוהב את העיר הזאת|I love this city`],
-  ["rule", "The tricky part", "When not to use it", [
-   ["p", "<b>Not</b> before <i>a book</i>, <i>coffee</i>, <i>Hebrew</i>: things without ה."],
-   ["p", "<b>Not</b> after verbs that already come with their own small word:"],
-   ["ex", `אני מחכה לאוטובוס|I am waiting for the bus
-אני מדבר עם דנה|I am talking with Dana
-אני עוזר לאמא|I am helping mom`],
-   ["p", "It is spelled exactly like {את|at|you (to a woman)}, but it is pronounced <b>et</b>. With <i>me, you, him</i> it becomes {אותי|oti|me}, {אותך|otcha / otach|you}, {אותו|oto|him}. There is a chapter on that under Prepositions."]
+אני קורא *את הספר|I am reading the book
+אני מכיר *את דנה|I know Dana
+אני אוהב *את העיר הזאת|I love this city`],
+  ["rule", "Good to know", "When there is no את", [
+   ["p", "No את before <i>a book</i>, <i>coffee</i> or <i>Hebrew</i>: things without ה."],
+   ["p", "And some verbs come with their own small word instead:"],
+   ["ex", `אני מחכה *לאוטובוס|I am waiting for the bus
+אני מדבר *עם דנה|I am talking with Dana`],
+   ["p", "It is spelled like {את|at|you (to a woman)}, but it sounds <b>et</b>."]
   ]]
  ],
  secs: [
@@ -460,21 +471,24 @@ conn: { t: "And, but, because, that", he: "ו · אבל · כי · ש", sub: "Sm
 גם|gam|also, too
 רק|rak|only
 אם|im|if
-ש|she|that
-כש|kshe|when
-לפני ש|lifnei she|before
-אחרי ש|acharei she|after
-בגלל|biglal|because of
-כדי|kedei|in order to`],
-  ["ex", `אני עייף אבל שמח|I am tired but happy
-אני נשאר בבית כי אני עייף|I'm staying at home because I'm tired
-כשיש לי זמן, אני קורא|When I have time, I read`],
+ש|she|that`],
+  ["ex", `אני עייף *אבל שמח|I am tired but happy
+אני נשאר בבית *כי אני עייף|I'm staying at home because I'm tired
+קפה *או תה?|Coffee or tea?`],
   ["rule", "The tricky part", "You can't drop “that”", [
    ["p", "In English you can say <i>I think it's good</i>. In Hebrew you must say <i>that</i>: {ש|she|that}, glued to the next word."],
-   ["ex", `אני חושב שזה טוב|I think (that) it's good
-היא אמרה שהיא באה|She said (that) she is coming`],
-   ["p", "<b>Two words for “when”:</b> {מתי|matai|when? (a question)} asks a question. {כש|kshe|when (not a question)} connects two parts of a sentence."],
-   ["p", "<b>Two words for “because”:</b> {כי|ki|because} comes before a full sentence. {בגלל|biglal|because of} comes before a noun: {בגלל הגשם|biglal hageshem|because of the rain}."]
+   ["ex", `אני חושב *שזה טוב|I think (that) it's good
+היא אמרה *שהיא באה|She said (that) she is coming`]
+  ]],
+  ["more", "when, before, after, because of, in order to", [
+   ["tbl", "", `כש|kshe|when (not a question)
+לפני|lifnei|before
+אחרי|acharei|after
+בגלל|biglal|because of
+כדי|kedei|in order to`],
+   ["p", "{מתי|matai|when? (a question)} asks a question. {כש|kshe|when (not a question)} connects two parts of a sentence."],
+   ["ex", `כשיש לי זמן, אני קורא|When I have time, I read`],
+   ["p", "{כי|ki|because} comes before a full sentence. {בגלל|biglal|because of} comes before a noun: {בגלל הגשם|biglal hageshem|because of the rain}."]
   ]]
  ],
  secs: [
@@ -485,57 +499,44 @@ I think it's a good idea.|אני חושב ____ רעיון טוב.|שזה|זה; �
 If you want, we can walk. (to a man)|____ אתה רוצה, אפשר ללכת ברגל.|אם|כי; אבל|if → אם
 I want some too.|____ אני רוצה.|גם|רק; או|also → גם
 I only have ten minutes.|יש לי ____ עשר דקות.|רק|גם; אבל|only → רק
-It rained, so we stayed at home.|ירד גשם, ____ נשארנו בבית.|אז|כי; או|so → אז
-We didn't go out because of the rain.|לא יצאנו ____ הגשם.|בגלל|כי; אבל|Before a noun → בגלל
-I am learning Hebrew in order to talk with the family.|אני לומד עברית ____ לדבר עם המשפחה.|כדי|כי; אז|in order to → כדי
-When is the lesson?|____ השיעור?|מתי|כש; אם|A question → מתי
-Call me after work. (to a man)|תתקשר אליי ____ העבודה.|אחרי|לפני; בגלל|after → אחרי` },
+It rained, so we stayed at home.|ירד גשם, ____ נשארנו בבית.|אז|כי; או|so → אז` },
   { t: "Build the sentence", lead: "Tap the words in the right order. Some words are traps.", type: "build", rows: `I am tired but happy.|אני עייף אבל שמח|כי; או
 I think that she is right.|אני חושב שהיא צודקת|היא; כי
-He is not coming because he is sick.|הוא לא בא כי הוא חולה|אבל; אז
-If there is time, we will come.|אם יהיה זמן, נבוא|כי; באנו` }
+He is not coming because he is sick.|הוא לא בא כי הוא חולה|אבל; אז` },
+  { t: "For later: more connecting words", lead: "Because of, in order to, when, after.", type: "mc", rows: `We didn't go out because of the rain.|לא יצאנו ____ הגשם.|בגלל|כי; אבל|Before a noun → בגלל
+I am learning Hebrew in order to talk with the family.|אני לומד עברית ____ לדבר עם המשפחה.|כדי|כי; אז|in order to → כדי
+When is the lesson?|____ השיעור?|מתי|כש; אם|A question → מתי
+Call me after work. (to a man)|תתקשר אליי ____ העבודה.|אחרי|לפני; בגלל|after → אחרי
+If there is time, we will come.|____ יהיה זמן, נבוא.|אם|כי; אז|if → אם` }
  ] },
-
 /* ------------------------------------------------------------------ */
 smi: { t: "Word pairs", he: "בית ספר", sub: "School is “house of book”.",
  learn: [
   ["p", "Hebrew loves to put two nouns side by side. The second noun describes the first, like <i>of</i> in English."],
   ["tbl", "Everyday pairs", `בית ספר|beit sefer|school (house of book)
-חדר שינה|chadar shena|bedroom (room of sleep)
+בית קפה|beit kafe|café (house of coffee)
 יום הולדת|yom huledet|birthday (day of birth)
-תחנת אוטובוס|tachanat otobus|bus station
-ארוחת בוקר|aruchat boker|breakfast (meal of morning)
-בית חולים|beit cholim|hospital (house of the sick)
 סוף שבוע|sof shavua|weekend (end of week)
+בית חולים|beit cholim|hospital (house of the sick)
 כרטיס אשראי|kartis ashrai|credit card`],
-  ["rule", "The tricky part", "Three small rules", [
-   ["p", "<b>1. The first word may change.</b> A feminine ־ה becomes ־ת, and a plural ־ים becomes ־י."],
+  ["rule", "The tricky part", "“The” goes on the second word", [
+   ["ex", `בית *הספר|the school
+יום *ההולדת|the birthday
+סוף *השבוע|the weekend`],
+   ["p", "In the street you will also hear “הבית ספר”. People say it, but בית הספר is the correct form."]
+  ]],
+  ["more", "the first word can change", [
+   ["p", "Before another noun, a feminine ־ה becomes ־ת, and a plural ־ים becomes ־י."],
    ["pills", `תחנה ← תחנת אוטובוס|station → bus station
-ארוחה ← ארוחת ערב|meal → dinner
+ארוחה ← ארוחת בוקר|meal → breakfast
 בתים ← בתי ספר|houses → schools
 חדרים ← חדרי שינה|rooms → bedrooms`],
-   ["p", "<b>2. “The” goes on the second word only.</b>"],
-   ["ex", `בית הספר|the school
-תחנת האוטובוס|the bus station
-יום ההולדת|the birthday`],
-   ["p", "In the street you will also hear “הבית ספר”. People say it, but בית הספר is the correct form."],
-   ["p", "<b>3. An adjective comes after the whole pair,</b> and follows the first word."],
+   ["p", "An adjective comes after the whole pair, and follows the first word."],
    ["ex", `בית ספר גדול|a big school
 תחנת אוטובוס חדשה|a new bus station`]
   ]]
  ],
  secs: [
-  { t: "Make the pair", lead: "Choose the right form.", type: "mc", rows: `a bus station|____ אוטובוס|תחנת|תחנה; תחנות|תחנה → תחנת before another noun
-breakfast|____ בוקר|ארוחת|ארוחה; ארוחות|ארוחה → ארוחת before another noun
-the school|____|בית הספר|הבית הספר; הבית ספר|ה goes on the second word only.
-schools|____ ספר|בתי|בתים; בית|בתים → בתי before another noun
-the bus station|____|תחנת האוטובוס|התחנת אוטובוס; התחנה אוטובוס|ה goes on the second word only.
-a big school|בית ספר ____|גדול|גדולה; גדולים|The adjective follows בית, which is masculine.
-a new bus station|תחנת אוטובוס ____|חדשה|חדש; חדשים|The adjective follows תחנה, which is feminine.
-bedrooms|____ שינה|חדרי|חדרים; חדר|חדרים → חדרי before another noun
-the birthday|____|יום ההולדת|היום הולדת; היום ההולדת|ה goes on the second word only.
-dinner|ארוחת ____|ערב|הערב; ערבים|meal of evening = dinner
-the bedroom|____|חדר השינה|החדר שינה; החדר השינה|ה goes on the second word only.` },
   { t: "What does it mean?", lead: "Think: “… of …”.", type: "pick", rows: `בית חולים|hospital|school; pharmacy; hotel|house of the sick
 בית קפה|café|kitchen; school; restaurant|house of coffee
 חדר אוכל|dining room|bedroom; restaurant; kitchen|room of food
@@ -544,12 +545,22 @@ the bedroom|____|חדר השינה|החדר שינה; החדר השינה|ה goe
 עורך דין|lawyer|doctor; teacher; driver|
 תעודת זהות|ID card|credit card; ticket; passport|certificate of identity
 כרטיס אשראי|credit card|ID card; ticket; cash|card of credit` },
-  { t: "Build the sentence", lead: "Tap the words in the right order. Some words are traps.", type: "build", rows: `The bus station is far.|תחנת האוטובוס רחוקה|רחוק; תחנה
-I have a birthday today.|יש לי יום הולדת היום // היום יש לי יום הולדת|אין; שלי
+  { t: "Where does “the” go?", lead: "Choose the correct form.", type: "mc", rows: `the school|____|בית הספר|הבית הספר; הבית ספר|ה goes on the second word only.
+the birthday|____|יום ההולדת|היום הולדת; היום ההולדת|ה goes on the second word only.
+the weekend|____|סוף השבוע|הסוף שבוע; הסוף השבוע|ה goes on the second word only.
+the bedroom|____|חדר השינה|החדר שינה; החדר השינה|ה goes on the second word only.` },
+  { t: "Build the sentence", lead: "Tap the words in the right order. Some words are traps.", type: "build", rows: `I have a birthday today.|יש לי יום הולדת היום // היום יש לי יום הולדת|אין; שלי
 Where is the school?|איפה בית הספר?|הבית; ספר
-We are eating breakfast.|אנחנו אוכלים ארוחת בוקר|ארוחה; הבוקר` }
+We are eating breakfast.|אנחנו אוכלים ארוחת בוקר|ארוחה; הבוקר` },
+  { t: "For later: make the pair", lead: "The first word may change.", type: "mc", rows: `a bus station|____ אוטובוס|תחנת|תחנה; תחנות|תחנה → תחנת before another noun
+breakfast|____ בוקר|ארוחת|ארוחה; ארוחות|ארוחה → ארוחת before another noun
+schools|____ ספר|בתי|בתים; בית|בתים → בתי before another noun
+bedrooms|____ שינה|חדרי|חדרים; חדר|חדרים → חדרי before another noun
+the bus station|____|תחנת האוטובוס|התחנת אוטובוס; התחנה אוטובוס|ה goes on the second word only.
+a big school|בית ספר ____|גדול|גדולה; גדולים|The adjective follows בית, which is masculine.
+a new bus station|תחנת אוטובוס ____|חדשה|חדש; חדשים|The adjective follows תחנה, which is feminine.
+dinner|ארוחת ____|ערב|הערב; ערבים|meal of evening = dinner` }
  ] },
-
 /* ------------------------------------------------------------------ */
 haya: { t: "Was, will be, had, will have", he: "היה · יהיה", sub: "The verb “to be” in the past and the future, and the Hebrew way to say “I had”.",
  learn: [
@@ -642,26 +653,27 @@ They were not at home.|הם לא היו בבית|היה; להם` },
 /* ------------------------------------------------------------------ */
 cmp: { t: "More, most, very, too", he: "יותר · הכי · מאוד", sub: "Comparing things, and saying how much.",
  learn: [
-  ["tbl", "The words", `יותר|yoter|more: {יותר גדול|yoter gadol|bigger}
-פחות|pachot|less: {פחות חם|pachot cham|less hot}
-הכי|hachi|the most: {הכי טוב|hachi tov|the best}
-מ|mi / me|than: {יותר גדול מהבית שלי|yoter gadol mehabayit sheli|bigger than my house}
+  ["tbl", "The words", `יותר|yoter|more
+הכי|hachi|the most
+פחות|pachot|less
+מ|mi / me|than
 כמו|kmo|like, as
 מאוד|me'od|very
 קצת|ktsat|a little, a bit
 מדי|midai|too (much)
 כל כך|kol kach|so
 ממש|mamash|really`],
-  ["ex", `הבית הזה יותר גדול|This house is bigger
-היא הכי גבוהה בכיתה|She is the tallest in the class
-זה יקר מדי|It's too expensive
-הקפה פה טוב מאוד|The coffee here is very good`],
-  ["rule", "The tricky part", "No “-er” and no “-est”", [
-   ["p", "English changes the adjective: <i>big, bigger, biggest</i>. Hebrew keeps the adjective and adds a word before it: {גדול|gadol|big}, {יותר גדול|yoter gadol|bigger}, {הכי גדול|hachi gadol|the biggest}."],
-   ["p", "The adjective still follows the noun: {היא יותר גבוהה|hi yoter gvoha|she is taller}."],
-   ["p", "<i>Than me</i> is one word: {ממני|mimeni|than me, from me}. See the chapter “מ · from” under Prepositions."],
-   ["p", "{מאוד|me'od|very} and {מדי|midai|too} usually come <b>after</b> the adjective: {טוב מאוד|tov me'od|very good}, {יקר מדי|yakar midai|too expensive}."]
-  ]]
+  ["rule", "Good to know", "No “-er” and no “-est”", [
+   ["p", "English changes the adjective: <i>big, bigger, biggest</i>. Hebrew keeps the adjective and adds a word before it."],
+   ["ex", `גדול|big
+*יותר גדול|bigger
+*הכי גדול|the biggest`]
+  ]],
+  ["ex", `הבית הזה *יותר גדול|This house is bigger
+היא *הכי גבוהה בכיתה|She is the tallest in the class
+זה יקר *מדי|It's too expensive
+הקפה פה טוב *מאוד|The coffee here is very good`],
+  ["p", "{מאוד|me'od|very} and {מדי|midai|too} usually come <b>after</b> the adjective. <i>Than me</i> is one word: {ממני|mimeni|than me, from me}."]
  ],
  secs: [
   { t: "Choose the right word", lead: "More, most, very, too…", type: "mc", rows: `This house is bigger.|הבית הזה ____ גדול.|יותר|הכי; מדי|bigger = more big → יותר
@@ -759,7 +771,7 @@ kol: { t: "All, every, many, a few", he: "כל · הרבה · קצת", sub: "Wor
 עוד קפה, בבקשה|Another coffee, please`],
   ["rule", "The tricky part", "One small ה changes the meaning", [
    ["pills", `כל יום|kol yom · every day
-כל היום|kol hayom · all day, the whole day`],
+כל *היום|kol hayom · all day, the whole day`],
    ["p", "{כל|kol|every} + a noun without ה means <i>every</i>. {כל|kol|all} + a noun with ה means <i>all the</i> or <i>the whole</i>: {כל הילדים|kol hayeladim|all the children}, {כל השבוע|kol hashavua|the whole week}."]
   ]]
  ],
@@ -995,6 +1007,9 @@ const BKLEX = `סטודנטית|studentit|student (f.)
 שקלים|shkalim|shekels
 למרכז|lamerkaz|to the center
 איזו|eizo|which (f.)
+השבוע|hashavua|the week, this week
+דירות|dirot|apartments
+שיעורים|shi'urim|lessons
 מתעניינת|mit'anyenet|is interested (f.)
 מפחד|mefached|is afraid (m.)
 סומכת|somechet|trusts, relies on (f.)
@@ -1013,5 +1028,7 @@ const BKTR = {
  "חדרי שינה": "chadrei shena",
  "חדר אוכל": "chadar ochel",
  "זה יותר מדי רחוק": "ze yoter midai rachok",
- "נדבר אחר כך": "nedaber achar kach"
+ "נדבר אחר כך": "nedaber achar kach",
+ "ילדות טובות": "yeladot tovot",
+ "ילדות קטנות": "yeladot ktanot"
 };
