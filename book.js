@@ -312,6 +312,8 @@ body.notr .bktbl td.t{display:none}
 .bkrs{border-radius:18px;padding:20px 22px 16px;text-align:center;box-shadow:var(--sh);position:relative}
 .bkrsh .bkrh{font:700 1.6rem/1.3 "Secular One",Assistant,Heebo,Arial,sans-serif}
 .bkrsl{margin:8px 0 0}
+.bkrsl>.bkrh,.bkrsh>.bkrh{display:block;text-wrap:balance}
+.bkrs.invite .bkrsh::before{content:"🎉";display:block;font-size:1.7rem;line-height:1.2;margin-bottom:2px}
 .bkrsa:has(.aub[hidden]){display:none}
 .bkrsa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:.82rem;color:var(--mut)}
 .bkrs.sign{background:#fbf8f1;color:#22261f;border:4px solid #3f4d3a;outline:1px solid #3f4d3a;outline-offset:-10px}

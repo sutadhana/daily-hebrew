@@ -2325,10 +2325,11 @@ Which door is it?|The blue one|The red one; The big one` },
 For how long?|Three hours|All day; One hour
 Who wrote the notice?|The building committee|A neighbor; The city` },
  { kind: "invite", t: "An invitation", intro: "An invitation that came in a message. Read it, and tap a word if you need help.",
-   lines: `רינה חוגגת שלושים! 🎉|Rina is turning thirty!
+   lines: `רינה חוגגת שלושים!|Rina is turning thirty!
 יום חמישי, 14 במרץ, בשמונה בערב|Thursday, 14 March, at eight in the evening
 בפארק הירקון, ליד האגם|In Yarkon Park, by the lake
-תביאו שמיכה, ואנחנו נביא את כל השאר 🙂|Bring a blanket, and we'll bring everything else.
+תביאו שמיכה,|Bring a blanket,
+ואנחנו נביא את כל השאר.|and we'll bring everything else.
 נא לאשר הגעה לנועם|Please let Noam know if you're coming.`,
    q: `What is the party for?|Rina's thirtieth birthday|A wedding; A new apartment
 What should you bring?|A blanket|A gift; Chairs
@@ -2367,10 +2368,11 @@ Object.assign(BKTR, {
  "אנחנו מתקנים את הצינורות": "anachnu metaknim et hatsinorot",
  "סליחה על אי הנוחות": "slicha al i hanochut",
  "ועד הבית": "va'ad habayit",
- "רינה חוגגת שלושים 🎉": "rina chogeget shloshim 🎉",
+ "רינה חוגגת שלושים": "rina chogeget shloshim",
  "יום חמישי 14 במרץ בשמונה בערב": "yom chamishi 14 bemerts bishmone ba'erev",
  "בפארק הירקון ליד האגם": "bepark hayarkon leyad ha'agam",
- "תביאו שמיכה ואנחנו נביא את כל השאר 🙂": "tavi'u smicha va'anachnu navi et kol hashe'ar 🙂",
+ "תביאו שמיכה": "tavi'u smicha",
+ "ואנחנו נביא את כל השאר": "va'anachnu navi et kol hashe'ar",
  "נא לאשר הגעה לנועם": "na le'asher haga'a leno'am",
  "אני חולה היום אז אין שיעור 😔": "ani chola hayom az ein shi'ur 😔",
  "השיעור הבא ביום שני כרגיל": "hashi'ur haba beyom sheni karagil",
