@@ -943,7 +943,8 @@ function bkRealHtml(R){const L=R.lines.split("\n").map(l=>l.split("|").map(x=>x.
   body=`<div class="bkrs ${R.kind}"><div class=bkrsh dir=rtl>${he(t0[0],t0[1])}</div><small class=bkre>${esc(t0[1])}</small>${rest.map(([h,en])=>`<div class=bkrsl>${he(h,en)}<small class=bkre>${esc(en)}</small></div>`).join("")}<div class=bkrsa>${auBtn(all)}<span>Listen</span></div></div>`}
  return `<div class=bkpart><span class=bktag>Real life</span><h3>${esc(R.t)}</h3></div><p class=bkp>${esc(R.intro||"This is how Hebrew looks in real life: no vowels. Read it, and tap a word if you need help.")}</p>
  <div class="bkreal" data-nonk=1>${body}<div class=bkbtns style="margin-top:12px"><button type=button class="bkbtn gh sm" data-bk=realen>Show the English</button></div></div>`}
-function bkRealWrap(G){if(typeof BKREAL=="undefined")return;G.forEach(g=>g.ch.forEach(c=>{if(!c.story)return;const n=+c.id.slice(2)-1,R=BKREAL[n];if(!R)return;c.real=R;const s0=c.secs;
+function bkRealWrap(G){if(typeof BKNIK!="undefined"){for(const k in BKNIK){NKV.set(k,[BKNIK[k]]);if(k.length>3)NKFIX[k]=BKNIK[k];for(const x of [...NKFC.keys()])if(x.startsWith(k+"|"))NKFC.delete(x)}}
+ if(typeof BKREAL=="undefined")return;G.forEach(g=>g.ch.forEach(c=>{if(!c.story)return;const n=+c.id.slice(2)-1,R=BKREAL[n];if(!R)return;c.real=R;const s0=c.secs;
  c.secs=()=>{const S=s0(),Q=R.q.split("\n").filter(x=>x.trim());S.push({t:"Did you get it?",lead:"Choose the right answer. You can read it again.",pre:()=>bkRealHtml(R),
   keys:Q.map((_,i)=>c.id+"|r:"+i),make:k=>{const f=Q[+k.split(":").pop()].split("|"),o=[{t:f[1],ok:true},...f[2].split(";").map(x=>({t:x.trim(),ok:false}))];return{k,type:"mc",ins:f[0],o:bkOrder(o),a:f[1],why:f[3]||""}}});return S}}))}
 

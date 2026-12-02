@@ -1218,7 +1218,7 @@ const BKLEX = `סטודנטית|studentit|student (f.)
 המייל|hameil|the email
 נועם|no'am|Noam (a man's name)
 לנועם|leno'am|to Noam
-פתיחה|pticha|opening (שעות פתיחה = opening hours)
+פתיחה|pticha|opening
 רחוב|rechov|street
 הרצל|hertsl|Herzl (a street name)
 מהתחנה|mehatachana|from the station
@@ -1226,19 +1226,19 @@ const BKLEX = `סטודנטית|studentit|student (f.)
 הכחולה|hakchula|the blue (f.)
 בבניין|babinyan|in the building
 הצינורות|hatsinorot|the pipes
-אי|i|lack of, un- (אי הנוחות = the inconvenience)
+אי|i|lack of, un-
 הנוחות|hanochut|the comfort
-ועד|va'ad|committee (ועד הבית = the building committee)
+ועד|va'ad|committee
 חוגגת|chogeget|celebrates (f.)
 במרץ|bemerts|in March
-הירקון|hayarkon|the Yarkon (a river and a big park in Tel Aviv)
+הירקון|hayarkon|the Yarkon, a river and park in Tel Aviv
 האגם|ha'agam|the lake
 שמיכה|smicha|blanket
 ואנחנו|va'anachnu|and we
 נא|na|please (on signs and notices)
 לאשר|le'asher|to confirm
-הגעה|haga'a|coming, arrival (לאשר הגעה = to say you're coming)
-רפואה|refu'a|healing (רפואה שלמה = get well soon)
+הגעה|haga'a|coming, arrival
+רפואה|refu'a|healing, medicine
 שלמה|shlema|full, complete (f.)
 מיכל|michal|Michal (a woman's name)
 לקשישים|lakshishim|for the elderly
@@ -1246,8 +1246,11 @@ const BKLEX = `סטודנטית|studentit|student (f.)
 ניסיון|nisayon|experience
 לב|lev|heart
 שירה|shira|Shira (a woman's name)
+היי|hei|hi (an everyday greeting)
+נשמע|nishma|how are you? (lit. is heard)
+השאר|hashe'ar|the rest
 במרכז|bamerkaz|at the center
-הקהילתי|hakehilati|the community (adj.) (המרכז הקהילתי = the community center)
+הקהילתי|hakehilati|of the community
 `;
 
 /* ---- sentences where one word needs a different reading than the app's first choice: sentence → transliteration ---- */
@@ -2360,7 +2363,7 @@ Object.assign(BKTR, {
  "רוצה אבל אני לא יכולה אני עובדת מחר": "rotsa aval ani lo yechola ani ovedet machar",
  "שעות פתיחה": "sha'ot pticha",
  "היה כיף אתמול תודה לכולם 🙏": "haya kef etmol toda lekulam 🙏",
- "אז שוב בשבוע הבא": "az shuv bashavu'a haba",
+ "אז שוב בשבוע הבא": "az shuv bashavua haba",
  "רחוב הרצל 12 קומה שלישית": "rechov hertsl 12 koma shlishit",
  "מהתחנה הולכים ישר ואז ימינה": "mehatachana holchim yashar ve'az yamina",
  "זה הבניין השני משמאל הדלת הכחולה 🙂": "ze habinyan hasheni mismol hadelet hakchula 🙂",
@@ -2382,3 +2385,5 @@ Object.assign(BKTR, {
  "לא צריך ניסיון רק לב טוב": "lo tsarich nisayon rak lev tov",
  "רוצים להצטרף דברו עם שירה במרכז הקהילתי": "rotsim lehitstaref dabru im shira bamerkaz hakehilati"
 });
+// hand-checked vowels for the words added with the real-life pieces (used when a word is tapped)
+const BKNIK = {"נועם": "נוֹעַם", "לנועם": "לְנוֹעַם", "פתיחה": "פְּתִיחָה", "רחוב": "רְחוֹב", "הרצל": "הֶרְצְל", "מהתחנה": "מֵהַתַּחֲנָה", "משמאל": "מִשְּׂמֹאל", "הכחולה": "הַכְּחוּלָּה", "בבניין": "בַּבִּנְיָין", "הצינורות": "הַצִּינּוֹרוֹת", "אי": "אִי", "הנוחות": "הַנּוֹחוּת", "ועד": "וַעַד", "חוגגת": "חוֹגֶגֶת", "במרץ": "בְּמֶרְץ", "הירקון": "הַיַּרְקוֹן", "האגם": "הָאֲגַם", "שמיכה": "שְׂמִיכָה", "ואנחנו": "וַאֲנַחְנוּ", "נא": "נָא", "לאשר": "לְאַשֵּׁר", "הגעה": "הַגָּעָה", "רפואה": "רְפוּאָה", "שלמה": "שְׁלֵמָה", "מיכל": "מִיכַל", "לקשישים": "לַקְּשִׁישִׁים", "בשכונה": "בַּשְּׁכוּנָה", "ניסיון": "נִיסָּיוֹן", "לב": "לֵב", "שירה": "שִׁירָה", "במרכז": "בַּמֶּרְכָּז", "הקהילתי": "הַקְּהִילָּתִי", "היי": "הֵיי", "השאר": "הַשְּׁאָר", "נשמע": "נִשְׁמָע"};
