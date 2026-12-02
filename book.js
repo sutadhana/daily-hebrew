@@ -89,7 +89,7 @@ body.notr .bktbl td.t{display:none}
 .bkpill .bkrow{display:flex;align-items:center;justify-content:space-between;gap:8px;direction:rtl}
 .bkhe{direction:rtl;unicode-bidi:isolate;font:600 1.25rem/1.6 Assistant,Heebo,"Noto Sans Hebrew","Arial Hebrew",Arial,sans-serif}
 .bkin{font:600 1.08em/1.3 Assistant,Heebo,"Noto Sans Hebrew","Arial Hebrew",Arial,sans-serif;unicode-bidi:isolate}
-.bkin .hw{border-bottom:1px dotted var(--bkgold);border-radius:6px 6px 0 0}
+.bkin .hw{border-radius:6px 6px 0 0}
 .bk .hw .hwt{font-family:"Calibri Light",Calibri,system-ui,sans-serif;font-weight:400}
 .bkbig{font:600 2.3rem/1.3 Assistant,Heebo,"Noto Sans Hebrew",Arial,sans-serif;direction:rtl;text-align:center;margin:2px 0 8px}
 .bkex{display:grid;gap:14px}
@@ -259,9 +259,78 @@ body.notr .bktbl td.t{display:none}
  .bktabs{top:58px}
  .bkleft{padding:16px}
 }
+/* new words */
+.bk .hw.nw>span:first-of-type{border-bottom:2px dotted var(--bkgold);padding-bottom:1px}
+.bk .hw.nw .hwt{margin-top:3px}
+.bknwl{font-size:.8rem;color:var(--mut);margin-inline-start:auto}
+.bknwx{color:var(--fg);text-decoration:underline dotted var(--bkgold) 2px;text-underline-offset:5px}
+/* listening bar and player */
+.bklb{display:flex;gap:10px 12px;align-items:center;flex-wrap:wrap;margin:16px 0 0}
+.bklbp{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap}
+.bklbp:empty{display:none}
+.bklbp small{color:var(--mut);font-size:.82rem}
+.bk .bkplay{display:inline-flex;gap:8px;align-items:center;font-size:.92rem;padding:8px 18px}
+.bk .bklb .tglt{flex:0 0 auto}
+.bk .bkcur{box-shadow:0 0 0 2px var(--bkgold)!important;border-radius:12px;background:color-mix(in srgb,var(--bkgold) 9%,var(--card))!important;transition:box-shadow .2s,background .2s}
+.bkpl{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:90;display:flex;gap:12px;align-items:center;background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:20px;box-shadow:0 14px 36px -12px rgba(0,0,0,.4);padding:7px 8px 7px 16px;max-width:calc(100vw - 20px);font-family:"Calibri Light",Calibri,"Segoe UI",system-ui,sans-serif}
+.bkplt{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.bkplt b{font-weight:600;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px}
+.bkplt span{font-size:.76rem;color:var(--mut)}
+.bkplb{display:flex;gap:2px;align-items:center}
+.bkplb button{font:inherit;border:0;background:none;color:var(--fg);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:.9rem;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.bkplb button:hover{background:var(--chip)}
+.bkplb .bkplm{background:var(--ac);color:var(--acfg);width:42px;height:42px}
+.bkplb .bkplm:hover{background:var(--ac)}
+.bkplb .tglt{width:auto;height:auto;border-radius:999px;margin:0 4px}
+@media (max-width:560px){.bkpl{left:10px;right:10px;transform:none;justify-content:space-between;padding-left:12px}.bkplt b{max-width:110px}}
+/* remember */
+.bkrem .bkex{max-width:760px}
+.bksrc{font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--bkgold);font-weight:600;margin:2px 0 4px}
+/* real life */
+.bkreal{max-width:540px;margin:6px 0 4px}
+.bkreal .hwt{display:none}
+.bkreal .bkre{display:none;color:var(--mut);font-size:.84rem;line-height:1.35}
+.bkreal.en .bkre{display:block}
+.bkreal .bkre{direction:ltr;unicode-bidi:isolate}
+.bkrb .bkre{text-align:right}.bkrb.me .bkre{text-align:left}
+.bkrs.notice .bkre,.bkrs.ad .bkre{text-align:right}
+.bkrh{font:500 1.17rem/1.55 Assistant,Heebo,"Noto Sans Hebrew","Arial Hebrew",Arial,sans-serif}
+.bkreal .hw{background:none;border:0;padding:0 1px;margin:0;color:inherit;font:inherit}
+.bkreal .aub{width:28px;height:28px}.bkreal .aub svg{width:14px;height:14px}
+.bkphone{border-radius:22px;overflow:hidden;border:1px solid var(--bd);box-shadow:var(--sh);background:#efe7dc}
+.bkph{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#5e6e58;color:#fff}
+.bkph b{font:600 1.05rem Assistant,Heebo,Arial,sans-serif}.bkph small{font-size:.78rem;opacity:.85;font-family:Assistant,Heebo,Arial,sans-serif}
+.bkphi{width:34px;height:34px;border-radius:50%;background:#dfe7d9;color:#3f4d3a;display:inline-flex;align-items:center;justify-content:center;font:700 1rem Assistant,Heebo,Arial,sans-serif;flex:0 0 auto}
+.bkchat{display:flex;flex-direction:column;gap:8px;padding:14px 12px 16px;background:linear-gradient(#efe7dc,#e9e0d3)}
+.bkrb{align-self:flex-start;max-width:86%}
+.bkrb.me{align-self:flex-end}
+.bkrbt{background:#fff;color:#1c1f1b;border-radius:14px;border-start-start-radius:4px;padding:6px 10px 3px;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.bkrb.me .bkrbt{background:#dcf4cf;border-start-start-radius:14px;border-start-end-radius:4px}
+.bkrw{display:block;font:700 .8rem Assistant,Heebo,Arial,sans-serif;color:#7a5a1e}
+.bkrm{display:flex;align-items:center;gap:6px;justify-content:flex-end;font:400 .7rem system-ui,sans-serif;color:#6b7068;direction:ltr;margin-top:1px}
+.bkrb small.bkre{padding:3px 8px 0}
+.bkrs{border-radius:18px;padding:20px 22px 16px;text-align:center;box-shadow:var(--sh);position:relative}
+.bkrsh .bkrh{font:700 1.6rem/1.3 "Secular One",Assistant,Heebo,Arial,sans-serif}
+.bkrsl{margin:8px 0 0}
+.bkrsa:has(.aub[hidden]){display:none}
+.bkrsa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:.82rem;color:var(--mut)}
+.bkrs.sign{background:#fbf8f1;color:#22261f;border:4px solid #3f4d3a;outline:1px solid #3f4d3a;outline-offset:-10px}
+.bkrs.notice{background:#fffdf6;color:#22261f;border:1px solid #e3dccb;transform:rotate(-.6deg);text-align:start;padding-top:26px}
+.bkrs.notice::before{content:"";position:absolute;top:8px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#b8873b;box-shadow:0 2px 3px rgba(0,0,0,.3)}
+.bkrs.notice .bkrsh,.bkrs.notice .bkrsl,.bkrs.ad .bkrsh,.bkrs.ad .bkrsl{text-align:right}
+.bkrs.invite{background:linear-gradient(135deg,#fdf2dc,#f6e6f0);color:#2c2430;border:1px solid #ecd7ad}
+.bkrs.invite .bkrsh .bkrh{color:#8a4b6e}
+.bkrs.ad{background:#fffef8;color:#22261f;border:1px dashed #c9bfa8;text-align:start}
+.bkrs.ad .bkrsh .bkrh{color:#5e6e58}
+.bkrs .bkre{margin-top:1px}
+.bkrs .aub{width:34px;height:34px}.bkrs .aub svg{width:17px;height:17px}
+:root[data-theme="dark"] .bkphone{background:#0b141a}:root[data-theme="dark"] .bkchat{background:#0b141a}
+:root[data-theme="dark"] .bkrbt{background:#202c33;color:#e9edef}:root[data-theme="dark"] .bkrb.me .bkrbt{background:#005c4b}
+:root[data-theme="dark"] .bkrw{color:#e6b866}:root[data-theme="dark"] .bkrm{color:#9aa39c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bkphone,:root:not([data-theme="light"]) .bkchat{background:#0b141a}:root:not([data-theme="light"]) .bkrbt{background:#202c33;color:#e9edef}:root:not([data-theme="light"]) .bkrb.me .bkrbt{background:#005c4b}:root:not([data-theme="light"]) .bkrw{color:#e6b866}:root:not([data-theme="light"]) .bkrm{color:#9aa39c}}
 `;
 const s=document.createElement("style");s.id="bkcss";s.textContent=css;document.head.appendChild(s);
-const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&display=swap";document.head.appendChild(l);
+const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=Secular+One&display=swap";document.head.appendChild(l);
 })();
 
 /* ---------- state ---------- */
@@ -275,7 +344,7 @@ const bkNow=()=>Math.floor(Date.now()/1000);
 const bkForStu=()=>typeof TCH!="undefined"&&TCH&&BK.stu!=="";
 function bkRec(k,p,pos){const r=Object.assign({},BK.st[k]||{},p);r.l=bkNow();if(bkForStu())r.by="t";else delete r.by;BK.st[k]=r;
  if(pos!==false){BK.st._pos={c:BK.ch,k,x:BK.ch&&BK.vs[BK.ch]?BK.vs[BK.ch].v+":"+BK.vs[BK.ch].t:"",l:r.l};BK.dirty._pos=1}
- bkSave();BK.dirty[k]=1;bkPushSoon();return r}
+ bkSave();BK.dirty[k]=1;bkPushSoon();if(bkForStu())try{bkSyncSoon()}catch(e){}return r}
 const bkDone=k=>!!(BK.st[k]&&BK.st[k].d);
 
 /* ---------- Hebrew helpers ---------- */
@@ -420,6 +489,7 @@ function bkChapters(){
   return{id,t:"Story: "+S.t,he:"📖",sub:"A short story with what you learned so far.",story:1,
    learn:()=>bkStory(L),
    secs:()=>[{t:"Did you understand?",lead:"Choose the right answer. You can read the story again.",keys:Q.map((_,i)=>id+"|q:"+i),make:k=>{const f=Q[+k.split(":").pop()].split("|"),o=[{t:f[1],ok:true},...f[2].split(";").map(x=>({t:x.trim(),ok:false}))];return{k,type:"mc",ins:f[0],o:bkOrder(o),a:f[1],why:""}}}]}})});
+ try{bkRealWrap(G)}catch(e){console.error(e)}
  BKG=G;BKMAP=new Map();G.forEach((g,gi)=>g.ch.forEach(c=>{c.g=gi;BKMAP.set(c.id,c)}));
  // chapters built from the app's lists also get a Listen exercise and a conversation
  G.forEach(g=>g.ch.forEach(c=>{if(c.hand)return;const tk=typeof BKTALK!="undefined"&&BKTALK[c.id];if(tk)c.talk=()=>bkTalk(tk);
@@ -541,7 +611,7 @@ function bkCard(it,n){const r=BK.st[it.k]||null,done=r&&r.d,cls=`bq${done?" done
   let why="";
   if(done)why=`<div class=bqw>✓ ${it.why?bkWhy(it.why):"Correct!"}</div>`+(it.full&&it.full.en&&(!it.en||it.rev)?`<div class=bqf>${esc(it.full.en)}</div>`:"");
   else if(r&&r.w&&r.w.length)why=`<div class="bqw bad">Not quite. Try again!</div>`;
-  return `<div class="${cls}" data-bq="${bkAttr(it.k)}"><div class=bqt><div>${num}<span class=bqe>${it.en?(it.enh?it.en:esc(it.en)):esc(it.ins||"")}</span></div>${bkTools(it,r,done&&it.full?auBtn(it.full.he):"")}</div>${heLine}<div class=bqc dir=${heOpts?"rtl":"ltr"}>${it.o.map((o,i)=>bkChip(o,i,it,r)).join("")}</div>${why}</div>`}
+  return `<div class="${cls}" data-bq="${bkAttr(it.k)}"><div class=bqt><div>${num}<span class=bqe>${it.en?(it.enh?it.en:esc(it.en)):esc(it.ins||"")}</span></div>${bkTools(it,r,done&&it.full?auBtn(it.full.he):"")}</div>${it.src?`<div class=bksrc>${esc(it.src)}</div>`:""}${heLine}<div class=bqc dir=${heOpts?"rtl":"ltr"}>${it.o.map((o,i)=>bkChip(o,i,it,r)).join("")}</div>${why}</div>`}
  if(it.type=="build"){
   if(done)return `<div class="${cls}" data-bq="${bkAttr(it.k)}"><div class=bqt><div>${num}<span class="bqe big">${esc(it.en)}</span></div>${bkTools(it,r,auBtn(it.a[0]))}</div><div class="bkline ok bkhe">${bkS(r.ok||it.a[0],"",it.en)}</div><div class=bqw>${r.sh?"Here is the answer. Say it out loud!":"✓ Excellent!"}</div></div>`;
   if(!it._w){const ws=it.a[0].split(" "),tm=bkTrMap(it.a[0],it.en);it._w=bkShuf(ws.map((w,i)=>({w,tr:tm[i]||""})).concat(it.x.map(w=>({w,tr:bkTrOf(w)}))))}
@@ -551,7 +621,7 @@ function bkCard(it,n){const r=BK.st[it.k]||null,done=r&&r.d,cls=`bq${done?" done
  return `<div class="${cls} bkflip" data-bq="${bkAttr(it.k)}"><div class=bqt><div>${num}<span class=bklab>${esc(it.labs[0])}</span></div>${bkTools(it,r)}</div>${it.p?bkLines(it.p,it.pen||"",["to a man","to a woman"]):`<div class="bqe big" style="margin:4px 0 8px">${esc(it.pe)}</div>`}${open?`<div class=bkans><div class=bqt><span class=bklab>${esc(it.labs[1])}</span></div>${bkLines(it.f,it.fen||"",["a man says","a woman says"])}${it.en?`<div class=bqe style="margin:4px 0 8px">${esc(it.en)}</div>`:""}<div class=bkbtns><button type=button class="bkbtn${done&&r.r?"":" gh"}" data-bk=fgot data-k="${bkAttr(it.k)}"${done?" disabled":""}>${it.btn?"That went well ✓":"I got it ✓"}</button><button type=button class="bkbtn gh" data-bk=fmiss data-k="${bkAttr(it.k)}"${done?" disabled":""}>${it.btn?"Needs more practice":"Not yet"}</button></div></div>`:`<div class=bkbtns><button type=button class=bkbtn data-bk=frev data-k="${bkAttr(it.k)}">${it.btn||"Show the "+esc(it.labs[1]=="Hebrew"?"Hebrew":(it.labs[1]||"answer").toLowerCase())}</button></div>`}</div>`}
 const bkWhy=s=>esc(s).replace(/[\u05D0-\u05EA][\u05D0-\u05EA\u0591-\u05C7־'׳ ]*[\u05D0-\u05EA]|[\u05D0-\u05EA]/g,m=>`<span class=bkin dir=rtl>${m}</span>`);
 function bkGloss(w){const k=hwKey(w),e=LEX.get(k);let g=e?(e.alts?e.alts[0].g:e.g):"";if(!g){const vs=vfm().get(k);if(vs&&vs.length)g=vgloss(vs[0])}return (g||"").split(/ — | · |, |;|\/| \(/)[0].trim().replace(/^(We|You|They) was\b/,"$1 were").slice(0,22)}
-function bkRedraw(k){const it=BK.items.get(k);if(!it)return;document.querySelectorAll(".bq").forEach(el=>{if(el.dataset.bq===k){const n=(el.querySelector(".bqn")||{}).textContent||"";const d=document.createElement("div");d.innerHTML=bkCard(it,parseInt(n)||"");el.replaceWith(d.firstChild)}});bkProgDraw()}
+function bkRedraw(k){const it=BK.items.get(k);if(!it)return;document.querySelectorAll(".bq").forEach(el=>{if(el.dataset.bq===k){const n=(el.querySelector(".bqn")||{}).textContent||"";const d=document.createElement("div");d.innerHTML=bkCard(it,parseInt(n)||"");const nc=d.firstChild;el.replaceWith(nc);try{bkMarkNew(nc)}catch(e){}}});bkProgDraw()}
 function bkProgDraw(){const ch=BKMAP&&BKMAP.get(BK.ch);const el=document.getElementById("bkprog");if(el&&ch&&BK.view=="ch"){const c=bkCount(ch);el.innerHTML=ch.verbs?`<span>${c.d} done</span>`:`<span>${c.d} / ${c.n}</span><span class=bkmeter><i style="width:${c.n?c.d/c.n*100:0}%"></i></span>`}
  const sb=document.querySelector(".bks");if(sb){const y=sb.scrollTop;sb.outerHTML=bkSide();const s2=document.querySelector(".bks");if(s2)s2.scrollTop=y}}
 
@@ -641,7 +711,7 @@ function bkChap(ch){const G=bkChapters(),pi=BKPATH.indexOf(ch),flat=ch.lt?BKLTC:
  let body="";
  if(ch.verbs)body=bkVerbPage(ch)+(ch.talk?ch.talk():"");
  else body=`<section class=bksec style="margin-top:26px"><div class=bksh2><span class=bknum data-nonk=1>א</span><h3>${ch.story?"The story":ch.lt?"Before you start":ch.cp?"What is in it":ch.id.startsWith("ph-")?"The phrases":"Quick overview"}</h3></div><div style="margin-top:12px">${ch.learn()}</div></section>${bkSecHtml(bkSecs(ch))}${ch.talk?ch.talk():""}`;
- return `${hero}${body}${prac}<div class=bkend>${prev?`<button type=button class="bkbtn gh" data-bk="ch:${prev.id}">← ${esc(prev.t)}</button>`:"<span></span>"}${ch.verbs?"":`<button type=button class="bkbtn gh" data-bk=reset>Start this chapter again</button>`}${next?`<button type=button class=bkbtn data-bk="ch:${next.id}">${pi>=0?(next.cp?"Next: ":"Next lesson: "):""}${esc(next.t)} →</button>`:""}</div>`}
+ return `${hero}${bkLbHtml(ch)}${bkRemHtml(ch)}${body}${prac}<div class=bkend>${prev?`<button type=button class="bkbtn gh" data-bk="ch:${prev.id}">← ${esc(prev.t)}</button>`:"<span></span>"}${ch.verbs?"":`<button type=button class="bkbtn gh" data-bk=reset>Start this chapter again</button>`}${next?`<button type=button class=bkbtn data-bk="ch:${next.id}">${pi>=0?(next.cp?"Next: ":"Next lesson: "):""}${esc(next.t)} →</button>`:""}</div>`}
 function bkVerbPage(ch){
  const sel=BK.vs[ch.id]||(BK.vs[ch.id]={v:ch.verbs[0].id,t:"present"}),v=ch.verbs.find(x=>x.id==sel.v)||ch.verbs[0];sel.v=v.id;
  const ts=BKTN.filter(([t])=>t=="infinitive"||(t=="present"&&v.np?false:t=="imperative"?v.imp&&v.imp.length:ALLOW(v,t).length));if(!ts.some(x=>x[0]==sel.t))sel.t=ts[0][0];
@@ -674,6 +744,7 @@ function book(){
  $("#app").innerHTML=`${tabs("book")}<div class=bk><div class="bkw${BK.ui.side?"":" noside"}">${bkSide()}<div class=bkm2>${bar}${bkStuBar()}${BK.view=="rev"?bkRev():ch?bkChap(ch):bkHome()}</div></div></div>`;
  if(BK.here){const el=[...document.querySelectorAll(".bq")].find(e=>e.dataset.bq===BK.here);if(el)setTimeout(()=>el.scrollIntoView({block:"center"}),60)}
  const sb1=document.querySelector(".bks");if(sb1)sb1.scrollTop=sy;BK.sy=sy;
+ try{bkAfter()}catch(e){console.error(e)}
  bkUiSave()}
 function bkGo(view,ch,keep){BK.view=view;if(ch)BK.ch=ch;if(!keep)BK.here="";book();if(BK.here)return;const h=document.querySelector(".bkhero")||document.querySelector(".bkw");if(h)window.scrollTo(0,Math.max(0,h.getBoundingClientRect().top+scrollY-70))}
 
@@ -745,7 +816,7 @@ const bkDocId=()=>BK.stu.startsWith("u:")?(bkIsMor()?BK.stu.slice(2):""):BK.stu=
 async function bkCloud(){
  try{const fb=await bkFb();if(!fb){if(typeof TCH!="undefined"&&TCH&&!BK.studs){BK.cerr="signin";if(tab=="book"&&BK.view=="home")book()}return}
   BK.user=fb.auth.currentUser;
-  if(typeof TCH!="undefined"&&TCH){if(bkIsMor()){const qs=await fb.fs.getDocs(fb.fs.collection(fb.db,"hebrew"));const L=[];qs.forEach(d=>{if(d.id==BK.user.uid)return;const x=d.data()||{};L.push({uid:d.id,name:x.name||(x.email||"Student").split("@")[0],email:x.email||""})});L.sort((a,b)=>a.name.localeCompare(b.name));BK.studs=L}else BK.cerr="signin"}
+  if(typeof TCH!="undefined"&&TCH){if(bkIsMor()){const qs=await fb.fs.getDocs(fb.fs.collection(fb.db,"hebrew"));const L=[];qs.forEach(d=>{if(d.id==BK.user.uid)return;const x=d.data()||{};L.push({uid:d.id,name:x.name||(x.email||"Student").split("@")[0],email:x.email||""})});L.sort((a,b)=>a.name.localeCompare(b.name));BK.studs=L;setTimeout(()=>bkSyncAll(),3000)}else BK.cerr="signin"}
   await bkPull(1);if(tab=="book")book()}catch(e){if(tab=="book"&&typeof TCH!="undefined"&&TCH)book()}}
 function bkMerge(a,b){const o=Object.assign({},a);let ch=false;for(const k in b){const x=b[k];if(!x)continue;if(!o[k]||(x.l||0)>(o[k].l||0)){o[k]=x;ch=true}}return{o,ch}}
 async function bkPull(quiet){
@@ -770,3 +841,136 @@ async function bkFlush(){
 addEventListener("pagehide",()=>{bkFlush()});
 // a student who opens the app again sees what was recorded in the lesson
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&tab=="book"&&BK.fb)bkPull()});
+
+/* ======== Dec 2026: new words, "Remember?", listening, real-life reading, dashboard sync ======== */
+
+/* ---------- new words: a gentle dotted line under words not met in earlier lessons ---------- */
+let BKSEEN=null;const BKSEENU=new Map();
+// the words each lesson of the path shows (from its own page)
+function bkSeenSets(){if(BKSEEN)return BKSEEN;BKSEEN=new Map();const here=BK.here,vs=JSON.stringify(BK.vs);BK._seenRun=1;
+ BKPATH.forEach(c=>{let h="";try{h=bkChap(c)}catch(e){}BKSEEN.set(c.id,new Set([...h.matchAll(/data-hw="([^"]*)"/g)].map(m=>m[1])))});
+ BK._seenRun=0;BK.here=here;try{BK.vs=JSON.parse(vs)}catch(e){}return BKSEEN}
+function bkSeenBefore(i){if(BKSEENU.has(i))return BKSEENU.get(i);const S=new Set(),M=bkSeenSets();for(let j=0;j<i;j++)(M.get(BKPATH[j].id)||[]).forEach(k=>S.add(k));BKSEENU.set(i,S);return S}
+// a word counts as met if it was met as it is, or with a little prefix (and, the, in, to, from…) in front of a word already met
+const BKPRE={"ו":/^and /,"ה":/^(the|this) /,"ב":/^(in|at|on|by) /,"ל":/^(to|for|into) /,"מ":/^(from|than) /,"ש":/^(that|who|which) /,"כ":/^(as|like) /};
+function bkMet(k,S,d){if(!k||S.has(k))return true;if((d||0)>2||k.length<3)return false;const p=k[0];if(!BKPRE[p])return false;
+ const e=LEX.get(k),g=e?(e.alts?e.alts[0].g:e.g):"",rest=k.slice(1);
+ const ok=g?BKPRE[p].test(g):(p=="ו"||p=="ה")&&(S.has(rest)||LEX.has(rest));return ok&&bkMet(rest,S,(d||0)+1)}
+function bkMarkNew(root){const ch=BK.view=="ch"&&BKMAP&&BKMAP.get(BK.ch),i=ch?BKPATH.indexOf(ch):-1;if(i<1||!root)return 0;const S=bkSeenBefore(i);let n=0;
+ root.querySelectorAll("button.hw[data-hw]").forEach(b=>{if(b.closest(".bkchip,.bktile,.bks,.bkrem"))return;const nw=!bkMet(b.dataset.hw,S);b.classList.toggle("nw",nw);if(nw)n++});return n}
+
+/* ---------- "Remember?": three quick questions from 2-5 lessons back ---------- */
+const bkDay=()=>dstr(new Date()).replace(/-/g,"");
+function bkRand(seed){let h=2166136261;for(let i=0;i<seed.length;i++){h^=seed.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return()=>{h^=h<<13;h>>>=0;h^=h>>>17;h^=h<<5;h>>>=0;return h/4294967296}}
+function bkRemKeys(ch){
+ if(!ch||!ch.ln||ch.cp||ch.ln<3||BKPATH.indexOf(ch)<0)return[];
+ const day=bkDay(),memo=ch.id+"@"+day+"@"+BK.stu;BK.rem=BK.rem||{};if(BK.rem[memo])return BK.rem[memo];
+ const src=BKPATH.filter(c=>!c.cp&&!c.story&&c.ln&&c.ln>=ch.ln-5&&c.ln<=ch.ln-2),cand=[];
+ src.forEach(c=>{let secs=[];try{if(c.verbs){const s=BK.vs[c.id]||{},v=c.verbs.find(x=>x.id==s.v)||c.verbs[0];secs=bkVerbSecs(c,v,"present").slice(0,1)}else secs=bkSecs(c).filter(s=>!/^(For later|Listen)/.test(s.t))}catch(e){}
+  secs.forEach(s=>s.keys.forEach(k=>{let it=null;try{it=bkItem(s,k)}catch(e){}if(it&&it.type=="mc"&&!it.listen&&it.o&&it.o.length>1)cand.push({c,k,it,q:s.t})}))});
+ if(!cand.length)return(BK.rem[memo]=[]);
+ const rnd=bkRand(memo);cand.forEach(x=>{const r=BK.st[x.k];x.p=r&&(r.m||(r.w&&r.w.length)||r.r===0||r.f)?0:r&&r.d?1:2;x.z=rnd()});
+ cand.sort((a,b)=>a.p-b.p||a.z-b.z);
+ const pick=[],used=new Set();cand.forEach(x=>{if(pick.length<3&&!used.has(x.c.id)){pick.push(x);used.add(x.c.id)}});cand.forEach(x=>{if(pick.length<3&&!pick.includes(x))pick.push(x)});
+ const keys=pick.map((x,i)=>{const nk=ch.id+"|R"+day+":"+i;if(!BK.items.has(nk)){const o=Object.assign({},x.it);o.k=nk;o.o=bkOrder(x.it.o.map(y=>Object.assign({},y)));o.src="From lesson "+x.c.ln+" · "+x.c.t;if(!o.en&&!o.ins)o.ins=x.q;delete o._w;BK.items.set(nk,o)}return nk});
+ return(BK.rem[memo]=keys)}
+function bkRemHtml(ch){if(BK._seenRun)return"";const ks=bkRemKeys(ch);if(!ks.length)return"";
+ return `<section class="bksec bkrem" style="margin-top:26px"><div class=bksh2><span class=bknum data-nonk=1>↺</span><h3>Remember?</h3></div><p class=bklead>Three quick questions from earlier lessons. A short warm-up before we start.</p><div class=bkex>${ks.map((k,i)=>bkCard(BK.items.get(k),i+1)).join("")}</div></section>`}
+
+/* ---------- listening: the whole lesson, hands-free, and a slower speed ---------- */
+const bkSlow=()=>{try{return localStorage.getItem("hv_slow")==="1"}catch(e){return false}};
+const bkRate=()=>bkSlow()?0.75:1;
+function bkSetSlow(on){try{localStorage.setItem("hv_slow",on?"1":"0")}catch(e){}
+ [AU.el,BK.pl&&BK.pl.el].forEach(a=>{if(a){a.defaultPlaybackRate=bkRate();a.playbackRate=bkRate()}});
+ document.querySelectorAll("[data-bk=slow],[data-bkp=slow]").forEach(b=>b.setAttribute("aria-pressed",on?"true":"false"))}
+const BK_PLAY='<svg viewBox="0 0 24 24" width=15 height=15 fill="currentColor" aria-hidden=true><path d="M7 4.5v15l12.5-7.5z"/></svg>',BK_PAUSE='<svg viewBox="0 0 24 24" width=15 height=15 fill="currentColor" aria-hidden=true><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>';
+function bkLbHtml(ch){if(BK._seenRun)return"";const pi=BKPATH.indexOf(ch);
+ return `<div class=bklb id=bklb><span class=bklbp></span><button type=button class="chip tglt" data-bk=slow aria-pressed=${bkSlow()} title="Play every sentence a little slower">Slow speed <i class=sw></i></button>${pi>0?`<span class=bknwl><span class=bknwx>New words</span> have a dotted line</span>`:""}</div>`}
+// the sentences of the page that have a clip, in reading order (not the exercises)
+function bkClips(){const root=document.querySelector(".bkm2");if(!root||!AU.set)return[];const seen=new Set(),out=[];
+ root.querySelectorAll(".aub[data-au]").forEach(b=>{if(b.closest(".bq,.bkstb,.bklb,.bkpl,details:not([open])"))return;const k=b.dataset.au;if(seen.has(k)||!AU.set.has(k))return;seen.add(k);out.push(k)});return out}
+function bkLbInit(n){const el=document.querySelector("#bklb .bklbp");if(!el)return;if(!AU.set){if((n||0)<25)setTimeout(()=>bkLbInit((n||0)+1),300);return}
+ const ch=BKMAP.get(BK.ch),ks=bkClips();if(ks.length<3||!ch||ch.story){el.innerHTML="";return}
+ const on=BK.pl&&BK.pl.ch==BK.ch&&!BK.pl.el.paused;
+ el.innerHTML=`<button type=button class="bkbtn bkplay" data-bk=plall>${on?BK_PAUSE:BK_PLAY}<span>${on?"Pause":BK.pl&&BK.pl.ch==BK.ch?"Continue listening":"Listen to the whole lesson"}</span></button><small>${ks.length} sentences</small>`}
+let BKSIL=null;
+async function bkSil(){if(BKSIL)return BKSIL;try{const r=await fetch("assets/silence.mp3");BKSIL=r.ok?await r.arrayBuffer():new ArrayBuffer(0)}catch(e){BKSIL=new ArrayBuffer(0)}return BKSIL}
+async function bkPlayAll(){
+ const ch=BKMAP.get(BK.ch);if(!ch||BK.plLoad)return;
+ if(BK.pl&&BK.pl.ch==ch.id){const a=BK.pl.el;if(a.paused){a.playbackRate=bkRate();a.play().catch(()=>{})}else a.pause();return}
+ bkPlStop();const keys=bkClips();if(keys.length<2)return;
+ const btn=document.querySelector("[data-bk=plall] span");if(btn)btn.textContent="Getting the sentences ready…";
+ BK.plLoad=1;const sil=await bkSil(),bufs=await Promise.all(keys.map(k=>fetch("audio/"+k+".mp3").then(r=>r.ok?r.arrayBuffer():null).catch(()=>null)));
+ BK.plLoad=0;if(BK.ch!=ch.id||tab!="book")return bkLbInit();
+ const parts=[],T=[],K=[];let t=0;const BR=64000/8;
+ keys.forEach((k,i)=>{const b=bufs[i];if(!b||!b.byteLength)return;T.push(t);K.push(k);parts.push(b);t+=b.byteLength/BR;parts.push(sil);t+=sil.byteLength/BR});
+ if(K.length<2)return bkLbInit();
+ const a=new Audio();a.preload="auto";const url=URL.createObjectURL(new Blob(parts,{type:"audio/mpeg"}));a.src=url;a.defaultPlaybackRate=bkRate();a.playbackRate=bkRate();try{a.preservesPitch=true}catch(e){}
+ BK.pl={el:a,url,T,K,ch:ch.id,i:-1,t:ch.t,ln:ch.ln};
+ a.addEventListener("timeupdate",bkPlTick);a.addEventListener("play",bkPlUi);a.addEventListener("pause",bkPlUi);a.addEventListener("ended",()=>bkPlStop());
+ if("mediaSession" in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:ch.t,artist:"Daily Hebrew"+(ch.ln?" · Lesson "+ch.ln:""),album:"The Daily Hebrew Book",artwork:[{src:"icon-512.png",sizes:"512x512",type:"image/png"}]});
+  const S=navigator.mediaSession;S.setActionHandler("play",()=>a.play());S.setActionHandler("pause",()=>a.pause());S.setActionHandler("previoustrack",()=>bkPlJump(-1));S.setActionHandler("nexttrack",()=>bkPlJump(1));S.setActionHandler("stop",()=>bkPlStop())}catch(e){}}
+ auStop();a.play().catch(()=>{});bkPlUi()}
+function bkPlJump(d){const p=BK.pl;if(!p)return;let i=p.i+d;if(d<0&&p.el.currentTime-p.T[Math.max(0,p.i)]>1.5)i=p.i;i=Math.max(0,Math.min(p.T.length-1,i));p.el.currentTime=p.T[i]+0.01;if(p.el.paused)p.el.play().catch(()=>{})}
+function bkPlRow(k){const b=[...document.querySelectorAll(`.bkm2 .aub[data-au="${k}"]`)].find(x=>!x.closest(".bq,.bkstb,.bklb"));return b?b.closest(".bkpill,.bktl,.bkstl,.bklrow,.bkrb,.bkrs,.bkcard,.bkrule")||b.parentElement:null}
+function bkPlTick(){const p=BK.pl;if(!p)return;const t=p.el.currentTime;let i=0;while(i+1<p.T.length&&p.T[i+1]<=t+0.02)i++;if(i==p.i)return;p.i=i;
+ document.querySelectorAll(".bkcur").forEach(x=>x.classList.remove("bkcur"));
+ if(tab=="book"&&BK.ch==p.ch){const row=bkPlRow(p.K[i]);if(row){row.classList.add("bkcur");if(document.visibilityState=="visible"){const r=row.getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-110)row.scrollIntoView({block:"center",behavior:"smooth"})}}}
+ const c=document.querySelector(".bkpl .bkpln");if(c)c.textContent=(i+1)+" of "+p.T.length}
+function bkPlUi(){const p=BK.pl;let bar=document.querySelector(".bkpl");
+ if(!p){if(bar)bar.remove();bkLbInit();return}
+ if(!bar){bar=document.createElement("div");bar.className="bkpl";bar.setAttribute("role","region");bar.setAttribute("aria-label","Lesson player");document.body.appendChild(bar)}
+ const on=!p.el.paused;
+ bar.innerHTML=`<div class=bkplt><b>${esc(p.t)}</b><span class=bkpln>${p.i>=0?(p.i+1)+" of "+p.T.length:"Starting…"}</span></div><div class=bkplb><button type=button data-bkp=prev aria-label="Previous sentence">⏮</button><button type=button class=bkplm data-bkp=play aria-label="${on?"Pause":"Play"}">${on?BK_PAUSE:BK_PLAY}</button><button type=button data-bkp=next aria-label="Next sentence">⏭</button><button type=button class="chip tglt" data-bkp=slow aria-pressed=${bkSlow()}>Slow <i class=sw></i></button><button type=button data-bkp=stop aria-label="Stop">✕</button></div>`;
+ bkLbInit()}
+function bkPlStop(){const p=BK.pl;if(!p)return;BK.pl=null;try{p.el.pause();p.el.src="";URL.revokeObjectURL(p.url)}catch(e){}
+ document.querySelectorAll(".bkcur").forEach(x=>x.classList.remove("bkcur"));try{if("mediaSession" in navigator)navigator.mediaSession.metadata=null}catch(e){}bkPlUi()}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-bkp]");if(t){e.preventDefault();const a=t.dataset.bkp,p=BK.pl;
+  if(a=="slow")return bkSetSlow(!bkSlow());if(!p)return;if(a=="play"){if(p.el.paused){p.el.playbackRate=bkRate();p.el.play().catch(()=>{})}else p.el.pause()}else if(a=="next")bkPlJump(1);else if(a=="prev")bkPlJump(-1);else if(a=="stop")bkPlStop();return}
+ // a single sentence's own button pauses the whole-lesson player; leaving the Book stops it
+ if(BK.pl&&e.target.closest&&e.target.closest(".aub")&&!BK.pl.el.paused)BK.pl.el.pause();
+ if(BK.pl&&e.target.closest&&e.target.closest("[data-tab]"))bkPlStop()},true);
+
+/* ---------- real-life reading: a message, a sign or a notice, with no vowels ---------- */
+function bkRealHtml(R){const L=R.lines.split("\n").map(l=>l.split("|").map(x=>x.trim()));
+ const he=(s,en)=>`<span class=bkrh dir=rtl>${bkS(s,"",en||"").replace(/([.!?]<\/span>(?:<small class=hwt>[^<]*<\/small>)?<\/button>)(\s+)(?=\S)/g,"$1<br>")}</span>`;
+ let body="";
+ if(R.kind=="chat"){const me=R.me||"";
+  body=`<div class=bkphone><div class=bkph dir=rtl><span class=bkphi data-nonk=1>${esc(R.title[0]||"")}</span><b>${esc(R.title)}</b>${R.people?`<small>${esc(R.people)}</small>`:""}</div><div class=bkchat dir=rtl>${L.map(([w,tm,h,en])=>`<div class="bkrb${w==me?" me":""}"><div class=bkrbt>${w==me?"":`<span class=bkrw>${esc(w)}</span>`}${he(h,en)}<span class=bkrm><span>${esc(tm)}</span>${auBtn(h)}</span></div><small class=bkre>${esc(en)}</small></div>`).join("")}</div></div>`}
+ else{const all=L.map(x=>x[0]).join(" "),[t0,...rest]=L;
+  body=`<div class="bkrs ${R.kind}"><div class=bkrsh dir=rtl>${he(t0[0],t0[1])}</div><small class=bkre>${esc(t0[1])}</small>${rest.map(([h,en])=>`<div class=bkrsl>${he(h,en)}<small class=bkre>${esc(en)}</small></div>`).join("")}<div class=bkrsa>${auBtn(all)}<span>Listen</span></div></div>`}
+ return `<div class=bkpart><span class=bktag>Real life</span><h3>${esc(R.t)}</h3></div><p class=bkp>${esc(R.intro||"This is how Hebrew looks in real life: no vowels. Read it, and tap a word if you need help.")}</p>
+ <div class="bkreal" data-nonk=1>${body}<div class=bkbtns style="margin-top:12px"><button type=button class="bkbtn gh sm" data-bk=realen>Show the English</button></div></div>`}
+function bkRealWrap(G){if(typeof BKREAL=="undefined")return;G.forEach(g=>g.ch.forEach(c=>{if(!c.story)return;const n=+c.id.slice(2)-1,R=BKREAL[n];if(!R)return;c.real=R;const s0=c.secs;
+ c.secs=()=>{const S=s0(),Q=R.q.split("\n").filter(x=>x.trim());S.push({t:"Did you get it?",lead:"Choose the right answer. You can read it again.",pre:()=>bkRealHtml(R),
+  keys:Q.map((_,i)=>c.id+"|r:"+i),make:k=>{const f=Q[+k.split(":").pop()].split("|"),o=[{t:f[1],ok:true},...f[2].split(";").map(x=>({t:x.trim(),ok:false}))];return{k,type:"mc",ins:f[0],o:bkOrder(o),a:f[1],why:f[3]||""}}});return S}}))}
+
+/* ---------- after each page: new words, the listening bar, the player ---------- */
+function bkAfter(){const root=document.querySelector(".bkm2");if(BK.pl&&(BK.view!="ch"||BK.ch!=BK.pl.ch))bkPlStop();
+ if(BK.view=="ch"&&root){bkMarkNew(root);bkLbInit();if(BK.pl)bkPlUi()}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-bk=realen],[data-bk=slow],[data-bk=plall]");if(!b||tab!="book")return;const a=b.dataset.bk;
+ if(a=="realen"){const s=b.closest(".bkreal");s.classList.toggle("en");b.textContent=s.classList.contains("en")?"Hide the English":"Show the English"}
+ else if(a=="slow")bkSetSlow(!bkSlow());else if(a=="plall")bkPlayAll()});
+
+/* ---------- the teacher's dashboard: where each student is in the Book ---------- */
+// The teacher's app writes a short summary per student to hebrewsync/{id}; the id is kept in hebrewteach/config,
+// which only the teacher can read. A nightly job copies it to the Hebrew Students dashboard.
+function bkSumm(st,name,email){const pos=st._pos,ch=pos&&BKMAP.get(pos.c);let last=0,rev=0,far=0,farT="";
+ for(const k in st){if(k[0]=="_")continue;const r=st[k];if(!r)continue;if(r.by=="t"&&(r.l||0)>last)last=r.l;if((r.m||r.f)&&!(r.d&&r.r&&!r.f))rev++;const c=BKMAP.get(k.split("|")[0]);if(c&&c.ln&&c.ln>far){far=c.ln;farT=c.t}}
+ let nx=null;if(ch){const i=BKPATH.indexOf(ch);for(let j=i+1;j>0&&j<BKPATH.length;j++)if(!BKPATH[j].cp){nx=BKPATH[j];break}}
+ let where="";try{where=ch?bkPosText(ch,pos):""}catch(e){}
+ const hw=st._hw;
+ return{name,email:email||"",lesson:ch&&ch.ln?ch.ln:null,title:ch?(ch.lt?"Let's talk · "+ch.t:ch.t):"",where,at:pos?pos.l||0:0,next:nx?"Lesson "+nx.ln+" · "+nx.t:"",furthest:far?"Lesson "+far+" · "+farT:"",review:rev,lastLesson:last,hw:hw&&hw.sent?{sent:Math.floor(hw.sent/1000),done:!!hw.d}:null,updated:bkNow()}}
+async function bkSyncId(){if(BK.syncId)return BK.syncId;const{fs,db}=BK.fb,ref=fs.doc(db,"hebrewteach","config"),s=await fs.getDoc(ref);let id=s.exists()&&s.data().syncId;
+ if(!id){const a=new Uint8Array(18);crypto.getRandomValues(a);id=[...a].map(x=>"abcdefghijklmnopqrstuvwxyz0123456789"[x%36]).join("")+"x"+Date.now().toString(36);await fs.setDoc(ref,{syncId:id},{merge:true})}
+ return BK.syncId=id}
+async function bkSyncWrite(patch){if(!bkIsMor()||!BK.fb||!Object.keys(patch).length)return;const{fs,db}=BK.fb,id=await bkSyncId();patch.updated=Date.now();await fs.setDoc(fs.doc(db,"hebrewsync",id),patch,{merge:true})}
+// every student (signed-in ones from the cloud, and the teacher's on-device profiles)
+async function bkSyncAll(force){try{if(!bkIsMor()||!BK.fb)return;const last=+(bkGet("hvbk_sync")||0);if(!force&&Date.now()-last<10*60e3)return;bkSet("hvbk_sync",String(Date.now()));bkChapters();
+ const{fs,db}=BK.fb,patch={};
+ for(const s of BK.studs||[]){try{const d=await fs.getDoc(fs.doc(db,"hebrewbook",s.uid));if(!d.exists())continue;const st=d.data().items||{};if(!Object.keys(st).length)continue;patch["u_"+s.uid]=JSON.stringify(bkSumm(st,s.name,s.email))}catch(e){}}
+ (typeof PROFS!="undefined"?PROFS:[]).forEach(p=>{try{const st=JSON.parse(bkGet("hvbk@p:"+p[0])||"{}");if(Object.keys(st).length)patch["p_"+p[0]]=JSON.stringify(bkSumm(st,p[1],""))}catch(e){}});
+ await bkSyncWrite(patch)}catch(e){}}
+// the student chosen right now, a few seconds after the teacher records something
+function bkSyncSoon(){clearTimeout(BK.syt);BK.syt=setTimeout(async()=>{try{if(!bkIsMor()||!BK.fb||!BK.stu)return;const who=bkWho(),s=(BK.studs||[]).find(x=>"u:"+x.uid==BK.stu);
+ const key=BK.stu.startsWith("u:")?"u_"+BK.stu.slice(2):"p_"+BK.stu.slice(2);await bkSyncWrite({[key]:JSON.stringify(bkSumm(BK.st,who,s?s.email:""))})}catch(e){}},4000)}

@@ -1215,7 +1215,40 @@ const BKLEX = `סטודנטית|studentit|student (f.)
 המשפט|hamishpat|the sentence
 למטה|lemata|down, downstairs
 עצמך|atsmecha / atsmech|yourself
-המייל|hameil|the email`;
+המייל|hameil|the email
+נועם|no'am|Noam (a man's name)
+לנועם|leno'am|to Noam
+פתיחה|pticha|opening (שעות פתיחה = opening hours)
+רחוב|rechov|street
+הרצל|hertsl|Herzl (a street name)
+מהתחנה|mehatachana|from the station
+משמאל|mismol|on the left
+הכחולה|hakchula|the blue (f.)
+בבניין|babinyan|in the building
+הצינורות|hatsinorot|the pipes
+אי|i|lack of, un- (אי הנוחות = the inconvenience)
+הנוחות|hanochut|the comfort
+ועד|va'ad|committee (ועד הבית = the building committee)
+חוגגת|chogeget|celebrates (f.)
+במרץ|bemerts|in March
+הירקון|hayarkon|the Yarkon (a river and a big park in Tel Aviv)
+האגם|ha'agam|the lake
+שמיכה|smicha|blanket
+ואנחנו|va'anachnu|and we
+נא|na|please (on signs and notices)
+לאשר|le'asher|to confirm
+הגעה|haga'a|coming, arrival (לאשר הגעה = to say you're coming)
+רפואה|refu'a|healing (רפואה שלמה = get well soon)
+שלמה|shlema|full, complete (f.)
+מיכל|michal|Michal (a woman's name)
+לקשישים|lakshishim|for the elderly
+בשכונה|bashchuna|in the neighborhood
+ניסיון|nisayon|experience
+לב|lev|heart
+שירה|shira|Shira (a woman's name)
+במרכז|bamerkaz|at the center
+הקהילתי|hakehilati|the community (adj.) (המרכז הקהילתי = the community center)
+`;
 
 /* ---- sentences where one word needs a different reading than the app's first choice: sentence → transliteration ---- */
 const BKTR = {
@@ -2225,3 +2258,125 @@ Where do they meet?|At their usual café|At the market; At the office
 What was her first day like?|She didn't understand anything|It was easy; It was boring
 Is Dana staying in Israel?|Yes, another year|No, she is going back; She doesn't know yet` }
 ];
+
+/* ---- Real life: one real-looking message, sign or notice per stage, with no vowels (shown in the stage's story) ---- */
+const BKREAL = [
+ { kind: "chat", t: "A message from Yossi", title: "יוסי", me: "דנה", intro: "A chat on Dana's phone. Real messages have no vowels. Read it, and tap a word if you need help.",
+   lines: `יוסי|09:12|היי דנה! מה נשמע?|Hi Dana! How are you?
+דנה|09:13|הכול טוב, תודה. ואתה?|All good, thanks. And you?
+יוסי|09:13|טוב מאוד. את בתל אביב?|Very good. Are you in Tel Aviv?
+דנה|09:14|כן! אני בבית. ואתה בחיפה?|Yes! I'm at home. And you, are you in Haifa?
+יוסי|09:15|כן, אני בחיפה. להתראות!|Yes, I'm in Haifa. Bye!`,
+   q: `Where is Dana?|At home in Tel Aviv|In Haifa; At work
+How is Yossi?|Very good|Not so good; Tired` },
+ { kind: "chat", t: "Who has a key?", title: "רינה", me: "נועם", intro: "A chat on Noam's phone. Read it, and tap a word if you need help.",
+   lines: `רינה|17:40|נועם, אתה בבית?|Noam, are you at home?
+נועם|17:41|כן. מה יש?|Yes. What's up?
+רינה|17:41|אין לי מפתח 😩 יש לך?|I don't have a key. Do you have one?
+נועם|17:42|כן, יש לי. איפה את?|Yes, I have one. Where are you?
+רינה|17:42|אני בדרך. עוד חמש דקות!|I'm on my way. Five more minutes!
+נועם|17:43|אין בעיה 👍|No problem.`,
+   q: `What doesn't Rina have?|A key|A phone; Money
+Where is Noam?|At home|On the way; At work
+When will Rina be there?|In five minutes|In an hour; Tomorrow` },
+ { kind: "chat", t: "Plans for the beach", title: "יוסי", me: "דנה", intro: "A chat on Dana's phone. Read it, and tap a word if you need help.",
+   lines: `יוסי|20:05|את רוצה ללכת לים מחר?|Do you want to go to the beach tomorrow?
+דנה|20:07|רוצה, אבל אני לא יכולה. אני עובדת מחר.|I'd like to, but I can't. I'm working tomorrow.
+יוסי|20:07|ומה עם שבת?|And what about Saturday?
+דנה|20:08|בשבת אני יכולה!|On Saturday I can!
+יוסי|20:08|מעולה! אז בשבת בבוקר?|Excellent! So Saturday morning?
+דנה|20:09|סגור 👍|Deal! (lit. “closed”)`,
+   q: `Why can't Dana go tomorrow?|She is working|She is tired; She doesn't like the beach
+When are they going to the beach?|On Saturday morning|Tomorrow; On Saturday evening` },
+ { kind: "sign", t: "A sign on a shop door", intro: "Signs like this are everywhere. Read it, and tap a word if you need help.",
+   lines: `שעות פתיחה|Opening hours
+ראשון עד חמישי: 8:00-19:00|Sunday to Thursday: 8:00–19:00
+שישי: 8:00-14:00|Friday: 8:00–14:00
+שבת: סגור|Saturday: closed
+ברוכים הבאים!|Welcome!`,
+   q: `Is the shop open on Saturday?|No, it is closed|Yes, until 14:00; Yes, all day
+When does it close on Friday?|At 14:00|At 19:00; At 8:00
+When does it open on Monday?|At 8:00|At 14:00; It is closed on Monday|Monday (שני) is between Sunday and Thursday.` },
+ { kind: "chat", t: "The morning after", title: "החבר'ה", people: "דנה, יוסי, רינה, נועם", me: "דנה", intro: "A group chat of four friends. Read it, and tap a word if you need help.",
+   lines: `נועם|08:30|היה כיף אתמול! תודה לכולם 🙏|Yesterday was fun! Thanks, everyone.
+רינה|08:34|כן, היה מעולה.|Yes, it was excellent.
+דנה|08:40|היה לי ערב ממש יפה איתכם.|I had a really nice evening with you.
+יוסי|08:41|גם לי! הכול היה טעים.|Me too! Everything was tasty.
+נועם|08:45|אז שוב בשבוע הבא?|So again next week?
+רינה|08:46|בטח!|Sure!`,
+   q: `How was the evening?|Fun|Boring; Too long
+What does Noam suggest?|Meeting again next week|Meeting tomorrow; A trip to the north` },
+ { kind: "chat", t: "How do I get there?", title: "יוסי", me: "דנה", intro: "Dana is going to Yossi's new apartment. Read the chat, and tap a word if you need help.",
+   lines: `דנה|16:20|מה הכתובת?|What's the address?
+יוסי|16:21|רחוב הרצל 12, קומה שלישית.|12 Herzl Street, third floor.
+יוסי|16:21|מהתחנה הולכים ישר, ואז ימינה.|From the station, go straight and then right.
+יוסי|16:22|זה הבניין השני משמאל. הדלת הכחולה 🙂|It's the second building on the left. The blue door.
+דנה|16:23|מעולה, תודה! אני יוצאת עכשיו.|Great, thanks! I'm leaving now.`,
+   q: `Which floor is the apartment on?|The third|The second; The twelfth
+From the station, which way do you go?|Straight, then right|Straight, then left; Right, then straight
+Which door is it?|The blue one|The red one; The big one` },
+ { kind: "notice", t: "A notice in the building", intro: "A notice on the wall by the elevator. Read it, and tap a word if you need help.",
+   lines: `שכנים יקרים,|Dear neighbors,
+מחר בין 9:00 ל-12:00 לא יהיו מים בבניין.|Tomorrow, between 9:00 and 12:00, there will be no water in the building.
+אנחנו מתקנים את הצינורות.|We are fixing the pipes.
+סליחה על אי הנוחות,|Sorry for the inconvenience,
+ועד הבית|The building committee`,
+   q: `What will be missing tomorrow?|Water|Electricity; The elevator
+For how long?|Three hours|All day; One hour
+Who wrote the notice?|The building committee|A neighbor; The city` },
+ { kind: "invite", t: "An invitation", intro: "An invitation that came in a message. Read it, and tap a word if you need help.",
+   lines: `רינה חוגגת שלושים! 🎉|Rina is turning thirty!
+יום חמישי, 14 במרץ, בשמונה בערב|Thursday, 14 March, at eight in the evening
+בפארק הירקון, ליד האגם|In Yarkon Park, by the lake
+תביאו שמיכה, ואנחנו נביא את כל השאר 🙂|Bring a blanket, and we'll bring everything else.
+נא לאשר הגעה לנועם|Please let Noam know if you're coming.`,
+   q: `What is the party for?|Rina's thirtieth birthday|A wedding; A new apartment
+What should you bring?|A blanket|A gift; Chairs
+Who do you tell that you're coming?|Noam|Rina; Dana` },
+ { kind: "chat", t: "No lesson today", title: "אולפן · כיתה ב'", people: "מיכל, דנה ועוד 12", me: "דנה", intro: "The ulpan class group chat. Read it, and tap a word if you need help.",
+   lines: `מיכל|07:15|בוקר טוב לכולם!|Good morning, everyone!
+מיכל|07:15|אני חולה היום, אז אין שיעור 😔|I'm sick today, so there's no lesson.
+מיכל|07:16|השיעור הבא ביום שני, כרגיל.|The next lesson is on Monday, as usual.
+מיכל|07:16|שיעורי בית: לקרוא את הסיפור בעמוד 40.|Homework: read the story on page 40.
+דנה|07:20|רפואה שלמה, מיכל! 🙏|Get well soon, Michal!`,
+   q: `Why is there no lesson today?|The teacher is sick|It's a holiday; The class is full
+When is the next lesson?|On Monday|Tomorrow; On Friday
+What is the homework?|Read the story on page 40|Write ten sentences; Learn ten new verbs` },
+ { kind: "ad", t: "On the notice board", intro: "A note on the notice board of the community center. Read it, and tap a word if you need help.",
+   lines: `מחפשים מתנדבים!|Volunteers wanted!
+כל יום שישי בבוקר אנחנו מבשלים ארוחות לקשישים בשכונה.|Every Friday morning we cook meals for elderly people in the neighborhood.
+לא צריך ניסיון, רק לב טוב.|No experience needed, just a good heart.
+רוצים להצטרף? דברו עם שירה במרכז הקהילתי.|Want to join? Talk to Shira at the community center.`,
+   q: `What do the volunteers do?|They cook meals for elderly people|They teach Hebrew; They clean the park
+When do they meet?|Every Friday morning|Every evening; On Saturday
+What do you need?|Just a good heart|Experience; A car` }
+];
+// transliteration of the real-life pieces, word by word
+Object.assign(BKTR, {
+ "היי דנה מה נשמע": "hei dana ma nishma",
+ "טוב מאוד את בתל אביב": "tov me'od at betel aviv",
+ "נועם אתה בבית": "no'am ata babayit",
+ "רוצה אבל אני לא יכולה אני עובדת מחר": "rotsa aval ani lo yechola ani ovedet machar",
+ "שעות פתיחה": "sha'ot pticha",
+ "היה כיף אתמול תודה לכולם 🙏": "haya kef etmol toda lekulam 🙏",
+ "אז שוב בשבוע הבא": "az shuv bashavu'a haba",
+ "רחוב הרצל 12 קומה שלישית": "rechov hertsl 12 koma shlishit",
+ "מהתחנה הולכים ישר ואז ימינה": "mehatachana holchim yashar ve'az yamina",
+ "זה הבניין השני משמאל הדלת הכחולה 🙂": "ze habinyan hasheni mismol hadelet hakchula 🙂",
+ "מחר בין 9:00 ל-12:00 לא יהיו מים בבניין": "machar bein 9:00 le-12:00 lo yihyu mayim babinyan",
+ "אנחנו מתקנים את הצינורות": "anachnu metaknim et hatsinorot",
+ "סליחה על אי הנוחות": "slicha al i hanochut",
+ "ועד הבית": "va'ad habayit",
+ "רינה חוגגת שלושים 🎉": "rina chogeget shloshim 🎉",
+ "יום חמישי 14 במרץ בשמונה בערב": "yom chamishi 14 bemerts bishmone ba'erev",
+ "בפארק הירקון ליד האגם": "bepark hayarkon leyad ha'agam",
+ "תביאו שמיכה ואנחנו נביא את כל השאר 🙂": "tavi'u smicha va'anachnu navi et kol hashe'ar 🙂",
+ "נא לאשר הגעה לנועם": "na le'asher haga'a leno'am",
+ "אני חולה היום אז אין שיעור 😔": "ani chola hayom az ein shi'ur 😔",
+ "השיעור הבא ביום שני כרגיל": "hashi'ur haba beyom sheni karagil",
+ "שיעורי בית: לקרוא את הסיפור בעמוד 40": "shi'urei bayit likro et hasipur be'amud 40",
+ "רפואה שלמה מיכל 🙏": "refu'a shlema michal 🙏",
+ "כל יום שישי בבוקר אנחנו מבשלים ארוחות לקשישים בשכונה": "kol yom shishi baboker anachnu mevashlim aruchot lakshishim bashchuna",
+ "לא צריך ניסיון רק לב טוב": "lo tsarich nisayon rak lev tov",
+ "רוצים להצטרף דברו עם שירה במרכז הקהילתי": "rotsim lehitstaref dabru im shira bamerkaz hakehilati"
+});
