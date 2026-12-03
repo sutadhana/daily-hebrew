@@ -12,7 +12,7 @@ alef: { t: "The alphabet", he: "א ב ג", sub: "22 letters, learned through rea
   ["p", "Hebrew is written from right to left. It has 22 letters, and they are all consonants. There are no capital letters."],
   ["p", "The vowels are small dots and lines around the letters. In this app you can switch them on and off with the <b>Vowels</b> switch."],
   ["p", "Each letter below comes with a few words. The words use only letters you have already met, so from the second letter on, you are reading real Hebrew. The new letter is in gold. After every few letters there is a short reading break."],
-  ["ab", `א||alef|silent: it only carries a vowel|אֲנִי|ani|I
+  ["ab", `א||alef|silent|אֲנִי|ani|I
 ב||bet|b or v|בָּא|ba|comes (m.)|אַבָּא|aba|dad
 ג||gimel|g, as in "good"|גַּב|gav|back (of the body)|גַּג|gag|roof
 ד||dalet|d|בֶּגֶד|beged|a piece of clothing|אֶגֶד|eged|Egged (the bus company)
@@ -27,7 +27,7 @@ alef: { t: "The alphabet", he: "א ב ג", sub: "22 letters, learned through rea
 מ|ם|mem|m|אִמָּא|ima|mom|מָה|ma|what|מַיִם|mayim|water|יָם|yam|sea|יוֹם|yom|day|חַם|cham|hot
 נ|ן|nun|n|כֵּן|ken|yes|נָכוֹן|nachon|right, true|מֵבִין|mevin|understands (m.)|מְבִינָה|mevina|understands (f.)
 ס||samech|s|כּוֹס|kos|a cup, a glass|טָס|tas|flies (m.)|מָטוֹס|matos|an airplane|טַיָּס|tayas|a pilot|חַסָּה|chasa|lettuce
-ע||ayin|silent: it only carries a vowel|עִם|im|with|עָנִי|ani|poor|טַעַם|ta'am|taste|טָעִים|ta'im|tasty|טוֹעֵם|to'em|tastes (m.)
+ע||ayin|silent|עִם|im|with|עָנִי|ani|poor|טַעַם|ta'am|taste|טָעִים|ta'im|tasty|טוֹעֵם|to'em|tastes (m.)
 פ|ף|pe|p or f|פֹּה|po|here|יָפֶה|yafe|beautiful (m.)|סוֹף|sof|end|פַּחַד|pachad|fear|מְפַחֵד|mefached|is afraid (m.)
 צ|ץ|tsadi|ts, as in "cats"|עֵץ|ets|a tree|צֶמַח|tsemach|a plant|יוֹצֵא|yotse|goes out (m.)|מְצוּיָּן|metsuyan|excellent
 ק||kuf|k|קַל|kal|easy|קַיִץ|kayits|summer|קָם|kam|gets up (m.)|קָמָה|kama|gets up (f.)|לָקוּם|lakum|to get up
