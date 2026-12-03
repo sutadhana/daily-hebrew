@@ -337,7 +337,7 @@ body{text-wrap:pretty}h1,h2,h3,h4,button,small,label,.bkci span{text-wrap:balanc
 <p><noscript>This app needs JavaScript to run. Please turn it on in your browser.</noscript></p>
 </section></main><div id="ov"></div>
 <footer class=appcredit><a href="https://resightit.com/?utm_source=practice-app&utm_medium=footer&utm_campaign=website-credit" target="_blank" rel="noopener"><svg width=18 height=18 viewBox="0 0 64 64" fill=none aria-hidden=true><circle cx=32 cy=32 r=29 fill="#E9E3DC" stroke="currentColor" stroke-width=3 /><path d="M23 46V18h10.5a8 8 0 0 1 0 16H23M33.5 34l8.5 12" stroke="currentColor" stroke-width=5 stroke-linecap=round stroke-linejoin=round /><circle cx=48.5 cy=45.5 r=4.5 fill="#B47B5E"/></svg><span>Website by <b>ReSight·it</b></span></a></footer>
-<script src="book-content.js?v=9"></script><script src="book.js?v=14"></script>
+<script src="book-content.js?v=9"></script><script src="book.js?v=15"></script>
 <script>
 // ---- teacher mode: practise as one of my students; each profile keeps its own progress on this device ----
 const PROFS=[["barbara","Barbara"],["david","David"],["diana","Diana"],["ezra","Ezra"],["sarah","Sarah"],["sarai","Sarai"],["valeria","Valeria"]];
@@ -2786,6 +2786,7 @@ const dstr=d=>d.toLocaleDateString('en-CA');
 const mlist=a=>a.length?`<ul class=ml>${a.map(m=>`<li><b dir=rtl>${m.he}</b><small>${m.en}</small>${m.a?`<small>${m.a}</small>`:""}</li>`).join("")}</ul>`:"";
 
 let UID=null,DB=null,TEACH=false,tab='home',NAME='';
+try{const t=sessionStorage.getItem('hvp_rtab');if(t){tab=t;sessionStorage.removeItem('hvp_rtab');sessionStorage.setItem('hvp_rbk','1')}}catch(e){}
 try{NAME=localStorage.getItem('hvpn')||''}catch(e){}
 const esc=s=>{const d=document.createElement('div');d.textContent=s;return d.innerHTML.replace(/'/g,'&#39;')};
 const pct=(a,b)=>b?Math.round(a/b*100):0;
@@ -4593,7 +4594,11 @@ let syT=0;
 function sync(){if(!DB||!UID||PROF)return;clearTimeout(syT);syT=setTimeout(()=>{DB.doc('progress/'+UID).set({name:NAME||'Student',store,u:Date.now(),sum:mkSum()}).catch(()=>{})},1500)}
 const show=()=>{tab=='book'&&typeof book=='function'?book():tab=='read'?reader():tab=='words'?words():tab=='prog'?prog():tab=='stu'?stu():tab=='hist'?hist():home();if(typeof bkHwInject=='function')bkHwInject();if(typeof verTry=='function')verTry()};
 const APPN="Daily Hebrew";
-function profBar(){return `<div class="profbar${PROF?" on":""}"><label>Practicing as <select id=profsel><option value="">Me (my own progress)</option>${PROFS.map(p=>`<option value="${p[0]}"${p[0]==PROF?" selected":""}>${p[1]}</option>`).join("")}</select></label>${PROF?`<span>${PROFS.find(p=>p[0]==PROF)[1]}'s own progress is saved separately on this device</span>`:""}</div>`}
+function profBar(){
+ const bk=tab=='book'&&typeof BK!='undefined',acc=bk&&BK.studs&&BK.studs.length?BK.studs:[],cu=bk&&BK.stu.startsWith('u:')?BK.stu:'';
+ const cur=cu||PROF,on=!!cur,su=cu?acc.find(x=>'u:'+x.uid==cu):null,nm=su?su.name:PROF?PROFS.find(p=>p[0]==PROF)[1]:'';
+ const loc=PROFS.map(p=>`<option value="${p[0]}"${!cu&&p[0]==PROF?" selected":""}>${p[1]}</option>`).join("");
+ return `<div class="profbar${on?" on":""}"><label>Practicing as <select id=profsel><option value="">Me (my own progress)</option>${acc.length?`<optgroup label="Signed-in students">${acc.map(x=>`<option value="u:${x.uid}"${cu=='u:'+x.uid?" selected":""}>${esc(x.name)}</option>`).join("")}</optgroup><optgroup label="On this device">${loc}</optgroup>`:loc}</select></label>${on?`<span>${esc(nm)}'s ${cu?"Book progress is saved to their account":"own progress is saved separately on this device"}</span>`:""}</div>`}
 function tabs(cur){
  document.body.classList.remove('rev');document.body.classList.toggle('bkm',cur=='book');
  const o=document.getElementById('bnav');if(o)o.remove();
@@ -4649,7 +4654,10 @@ async function stu(){
   $('#app').innerHTML=tabs('stu')+'<h1>Students</h1>'+dash(q.docs)+'<h2>Each student</h2>'+(rows.length?`<div style='overflow-x:auto'><table class=tb><tr><th>Student</th><th>Last practice</th><th>Reviews</th><th>Started</th><th>Well learned</th><th>Again %</th>${g.map(x=>`<th dir=rtl>${x.s}</th>`).join('')}</tr>${rows.map(w=>`<tr><td><b>${esc(w.n)}</b></td><td>${new Date(w.u).toLocaleDateString()}</td><td>${w.na||'-'}</td><td>${w.st==null?'-':w.st}</td><td>${w.lr==null?'-':w.lr}</td><td>${w.ag==null?'-':w.ag+'%'}</td>${w.gp.map(v=>`<td>${v}%</td>`).join('')}</tr>`).join('')}</table></div><p class=sub style='font-size:.8rem'>Group columns show the percent of forms well learned. Again % is how often the student rated a card Again.</p>${top.length?`<h2>Cards students rate Hard or Again</h2>${mlist(top.map(m=>({he:m.he,en:m.en+(m.n>1?' · '+m.n+' students':'')})))}`:''}`:'<p class=sub>No student progress yet.</p>')+`<h2>Add a student's report</h2><p class=sub>Students who are not signed in to claude.ai cannot sync automatically. Ask them to press "Copy my report" in My progress and send it to you. Paste the whole message here.</p><textarea class=l rows=4 id=rimp placeholder="Paste the student's message here"></textarea><p><button class=btn id=radd>Add report</button> <span id=rmsg class=sub></span></p>`;
  }catch(e){$('#app').innerHTML=tabs('stu')+'<h1>Students</h1><p class=sub>Could not load student progress.</p>'}
 }
-document.addEventListener('change',e=>{if(e.target.id=='profsel'){try{localStorage.setItem('hvp_prof',e.target.value)}catch(x){}const u=new URL(location.href);u.searchParams.delete('s');location.href=u.toString()}});
+document.addEventListener('change',e=>{if(e.target.id!='profsel')return;const v=e.target.value,bk=typeof BK!='undefined';
+ if(v.startsWith('u:')){if(bk&&typeof bkPick=='function')bkPick(v);return}
+ if(bk&&BK._init){try{bkFlush()}catch(x){}BK.stu=v?'p:'+v:'';try{bkUiSave()}catch(x){}}
+ try{localStorage.setItem('hvp_prof',v);sessionStorage.setItem('hvp_rtab',tab)}catch(x){}const u=new URL(location.href);u.searchParams.delete('s');location.href=u.toString()});
 document.addEventListener('input',e=>{if(e.target.id=='nm'){NAME=e.target.value;try{localStorage.setItem('hvpn',NAME)}catch(x){}sync()}});
 let MK={};
 function home(){
@@ -5987,7 +5995,7 @@ function nkSet(on){NKD=!!on;try{localStorage.setItem("hvp_nkd",on?"1":"0")}catch
  document.querySelectorAll("[data-nkd]").forEach(b=>b.setAttribute("aria-pressed",NKD));
  if(NKD)nkWalk(document.body);else{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;const a=[];while(n=w.nextNode())if(NKOUT.get(n)===n.nodeValue)a.push(n);a.forEach(n=>{n.nodeValue=NKORIG.get(n);NKOUT.delete(n)})}}
 document.addEventListener("click",e=>{if(e.target.closest("[data-nkd]"))nkSet(!NKD)});
-lesLoad();home();nkWalk(document.body);
+lesLoad();show();nkWalk(document.body);
 </script>
 <script>
 const GR_SRC=`@1|neighbor|שְׁכֵנָה חֲדָשָׁה|A new neighbor|יוֹסִי|Yossi|מִיכַל|Michal
@@ -6370,7 +6378,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&GRS.pop){GRS.pop=nul
 <script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script><script>
 // ---- automatic update: check a tiny version file when the app opens, when it comes back to the screen,
 // and every 30 minutes. Reload only when something changed, and only when the student is not in the middle of something.
-const APP_VER="v59";let verNew=0;
+const APP_VER="v60";let verNew=0;
 async function verCheck(){if(document.hidden||!navigator.onLine||!/^https?:$/.test(location.protocol))return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(v&&v!==APP_VER){verNew=1;verTry()}}catch(e){}}
 function verBusy(){const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return true;if(typeof R!="undefined"&&R&&R.cur)return true;if(document.querySelector(".bkline:not(:empty):not(.ok)"))return true;if(document.querySelector("#ov.on,#a2ov"))return true;return false}
 async function verTry(){if(!verNew||verBusy())return;verNew=0;try{if(typeof acPush=="function")await acPush()}catch(e){}try{if(typeof bkFlush=="function")await bkFlush()}catch(e){}
