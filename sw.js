@@ -1,9 +1,9 @@
 // Offline support. Bump VERSION whenever you publish a new index.html.
-const VERSION = "v66";
+const VERSION = "v67";
 const CACHE = "daily-hebrew-" + VERSION;
 // Sentence audio: kept in its own store that survives app updates, so a clip played once works offline.
 const AUDIO = "daily-hebrew-audio-2"; // raise the number whenever clips are re-recorded, so phones drop the old ones
-const SHELL = ["./", "index.html", "book.js?v=20", "book-content.js?v=11", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon.png"];
+const SHELL = ["./", "index.html", "book.js?v=21", "book-content.js?v=11", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== AUDIO).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
