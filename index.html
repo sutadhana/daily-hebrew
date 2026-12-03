@@ -322,6 +322,12 @@ body{text-wrap:pretty}h1,h2,h3,h4,button,small,label,.bkci span{text-wrap:balanc
 .appcredit a:hover{color:var(--ac);border-color:var(--ac)}
 .appcredit svg{flex:none}
 </style>
+<script>document.documentElement.classList.add("js")</script>
+<style>
+/* The short description is for search engines and for browsers without JavaScript. With JavaScript, people see a calm loading line until the app appears. */
+.js .seo-intro{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.js #app:has(> .seo-intro:only-child)::before{content:"Loading Daily Hebrew…";display:block;text-align:center;padding:30vh 0;color:var(--mut,#5F655C);font:500 1rem "Calibri Light",Calibri,system-ui,sans-serif;letter-spacing:.02em}
+</style>
 </head>
 <body>
 <a class=brand id=brand href="https://www.hebrew-with-mor.com/?utm_source=practice-app&utm_medium=banner&utm_campaign=free-intro-lesson" target="_blank" rel="noopener" aria-label="Hebrew with Mor - open website"></a><main id="app"><section class="seo-intro" style="max-width:820px;margin:0 auto;padding:8px 4px 40px">
@@ -6384,7 +6390,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&GRS.pop){GRS.pop=nul
 <script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script><script>
 // ---- automatic update: check a tiny version file when the app opens, when it comes back to the screen,
 // and every 30 minutes. Reload only when something changed, and only when the student is not in the middle of something.
-const APP_VER="v78";let verNew=0;
+const APP_VER="v79";let verNew=0;
 let verTo="";
 async function verCheck(){if(document.hidden||!navigator.onLine||!/^https?:$/.test(location.protocol))return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
  if(v&&v!==APP_VER){let tried="";try{tried=sessionStorage.getItem("hvp_vtry")||""}catch(e){}if(tried===v)return;verTo=v;verNew=1;verTry()}}catch(e){}}
