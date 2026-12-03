@@ -44,6 +44,13 @@ RAW={
 "שָׁר":("shar","sing, sings (a man)",11,"לָשִׁיר"),"שָׁרָה":("shara","sing, sings (a woman)",11,"לָשִׁיר"),"שָׁרִים":("sharim","sing (men, or a group)",11,"לָשִׁיר"),"שָׁרוֹת":("sharot","sing (women)",11,"לָשִׁיר"),
 "מָתַי":("matai","when",11),"בַּבֹּקֶר":("baboker","in the morning",11),"מָחָר":("machar","tomorrow",11),"לְ":("le","to",11),"עִם":("im","with",11),
 "לְלוֹנְדוֹן":("lelondon","to London",11,"לְ"),"לְיִשְׂרָאֵל":("leyisra'el","to Israel",11,"לְ"),"וְרָצָה":("veratsa","and run (a woman)",11,"לָרוּץ"),
+# 12
+"לִרְצוֹת":("lirtsot","to want",12),"לִשְׁתּוֹת":("lishtot","to drink",12),"לִרְאוֹת":("lir'ot","to see",12),"לַעֲשׂוֹת":("la'asot","to do",12),"לִקְנוֹת":("liknot","to buy",12),
+"שׁוֹתֶה":("shote","drink, drinks (a man)",12,"לִשְׁתּוֹת"),"שׁוֹתָה":("shota","drink, drinks (a woman)",12,"לִשְׁתּוֹת"),"שׁוֹתִים":("shotim","drink (men, or a group)",12,"לִשְׁתּוֹת"),"שׁוֹתוֹת":("shotot","drink (women)",12,"לִשְׁתּוֹת"),
+"רוֹאֶה":("ro'e","see, sees (a man)",12,"לִרְאוֹת"),"רוֹאָה":("ro'a","see, sees (a woman)",12,"לִרְאוֹת"),"רוֹאִים":("ro'im","see (men, or a group)",12,"לִרְאוֹת"),"רוֹאוֹת":("ro'ot","see (women)",12,"לִרְאוֹת"),
+"עוֹשֶׂה":("ose","do, does (a man)",12,"לַעֲשׂוֹת"),"עוֹשָׂה":("osa","do, does (a woman)",12,"לַעֲשׂוֹת"),"עוֹשִׂים":("osim","do (men, or a group)",12,"לַעֲשׂוֹת"),"עוֹשׂוֹת":("osot","do (women)",12,"לַעֲשׂוֹת"),
+"קוֹנֶה":("kone","buy, buys (a man)",12,"לִקְנוֹת"),"קוֹנָה":("kona","buy, buys (a woman)",12,"לִקְנוֹת"),"קוֹנִים":("konim","buy (men, or a group)",12,"לִקְנוֹת"),"קוֹנוֹת":("konot","buy (women)",12,"לִקְנוֹת"),
+"סֶרֶט":("seret","a movie",12),"בָּעֶרֶב":("ba'erev","in the evening",12),"כָּל":("kol","every · כָּל יוֹם = every day",12),"יוֹם":("yom","day",12),
 # 9 (no new words; small built forms only)
 "וְגַם":("vegam","and also",9,"גַּם"),"וְעִבְרִית":("ve'ivrit","and Hebrew",9,"עִבְרִית"),"וּקְצָת":("uktsat","and a little",9,"קְצָת"),"וּמִיץ":("umits","and juice",9,"מִיץ"),
 # 8
@@ -100,7 +107,8 @@ L(2,"He, she, and, or, too","הוא והיא","Talk about other people, and join
  ["הוּא","הִיא","וְ","אוֹ","גַּם","מוֹרֶה","מוֹרָה","סְטוּדֶנְט","סְטוּדֶנְטִית"],
  ["[[וְ]] means <b>and</b>. It is not a word by itself. It sticks to the front of the next word: [[אַתָּה וַאֲנִי]] = you and I.",
   "[[גַּם]] means <b>also</b> or <b>too</b>. It comes first: [[גַּם אֲנִי סְטוּדֶנְט]] = I'm a student too.",
-  "A man is a [[מוֹרֶה]] or a [[סְטוּדֶנְט]]. A woman is a [[מוֹרָה]] or a [[סְטוּדֶנְטִית]]."],
+  "Every Hebrew word is masculine or feminine. A man is a [[מוֹרֶה]] or a [[סְטוּדֶנְט]]. A woman is a [[מוֹרָה]] or a [[סְטוּדֶנְטִית]].",
+  "To make the feminine, Hebrew usually adds an ending: <b>-a</b> ([[מוֹרֶה]] → [[מוֹרָה]]) or <b>-it</b> ([[סְטוּדֶנְט]] → [[סְטוּדֶנְטִית]]). You already did it with [[אַתָּה]] → [[אַתְּ]]."],
  [("דנה","מִי הוּא?","Who is he?"),("יוסי","הוּא דָּוִד. הוּא סְטוּדֶנְט.","He's David. He's a student."),("דנה","וּמִי הִיא?","And who is she?"),("יוסי","הִיא מִיכַל. הִיא מוֹרָה.","She's Michal. She's a teacher."),("דנה","גַּם אַתָּה מוֹרֶה?","Are you a teacher too?"),("יוסי","לֹא, אֲנִי סְטוּדֶנְט. וְאַתְּ?","No, I'm a student. And you?"),("דנה","גַּם אֲנִי סְטוּדֶנְטִית.","I'm a student too.")],
  [("אַתָּה סְטוּדֶנְט? // אַתְּ סְטוּדֶנְטִית?","Are you a student?","כֵּן, אֲנִי סְטוּדֶנְט. // כֵּן, אֲנִי סְטוּדֶנְטִית.","Yes, I'm a student."),
   ("אֲנִי מוֹרֶה אוֹ סְטוּדֶנְט?","Am I a teacher or a student?","אַתָּה מוֹרֶה.","You're a teacher."),
@@ -130,7 +138,7 @@ L(3,"Where are you from?","מאיפה אתה?","Say where you are from, and meet
 
 L(4,"Where do you live?","איפה אתה גר?","Your first verb: live. And the little word for “in”.",
  ["אֵיפֹה","גָּר","גָּרָה","בְּ","פֹּה","עַכְשָׁיו"],
- ["A man says [[אֲנִי גָּר]]. A woman says [[אֲנִי גָּרָה]]. The word does not change for <i>I</i>, <i>you</i> or <i>he</i>: [[אַתָּה גָּר]], [[הוּא גָּר]], [[הִיא גָּרָה]].",
+ ["Verbs are masculine or feminine too. A man says [[אֲנִי גָּר]]. A woman says [[אֲנִי גָּרָה]], with the same <b>-a</b> ending as [[מוֹרָה]]. The word does not change for <i>I</i>, <i>you</i> or <i>he</i>: [[אַתָּה גָּר]], [[הוּא גָּר]], [[הִיא גָּרָה]].",
   "[[בְּ]] at the front of a word means <b>in</b>: [[בְּיִשְׂרָאֵל]], [[בְּלוֹנְדוֹן]], [[בְּתֵל אָבִיב]].",
   "[[לֹא]] comes before the verb: [[אֲנִי לֹא גָּר פֹּה.]]"],
  [("מיכל","דָּוִד, אֵיפֹה אַתָּה גָּר?","David, where do you live?"),("דוד","עַכְשָׁיו אֲנִי גָּר בְּתֵל אָבִיב. וְאַתְּ?","Now I live in Tel Aviv. And you?"),("מיכל","אֲנִי גָּרָה בִּירוּשָׁלַיִם.","I live in Jerusalem."),("דוד","גַּם דָּנָה גָּרָה בִּירוּשָׁלַיִם?","Does Dana live in Jerusalem too?"),("מיכל","לֹא, הִיא לֹא גָּרָה פֹּה. הִיא גָּרָה בְּלוֹנְדוֹן.","No, she doesn't live here. She lives in London.")],
@@ -193,6 +201,7 @@ L(7,"How are you?","מה נשמע?","Open every conversation the way Israelis do
 L(8,"I speak, I learn","אני לומד עברית","Two more verbs, and you can already tell your whole story.",
  ["מְדַבֵּר","מְדַבֶּרֶת","לוֹמֵד","לוֹמֶדֶת","עִבְרִית","אַנְגְלִית","קְצָת"],
  ["Two more verbs. A man says [[אֲנִי לוֹמֵד]] and [[אֲנִי מְדַבֵּר]]. A woman says [[אֲנִי לוֹמֶדֶת]] and [[אֲנִי מְדַבֶּרֶת]].",
+  "A third feminine ending: <b>-et</b>. So far you have three: <b>-a</b> [[גָּרָה]], <b>-it</b> [[סְטוּדֶנְטִית]], and now <b>-et</b> [[לוֹמֶדֶת]].",
   "Now you can say a lot about yourself: [[אֲנִי מִקָּנָדָה, אֲנִי גָּר בְּלוֹנְדוֹן, וַאֲנִי לוֹמֵד עִבְרִית.]]"],
  [("יוסי","דָּנָה, אַתְּ מְדַבֶּרֶת עִבְרִית?","Dana, do you speak Hebrew?"),("דנה","קְצָת. אֲנִי לוֹמֶדֶת עִבְרִית עַכְשָׁיו.","A little. I'm learning Hebrew now."),("יוסי","אֵיפֹה אַתְּ לוֹמֶדֶת?","Where do you study?"),("דנה","אֲנִי לוֹמֶדֶת פֹּה, בְּתֵל אָבִיב. וְאַתָּה, מָה אַתָּה לוֹמֵד?","I study here, in Tel Aviv. And you, what are you studying?"),("יוסי","אֲנִי לוֹמֵד אַנְגְלִית.","I'm learning English."),("דנה","מְצוּיָּן! אֲנִי מְדַבֶּרֶת אַנְגְלִית טוֹב מְאוֹד.","Great! I speak English very well.")],
  [("אַתָּה מְדַבֵּר עִבְרִית? // אַתְּ מְדַבֶּרֶת עִבְרִית?","Do you speak Hebrew?","קְצָת.","A little."),
@@ -261,10 +270,32 @@ L(11,"The גר family","קם, רץ, בא, טס, שר","Learn one pattern, and co
  tbl=[("לָגוּר","ג-ו-ר",["גָּר","גָּרָה","גָּרִים","גָּרוֹת"])],
  cj=[("לָקוּם · הִיא","הִיא קָמָה"),("לָקוּם · אֲנַחְנוּ","אֲנַחְנוּ קָמִים"),("לָרוּץ · הוּא","הוּא רָץ"),("לָרוּץ · הֵן","הֵן רָצוֹת"),("לָבוֹא · אַתֶּם","אַתֶּם בָּאִים"),("לָבוֹא · הִיא","הִיא בָּאָה"),("לָטוּס · הֵם","הֵם טָסִים"),("לָטוּס · אַתְּ","אַתְּ טָסָה"),("לָשִׁיר · אַתֶּן","אַתֶּן שָׁרוֹת"),("לָשִׁיר · אֲנִי (a man)","אֲנִי שָׁר"),("לָקוּם · אַתָּה","אַתָּה קָם"),("לָרוּץ · אֲנַחְנוּ","אֲנַחְנוּ רָצִים")],u=2)
 
+L(12,"The רוצה family","שותה, רואה, עושה, קונה","The biggest verb family. And the question you'll ask every day: what are you doing?",
+ ["לִרְצוֹת","לִשְׁתּוֹת","לִרְאוֹת","לַעֲשׂוֹת","לִקְנוֹת","סֶרֶט","בָּעֶרֶב","כָּל","יוֹם"],
+ ["[[רוֹצֶה]] belongs to a big family. The to-form ends in <b>-ot</b>: [[לִרְצוֹת]], [[לִשְׁתּוֹת]], [[לַעֲשׂוֹת]].",
+  "In the present, a man's form ends in <b>-e</b> and a woman's in <b>-a</b>: [[רוֹצֶה]] [[רוֹצָה]]. Both are written with the same letters. Only the sound changes.",
+  "[[מָה אַתָּה עוֹשֶׂה?]] = What are you doing? One of the most useful questions in Hebrew.",
+  "[[כָּל יוֹם]] = every day."],
+ [("דנה","יוֹסִי, מָה אַתָּה עוֹשֶׂה בָּעֶרֶב?","Yossi, what are you doing in the evening?"),("יוסי","אֲנִי רוֹאֶה סֶרֶט. אַתְּ רוֹצָה לִרְאוֹת סֶרֶט בְּיַחַד?","I'm watching a movie. Do you want to watch a movie together?"),("דנה","כֵּן! מָה אֲנַחְנוּ שׁוֹתִים?","Yes! What are we drinking?"),("יוסי","אֲנִי קוֹנֶה מִיץ וּמַיִם.","I'm buying juice and water."),("דנה","וַאֲנִי קוֹנָה פָלָאפֶל!","And I'm buying falafel!"),("יוסי","מְצוּיָּן!","Great!")],
+ [("מָה אַתָּה עוֹשֶׂה עַכְשָׁיו? // מָה אַתְּ עוֹשָׂה עַכְשָׁיו?","What are you doing now?","אֲנִי לוֹמֵד עִבְרִית. // אֲנִי לוֹמֶדֶת עִבְרִית.","I'm learning Hebrew."),
+  ("מָה אַתָּה שׁוֹתֶה בַּבֹּקֶר? // מָה אַתְּ שׁוֹתָה בַּבֹּקֶר?","What do you drink in the morning?","בַּבֹּקֶר אֲנִי שׁוֹתֶה קָפֶה. // בַּבֹּקֶר אֲנִי שׁוֹתָה קָפֶה.","In the morning I drink coffee."),
+  ("אַתָּה שׁוֹתֶה קָפֶה כָּל יוֹם? // אַתְּ שׁוֹתָה קָפֶה כָּל יוֹם?","Do you drink coffee every day?","כֵּן, כָּל יוֹם.","Yes, every day."),
+  ("מָה יוֹסִי עוֹשֶׂה בָּעֶרֶב?","What is Yossi doing in the evening?","הוּא רוֹאֶה סֶרֶט.","He's watching a movie."),
+  ("מָה דָּנָה וְיוֹסִי רוֹצִים לַעֲשׂוֹת?","What do Dana and Yossi want to do?","הֵם רוֹצִים לִרְאוֹת סֶרֶט בְּיַחַד.","They want to watch a movie together."),
+  ("עִם מִי דָּנָה רוֹאָה סֶרֶט?","Who is Dana watching a movie with?","הִיא רוֹאָה סֶרֶט עִם יוֹסִי.","She's watching a movie with Yossi."),
+  ("מָתַי הֵם רוֹאִים סֶרֶט?","When are they watching the movie?","בָּעֶרֶב.","In the evening."),
+  ("מִי קוֹנֶה מִיץ?","Who is buying juice?","יוֹסִי קוֹנֶה מִיץ וּמַיִם.","Yossi is buying juice and water."),
+  ("אַתֶּם רוֹאִים סֶרֶט הַיּוֹם?","Are you (all) watching a movie today?","לֹא, אֲנַחְנוּ רוֹאִים סֶרֶט מָחָר.","No, we're watching a movie tomorrow."),
+  ("מָה אַתָּה רוֹצֶה לַעֲשׂוֹת מָחָר? // מָה אַתְּ רוֹצָה לַעֲשׂוֹת מָחָר?","What do you want to do tomorrow?","מָחָר אֲנִי רוֹצֶה לָרוּץ. // מָחָר אֲנִי רוֹצָה לָרוּץ.","Tomorrow I want to run.")],
+ [("What are you doing now?","מָה אַתָּה עוֹשֶׂה עַכְשָׁיו?"),("What do you drink in the morning?","מָה אַתָּה שׁוֹתֶה בַּבֹּקֶר?"),("Do you want to see a movie?","אַתָּה רוֹצֶה לִרְאוֹת סֶרֶט?"),("What are they buying?","מָה הֵם קוֹנִים?")],
+ [("I drink coffee every day.","אֲנִי שׁוֹתֶה קָפֶה כָּל יוֹם. // אֲנִי שׁוֹתָה קָפֶה כָּל יוֹם."),("We're watching a movie in the evening.","אֲנַחְנוּ רוֹאִים סֶרֶט בָּעֶרֶב."),("She's buying bread.","הִיא קוֹנָה לֶחֶם."),("What do you want to do? (to women)","מָה אַתֶּן רוֹצוֹת לַעֲשׂוֹת?"),("They drink only water.","הֵם שׁוֹתִים רַק מַיִם."),("Do you want to come? (to a woman)","אַתְּ רוֹצָה לָבוֹא?")],
+ tbl=[("לִרְצוֹת","ר-צ-ה",["רוֹצֶה","רוֹצָה","רוֹצִים","רוֹצוֹת"])],
+ cj=[("לִשְׁתּוֹת · הִיא","הִיא שׁוֹתָה"),("לִשְׁתּוֹת · אֲנַחְנוּ","אֲנַחְנוּ שׁוֹתִים"),("לִרְאוֹת · הוּא","הוּא רוֹאֶה"),("לִרְאוֹת · הֵן","הֵן רוֹאוֹת"),("לַעֲשׂוֹת · אַתָּה","אַתָּה עוֹשֶׂה"),("לַעֲשׂוֹת · אַתֶּם","אַתֶּם עוֹשִׂים"),("לִקְנוֹת · אַתְּ","אַתְּ קוֹנָה"),("לִקְנוֹת · הֵם","הֵם קוֹנִים"),("לִשְׁתּוֹת · אַתֶּן","אַתֶּן שׁוֹתוֹת"),("לַעֲשׂוֹת · הִיא","הִיא עוֹשָׂה"),("לִרְאוֹת · אֲנִי (a woman)","אֲנִי רוֹאָה"),("לִקְנוֹת · אֲנִי (a man)","אֲנִי קוֹנֶה")],u=2)
+
 # ---- checker ----
 if errs: print("\n".join(errs)); sys.exit(1)
 print("lesson | new words | words that never come back later")
-for n in range(1,12):
+for n in range(1,13):
     new=[w for w,e in D.items() if e[2]==n and not (len(e)>3 and e[3]) and w!=N('וְ')]
     lonely=[w for w in new if not any(x>n for x in used.get(w,[]))]
     cnt=min([len([x for x in used.get(w,[]) if x>n]) for w in new] or [0])

@@ -1896,7 +1896,8 @@ const BKSP = [
 "p": [
 "<span class=bkin dir=rtl>{וְ|ve|and}</span> means <b>and</b>. It is not a word by itself. It sticks to the front of the next word: <span class=bkin dir=rtl>{אַתָּה|ata|you (to a man)} {וַאֲנִי|va'ani|and I}</span> = you and I.",
 "<span class=bkin dir=rtl>{גַּם|gam|also, too}</span> means <b>also</b> or <b>too</b>. It comes first: <span class=bkin dir=rtl>{גַּם|gam|also, too} {אֲנִי|ani|I} {סְטוּדֶנְט|student|a student (a man)}</span> = I'm a student too.",
-"A man is a <span class=bkin dir=rtl>{מוֹרֶה|more|a teacher (a man)}</span> or a <span class=bkin dir=rtl>{סְטוּדֶנְט|student|a student (a man)}</span>. A woman is a <span class=bkin dir=rtl>{מוֹרָה|mora|a teacher (a woman)}</span> or a <span class=bkin dir=rtl>{סְטוּדֶנְטִית|studentit|a student (a woman)}</span>."
+"Every Hebrew word is masculine or feminine. A man is a <span class=bkin dir=rtl>{מוֹרֶה|more|a teacher (a man)}</span> or a <span class=bkin dir=rtl>{סְטוּדֶנְט|student|a student (a man)}</span>. A woman is a <span class=bkin dir=rtl>{מוֹרָה|mora|a teacher (a woman)}</span> or a <span class=bkin dir=rtl>{סְטוּדֶנְטִית|studentit|a student (a woman)}</span>.",
+"To make the feminine, Hebrew usually adds an ending: <b>-a</b> (<span class=bkin dir=rtl>{מוֹרֶה|more|a teacher (a man)}</span> → <span class=bkin dir=rtl>{מוֹרָה|mora|a teacher (a woman)}</span>) or <b>-it</b> (<span class=bkin dir=rtl>{סְטוּדֶנְט|student|a student (a man)}</span> → <span class=bkin dir=rtl>{סְטוּדֶנְטִית|studentit|a student (a woman)}</span>). You already did it with <span class=bkin dir=rtl>{אַתָּה|ata|you (to a man)}</span> → <span class=bkin dir=rtl>{אַתְּ|at|you (to a woman)}</span>."
 ],
 "d": [
 [
@@ -2242,7 +2243,7 @@ const BKSP = [
 ]
 ],
 "p": [
-"A man says <span class=bkin dir=rtl>{אֲנִי|ani|I} {גָּר|gar|live, lives (a man)}</span>. A woman says <span class=bkin dir=rtl>{אֲנִי|ani|I} {גָּרָה|gara|live, lives (a woman)}</span>. The word does not change for <i>I</i>, <i>you</i> or <i>he</i>: <span class=bkin dir=rtl>{אַתָּה|ata|you (to a man)} {גָּר|gar|live, lives (a man)}</span>, <span class=bkin dir=rtl>{הוּא|hu|he} {גָּר|gar|live, lives (a man)}</span>, <span class=bkin dir=rtl>{הִיא|hi|she} {גָּרָה|gara|live, lives (a woman)}</span>.",
+"Verbs are masculine or feminine too. A man says <span class=bkin dir=rtl>{אֲנִי|ani|I} {גָּר|gar|live, lives (a man)}</span>. A woman says <span class=bkin dir=rtl>{אֲנִי|ani|I} {גָּרָה|gara|live, lives (a woman)}</span>, with the same <b>-a</b> ending as <span class=bkin dir=rtl>{מוֹרָה|mora|a teacher (a woman)}</span>. The word does not change for <i>I</i>, <i>you</i> or <i>he</i>: <span class=bkin dir=rtl>{אַתָּה|ata|you (to a man)} {גָּר|gar|live, lives (a man)}</span>, <span class=bkin dir=rtl>{הוּא|hu|he} {גָּר|gar|live, lives (a man)}</span>, <span class=bkin dir=rtl>{הִיא|hi|she} {גָּרָה|gara|live, lives (a woman)}</span>.",
 "<span class=bkin dir=rtl>{בְּ|be|in}</span> at the front of a word means <b>in</b>: <span class=bkin dir=rtl>{בְּיִשְׂרָאֵל|beyisra'el|in Israel}</span>, <span class=bkin dir=rtl>{בְּלוֹנְדוֹן|belondon|in London}</span>, <span class=bkin dir=rtl>{בְּתֵל|betel|in Tel} {אָבִיב|aviv|Aviv}</span>.",
 "<span class=bkin dir=rtl>{לֹא|lo|no, not}</span> comes before the verb: <span class=bkin dir=rtl>{אֲנִי|ani|I} {לֹא|lo|no, not} {גָּר|gar|live, lives (a man)} {פֹּה|po|here}.</span>"
 ],
@@ -2919,6 +2920,7 @@ const BKSP = [
 ],
 "p": [
 "Two more verbs. A man says <span class=bkin dir=rtl>{אֲנִי|ani|I} {לוֹמֵד|lomed|learn, study (a man)}</span> and <span class=bkin dir=rtl>{אֲנִי|ani|I} {מְדַבֵּר|medaber|speak, speaks (a man)}</span>. A woman says <span class=bkin dir=rtl>{אֲנִי|ani|I} {לוֹמֶדֶת|lomedet|learn, study (a woman)}</span> and <span class=bkin dir=rtl>{אֲנִי|ani|I} {מְדַבֶּרֶת|medaberet|speak, speaks (a woman)}</span>.",
+"A third feminine ending: <b>-et</b>. So far you have three: <b>-a</b> <span class=bkin dir=rtl>{גָּרָה|gara|live, lives (a woman)}</span>, <b>-it</b> <span class=bkin dir=rtl>{סְטוּדֶנְטִית|studentit|a student (a woman)}</span>, and now <b>-et</b> <span class=bkin dir=rtl>{לוֹמֶדֶת|lomedet|learn, study (a woman)}</span>.",
 "Now you can say a lot about yourself: <span class=bkin dir=rtl>{אֲנִי|ani|I} {מִקָּנָדָה|mikanada|from Canada}, {אֲנִי|ani|I} {גָּר|gar|live, lives (a man)} {בְּלוֹנְדוֹן|belondon|in London}, {וַאֲנִי|va'ani|and I} {לוֹמֵד|lomed|learn, study (a man)} {עִבְרִית|ivrit|Hebrew}.</span>"
 ],
 "d": [
@@ -3708,9 +3710,269 @@ const BKSP = [
 "{הֵן|hen|they (women)} {רָצוֹת|ratsot|run (women)} {בְּיַחַד|beyachad|together}."
 ]
 ]
+},
+{
+"id": "sp12",
+"u": 2,
+"t": "The רוצה family",
+"he": "שותה, רואה, עושה, קונה",
+"sub": "The biggest verb family. And the question you'll ask every day: what are you doing?",
+"tb": [
+{
+"inf": "{לִרְצוֹת|lirtsot|to want}",
+"root": "ר-צ-ה",
+"f": [
+"{רוֹצֶה|rotse|want, wants (a man)}",
+"{רוֹצָה|rotsa|want, wants (a woman)}",
+"{רוֹצִים|rotsim|want (men, or a group)}",
+"{רוֹצוֹת|rotsot|want (women)}"
+]
+}
+],
+"cj": [
+[
+"{לִשְׁתּוֹת|lishtot|to drink} · {הִיא|hi|she}",
+"{הִיא|hi|she} {שׁוֹתָה|shota|drink, drinks (a woman)}"
+],
+[
+"{לִשְׁתּוֹת|lishtot|to drink} · {אֲנַחְנוּ|anachnu|we}",
+"{אֲנַחְנוּ|anachnu|we} {שׁוֹתִים|shotim|drink (men, or a group)}"
+],
+[
+"{לִרְאוֹת|lir'ot|to see} · {הוּא|hu|he}",
+"{הוּא|hu|he} {רוֹאֶה|ro'e|see, sees (a man)}"
+],
+[
+"{לִרְאוֹת|lir'ot|to see} · {הֵן|hen|they (women)}",
+"{הֵן|hen|they (women)} {רוֹאוֹת|ro'ot|see (women)}"
+],
+[
+"{לַעֲשׂוֹת|la'asot|to do} · {אַתָּה|ata|you (to a man)}",
+"{אַתָּה|ata|you (to a man)} {עוֹשֶׂה|ose|do, does (a man)}"
+],
+[
+"{לַעֲשׂוֹת|la'asot|to do} · {אַתֶּם|atem|you (to men, or a group)}",
+"{אַתֶּם|atem|you (to men, or a group)} {עוֹשִׂים|osim|do (men, or a group)}"
+],
+[
+"{לִקְנוֹת|liknot|to buy} · {אַתְּ|at|you (to a woman)}",
+"{אַתְּ|at|you (to a woman)} {קוֹנָה|kona|buy, buys (a woman)}"
+],
+[
+"{לִקְנוֹת|liknot|to buy} · {הֵם|hem|they (men, or a group)}",
+"{הֵם|hem|they (men, or a group)} {קוֹנִים|konim|buy (men, or a group)}"
+],
+[
+"{לִשְׁתּוֹת|lishtot|to drink} · {אַתֶּן|aten|you (to women)}",
+"{אַתֶּן|aten|you (to women)} {שׁוֹתוֹת|shotot|drink (women)}"
+],
+[
+"{לַעֲשׂוֹת|la'asot|to do} · {הִיא|hi|she}",
+"{הִיא|hi|she} {עוֹשָׂה|osa|do, does (a woman)}"
+],
+[
+"{לִרְאוֹת|lir'ot|to see} · {אֲנִי|ani|I} (a woman)",
+"{אֲנִי|ani|I} {רוֹאָה|ro'a|see, sees (a woman)}"
+],
+[
+"{לִקְנוֹת|liknot|to buy} · {אֲנִי|ani|I} (a man)",
+"{אֲנִי|ani|I} {קוֹנֶה|kone|buy, buys (a man)}"
+]
+],
+"w": [
+[
+"לִרְצוֹת",
+"lirtsot",
+"to want"
+],
+[
+"לִשְׁתּוֹת",
+"lishtot",
+"to drink"
+],
+[
+"לִרְאוֹת",
+"lir'ot",
+"to see"
+],
+[
+"לַעֲשׂוֹת",
+"la'asot",
+"to do"
+],
+[
+"לִקְנוֹת",
+"liknot",
+"to buy"
+],
+[
+"סֶרֶט",
+"seret",
+"a movie"
+],
+[
+"בָּעֶרֶב",
+"ba'erev",
+"in the evening"
+],
+[
+"כָּל",
+"kol",
+"every · כָּל יוֹם = every day"
+],
+[
+"יוֹם",
+"yom",
+"day"
+]
+],
+"p": [
+"<span class=bkin dir=rtl>{רוֹצֶה|rotse|want, wants (a man)}</span> belongs to a big family. The to-form ends in <b>-ot</b>: <span class=bkin dir=rtl>{לִרְצוֹת|lirtsot|to want}</span>, <span class=bkin dir=rtl>{לִשְׁתּוֹת|lishtot|to drink}</span>, <span class=bkin dir=rtl>{לַעֲשׂוֹת|la'asot|to do}</span>.",
+"In the present, a man's form ends in <b>-e</b> and a woman's in <b>-a</b>: <span class=bkin dir=rtl>{רוֹצֶה|rotse|want, wants (a man)}</span> <span class=bkin dir=rtl>{רוֹצָה|rotsa|want, wants (a woman)}</span>. Both are written with the same letters. Only the sound changes.",
+"<span class=bkin dir=rtl>{מָה|ma|what} {אַתָּה|ata|you (to a man)} {עוֹשֶׂה|ose|do, does (a man)}?</span> = What are you doing? One of the most useful questions in Hebrew.",
+"<span class=bkin dir=rtl>{כָּל|kol|every · כָּל יוֹם = every day} {יוֹם|yom|day}</span> = every day."
+],
+"d": [
+[
+"דנה",
+"{יוֹסִי|yosi|Yossi}, {מָה|ma|what} {אַתָּה|ata|you (to a man)} {עוֹשֶׂה|ose|do, does (a man)} {בָּעֶרֶב|ba'erev|in the evening}?",
+"Yossi, what are you doing in the evening?"
+],
+[
+"יוסי",
+"{אֲנִי|ani|I} {רוֹאֶה|ro'e|see, sees (a man)} {סֶרֶט|seret|a movie}. {אַתְּ|at|you (to a woman)} {רוֹצָה|rotsa|want, wants (a woman)} {לִרְאוֹת|lir'ot|to see} {סֶרֶט|seret|a movie} {בְּיַחַד|beyachad|together}?",
+"I'm watching a movie. Do you want to watch a movie together?"
+],
+[
+"דנה",
+"{כֵּן|ken|yes}! {מָה|ma|what} {אֲנַחְנוּ|anachnu|we} {שׁוֹתִים|shotim|drink (men, or a group)}?",
+"Yes! What are we drinking?"
+],
+[
+"יוסי",
+"{אֲנִי|ani|I} {קוֹנֶה|kone|buy, buys (a man)} {מִיץ|mits|juice} {וּמַיִם|umayim|and water}.",
+"I'm buying juice and water."
+],
+[
+"דנה",
+"{וַאֲנִי|va'ani|and I} {קוֹנָה|kona|buy, buys (a woman)} {פָלָאפֶל|falafel|falafel}!",
+"And I'm buying falafel!"
+],
+[
+"יוסי",
+"{מְצוּיָּן|metsuyan|excellent, great}!",
+"Great!"
+]
+],
+"q": [
+[
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {עוֹשֶׂה|ose|do, does (a man)} {עַכְשָׁיו|achshav|now}? // {מָה|ma|what} {אַתְּ|at|you (to a woman)} {עוֹשָׂה|osa|do, does (a woman)} {עַכְשָׁיו|achshav|now}?",
+"What are you doing now?",
+"{אֲנִי|ani|I} {לוֹמֵד|lomed|learn, study (a man)} {עִבְרִית|ivrit|Hebrew}. // {אֲנִי|ani|I} {לוֹמֶדֶת|lomedet|learn, study (a woman)} {עִבְרִית|ivrit|Hebrew}.",
+"I'm learning Hebrew."
+],
+[
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {שׁוֹתֶה|shote|drink, drinks (a man)} {בַּבֹּקֶר|baboker|in the morning}? // {מָה|ma|what} {אַתְּ|at|you (to a woman)} {שׁוֹתָה|shota|drink, drinks (a woman)} {בַּבֹּקֶר|baboker|in the morning}?",
+"What do you drink in the morning?",
+"{בַּבֹּקֶר|baboker|in the morning} {אֲנִי|ani|I} {שׁוֹתֶה|shote|drink, drinks (a man)} {קָפֶה|kafe|coffee}. // {בַּבֹּקֶר|baboker|in the morning} {אֲנִי|ani|I} {שׁוֹתָה|shota|drink, drinks (a woman)} {קָפֶה|kafe|coffee}.",
+"In the morning I drink coffee."
+],
+[
+"{אַתָּה|ata|you (to a man)} {שׁוֹתֶה|shote|drink, drinks (a man)} {קָפֶה|kafe|coffee} {כָּל|kol|every · כָּל יוֹם = every day} {יוֹם|yom|day}? // {אַתְּ|at|you (to a woman)} {שׁוֹתָה|shota|drink, drinks (a woman)} {קָפֶה|kafe|coffee} {כָּל|kol|every · כָּל יוֹם = every day} {יוֹם|yom|day}?",
+"Do you drink coffee every day?",
+"{כֵּן|ken|yes}, {כָּל|kol|every · כָּל יוֹם = every day} {יוֹם|yom|day}.",
+"Yes, every day."
+],
+[
+"{מָה|ma|what} {יוֹסִי|yosi|Yossi} {עוֹשֶׂה|ose|do, does (a man)} {בָּעֶרֶב|ba'erev|in the evening}?",
+"What is Yossi doing in the evening?",
+"{הוּא|hu|he} {רוֹאֶה|ro'e|see, sees (a man)} {סֶרֶט|seret|a movie}.",
+"He's watching a movie."
+],
+[
+"{מָה|ma|what} {דָּנָה|dana|Dana} {וְיוֹסִי|veyosi|and Yossi} {רוֹצִים|rotsim|want (men, or a group)} {לַעֲשׂוֹת|la'asot|to do}?",
+"What do Dana and Yossi want to do?",
+"{הֵם|hem|they (men, or a group)} {רוֹצִים|rotsim|want (men, or a group)} {לִרְאוֹת|lir'ot|to see} {סֶרֶט|seret|a movie} {בְּיַחַד|beyachad|together}.",
+"They want to watch a movie together."
+],
+[
+"{עִם|im|with} {מִי|mi|who} {דָּנָה|dana|Dana} {רוֹאָה|ro'a|see, sees (a woman)} {סֶרֶט|seret|a movie}?",
+"Who is Dana watching a movie with?",
+"{הִיא|hi|she} {רוֹאָה|ro'a|see, sees (a woman)} {סֶרֶט|seret|a movie} {עִם|im|with} {יוֹסִי|yosi|Yossi}.",
+"She's watching a movie with Yossi."
+],
+[
+"{מָתַי|matai|when} {הֵם|hem|they (men, or a group)} {רוֹאִים|ro'im|see (men, or a group)} {סֶרֶט|seret|a movie}?",
+"When are they watching the movie?",
+"{בָּעֶרֶב|ba'erev|in the evening}.",
+"In the evening."
+],
+[
+"{מִי|mi|who} {קוֹנֶה|kone|buy, buys (a man)} {מִיץ|mits|juice}?",
+"Who is buying juice?",
+"{יוֹסִי|yosi|Yossi} {קוֹנֶה|kone|buy, buys (a man)} {מִיץ|mits|juice} {וּמַיִם|umayim|and water}.",
+"Yossi is buying juice and water."
+],
+[
+"{אַתֶּם|atem|you (to men, or a group)} {רוֹאִים|ro'im|see (men, or a group)} {סֶרֶט|seret|a movie} {הַיּוֹם|hayom|today}?",
+"Are you (all) watching a movie today?",
+"{לֹא|lo|no, not}, {אֲנַחְנוּ|anachnu|we} {רוֹאִים|ro'im|see (men, or a group)} {סֶרֶט|seret|a movie} {מָחָר|machar|tomorrow}.",
+"No, we're watching a movie tomorrow."
+],
+[
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {רוֹצֶה|rotse|want, wants (a man)} {לַעֲשׂוֹת|la'asot|to do} {מָחָר|machar|tomorrow}? // {מָה|ma|what} {אַתְּ|at|you (to a woman)} {רוֹצָה|rotsa|want, wants (a woman)} {לַעֲשׂוֹת|la'asot|to do} {מָחָר|machar|tomorrow}?",
+"What do you want to do tomorrow?",
+"{מָחָר|machar|tomorrow} {אֲנִי|ani|I} {רוֹצֶה|rotse|want, wants (a man)} {לָרוּץ|laruts|to run}. // {מָחָר|machar|tomorrow} {אֲנִי|ani|I} {רוֹצָה|rotsa|want, wants (a woman)} {לָרוּץ|laruts|to run}.",
+"Tomorrow I want to run."
+]
+],
+"s": [
+[
+"What are you doing now?",
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {עוֹשֶׂה|ose|do, does (a man)} {עַכְשָׁיו|achshav|now}?"
+],
+[
+"What do you drink in the morning?",
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {שׁוֹתֶה|shote|drink, drinks (a man)} {בַּבֹּקֶר|baboker|in the morning}?"
+],
+[
+"Do you want to see a movie?",
+"{אַתָּה|ata|you (to a man)} {רוֹצֶה|rotse|want, wants (a man)} {לִרְאוֹת|lir'ot|to see} {סֶרֶט|seret|a movie}?"
+],
+[
+"What are they buying?",
+"{מָה|ma|what} {הֵם|hem|they (men, or a group)} {קוֹנִים|konim|buy (men, or a group)}?"
+]
+],
+"x": [
+[
+"I drink coffee every day.",
+"{אֲנִי|ani|I} {שׁוֹתֶה|shote|drink, drinks (a man)} {קָפֶה|kafe|coffee} {כָּל|kol|every · כָּל יוֹם = every day} {יוֹם|yom|day}. // {אֲנִי|ani|I} {שׁוֹתָה|shota|drink, drinks (a woman)} {קָפֶה|kafe|coffee} {כָּל|kol|every · כָּל יוֹם = every day} {יוֹם|yom|day}."
+],
+[
+"We're watching a movie in the evening.",
+"{אֲנַחְנוּ|anachnu|we} {רוֹאִים|ro'im|see (men, or a group)} {סֶרֶט|seret|a movie} {בָּעֶרֶב|ba'erev|in the evening}."
+],
+[
+"She's buying bread.",
+"{הִיא|hi|she} {קוֹנָה|kona|buy, buys (a woman)} {לֶחֶם|lechem|bread}."
+],
+[
+"What do you want to do? (to women)",
+"{מָה|ma|what} {אַתֶּן|aten|you (to women)} {רוֹצוֹת|rotsot|want (women)} {לַעֲשׂוֹת|la'asot|to do}?"
+],
+[
+"They drink only water.",
+"{הֵם|hem|they (men, or a group)} {שׁוֹתִים|shotim|drink (men, or a group)} {רַק|rak|only, just} {מַיִם|mayim|water}."
+],
+[
+"Do you want to come? (to a woman)",
+"{אַתְּ|at|you (to a woman)} {רוֹצָה|rotsa|want, wants (a woman)} {לָבוֹא|lavo|to come}?"
+]
+]
 }
 ];
-const BKPATHDEF = ["alef","sp1","sp2","sp3","sp4","sp5","sp6","sp7","sp8","sp9","cp","sp10","sp11","pron","ph-gr","gender","ze","ha","cp","st1",
+const BKPATHDEF = ["alef","sp1","sp2","sp3","sp4","sp5","sp6","sp7","sp8","sp9","cp","sp10","sp11","sp12","pron","ph-gr","gender","ze","ha","cp","st1",
  "yesh","pr-shel","pr-yesh","pr-ein","fam","qw","nm-n1","cp","st2",
  "vintro","vg0","inf","neg","et","pr-et","pr-l","ph-t1","cp","st3",
  "aj-adj1","vg2","conn","tp-pl","time","nm-n2","feel","oops","cp","st4",
