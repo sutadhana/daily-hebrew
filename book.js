@@ -85,6 +85,7 @@ body.notr .bktbl td.t{display:none}
 .bkmb{padding:2px 0 14px}
 .bkrule .bkpt{padding:14px 0 4px;border-top:1px dashed var(--bkrl)}.bkrule .bkpt:first-of-type{border-top:0;padding-top:4px}
 .bkaen{margin:12px 0 4px;display:flex;flex-direction:column;gap:2px}.bkaent{font-size:1.15rem;color:var(--fg)}
+.bkchips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}.bkchip{display:inline-flex;flex-direction:column;align-items:center;gap:1px;background:var(--card);border:1px solid var(--bkrl);border-radius:14px;padding:8px 14px 7px;min-width:84px}.bkchh{font-size:1.35rem;font-weight:600;line-height:1.2}.bkchh .hw.hwi>span{font-size:1em}.bkcht{color:var(--mut);font-size:.82rem;font-weight:400;font-family:inherit}.bkchg{color:var(--fg);font-size:.82rem;font-weight:400;font-family:inherit;font-style:italic;opacity:.85;text-align:center;max-width:180px}
 .bknwr{white-space:nowrap}.bkinl{white-space:nowrap}.bkinh{font-size:1.12em;font-weight:600}.bkinh .hw.hwi>span{font-size:1em}.bkint{color:var(--mut);font-size:.82em}
 .bkabln{margin:0 0 6px;line-height:1.55}.bkabln:last-child{margin:0}
 .bkpt .bkp{line-height:1.65;margin:0 0 12px;max-width:640px}
@@ -452,19 +453,38 @@ function bkWN(he,tr,g,inl){const mk=he+"|"+tr+"|"+g;let id=BKHM.get(mk);if(!id){
 const bkTN=s=>String(s).replace(/\{([^{}|]+)\|([^{}|]*)\|([^{}]*)\}/g,(m,h,t,g)=>bkWN(h,t,g)).replace(/<span class=bkl>/g,"<span class=bkl data-nonk=1 dir=rtl>");
 const bkTNi=s=>String(s).replace(/\{([^{}|]+)\|([^{}|]*)\|([^{}]*)\}/g,(m,h,t,g)=>bkWN(h,t,g,1)).replace(/<span class=bkl>/g,"<span class=bkl data-nonk=1 dir=rtl>");
 // an explanation made easy to read: words inside the sentence stay small, and every "Hebrew = English" example gets its own line below
-function bkProse(s){const P=String(s).split(/(<span class=bkin dir=rtl>[^]*?<\/span>)/),out=[];let ex=[],pre="";
- const flushEx=()=>{if(ex.length){out.push(`<div class="bkpills bkexs">${ex.map(([h,e])=>`<div class=bkpill><div class=bkrow><span class=bkhe dir=rtl>${bkTN(h)}</span>${auBtn(bkPlainN(h))}</div>${e?`<small>${e}</small>`:""}</div>`).join("")}</div>`);ex=[]}};
- const flushPre=()=>{const t=pre.replace(/^[\s,.;]+/,"");if(t.replace(/<[^>]*>/g,"").trim()){flushEx();out.push(`<p class=bkp>${bkInl(t)}</p>`)}pre=""};
- for(let i=0;i<P.length;i++){const x=P[i];if(i%2==0){pre+=x;continue}
-  const inner=x.replace(/^<span class=bkin dir=rtl>/,"").replace(/<\/span>$/,""),after=P[i+1]||"",m=after.match(/^([.?!…]?)\s*=\s*([^]*)$/),nt=(inner.match(/\{/g)||[]).length,par=after.match(/^\s*\(([^)]*)\)[.,;]?/);
-  if(!m&&nt>1&&par){flushPre();ex.push([inner,par[1]]);P[i+1]=after.slice(par[0].length);continue}
-  if(!m&&((nt>1&&/[.!?]$/.test(inner.replace(/<[^>]*>/g,"").trim()))||nt>2||(nt>1&&ex.length&&!pre.replace(/<[^>]*>/g,"").replace(/[\s,.;]|and|or/g,"")))){flushPre();ex.push([inner,""]);continue}
-  if(m&&/\{/.test(inner)){const rest=m[2],rm=rest.match(/^([^]*?)(?:([.!?:])(?=\s|$)|$)/);let mean=(rm[1]+(rm[2]&&!/[.:]/.test(rm[2])?rm[2]:"")).replace(/[\s,;]+$/,"");let rest2=rest.slice(rm[0].length);const p2=rest2.match(/^\s*\(([^)]*)\)\.?/);if(p2){mean+=" ("+p2[1]+")";rest2=rest2.slice(p2[0].length)}
-   flushPre();ex.push([inner+m[1],mean]);P[i+1]=rest2}
-  else pre+=`<span class=bkin dir=rtl>${inner.replace(/[.?!…]+\s*$/,"")}</span>`}
+function bkProse(s){
+ // An explanation, made easy to read:
+ //  - the English sentence stays a sentence; a Hebrew word it talks about stays inside it, with its sound in grey
+ //  - Hebrew examples (after a colon, or "Hebrew = English", or a whole Hebrew sentence) leave the sentence:
+ //    single words become a row of word chips, sentences become cards with their meaning and a listen button
+ const P=String(s).split(/(<span class=bkin dir=rtl>[^]*?<\/span>)/),out=[];let ex=[],pre="",colon=false;
+ const flushEx=()=>{if(!ex.length)return;let chips=[];const fc=()=>{if(chips.length){out.push(`<div class=bkchips>${chips.join("")}</div>`);chips=[]}};
+  ex.forEach(([h,e,kind])=>{if(kind=="chip"){const T=[...h.matchAll(/\{([^{}|]+)\|([^{}|]*)\|([^{}]*)\}/g)];if(T.length){const g=T.length==1?T[0][3].split(" · ")[0]:"";chips.push(`<span class=bkchip><span class=bkchh dir=rtl>${T.map(t=>bkWN(t[1],"",t[3],1)).join(" ")}</span><small class=bkcht>${esc(T.map(t=>t[2]).join(" "))}</small>${g?`<small class=bkchg>${esc(g)}</small>`:""}</span>`);return}}
+   fc();out.push(`<div class="bkpills bkexs"><div class=bkpill><div class=bkrow><span class=bkhe dir=rtl>${bkTN(h)}</span>${auBtn(bkPlainN(h))}</div>${e?`<small>${e}</small>`:""}</div></div>`)});fc();ex=[]};
+ const emph=t=>t.replace(/\bmeans (?!<)([a-z][a-z' ]{0,24}?)(?=\s*[:.,;)]|$)/g,'means <b>$1</b>');
+ const flushPre=()=>{const t=pre.replace(/^[\s,.;]+/,"");if(t.replace(/<[^>]*>/g,"").replace(/\b(and|or)\b/g,"").replace(/[\s,.;:]/g,"")){flushEx();out.push(`<p class=bkp>${bkInl(emph(t))}</p>`)}pre=""};
+ const upd=txt=>{const plain=txt.replace(/<[^>]*>/g,"");const segs=plain.split(/[.!?](?:\s+|$)(?=[A-Z<"(]|$)/);if(segs.length>1)colon=/:/.test(segs[segs.length-1]);else if(/:/.test(plain))colon=true};
+ upd(P[0]||"");pre=P[0]||"";
+ for(let i=1;i<P.length;i+=2){const x=P[i];let after=P[i+1]||"";
+  const inner=x.replace(/^<span class=bkin dir=rtl>/,"").replace(/<\/span>$/,""),nt=(inner.match(/\{/g)||[]).length,ip=inner.replace(/<[^>]*>/g,"").replace(/\{([^{}|]+)\|[^{}]*\}/g,"$1").trim();
+  const m=after.match(/^([.?!…]?)\s*=\s*([^]*)$/),par=after.match(/^\s*\(([^)]*)\)[.,;]?/);
+  if(m&&nt){const rest=m[2],rm=rest.match(/^([^]*?)(?:([.!?:])(?=\s|$)|$)/);let mean=(rm[1]+(rm[2]&&!/[.:]/.test(rm[2])?rm[2]:"")).replace(/[\s,;]+$/,"");let rest2=rest.slice(rm[0].length);const p2=rest2.match(/^\s*\(([^)]*)\)\.?/);if(p2){mean+=" ("+p2[1]+")";rest2=rest2.slice(p2[0].length)}
+   flushPre();ex.push([inner+m[1],mean,"card"]);after=rest2}
+  else if(nt>1&&par){flushPre();ex.push([inner,par[1],"card"]);after=after.slice(par[0].length)}
+  else if(nt==2&&colon&&!/[.!?]$/.test(ip)){flushPre();ex.push([inner,"","chip"])}
+  else if(nt>1&&(/[.!?]$/.test(ip)||/^[.!?]/.test(after)||colon||nt>2||(ex.length&&!pre.replace(/<[^>]*>/g,"").replace(/\b(and|or)\b/g,"").replace(/[\s,.;]/g,"")))){flushPre();ex.push([inner,"","card"])}
+  else if(nt==1&&colon){flushPre();ex.push([inner.replace(/[.?!…]+\s*$/,""),"","chip"])}
+  else pre+=`<span class=bkin dir=rtl>${inner.replace(/[.?!…]+\s*$/,"")}</span>`;
+  if(ex.length&&ex[ex.length-1][2]=="chip"&&colon){
+   // short words right after a chip ("to a man,", "(come),", "/") only repeat its meaning: leave them out
+   const mm=after.match(/^([^]*?)([.!?])(\s+|$)/),cap=mm?mm[1]:after,words=cap.replace(/<[^>]*>/g,"").replace(/[()\/,;]/g," ").trim().split(/\s+/).filter(Boolean);
+   if(!/:/.test(cap)&&words.length<=6){if(mm){after=after.slice(mm[0].length);colon=false;P[i+1]=after;upd(after);pre+=after;continue}else{P[i+1]="";continue}}
+   colon=false}
+  P[i+1]=after;upd(after);pre+=after}
  flushPre();flushEx();return out.join("")}
 // Hebrew inside an English sentence: the Hebrew words together, then their sound in grey, as one unit
-function bkInl(t){return bkTNi(String(t).replace(/<span class=bkin dir=rtl>([^]*?)<\/span>([.,:;!?]*)/g,(m0,inner,p)=>{const toks=[...inner.matchAll(/\{([^{}|]+)\|([^{}|]*)\|([^{}]*)\}/g)];if(!toks.length)return m0;
+function bkInl(t){t=String(t).replace(/(^|[\s(])([\u05D0-\u05EA][\u0591-\u05C7]*)(?=[\s,.)]|$)/g,'$1<span class=bkinh dir=rtl>$2</span>');return bkTNi(String(t).replace(/<span class=bkin dir=rtl>([^]*?)<\/span>([.,:;!?]*)/g,(m0,inner,p)=>{const toks=[...inner.matchAll(/\{([^{}|]+)\|([^{}|]*)\|([^{}]*)\}/g)];if(!toks.length)return m0;
   return `<span class=bkinl><span dir=rtl class=bkinh>${toks.map(t=>bkWN(t[1],"",t[3],1)).join(" ")}</span> <small class=bkint>${esc(toks.map(t=>t[2]).join(" "))}</small>${p}</span>`}))}
 const bkNwr=t=>String(t).replace(/(<span class=bkin dir=rtl>[^<]*?<\/span>)([.,:;!?]+)/g,'<span class=bknwr>$1$2</span>');
 const bkPlainN=s=>String(s).replace(/\{([^{}|]+)\|[^{}]*\}/g,"$1");
