@@ -2786,6 +2786,8 @@ const dstr=d=>d.toLocaleDateString('en-CA');
 const mlist=a=>a.length?`<ul class=ml>${a.map(m=>`<li><b dir=rtl>${m.he}</b><small>${m.en}</small>${m.a?`<small>${m.a}</small>`:""}</li>`).join("")}</ul>`:"";
 
 let UID=null,DB=null,TEACH=false,tab='home',NAME='';
+try{history.scrollRestoration='manual'}catch(e){}
+try{const u=new URL(location.href);if(u.searchParams.has('v')){u.searchParams.delete('v');history.replaceState(null,'',u.toString())}}catch(e){}
 try{const t=sessionStorage.getItem('hvp_rtab');if(t){tab=t;sessionStorage.removeItem('hvp_rtab');sessionStorage.setItem('hvp_rbk','1')}}catch(e){}
 try{NAME=localStorage.getItem('hvpn')||''}catch(e){}
 const esc=s=>{const d=document.createElement('div');d.textContent=s;return d.innerHTML.replace(/'/g,'&#39;')};
@@ -5995,7 +5997,7 @@ function nkSet(on){NKD=!!on;try{localStorage.setItem("hvp_nkd",on?"1":"0")}catch
  document.querySelectorAll("[data-nkd]").forEach(b=>b.setAttribute("aria-pressed",NKD));
  if(NKD)nkWalk(document.body);else{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;const a=[];while(n=w.nextNode())if(NKOUT.get(n)===n.nodeValue)a.push(n);a.forEach(n=>{n.nodeValue=NKORIG.get(n);NKOUT.delete(n)})}}
 document.addEventListener("click",e=>{if(e.target.closest("[data-nkd]"))nkSet(!NKD)});
-lesLoad();if(typeof bkHwIn=="function")bkHwIn();show();nkWalk(document.body);
+lesLoad();if(typeof bkHwIn=="function")bkHwIn();show();try{const sy=sessionStorage.getItem('hvp_rsy');if(sy!==null){sessionStorage.removeItem('hvp_rsy');setTimeout(()=>scrollTo(0,+sy),60)}else scrollTo(0,0)}catch(e){}nkWalk(document.body);
 </script>
 <script>
 const GR_SRC=`@1|neighbor|שְׁכֵנָה חֲדָשָׁה|A new neighbor|יוֹסִי|Yossi|מִיכַל|Michal
@@ -6378,11 +6380,15 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&GRS.pop){GRS.pop=nul
 <script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script><script>
 // ---- automatic update: check a tiny version file when the app opens, when it comes back to the screen,
 // and every 30 minutes. Reload only when something changed, and only when the student is not in the middle of something.
-const APP_VER="v63";let verNew=0;
-async function verCheck(){if(document.hidden||!navigator.onLine||!/^https?:$/.test(location.protocol))return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(v&&v!==APP_VER){verNew=1;verTry()}}catch(e){}}
+const APP_VER="v64";let verNew=0;
+let verTo="";
+async function verCheck(){if(document.hidden||!navigator.onLine||!/^https?:$/.test(location.protocol))return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
+ if(v&&v!==APP_VER){let tried="";try{tried=sessionStorage.getItem("hvp_vtry")||""}catch(e){}if(tried===v)return;verTo=v;verNew=1;verTry()}}catch(e){}}
 function verBusy(){const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return true;if(typeof R!="undefined"&&R&&R.cur)return true;if(document.querySelector(".bkline:not(:empty):not(.ok)"))return true;if(document.querySelector("#ov.on,#a2ov"))return true;return false}
 async function verTry(){if(!verNew||verBusy())return;verNew=0;try{if(typeof acPush=="function")await acPush()}catch(e){}try{if(typeof bkFlush=="function")await bkFlush()}catch(e){}
- try{const rg=await navigator.serviceWorker.getRegistration();if(rg)await rg.update()}catch(e){}location.reload()}
+ try{const rg=await navigator.serviceWorker.getRegistration();if(rg)await rg.update()}catch(e){}
+ try{sessionStorage.setItem("hvp_vtry",verTo);sessionStorage.setItem("hvp_rtab",tab);sessionStorage.setItem("hvp_rsy",String(Math.round(scrollY)));if(tab=="book"&&typeof bkUiSave=="function")bkUiSave()}catch(e){}
+ const u=new URL(location.href);u.searchParams.set("v",verTo||Date.now());location.replace(u.toString())}
 addEventListener("load",()=>setTimeout(verCheck,4000));
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)verCheck()});
 setInterval(verCheck,30*60*1000);
