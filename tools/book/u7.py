@@ -8,8 +8,8 @@ add({"לִהְיוֹת":("lihyot","to be",42),"הָיִינוּ":("hayinu","we w
 "שֶׁעָבַר":("she'avar","last (that passed) · בַּשָּׁבוּעַ שֶׁעָבַר = last week",47),"בַּשָּׁבוּעַ":("bashavu'a","in the week",47,"שָׁבוּעַ"),"הַשָּׁבוּעַ":("hashavu'a","the week; this week",23,"שָׁבוּעַ"),"חַם":("cham","hot, warm",42),"קַר":("kar","cold",42),"קָרָה":("kara","happened",47),"פִּתְאוֹם":("pit'om","suddenly",47),"גֶּשֶׁם":("geshem","rain",47),"יָרַד":("yarad","came down · יָרַד גֶּשֶׁם = it rained",47),"אוֹי":("oi","oh no!",47),"נַחְתִּי":("nachti","I rested",47),
 })
 PAST(43,"לִכְתּוֹב",["כָּתַבְתִּי","כָּתַבְתָּ","כָּתַבְתְּ","כָּתַב","כָּתְבָה","כָּתַבְנוּ","כְּתַבְתֶּם","כָּתְבוּ"],["katavti","katavta","katavt","katav","katva","katavnu","katavtem","katvu"],"wrote")
-PAST(43,"לִלְמוֹד",["לָמַדְתִּי","לָמַדְתָּ","לָמַדְתְּ","לָמַד","לָמְדָה","לָמַדְנוּ","לְמַדְתֶּם","לָמְדוּ"],["lamadti","lamadta","lamadt","lamad","lamda","lamadnu","lamadtem","lamdu"],"studied")
-PAST(43,"לַעֲבוֹד",["עָבַדְתִּי","עָבַדְתָּ","עָבַדְתְּ","עָבַד","עָבְדָה","עָבַדְנוּ","עֲבַדְתֶּם","עָבְדוּ"],["avadti","avadta","avadt","avad","avda","avadnu","avadtem","avdu"],"worked")
+PAST(43,"לִלְמוֹד",["לָמַדְתִּי","לָמַדְתָּ","לָמַדְתְּ","לָמַד","לָמְדָה","לָמַדְנוּ","לְמַדְתֶּם","לָמְדוּ"],["lamadeti","lamadeta","lamadet","lamad","lamda","lamadnu","lamadetem","lamdu"],"studied")
+PAST(43,"לַעֲבוֹד",["עָבַדְתִּי","עָבַדְתָּ","עָבַדְתְּ","עָבַד","עָבְדָה","עָבַדְנוּ","עֲבַדְתֶּם","עָבְדוּ"],["avadeti","avadeta","avadet","avad","avda","avadnu","avadetem","avdu"],"worked")
 PAST(43,"לֶאֱכוֹל",["אָכַלְתִּי","אָכַלְתָּ","אָכַלְתְּ","אָכַל","אָכְלָה","אָכַלְנוּ","אֲכַלְתֶּם","אָכְלוּ"],["achalti","achalta","achalt","achal","achla","achalnu","achaltem","achlu"],"ate")
 PAST(43,"לָלֶכֶת",["הָלַכְתִּי","הָלַכְתָּ","הָלַכְתְּ","הָלַךְ","הָלְכָה","הָלַכְנוּ","הֲלַכְתֶּם","הָלְכוּ"],["halachti","halachta","halacht","halach","halcha","halachnu","halachtem","halchu"],"went")
 PAST(43,"לַחֲזוֹר",["חָזַרְתִּי","חָזַרְתָּ","חָזַרְתְּ","חָזַר","חָזְרָה","חָזַרְנוּ","חֲזַרְתֶּם","חָזְרוּ"],["chazarti","chazarta","chazart","chazar","chazra","chazarnu","chazartem","chazru"],"came back")

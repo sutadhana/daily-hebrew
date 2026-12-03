@@ -85,6 +85,7 @@ body.notr .bktbl td.t{display:none}
 .bkmb{padding:2px 0 14px}
 .bkrule .bkpt{padding:14px 0 4px;border-top:1px dashed var(--bkrl)}.bkrule .bkpt:first-of-type{border-top:0;padding-top:4px}
 .bkaen{margin:12px 0 4px;display:flex;flex-direction:column;gap:2px}.bkaent{font-size:1.15rem;color:var(--fg)}
+.bknwr{white-space:nowrap}
 .bkabln{margin:0 0 6px;line-height:1.55}.bkabln:last-child{margin:0}
 .bkpt .bkp{line-height:1.65;margin:0 0 12px;max-width:640px}
 .bk .hw.hwi{display:inline-flex;flex-direction:row;direction:ltr;align-items:baseline;gap:.3em;vertical-align:baseline;padding:0 2px;margin:0}
@@ -433,7 +434,7 @@ function bkBlocks(bs){let out="",grid=[];const flush=()=>{if(grid.length){out+=`
 // the alphabet, letter by letter, each with words made from the letters learned so far
 function bkAB(data,only){let n=0;const CH="alef";const notes=typeof BKABN!="undefined"?BKABN:{},brk=typeof BKABR!="undefined"?BKABR:{};return `<div class=bkab>${data.split("\n").map(r=>{const f=r.split("|"),L=f[0],F=f[1],ws=[];n++;for(let i=4;i+2<f.length+1;i+=3)if(f[i])ws.push([f[i],f[i+1],f[i+2]]);
   const rx=new RegExp("(["+L+(F||"")+"])([\\u0591-\\u05C7]*)","g"),au=ws.map(w=>w[0]).join(", "),nt=notes[n];
-  if(only&&!only.has("L"+n)&&!only.has("B"+n))return"";const cb=bkCovBtn(CH+"|cov:L"+n),card=only&&!only.has("L"+n)?"":`<div class=bkabc data-covc="${CH}|cov:L${n}">${cb?`<div class=bkabtk>${cb}</div>`:""}<div class=bkabh><span class=bkabtop><span class=bkabn>${n}</span><span class=bkabL data-nonk=1>${L}${F?`<i>${F}</i>`:""}</span><span class=bkabi><b>${esc(f[2])}</b><small>${esc(f[3])}</small></span>${auBtn(au)}${bkNqBtn(L)}</span>${nt?`<div class=bkabnote>${nt.split(/<br>/).flatMap(x=>x.split(/(?<=[.!])\s+(?=[A-Z<{])/)).filter(x=>x.trim()).map(x=>`<p class=bkabln>${bkTNi(x)}</p>`).join("")}</div>`:""}</div><div class=bkabw dir=rtl>${ws.map(w=>`<span class=bkabx>${bkW(w[0].replace(rx,"[$1$2]"),w[1],w[2])}<small>${esc(w[2])}</small></span>`).join("")}</div></div>`;
+  if(only&&!only.has("L"+n)&&!only.has("B"+n))return"";const cb=bkCovBtn(CH+"|cov:L"+n),card=only&&!only.has("L"+n)?"":`<div class=bkabc data-covc="${CH}|cov:L${n}">${cb?`<div class=bkabtk>${cb}</div>`:""}<div class=bkabh><span class=bkabtop><span class=bkabn>${n}</span><span class=bkabL data-nonk=1>${L}${F?`<i>${F}</i>`:""}</span><span class=bkabi><b>${esc(f[2])}</b><small>${esc(f[3])}</small></span>${auBtn(au)}${bkNqBtn(L)}</span>${nt?`<div class=bkabnote>${nt.split(/<br>/).flatMap(x=>x.split(/(?<=[.!])\s+(?=[A-Z<{])/)).filter(x=>x.trim()).map(x=>`<p class=bkabln>${bkTNi(bkNwr(x))}</p>`).join("")}</div>`:""}</div><div class=bkabw dir=rtl>${ws.map(w=>`<span class=bkabx>${bkW(w[0].replace(rx,"[$1$2]"),w[1],w[2])}<small>${esc(w[2])}</small></span>`).join("")}</div></div>`;
   const b=brk[n];return card+(b&&(!only||only.has("B"+n))?bkBrk(n,b):"")}).join("")}</div>`}
 // a reading break: short sentences with the letters learned so far, the meaning hidden until tapped
 const BKNQ={"א":"","ב":"b","ג":"g","ד":"d","ה":"h","ו":"v","ז":"z","ח":"ch","ט":"t","י":"y","כ":"k","ל":"l","מ":"m","נ":"n","ס":"s","ע":"","פ":"p","צ":"ts","ק":"k","ר":"r","ש":"sh","ת":"t"};
@@ -452,14 +453,16 @@ const bkTN=s=>String(s).replace(/\{([^{}|]+)\|([^{}|]*)\|([^{}]*)\}/g,(m,h,t,g)=
 const bkTNi=s=>String(s).replace(/\{([^{}|]+)\|([^{}|]*)\|([^{}]*)\}/g,(m,h,t,g)=>bkWN(h,t,g,1)).replace(/<span class=bkl>/g,"<span class=bkl data-nonk=1 dir=rtl>");
 // an explanation made easy to read: words inside the sentence stay small, and every "Hebrew = English" example gets its own line below
 function bkProse(s){const P=String(s).split(/(<span class=bkin dir=rtl>[^]*?<\/span>)/),out=[];let ex=[],pre="";
- const flushEx=()=>{if(ex.length){out.push(`<div class="bkpills bkexs">${ex.map(([h,e])=>`<div class=bkpill><div class=bkrow><span class=bkhe dir=rtl>${bkTN(h)}</span>${auBtn(bkPlainN(h))}</div><small>${e}</small></div>`).join("")}</div>`);ex=[]}};
- const flushPre=()=>{const t=pre.replace(/^[\s,.;]+/,"");if(t.replace(/<[^>]*>/g,"").trim()){flushEx();out.push(`<p class=bkp>${bkTNi(t)}</p>`)}pre=""};
+ const flushEx=()=>{if(ex.length){out.push(`<div class="bkpills bkexs">${ex.map(([h,e])=>`<div class=bkpill><div class=bkrow><span class=bkhe dir=rtl>${bkTN(h)}</span>${auBtn(bkPlainN(h))}</div>${e?`<small>${e}</small>`:""}</div>`).join("")}</div>`);ex=[]}};
+ const flushPre=()=>{const t=pre.replace(/^[\s,.;]+/,"");if(t.replace(/<[^>]*>/g,"").trim()){flushEx();out.push(`<p class=bkp>${bkTNi(bkNwr(t))}</p>`)}pre=""};
  for(let i=0;i<P.length;i++){const x=P[i];if(i%2==0){pre+=x;continue}
   const inner=x.replace(/^<span class=bkin dir=rtl>/,"").replace(/<\/span>$/,""),after=P[i+1]||"",m=after.match(/^([.?!…]?)\s*=\s*([^]*)$/);
-  if(m&&/\{/.test(inner)){const rest=m[2],rm=rest.match(/^([^]*?)(?:([.!?])(?=\s|$)|$)/);let mean=(rm[1]+(rm[2]&&rm[2]!="."?rm[2]:"")).replace(/[\s,;]+$/,"");
+  if(!m&&/[.!?]$/.test(inner.replace(/<[^>]*>/g,"").trim())&&(inner.match(/\{/g)||[]).length>1&&(/:\s*$/.test(pre.replace(/<[^>]*>/g,""))||(ex.length&&!pre.replace(/<[^>]*>/g,"").trim()))){flushPre();ex.push([inner,""]);continue}
+  if(m&&/\{/.test(inner)){const rest=m[2],rm=rest.match(/^([^]*?)(?:([.!?:])(?=\s|$)|$)/);let mean=(rm[1]+(rm[2]&&!/[.:]/.test(rm[2])?rm[2]:"")).replace(/[\s,;]+$/,"");
    flushPre();ex.push([inner+m[1],mean]);P[i+1]=rest.slice(rm[0].length)}
   else pre+=`<span class=bkin dir=rtl>${inner}</span>`}
  flushPre();flushEx();return out.join("")}
+const bkNwr=t=>String(t).replace(/(<span class=bkin dir=rtl>[^<]*?<\/span>)([.,:;!?]+)/g,'<span class=bknwr>$1$2</span>');
 const bkPlainN=s=>String(s).replace(/\{([^{}|]+)\|[^{}]*\}/g,"$1");
 const bkTrN=s=>[...String(s).matchAll(/\{[^{}|]+\|([^{}|]*)\|/g)].map(m=>m[1]).join(" ");
 // "ב + הבית = בבית": each Hebrew chunk tappable, the signs kept

@@ -4031,7 +4031,7 @@ const BKSP = [
 ],
 [
 "לָמַדְתִּי",
-"lamadti",
+"lamadeti",
 "I studied"
 ],
 [
@@ -4068,7 +4068,7 @@ const BKSP = [
 ],
 [
 "מיכל",
-"{הָיִיתִי|hayiti|I was} {בַּבַּיִת|babayit|at home}. {שָׁתִיתִי|shatiti|I drank} {תֵּה|te|tea} {וְלָמַדְתִּי|velamadti|and I studied} {עִבְרִית|ivrit|Hebrew}.",
+"{הָיִיתִי|hayiti|I was} {בַּבַּיִת|babayit|at home}. {שָׁתִיתִי|shatiti|I drank} {תֵּה|te|tea} {וְלָמַדְתִּי|velamadeti|and I studied} {עִבְרִית|ivrit|Hebrew}.",
 "I was at home. I drank tea and studied Hebrew."
 ]
 ],
@@ -9777,7 +9777,7 @@ const BKSP = [
 "cj": [
 [
 "{לִלְמוֹד|lilmod|to learn, to study} · {אֲנִי|ani|I}",
-"{לָמַדְתִּי|lamadti|I studied}"
+"{לָמַדְתִּי|lamadeti|I studied}"
 ],
 [
 "{לִלְמוֹד|lilmod|to learn, to study} · {הִיא|hi|she}",
@@ -9831,8 +9831,8 @@ const BKSP = [
 "p": [
 "The past is built on the <b>he</b> form: <span class=bkin dir=rtl>{כָּתַב|katav|he wrote}</span> = he wrote. Then add endings:",
 "I <b>-ti</b> <span class=bkin dir=rtl>{כָּתַבְתִּי|katavti|I wrote}</span> · you <b>-ta</b> / <b>-t</b> <span class=bkin dir=rtl>{כָּתַבְתָּ|katavta|you wrote (to a man)}</span> <span class=bkin dir=rtl>{כָּתַבְתְּ|katavt|you wrote (to a woman)}</span> · she <b>-a</b> <span class=bkin dir=rtl>{כָּתְבָה|katva|she wrote}</span> · we <b>-nu</b> <span class=bkin dir=rtl>{כָּתַבְנוּ|katavnu|we wrote}</span> · you all <b>-tem</b> <span class=bkin dir=rtl>{כְּתַבְתֶּם|katavtem|you wrote (to a group)}</span> · they <b>-u</b> <span class=bkin dir=rtl>{כָּתְבוּ|katvu|they wrote}</span>.",
-"The endings are the same for every verb, in every family. Remember <span class=bkin dir=rtl>{לָמַדְתִּי|lamadti|I studied}</span> from lesson 14? Now you know why.",
-"Not: put <span class=bkin dir=rtl>{לֹא|lo|no, not}</span> first: <span class=bkin dir=rtl>{לֹא|lo|no, not} {עָבַדְתִּי|avadti|I worked}.</span>"
+"The endings are the same for every verb, in every family. Remember <span class=bkin dir=rtl>{לָמַדְתִּי|lamadeti|I studied}</span> from lesson 14? Now you know why.",
+"Not: put <span class=bkin dir=rtl>{לֹא|lo|no, not}</span> first: <span class=bkin dir=rtl>{לֹא|lo|no, not} {עָבַדְתִּי|avadeti|I worked}.</span>"
 ],
 "d": [
 [
@@ -9842,7 +9842,7 @@ const BKSP = [
 ],
 [
 "יוסי",
-"{עָבַדְתִּי|avadti|I worked} {עַד|ad|until} {שֵׁשׁ|shesh|six}, {וְאַחַר|ve'achar|and after} {כָּךְ|kach|so, this way · אַחַר כָּךְ = later, afterwards} {הָלַכְתִּי|halachti|I went} {לַפַּארְק|lapark|to the park}.",
+"{עָבַדְתִּי|avadeti|I worked} {עַד|ad|until} {שֵׁשׁ|shesh|six}, {וְאַחַר|ve'achar|and after} {כָּךְ|kach|so, this way · אַחַר כָּךְ = later, afterwards} {הָלַכְתִּי|halachti|I went} {לַפַּארְק|lapark|to the park}.",
 "I worked until six, and then I went to the park."
 ],
 [
@@ -9898,9 +9898,9 @@ const BKSP = [
 "He wrote her a message."
 ],
 [
-"{עָבַדְתָּ|avadta|you worked (to a man)} {אֶתְמוֹל|etmol|yesterday}? // {עָבַדְתְּ|avadt|you worked (to a woman)} {אֶתְמוֹל|etmol|yesterday}?",
+"{עָבַדְתָּ|avadeta|you worked (to a man)} {אֶתְמוֹל|etmol|yesterday}? // {עָבַדְתְּ|avadet|you worked (to a woman)} {אֶתְמוֹל|etmol|yesterday}?",
 "Did you work yesterday?",
-"{כֵּן|ken|yes}, {עָבַדְתִּי|avadti|I worked}. // {לֹא|lo|no, not}, {לֹא|lo|no, not} {עָבַדְתִּי|avadti|I worked}.",
+"{כֵּן|ken|yes}, {עָבַדְתִּי|avadeti|I worked}. // {לֹא|lo|no, not}, {לֹא|lo|no, not} {עָבַדְתִּי|avadeti|I worked}.",
 "Yes, I worked. / No, I didn't work."
 ],
 [
@@ -9910,7 +9910,7 @@ const BKSP = [
 "I ate bread and a salad."
 ],
 [
-"{מָה|ma|what} {לְמַדְתֶּם|lamadtem|you studied (to a group)} {בַּשִּׁיעוּר|bashi'ur|in the lesson}?",
+"{מָה|ma|what} {לְמַדְתֶּם|lamadetem|you studied (to a group)} {בַּשִּׁיעוּר|bashi'ur|in the lesson}?",
 "What did you (all) learn in the lesson?",
 "{לָמַדְנוּ|lamadnu|we studied} {אֶת|et|(marks a definite object; not translated)} {הֶעָבָר|he'avar|the past (tense)}!",
 "We learned the past!"
@@ -9927,13 +9927,13 @@ const BKSP = [
 ],
 [
 "Did you work yesterday?",
-"{עָבַדְתָּ|avadta|you worked (to a man)} {אֶתְמוֹל|etmol|yesterday}?"
+"{עָבַדְתָּ|avadeta|you worked (to a man)} {אֶתְמוֹל|etmol|yesterday}?"
 ]
 ],
 "x": [
 [
 "I worked until six.",
-"{עָבַדְתִּי|avadti|I worked} {עַד|ad|until} {שֵׁשׁ|shesh|six}."
+"{עָבַדְתִּי|avadeti|I worked} {עַד|ad|until} {שֵׁשׁ|shesh|six}."
 ],
 [
 "We went to the park.",
@@ -10732,7 +10732,7 @@ const BKSP = [
 [
 "{מָה|ma|what} {עָשִׂיתָ|asita|you did (to a man)} {בַּשָּׁבוּעַ|bashavu'a|in the week} {שֶׁעָבַר|she'avar|last (that passed) · בַּשָּׁבוּעַ שֶׁעָבַר = last week}? // {מָה|ma|what} {עָשִׂית|asit|you did (to a woman)} {בַּשָּׁבוּעַ|bashavu'a|in the week} {שֶׁעָבַר|she'avar|last (that passed) · בַּשָּׁבוּעַ שֶׁעָבַר = last week}?",
 "What did you do last week?",
-"{בַּשָּׁבוּעַ|bashavu'a|in the week} {שֶׁעָבַר|she'avar|last (that passed) · בַּשָּׁבוּעַ שֶׁעָבַר = last week} {עָבַדְתִּי|avadti|I worked} {הַרְבֵּה|harbe|a lot of, many}.",
+"{בַּשָּׁבוּעַ|bashavu'a|in the week} {שֶׁעָבַר|she'avar|last (that passed) · בַּשָּׁבוּעַ שֶׁעָבַר = last week} {עָבַדְתִּי|avadeti|I worked} {הַרְבֵּה|harbe|a lot of, many}.",
 "Last week I worked a lot."
 ],
 [
@@ -10765,7 +10765,7 @@ const BKSP = [
 "x": [
 [
 "Last week I worked a lot.",
-"{בַּשָּׁבוּעַ|bashavu'a|in the week} {שֶׁעָבַר|she'avar|last (that passed) · בַּשָּׁבוּעַ שֶׁעָבַר = last week} {עָבַדְתִּי|avadti|I worked} {הַרְבֵּה|harbe|a lot of, many}."
+"{בַּשָּׁבוּעַ|bashavu'a|in the week} {שֶׁעָבַר|she'avar|last (that passed) · בַּשָּׁבוּעַ שֶׁעָבַר = last week} {עָבַדְתִּי|avadeti|I worked} {הַרְבֵּה|harbe|a lot of, many}."
 ],
 [
 "Suddenly it rained.",
@@ -10802,7 +10802,7 @@ const BKSP = [
 ],
 [
 "דוד",
-"{עָבַדְתִּי|avadti|I worked} {הַרְבֵּה|harbe|a lot of, many}, {אֲבָל|aval|but} {בְּשִׁישִׁי|beshishi|on Friday} {טִיַּלְנוּ|tiyalnu|we traveled} {בִּירוּשָׁלַיִם|birushalayim|in Jerusalem}.",
+"{עָבַדְתִּי|avadeti|I worked} {הַרְבֵּה|harbe|a lot of, many}, {אֲבָל|aval|but} {בְּשִׁישִׁי|beshishi|on Friday} {טִיַּלְנוּ|tiyalnu|we traveled} {בִּירוּשָׁלַיִם|birushalayim|in Jerusalem}.",
 "I worked a lot, but on Friday we traveled in Jerusalem."
 ],
 [
@@ -10907,7 +10907,7 @@ const BKSP = [
 "x": [
 [
 "I worked a lot this week.",
-"{הַשָּׁבוּעַ|hashavu'a|the week; this week} {עָבַדְתִּי|avadti|I worked} {הַרְבֵּה|harbe|a lot of, many}."
+"{הַשָּׁבוּעַ|hashavu'a|the week; this week} {עָבַדְתִּי|avadeti|I worked} {הַרְבֵּה|harbe|a lot of, many}."
 ],
 [
 "We met at a good restaurant.",
@@ -11876,7 +11876,7 @@ const BKSP = [
 [
 "{תַּגִּיד|tagid|tell me… (to a man)}, {מָה|ma|what} {עָשִׂיתָ|asita|you did (to a man)} {הַיּוֹם|hayom|today}? // {תַּגִּידִי|tagidi|tell me… (to a woman)}, {מָה|ma|what} {עָשִׂית|asit|you did (to a woman)} {הַיּוֹם|hayom|today}?",
 "Tell me, what did you do today?",
-"{הַיּוֹם|hayom|today} {עָבַדְתִּי|avadti|I worked} {וְלָמַדְתִּי|velamadti|and I studied} {עִבְרִית|ivrit|Hebrew}.",
+"{הַיּוֹם|hayom|today} {עָבַדְתִּי|avadeti|I worked} {וְלָמַדְתִּי|velamadeti|and I studied} {עִבְרִית|ivrit|Hebrew}.",
 "Today I worked and studied Hebrew."
 ],
 [
@@ -12181,7 +12181,7 @@ const BKSP = [
 [
 "{מָה|ma|what} {עָשִׂיתָ|asita|you did (to a man)} {בַּשָּׁבוּעַ|bashavu'a|in the week} {שֶׁעָבַר|she'avar|last (that passed) · בַּשָּׁבוּעַ שֶׁעָבַר = last week}? // {מָה|ma|what} {עָשִׂית|asit|you did (to a woman)} {בַּשָּׁבוּעַ|bashavu'a|in the week} {שֶׁעָבַר|she'avar|last (that passed) · בַּשָּׁבוּעַ שֶׁעָבַר = last week}?",
 "What did you do last week?",
-"{בַּשָּׁבוּעַ|bashavu'a|in the week} {שֶׁעָבַר|she'avar|last (that passed) · בַּשָּׁבוּעַ שֶׁעָבַר = last week} {עָבַדְתִּי|avadti|I worked} {וְלָמַדְתִּי|velamadti|and I studied} {עִבְרִית|ivrit|Hebrew}.",
+"{בַּשָּׁבוּעַ|bashavu'a|in the week} {שֶׁעָבַר|she'avar|last (that passed) · בַּשָּׁבוּעַ שֶׁעָבַר = last week} {עָבַדְתִּי|avadeti|I worked} {וְלָמַדְתִּי|velamadeti|and I studied} {עִבְרִית|ivrit|Hebrew}.",
 "Last week I worked and studied Hebrew."
 ],
 [

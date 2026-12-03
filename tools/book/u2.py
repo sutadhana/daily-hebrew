@@ -6,7 +6,7 @@ add({
 "רָאִיתִי":("ra'iti","I saw",13),"רָאִיתָ":("ra'ita","you saw (to a man)",13,"רָאִיתִי"),"רָאִית":("ra'it","you saw (to a woman)",13,"רָאִיתִי"),"רָאָה":("ra'a","he saw",13,"רָאִיתִי"),
 "קָנִיתִי":("kaniti","I bought",13),"קָנִיתָ":("kanita","you bought (to a man)",13,"קָנִיתִי"),"קָנִית":("kanit","you bought (to a woman)",13,"קָנִיתִי"),
 "שָׁתִיתִי":("shatiti","I drank",13),"שָׁתִיתָ":("shatita","you drank (to a man)",13,"שָׁתִיתִי"),"שָׁתִית":("shatit","you drank (to a woman)",13,"שָׁתִיתִי"),
-"לָמַדְתִּי":("lamadti","I studied",13),"וְלָמַדְתִּי":("velamadti","and I studied",13,"לָמַדְתִּי"),"בַּבַּיִת":("babayit","at home",13),
+"לָמַדְתִּי":("lamadeti","I studied",13),"וְלָמַדְתִּי":("velamadeti","and I studied",13,"לָמַדְתִּי"),"בַּבַּיִת":("babayit","at home",13),
 # 14
 "זֹאת":("zot","this (for a feminine word)",14),"אֵלֶּה":("ele","these",14),"הַ":("ha","the",14),
 "גָּדוֹל":("gadol","big (masculine)",14),"גְּדוֹלָה":("gdola","big (feminine)",14,"גָּדוֹל"),"גְּדוֹלִים":("gdolim","big (plural)",14,"גָּדוֹל"),"גְּדוֹלוֹת":("gdolot","big (feminine plural)",14,"גָּדוֹל"),
