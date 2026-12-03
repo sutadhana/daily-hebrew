@@ -280,7 +280,9 @@ body.rev #a2bar,body.modal-open #a2bar,#a2ov~#a2bar{display:none}body.has-a2{pad
 .mkt{margin:22px 0 8px;font:700 1rem system-ui}.seg{display:flex;background:var(--chip);border-radius:14px;padding:4px;gap:4px}.seg button{flex:1 1 auto;border:0;background:none;border-radius:10px;padding:10px 4px;font:600 .66rem system-ui;color:var(--fg);cursor:pointer;min-width:0;white-space:nowrap}.seg button[aria-pressed=true]{background:var(--card);box-shadow:var(--sh);color:var(--ac)}.segd{margin:8px 2px 0;color:var(--mut);font-size:.85rem}
 .mkd{margin-top:16px;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px 16px}.mkd summary{font:700 1rem system-ui;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:baseline}.mkd summary span{font-weight:500;color:var(--mut);font-size:.8rem;text-align:right}.mkd h4{margin:14px 0 6px;color:var(--mut);font:600 .8rem system-ui}
 .tnav{position:sticky;top:0;z-index:30;display:flex;gap:4px;background:var(--chip);border:1px solid var(--bd);border-radius:16px;padding:4px;margin:0 0 16px;box-shadow:var(--sh)}.tnav button{flex:1;border:0;background:none;border-radius:12px;font:600 .74rem system-ui;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;padding:7px 2px;min-width:0}.tnav button i{font-style:normal;font-size:1.15rem}.tnav button[aria-pressed=true]{background:var(--ac);color:var(--acfg)}
-@media(min-width:640px){.tnav button{flex-direction:row;justify-content:center;gap:8px;font-size:.9rem;padding:10px 6px}}
+.tnav{padding:3px;border-radius:12px;gap:3px}.tnav button{flex-direction:row;justify-content:center;gap:4px;font-size:.72rem;padding:4px 2px;border-radius:9px;line-height:1.2}.tnav button i{font-size:.85rem}
+@media(max-width:480px){.tnav button i{display:none}.tnav button{padding:6px 2px;font-size:.74rem}}
+@media(min-width:640px){.tnav button{gap:6px;font-size:.8rem;padding:4px 6px}.tnav button i{font-size:.9rem}}
 @media(max-width:480px){.seg{display:grid;grid-template-columns:1fr 1fr}.seg button{font-size:.85rem;padding:11px 4px}.seg .segmix{grid-column:1/-1}}
 @media(min-width:760px){.mkd .chips.vg{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.mkd .chips.ft{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.mkd .chip{min-width:0;padding:8px 4px}.mkd .chip b{font-size:1.05rem}.mkd .chip small{font-size:.68rem;line-height:1.25}.mkd summary{pointer-events:none}.mkd summary span{display:none}}
 .incs{margin-bottom:6px}.mkd.off{opacity:.6}.mkd+.mkd{margin-top:12px}.chips.wd .chip{text-align:left}@media(min-width:760px){.mkd summary span{display:inline}.mkd .chips.wd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mkd .chips.wd .chip{padding:10px}}
@@ -337,7 +339,7 @@ body{text-wrap:pretty}h1,h2,h3,h4,button,small,label,.bkci span{text-wrap:balanc
 <p><noscript>This app needs JavaScript to run. Please turn it on in your browser.</noscript></p>
 </section></main><div id="ov"></div>
 <footer class=appcredit><a href="https://resightit.com/?utm_source=practice-app&utm_medium=footer&utm_campaign=website-credit" target="_blank" rel="noopener"><svg width=18 height=18 viewBox="0 0 64 64" fill=none aria-hidden=true><circle cx=32 cy=32 r=29 fill="#E9E3DC" stroke="currentColor" stroke-width=3 /><path d="M23 46V18h10.5a8 8 0 0 1 0 16H23M33.5 34l8.5 12" stroke="currentColor" stroke-width=5 stroke-linecap=round stroke-linejoin=round /><circle cx=48.5 cy=45.5 r=4.5 fill="#B47B5E"/></svg><span>Website by <b>ReSight·it</b></span></a></footer>
-<script src="book-content.js?v=16"></script><script src="book.js?v=27"></script>
+<script src="book-content.js?v=17"></script><script src="book.js?v=28"></script>
 <script>
 // ---- teacher mode: practise as one of my students; each profile keeps its own progress on this device ----
 const PROFS=[["barbara","Barbara"],["david","David"],["diana","Diana"],["ezra","Ezra"],["sarah","Sarah"],["sarai","Sarai"],["valeria","Valeria"]];
@@ -6382,7 +6384,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&GRS.pop){GRS.pop=nul
 <script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script><script>
 // ---- automatic update: check a tiny version file when the app opens, when it comes back to the screen,
 // and every 30 minutes. Reload only when something changed, and only when the student is not in the middle of something.
-const APP_VER="v74";let verNew=0;
+const APP_VER="v75";let verNew=0;
 let verTo="";
 async function verCheck(){if(document.hidden||!navigator.onLine||!/^https?:$/.test(location.protocol))return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
  if(v&&v!==APP_VER){let tried="";try{tried=sessionStorage.getItem("hvp_vtry")||""}catch(e){}if(tried===v)return;verTo=v;verNew=1;verTry()}}catch(e){}}
@@ -6404,5 +6406,60 @@ document.addEventListener("click",()=>{if(verNew)setTimeout(verTry,300)});
   o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.tx'))close()});document.body.appendChild(o);document.addEventListener('keydown',esc)}
  document.addEventListener('click',e=>{if(e.target.closest('[data-tour]')){e.preventDefault();open()}});
 })();
-</script></body>
+</script><style>
+#wbtog{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9998;width:38px;height:38px;opacity:.85;border-radius:50%;border:1px solid var(--bd);background:var(--card);box-shadow:var(--sh);font-size:1.05rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#wbtog[aria-pressed=true]{background:var(--ac);color:var(--acfg)}
+#wb{position:fixed;inset:0;z-index:9997;display:none;touch-action:none}
+#wb.on{display:block}
+#wb canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+#wb.board{background:#fdfcf8}
+#wb.txt canvas{cursor:text}
+#wbbar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:9999;display:none;gap:4px;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:5px;box-shadow:var(--sh);font:500 .8rem system-ui;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 20px)}
+#wbbar.on{display:flex}
+#wbbar button{border:1px solid transparent;background:none;border-radius:9px;padding:4px 7px;cursor:pointer;font:inherit;color:var(--fg);min-width:34px}
+#wbbar button[aria-pressed=true]{border-color:var(--ac);background:var(--chip)}
+#wbbar .sw{width:24px;height:24px;min-width:24px;padding:0;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--bd)}
+#wbbar .sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--ac)}
+#wbbar i{width:1px;height:22px;background:var(--bd);margin:0 3px}
+.wbt{position:fixed;font:500 34px "Calibri Light",Calibri,"Noto Sans Hebrew",Arial,sans-serif;padding:3px 7px;white-space:pre;pointer-events:none;line-height:1.25}
+#wbin{position:fixed;z-index:9999;border:1px dashed var(--ac);background:rgba(255,255,255,.85);font:500 34px "Calibri Light",Calibri,"Noto Sans Hebrew",Arial,sans-serif;padding:2px 6px;outline:0;min-width:120px;border-radius:6px}
+</style>
+<script>
+// Teacher whiteboard: draw or type on top of the page during a lesson. Nothing is saved.
+(function(){try{if(typeof TCH=="undefined"||!TCH)return}catch(e){return}
+ const tog=document.createElement("button");tog.id="wbtog";tog.type="button";tog.title="Whiteboard (draw and write on the screen)";tog.setAttribute("aria-label","Whiteboard");tog.setAttribute("aria-pressed","false");tog.textContent="✏️";
+ const wb=document.createElement("div");wb.id="wb";const cv=document.createElement("canvas");wb.appendChild(cv);
+ const bar=document.createElement("div");bar.id="wbbar";
+ const COL=["#1f2a24","#c0392b","#2563eb","#15803d","#c58a12"];let col=COL[1],tool="pen",size=4,hist=[],down=false,last=null;
+ bar.innerHTML=`<button data-w=pen aria-pressed=true title="Draw">✏️ Pen</button><button data-w=text aria-pressed=false title="Type text">T Text</button><button data-w=erase aria-pressed=false title="Eraser">⌫ Erase</button><i></i>${COL.map((c,i)=>`<button class=sw data-c="${c}" style="background:${c}" aria-pressed=${i==1} title="Colour"></button>`).join("")}<i></i><button data-s=3 aria-pressed=false title="Thin">•</button><button data-s=6 aria-pressed=true title="Thick">●</button><i></i><button data-w=board aria-pressed=false title="Plain white board">⬜ Board</button><button data-w=undo title="Undo">↶</button><button data-w=clear title="Clear everything">Clear</button><button data-w=close title="Close">✕</button>`;
+ size=6;document.body.append(wb,bar,tog);const ctx=cv.getContext("2d");
+ function fit(){const d=devicePixelRatio||1,img=cv.width?ctx.getImageData(0,0,cv.width,cv.height):null;cv.width=innerWidth*d;cv.height=innerHeight*d;ctx.setTransform(d,0,0,d,0,0);if(img)ctx.putImageData(img,0,0);ctx.lineCap="round";ctx.lineJoin="round"}
+ addEventListener("resize",()=>{if(wb.classList.contains("on"))fit()});
+ const snap=()=>{hist.push({img:ctx.getImageData(0,0,cv.width,cv.height)});if(hist.length>40)hist.shift()};
+ const pt=e=>({x:e.clientX,y:e.clientY});
+ function open(on){wb.classList.toggle("on",on);bar.classList.toggle("on",on);tog.setAttribute("aria-pressed",on);document.documentElement.style.overflow=on?"hidden":"";if(on)fit();else{endText();}}
+ tog.onclick=()=>open(!wb.classList.contains("on"));
+ bar.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.c){col=b.dataset.c;bar.querySelectorAll("[data-c]").forEach(x=>x.setAttribute("aria-pressed",x==b));if(tool=="erase")setTool("pen");return}
+  if(b.dataset.s){size=+b.dataset.s;bar.querySelectorAll("[data-s]").forEach(x=>x.setAttribute("aria-pressed",x==b));return}
+  const w=b.dataset.w;if(w=="close")return open(false);if(w=="clear"){endText();hist.push({img:ctx.getImageData(0,0,cv.width,cv.height),els:[...wb.querySelectorAll(".wbt")]});ctx.clearRect(0,0,cv.width,cv.height);wb.querySelectorAll(".wbt").forEach(x=>x.remove());return}
+  if(w=="undo"){endText();const h=hist.pop();if(!h)return;if(h.el)h.el.remove();if(h.img)ctx.putImageData(h.img,0,0);if(h.els)h.els.forEach(x=>wb.appendChild(x));return}
+  if(w=="board"){const on=!wb.classList.contains("board");wb.classList.toggle("board",on);b.setAttribute("aria-pressed",on);return}
+  setTool(w)};
+ function setTool(w){endText();tool=w;wb.classList.toggle("txt",w=="text");bar.querySelectorAll("[data-w=pen],[data-w=text],[data-w=erase]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.w==w))}
+ cv.addEventListener("pointerdown",e=>{if(tool=="text"){startText(pt(e));e.preventDefault();return}snap();down=true;last=pt(e);cv.setPointerCapture(e.pointerId);dot(last)});
+ cv.addEventListener("pointermove",e=>{if(!down)return;const p=pt(e);line(last,p);last=p});
+ const up=()=>{down=false};cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+ function style(){ctx.globalCompositeOperation=tool=="erase"?"destination-out":"source-over";ctx.strokeStyle=ctx.fillStyle=col;ctx.lineWidth=tool=="erase"?size*5:size}
+ function line(a,b){style();ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+ function dot(a){style();ctx.beginPath();ctx.arc(a.x,a.y,(tool=="erase"?size*5:size)/2,0,7);ctx.fill()}
+ let inp=null;
+ function startText(p){endText();inp=document.createElement("div");inp.id="wbin";inp.contentEditable="true";inp.dir="auto";inp.style.left=p.x+"px";inp.style.top=(p.y-24)+"px";inp.style.color=col;document.body.appendChild(inp);setTimeout(()=>inp&&inp.focus(),0);
+  inp.addEventListener("keydown",e=>{if(e.key=="Enter"&&!e.shiftKey){e.preventDefault();endText()}if(e.key=="Escape"){inp.remove();inp=null}})}
+ function endText(){if(!inp)return;const t=inp.innerText.trim(),r=inp.getBoundingClientRect(),c=inp.style.color;inp.remove();inp=null;if(!t)return;
+  const d=document.createElement("div");d.className="wbt";d.dir="auto";d.textContent=t;d.style.left=r.left+"px";d.style.top=r.top+"px";d.style.color=c;wb.appendChild(d);hist.push({el:d})}
+ addEventListener("keydown",e=>{if(e.key=="Escape"&&wb.classList.contains("on")&&!inp)open(false)});
+})();
+</script>
+</body>
 </html>

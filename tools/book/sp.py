@@ -126,11 +126,11 @@ def br(s,les):
 def sent(s,les): return ' // '.join(br(x.strip(),les) for x in s.split('//'))
 def pat(s,les): return re.sub(r'\[\[(.+?)\]\]',lambda m:'<span class=bkin dir=rtl>'+br(m.group(1),les)+'</span>',s)
 LESS=[]
-def L(n,t,he,sub,words,pats,dlg,ask,you,say,tbl=None,cj=None,u=1):
-    LESS.append({"n":n,"id":"sp%d"%n,"u":u,"t":t,"he":he,"sub":sub,
+def L(n,t,he,sub,words,pats,dlg,ask,you,say,tbl=None,cj=None,u=1,id=None):
+    LESS.append({"n":n,"id":id or "sp%d"%n,"u":u,"t":t,"he":he,"sub":sub,
      "tb":[{"inf":br(t[0],n),"root":t[1],"f":[br(x,n) for x in t[2]],"k":(t[3] if len(t)>3 else "p")} for t in (tbl or [])],
      "cj":[[sent(a,n),sent(b,n)] for a,b in (cj or [])],
-     "w":[[w,D[N(w)][0],D[N(w)][1]] for w in words],
+     "w":[[w.split("@")[0],D[N(w)][0],D[N(w)][1]] for w in words],
      "p":[pat(x,n) for x in pats],
      "d":[[sp,sent(h,n),e] for sp,h,e in dlg],
      "q":[[sent(q,n),qe,sent(a,n),ae] for q,qe,a,ae in ask],
@@ -378,11 +378,12 @@ for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)
 # ---- checker ----
 if errs: print("\n".join(errs)); sys.exit(1)
 print("lesson | new words | words that never come back later")
-for n in range(1,max(x["n"] for x in LESS)+1):
+for n in sorted(set(x["n"] for x in LESS)):
     new=[w for w,e in D.items() if e[2]==n and not (len(e)>3 and e[3]) and w!=N('וְ')]
     lonely=[w for w in new if not any(x>n for x in used.get(w,[]))]
     cnt=min([len([x for x in used.get(w,[]) if x>n]) for w in new] or [0])
     print(n,"|",len(new),"|",len(lonely),' '.join(lonely))
+LESS.sort(key=lambda x:x["n"])
 open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"sp.js"),'w').write("const BKSP = "+json.dumps(LESS,ensure_ascii=False,indent=0)+";\n")
 if __name__=="__main__" and len(sys.argv)>1:
     for w in sys.argv[1:]: print(w, derive(N(w)))

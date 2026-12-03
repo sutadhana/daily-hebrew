@@ -7070,6 +7070,184 @@ const BKSP = [
 ]
 },
 {
+"n": 28.5,
+"id": "sp28b",
+"u": 4,
+"t": "How old are you?",
+"he": "בן כמה אתה?",
+"sub": "Say your age, and the numbers up to 100.",
+"tb": [],
+"cj": [],
+"w": [
+[
+"בֶּן",
+"ben",
+"aged (a man, a boy) · בֶּן כַּמָּה? = how old?"
+],
+[
+"בַּת",
+"bat",
+"aged (a woman, a girl) · בַּת כַּמָּה? = how old?"
+],
+[
+"שִׁשִּׁים",
+"shishim",
+"sixty"
+],
+[
+"שִׁבְעִים",
+"shiv'im",
+"seventy"
+],
+[
+"שְׁמוֹנִים",
+"shmonim",
+"eighty"
+],
+[
+"תִּשְׁעִים",
+"tish'im",
+"ninety"
+]
+],
+"p": [
+"Age: <span class=bkin dir=rtl>{בֶּן|ben|aged (a man, a boy) · בֶּן כַּמָּה? = how old?}</span> for a man or a boy, <span class=bkin dir=rtl>{בַּת|bat|aged (a woman, a girl) · בַּת כַּמָּה? = how old?}</span> for a woman or a girl.",
+"The question: <span class=bkin dir=rtl>{בֶּן|ben|aged (a man, a boy) · בֶּן כַּמָּה? = how old?} {כַּמָּה|kama|how many, how much} {אַתָּה|ata|you (to a man)}?</span> = How old are you? (to a man). <span class=bkin dir=rtl>{בַּת|bat|aged (a woman, a girl) · בַּת כַּמָּה? = how old?} {כַּמָּה|kama|how many, how much} {אַתְּ|at|you (to a woman)}?</span> = How old are you? (to a woman).",
+"The answer: <span class=bkin dir=rtl>{אֲנִי|ani|I} {בֶּן|ben|aged (a man, a boy) · בֶּן כַּמָּה? = how old?} {שְׁלוֹשִׁים|shloshim|thirty}.</span> = I'm thirty. Use the counting numbers: <span class=bkin dir=rtl>{שָׁלוֹשׁ|shalosh|three}</span>, <span class=bkin dir=rtl>{חָמֵשׁ|chamesh|five}</span>, <span class=bkin dir=rtl>{שֶׁבַע|sheva|seven}</span>.",
+"11 to 19: the number + <span class=bkin dir=rtl>{עֶשְׂרֵה|esre|-teen · אַחַת עֶשְׂרֵה = eleven}</span>: <span class=bkin dir=rtl>{אַחַת|achat|one (feminine; also for counting)} {עֶשְׂרֵה|esre|-teen · אַחַת עֶשְׂרֵה = eleven}</span>, <span class=bkin dir=rtl>{שְׁתֵּים|shteim|two · שְׁתֵּים עֶשְׂרֵה = twelve} {עֶשְׂרֵה|esre|-teen · אַחַת עֶשְׂרֵה = eleven}</span>, <span class=bkin dir=rtl>{שְׁלוֹשׁ|shlosh|three (in 13: שְׁלוֹשׁ עֶשְׂרֵה)} {עֶשְׂרֵה|esre|-teen · אַחַת עֶשְׂרֵה = eleven}</span>, <span class=bkin dir=rtl>{חֲמֵשׁ|chamesh|five (in 15: חֲמֵשׁ עֶשְׂרֵה)} {עֶשְׂרֵה|esre|-teen · אַחַת עֶשְׂרֵה = eleven}</span>, <span class=bkin dir=rtl>{שְׁבַע|shva|seven (in 17: שְׁבַע עֶשְׂרֵה)} {עֶשְׂרֵה|esre|-teen · אַחַת עֶשְׂרֵה = eleven}</span>, <span class=bkin dir=rtl>{תְּשַׁע|tsha|nine (in 19: תְּשַׁע עֶשְׂרֵה)} {עֶשְׂרֵה|esre|-teen · אַחַת עֶשְׂרֵה = eleven}</span>.",
+"The tens end in <b>-im</b>: <span class=bkin dir=rtl>{עֶשְׂרִים|esrim|twenty}</span>, <span class=bkin dir=rtl>{שְׁלוֹשִׁים|shloshim|thirty}</span>, <span class=bkin dir=rtl>{אַרְבָּעִים|arba'im|forty}</span>, <span class=bkin dir=rtl>{חֲמִשִּׁים|chamishim|fifty}</span>, <span class=bkin dir=rtl>{שִׁשִּׁים|shishim|sixty}</span>, <span class=bkin dir=rtl>{שִׁבְעִים|shiv'im|seventy}</span>, <span class=bkin dir=rtl>{שְׁמוֹנִים|shmonim|eighty}</span>, <span class=bkin dir=rtl>{תִּשְׁעִים|tish'im|ninety}</span>. And <span class=bkin dir=rtl>{מֵאָה|me'a|a hundred}</span> = 100.",
+"In between, add <span class=bkin dir=rtl>{וְ|ve|and}</span> (and): <span class=bkin dir=rtl>{עֶשְׂרִים|esrim|twenty} {וְשָׁלוֹשׁ|veshalosh|and three}</span> = 23. <span class=bkin dir=rtl>{אַרְבָּעִים|arba'im|forty} {וְחָמֵשׁ|vechamesh|and five}</span> = 45."
+],
+"d": [
+[
+"מיכל",
+"{דָּוִד|david|David}, {יֵשׁ|yesh|there is, there are} {לְךָ|lecha|to you (to a man) · יֵשׁ לְךָ = you have} {יְלָדִים|yeladim|children}?",
+"David, do you have children?"
+],
+[
+"דוד",
+"{כֵּן|ken|yes}, {בֵּן|ben|a son} {וּבַת|ubat|and a daughter}.",
+"Yes, a son and a daughter."
+],
+[
+"מיכל",
+"{בֶּן|ben|aged (a man, a boy) · בֶּן כַּמָּה? = how old?} {כַּמָּה|kama|how many, how much} {הַבֵּן|haben|the son}?",
+"How old is the son?"
+],
+[
+"דוד",
+"{הוּא|hu|he} {בֶּן|ben|aged (a man, a boy) · בֶּן כַּמָּה? = how old?} {שְׁתֵּים|shteim|two · שְׁתֵּים עֶשְׂרֵה = twelve} {עֶשְׂרֵה|esre|-teen · אַחַת עֶשְׂרֵה = eleven}.",
+"He's twelve."
+],
+[
+"מיכל",
+"{וְהַבַּת|vehabat|and the daughter}?",
+"And the daughter?"
+],
+[
+"דוד",
+"{הִיא|hi|she} {בַּת|bat|aged (a woman, a girl) · בַּת כַּמָּה? = how old?} {שֵׁשׁ|shesh|six} {עֶשְׂרֵה|esre|-teen · אַחַת עֶשְׂרֵה = eleven}.",
+"She's sixteen."
+],
+[
+"מיכל",
+"{וּבֶן|uben|and aged (a man, a boy)} {כַּמָּה|kama|how many, how much} {אַתָּה|ata|you (to a man)}?",
+"And how old are you?"
+],
+[
+"דוד",
+"{אֲנִי|ani|I} {בֶּן|ben|aged (a man, a boy) · בֶּן כַּמָּה? = how old?} {אַרְבָּעִים|arba'im|forty} {וְשָׁלוֹשׁ|veshalosh|and three}. {וְאַבָּא|ve'aba|and dad, father} {שֶׁלִּי|sheli|my, mine} {בֶּן|ben|aged (a man, a boy) · בֶּן כַּמָּה? = how old?} {שִׁבְעִים|shiv'im|seventy}!",
+"I'm forty-three. And my dad is seventy!"
+]
+],
+"q": [
+[
+"{בֶּן|ben|aged (a man, a boy) · בֶּן כַּמָּה? = how old?} {כַּמָּה|kama|how many, how much} {הַבֵּן|haben|the son} {שֶׁל|shel|of, belonging to} {דָּוִד|david|David}?",
+"How old is David's son?",
+"{הוּא|hu|he} {בֶּן|ben|aged (a man, a boy) · בֶּן כַּמָּה? = how old?} {שְׁתֵּים|shteim|two · שְׁתֵּים עֶשְׂרֵה = twelve} {עֶשְׂרֵה|esre|-teen · אַחַת עֶשְׂרֵה = eleven}.",
+"He's twelve."
+],
+[
+"{בַּת|bat|aged (a woman, a girl) · בַּת כַּמָּה? = how old?} {כַּמָּה|kama|how many, how much} {הַבַּת|habat|the daughter} {שֶׁלּוֹ|shelo|his}?",
+"How old is his daughter?",
+"{הִיא|hi|she} {בַּת|bat|aged (a woman, a girl) · בַּת כַּמָּה? = how old?} {שֵׁשׁ|shesh|six} {עֶשְׂרֵה|esre|-teen · אַחַת עֶשְׂרֵה = eleven}.",
+"She's sixteen."
+],
+[
+"{בֶּן|ben|aged (a man, a boy) · בֶּן כַּמָּה? = how old?} {כַּמָּה|kama|how many, how much} {דָּוִד|david|David}?",
+"How old is David?",
+"{הוּא|hu|he} {בֶּן|ben|aged (a man, a boy) · בֶּן כַּמָּה? = how old?} {אַרְבָּעִים|arba'im|forty} {וְשָׁלוֹשׁ|veshalosh|and three}.",
+"He's forty-three."
+],
+[
+"{בֶּן|ben|aged (a man, a boy) · בֶּן כַּמָּה? = how old?} {כַּמָּה|kama|how many, how much} {הָאַבָּא|ha'aba|the dad, father} {שֶׁלּוֹ|shelo|his}?",
+"How old is his dad?",
+"{הוּא|hu|he} {בֶּן|ben|aged (a man, a boy) · בֶּן כַּמָּה? = how old?} {שִׁבְעִים|shiv'im|seventy}.",
+"He's seventy."
+],
+[
+"{בֶּן|ben|aged (a man, a boy) · בֶּן כַּמָּה? = how old?} {כַּמָּה|kama|how many, how much} {אַתָּה|ata|you (to a man)}? // {בַּת|bat|aged (a woman, a girl) · בַּת כַּמָּה? = how old?} {כַּמָּה|kama|how many, how much} {אַתְּ|at|you (to a woman)}?",
+"How old are you?",
+"{אֲנִי|ani|I} {בֶּן|ben|aged (a man, a boy) · בֶּן כַּמָּה? = how old?} {שְׁלוֹשִׁים|shloshim|thirty} {וְחָמֵשׁ|vechamesh|and five}. // {אֲנִי|ani|I} {בַּת|bat|aged (a woman, a girl) · בַּת כַּמָּה? = how old?} {שְׁלוֹשִׁים|shloshim|thirty} {וְחָמֵשׁ|vechamesh|and five}.",
+"I'm thirty-five."
+],
+[
+"{בֶּן|ben|aged (a man, a boy) · בֶּן כַּמָּה? = how old?} {כַּמָּה|kama|how many, how much} {הָאַבָּא|ha'aba|the dad, father} {שֶׁלְּךָ|shelcha|your, yours (to a man)}? // {בֶּן|ben|aged (a man, a boy) · בֶּן כַּמָּה? = how old?} {כַּמָּה|kama|how many, how much} {הָאַבָּא|ha'aba|the dad, father} {שֶׁלָּךְ|shelach|your, yours (to a woman)}?",
+"How old is your dad?",
+"{הוּא|hu|he} {בֶּן|ben|aged (a man, a boy) · בֶּן כַּמָּה? = how old?} {שִׁשִּׁים|shishim|sixty} {וְשֶׁבַע|vesheva|and seven}.",
+"He's sixty-seven."
+],
+[
+"{בַּת|bat|aged (a woman, a girl) · בַּת כַּמָּה? = how old?} {כַּמָּה|kama|how many, how much} {הָאִמָּא|ha'ima|the mom, mother} {שֶׁלְּךָ|shelcha|your, yours (to a man)}? // {בַּת|bat|aged (a woman, a girl) · בַּת כַּמָּה? = how old?} {כַּמָּה|kama|how many, how much} {הָאִמָּא|ha'ima|the mom, mother} {שֶׁלָּךְ|shelach|your, yours (to a woman)}?",
+"How old is your mom?",
+"{הִיא|hi|she} {בַּת|bat|aged (a woman, a girl) · בַּת כַּמָּה? = how old?} {שִׁשִּׁים|shishim|sixty} {וְאַרְבַּע|ve'arba|and four}.",
+"She's sixty-four."
+],
+[
+"{כַּמָּה|kama|how many, how much} {זֶה|ze|this, it} {חֲמִשִּׁים|chamishim|fifty} {וְאַרְבָּעִים|ve'arba'im|and forty}?",
+"How much is fifty and forty?",
+"{תִּשְׁעִים|tish'im|ninety}.",
+"Ninety."
+]
+],
+"s": [
+[
+"How old are you? (to a man)",
+"{בֶּן|ben|aged (a man, a boy) · בֶּן כַּמָּה? = how old?} {כַּמָּה|kama|how many, how much} {אַתָּה|ata|you (to a man)}?"
+],
+[
+"How old are you? (to a woman)",
+"{בַּת|bat|aged (a woman, a girl) · בַּת כַּמָּה? = how old?} {כַּמָּה|kama|how many, how much} {אַתְּ|at|you (to a woman)}?"
+],
+[
+"How old is your son?",
+"{בֶּן|ben|aged (a man, a boy) · בֶּן כַּמָּה? = how old?} {כַּמָּה|kama|how many, how much} {הַבֵּן|haben|the son} {שֶׁלְּךָ|shelcha|your, yours (to a man)}?"
+]
+],
+"x": [
+[
+"I'm twenty-two.",
+"{אֲנִי|ani|I} {בֶּן|ben|aged (a man, a boy) · בֶּן כַּמָּה? = how old?} {עֶשְׂרִים|esrim|twenty} {וּשְׁתַּיִם|ushtayim|and two}. // {אֲנִי|ani|I} {בַּת|bat|aged (a woman, a girl) · בַּת כַּמָּה? = how old?} {עֶשְׂרִים|esrim|twenty} {וּשְׁתַּיִם|ushtayim|and two}."
+],
+[
+"She's eighteen.",
+"{הִיא|hi|she} {בַּת|bat|aged (a woman, a girl) · בַּת כַּמָּה? = how old?} {שְׁמוֹנֶה|shmone|eight} {עֶשְׂרֵה|esre|-teen · אַחַת עֶשְׂרֵה = eleven}."
+],
+[
+"My dad is eighty.",
+"{אַבָּא|aba|dad, father} {שֶׁלִּי|sheli|my, mine} {בֶּן|ben|aged (a man, a boy) · בֶּן כַּמָּה? = how old?} {שְׁמוֹנִים|shmonim|eighty}."
+],
+[
+"He's fifteen.",
+"{הוּא|hu|he} {בֶּן|ben|aged (a man, a boy) · בֶּן כַּמָּה? = how old?} {חֲמֵשׁ|chamesh|five (in 15: חֲמֵשׁ עֶשְׂרֵה)} {עֶשְׂרֵה|esre|-teen · אַחַת עֶשְׂרֵה = eleven}."
+],
+[
+"My mom is ninety!",
+"{אִמָּא|ima|mom, mother} {שֶׁלִּי|sheli|my, mine} {בַּת|bat|aged (a woman, a girl) · בַּת כַּמָּה? = how old?} {תִּשְׁעִים|tish'im|ninety}!"
+]
+]
+},
+{
 "n": 29,
 "id": "sp29",
 "u": 4,
@@ -7268,6 +7446,187 @@ const BKSP = [
 ]
 },
 {
+"n": 29.5,
+"id": "sp29b",
+"u": 4,
+"t": "Allowed, worth it, must",
+"he": "מותר, כדאי, חייב",
+"sub": "Say what is allowed, what is worth doing, and what you have to do.",
+"tb": [
+{
+"inf": "{חַיָּיב|chayav|must, has to (a man)}",
+"root": "must",
+"f": [
+"{חַיָּיב|chayav|must, has to (a man)}",
+"{חַיֶּיבֶת|chayevet|must, has to (a woman)}",
+"{חַיָּיבִים|chayavim|must, have to (men, or a group)}",
+"{חַיָּיבוֹת|chayavot|must, have to (women)}"
+],
+"k": "p"
+}
+],
+"cj": [],
+"w": [
+[
+"מוּתָּר",
+"mutar",
+"it's allowed"
+],
+[
+"כְּדַאי",
+"kedai",
+"it's worth it; you should"
+],
+[
+"חַיָּיב",
+"chayav",
+"must, has to (a man)"
+],
+[
+"לְצַלֵּם",
+"letsalem",
+"to take photos"
+],
+[
+"לִשְׂחוֹת",
+"lischot",
+"to swim"
+],
+[
+"מוּזֵיאוֹן",
+"muze'on",
+"a museum"
+]
+],
+"p": [
+"<span class=bkin dir=rtl>{מוּתָּר|mutar|it's allowed}</span> = it's allowed. You already know <span class=bkin dir=rtl>{אָסוּר|asur|it's not allowed}</span> = it's not allowed. Both go with a to-form: <span class=bkin dir=rtl>{מוּתָּר|mutar|it's allowed} {לְצַלֵּם|letsalem|to take photos} {פֹּה|po|here}?</span> = Is it allowed to take photos here?",
+"<span class=bkin dir=rtl>{כְּדַאי|kedai|it's worth it; you should}</span> = it's worth it, you should: <span class=bkin dir=rtl>{כְּדַאי|kedai|it's worth it; you should} {לִרְאוֹת|lir'ot|to see} {אֶת|et|(marks a definite object; not translated)} {הַסֶּרֶט|haseret|the movie}.</span> = The movie is worth seeing. <span class=bkin dir=rtl>{לֹא|lo|no, not} {כְּדַאי|kedai|it's worth it; you should}</span> = better not.",
+"<span class=bkin dir=rtl>{חַיָּיב|chayav|must, has to (a man)}</span> / <span class=bkin dir=rtl>{חַיֶּיבֶת|chayevet|must, has to (a woman)}</span> = must, have to. Like <span class=bkin dir=rtl>{צָרִיךְ|tsarich|need, must (a man)}</span>, only stronger: <span class=bkin dir=rtl>{אֲנִי|ani|I} {חַיָּיב|chayav|must, has to (a man)} {לָלֶכֶת|lalechet|to go, to walk}.</span> = I have to go."
+],
+"d": [
+[
+"יוסי",
+"{מוּתָּר|mutar|it's allowed} {לְצַלֵּם|letsalem|to take photos} {בַּמּוּזֵיאוֹן|bamuze'on|in the museum}?",
+"Is it allowed to take photos in the museum?"
+],
+[
+"דנה",
+"{כֵּן|ken|yes}, {מוּתָּר|mutar|it's allowed}. {אֲבָל|aval|but} {אָסוּר|asur|it's not allowed} {לֶאֱכוֹל|le'echol|to eat} {פֹּה|po|here}.",
+"Yes, it's allowed. But eating here isn't."
+],
+[
+"יוסי",
+"{אֲבָל|aval|but} {אֲנִי|ani|I} {רָעֵב|ra'ev|hungry (masculine)}!",
+"But I'm hungry!"
+],
+[
+"דנה",
+"{כְּדַאי|kedai|it's worth it; you should} {לֶאֱכוֹל|le'echol|to eat} {אַחַר|achar|after · אַחַר כָּךְ = later, afterwards} {כָּךְ|kach|so, this way · אַחַר כָּךְ = later, afterwards}. {יֵשׁ|yesh|there is, there are} {מִסְעָדָה|mis'ada|a restaurant} {טוֹבָה|tova|good (feminine)} {לְיַד|leyad|near, next to} {הַמּוּזֵיאוֹן|hamuze'on|the museum}.",
+"You should eat later. There's a good restaurant next to the museum."
+],
+[
+"יוסי",
+"{מְצוּיָּן|metsuyan|excellent, great}. {אֲבָל|aval|but} {בְּשֵׁשׁ|beshesh|at six} {אֲנִי|ani|I} {חַיָּיב|chayav|must, has to (a man)} {לָלֶכֶת|lalechet|to go, to walk}.",
+"Great. But at six I have to go."
+],
+[
+"דנה",
+"{בְּסֵדֶר|beseder|fine, OK}. {יֵשׁ|yesh|there is, there are} {לָנוּ|lanu|to us · יֵשׁ לָנוּ = we have} {שָׁעָה|sha'a|an hour; o'clock}.",
+"OK. We have an hour."
+]
+],
+"q": [
+[
+"{מוּתָּר|mutar|it's allowed} {לְצַלֵּם|letsalem|to take photos} {בַּמּוּזֵיאוֹן|bamuze'on|in the museum}?",
+"Is it allowed to take photos in the museum?",
+"{כֵּן|ken|yes}, {מוּתָּר|mutar|it's allowed}.",
+"Yes, it's allowed."
+],
+[
+"{מָה|ma|what} {אָסוּר|asur|it's not allowed} {לַעֲשׂוֹת|la'asot|to do} {שָׁם|sham|there}?",
+"What isn't allowed there?",
+"{אָסוּר|asur|it's not allowed} {לֶאֱכוֹל|le'echol|to eat} {שָׁם|sham|there}.",
+"Eating isn't allowed there."
+],
+[
+"{מָתַי|matai|when} {יוֹסִי|yosi|Yossi} {חַיָּיב|chayav|must, has to (a man)} {לָלֶכֶת|lalechet|to go, to walk}?",
+"When does Yossi have to go?",
+"{בְּשֵׁשׁ|beshesh|at six}.",
+"At six."
+],
+[
+"{מָה|ma|what} {כְּדַאי|kedai|it's worth it; you should} {לִרְאוֹת|lir'ot|to see} {בְּיִשְׂרָאֵל|beyisra'el|in Israel}?",
+"What is worth seeing in Israel?",
+"{כְּדַאי|kedai|it's worth it; you should} {לִרְאוֹת|lir'ot|to see} {אֶת|et|(marks a definite object; not translated)} {יְרוּשָׁלַיִם|yerushalayim|Jerusalem}.",
+"Jerusalem is worth seeing."
+],
+[
+"{מוּתָּר|mutar|it's allowed} {לְדַבֵּר|ledaber|to speak, to talk} {אַנְגְלִית|anglit|English} {בַּשִּׁיעוּר|bashi'ur|in the lesson}?",
+"Is it allowed to speak English in the lesson?",
+"{לֹא|lo|no, not}, {אָסוּר|asur|it's not allowed}! {רַק|rak|only, just} {עִבְרִית|ivrit|Hebrew}.",
+"No, it's not allowed! Only Hebrew."
+],
+[
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {חַיָּיב|chayav|must, has to (a man)} {לַעֲשׂוֹת|la'asot|to do} {מָחָר|machar|tomorrow}? // {מָה|ma|what} {אַתְּ|at|you (to a woman)} {חַיֶּיבֶת|chayevet|must, has to (a woman)} {לַעֲשׂוֹת|la'asot|to do} {מָחָר|machar|tomorrow}?",
+"What do you have to do tomorrow?",
+"{אֲנִי|ani|I} {חַיָּיב|chayav|must, has to (a man)} {לַעֲבוֹד|la'avod|to work}. // {אֲנִי|ani|I} {חַיֶּיבֶת|chayevet|must, has to (a woman)} {לַעֲבוֹד|la'avod|to work}.",
+"I have to work."
+],
+[
+"{כְּדַאי|kedai|it's worth it; you should} {לִשְׂחוֹת|lischot|to swim} {בַּיָּם|bayam|in the sea} {בַּבֹּקֶר|baboker|in the morning}?",
+"Is it worth swimming in the sea in the morning?",
+"{כֵּן|ken|yes}, {כְּדַאי|kedai|it's worth it; you should}. {הַיָּם|hayam|the sea} {יָפֶה|yafe|beautiful, nice (masculine)} {בַּבֹּקֶר|baboker|in the morning}.",
+"Yes, it's worth it. The sea is beautiful in the morning."
+],
+[
+"{מוּתָּר|mutar|it's allowed} {לִשְׂחוֹת|lischot|to swim} {פֹּה|po|here}?",
+"Is it allowed to swim here?",
+"{לֹא|lo|no, not}, {פֹּה|po|here} {אָסוּר|asur|it's not allowed} {לִשְׂחוֹת|lischot|to swim}.",
+"No, swimming isn't allowed here."
+]
+],
+"s": [
+[
+"Is it allowed to take photos here?",
+"{מוּתָּר|mutar|it's allowed} {לְצַלֵּם|letsalem|to take photos} {פֹּה|po|here}?"
+],
+[
+"What is worth seeing in Tel Aviv?",
+"{מָה|ma|what} {כְּדַאי|kedai|it's worth it; you should} {לִרְאוֹת|lir'ot|to see} {בְּתֵל|betel|in Tel} {אָבִיב|aviv|Aviv}?"
+],
+[
+"Do you have to go? (to a man)",
+"{אַתָּה|ata|you (to a man)} {חַיָּיב|chayav|must, has to (a man)} {לָלֶכֶת|lalechet|to go, to walk}?"
+]
+],
+"x": [
+[
+"I have to go.",
+"{אֲנִי|ani|I} {חַיָּיב|chayav|must, has to (a man)} {לָלֶכֶת|lalechet|to go, to walk}. // {אֲנִי|ani|I} {חַיֶּיבֶת|chayevet|must, has to (a woman)} {לָלֶכֶת|lalechet|to go, to walk}."
+],
+[
+"It's worth it!",
+"{כְּדַאי|kedai|it's worth it; you should}!"
+],
+[
+"Eating isn't allowed here.",
+"{אָסוּר|asur|it's not allowed} {לֶאֱכוֹל|le'echol|to eat} {פֹּה|po|here}."
+],
+[
+"Is it allowed to sit here?",
+"{מוּתָּר|mutar|it's allowed} {לָשֶׁבֶת|lashevet|to sit} {פֹּה|po|here}?"
+],
+[
+"Better not.",
+"{לֹא|lo|no, not} {כְּדַאי|kedai|it's worth it; you should}."
+],
+[
+"We have to work tomorrow.",
+"{אֲנַחְנוּ|anachnu|we} {חַיָּיבִים|chayavim|must, have to (men, or a group)} {לַעֲבוֹד|la'avod|to work} {מָחָר|machar|tomorrow}."
+]
+]
+},
+{
 "n": 30,
 "id": "sp30",
 "u": 4,
@@ -7365,6 +7724,30 @@ const BKSP = [
 "Who's paying today?",
 "{הַיּוֹם|hayom|today} {אֲנִי|ani|I} {מְשַׁלֵּם|meshalem|pay, pays (a man)}! // {הַיּוֹם|hayom|today} {אֲנִי|ani|I} {מְשַׁלֶּמֶת|meshalemet|pay, pays (a woman)}!",
 "Today I'm paying!"
+],
+[
+"{בֶּן|ben|aged (a man, a boy) · בֶּן כַּמָּה? = how old?} {כַּמָּה|kama|how many, how much} {הָאַבָּא|ha'aba|the dad, father} {שֶׁלְּךָ|shelcha|your, yours (to a man)}? // {בֶּן|ben|aged (a man, a boy) · בֶּן כַּמָּה? = how old?} {כַּמָּה|kama|how many, how much} {הָאַבָּא|ha'aba|the dad, father} {שֶׁלָּךְ|shelach|your, yours (to a woman)}?",
+"How old is your dad?",
+"{הוּא|hu|he} {בֶּן|ben|aged (a man, a boy) · בֶּן כַּמָּה? = how old?} {שִׁבְעִים|shiv'im|seventy} {וְשָׁלוֹשׁ|veshalosh|and three}.",
+"He's seventy-three."
+],
+[
+"{מָה|ma|what} {כְּדַאי|kedai|it's worth it; you should} {לִרְאוֹת|lir'ot|to see} {בָּעִיר|ba'ir|in the city} {שֶׁלְּךָ|shelcha|your, yours (to a man)}? // {מָה|ma|what} {כְּדַאי|kedai|it's worth it; you should} {לִרְאוֹת|lir'ot|to see} {בָּעִיר|ba'ir|in the city} {שֶׁלָּךְ|shelach|your, yours (to a woman)}?",
+"What is worth seeing in your city?",
+"{כְּדַאי|kedai|it's worth it; you should} {לִרְאוֹת|lir'ot|to see} {אֶת|et|(marks a definite object; not translated)} {הַיָּם|hayam|the sea}.",
+"The sea is worth seeing."
+],
+[
+"{מוּתָּר|mutar|it's allowed} {לְצַלֵּם|letsalem|to take photos} {בַּמּוּזֵיאוֹן|bamuze'on|in the museum}?",
+"Is it allowed to take photos in the museum?",
+"{לֹא|lo|no, not}, {אָסוּר|asur|it's not allowed}.",
+"No, it's not allowed."
+],
+[
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {חַיָּיב|chayav|must, has to (a man)} {לַעֲשׂוֹת|la'asot|to do} {הַיּוֹם|hayom|today}? // {מָה|ma|what} {אַתְּ|at|you (to a woman)} {חַיֶּיבֶת|chayevet|must, has to (a woman)} {לַעֲשׂוֹת|la'asot|to do} {הַיּוֹם|hayom|today}?",
+"What do you have to do today?",
+"{אֲנִי|ani|I} {חַיָּיב|chayav|must, has to (a man)} {לִקְנוֹת|liknot|to buy} {לֶחֶם|lechem|bread}. // {אֲנִי|ani|I} {חַיֶּיבֶת|chayevet|must, has to (a woman)} {לִקְנוֹת|liknot|to buy} {לֶחֶם|lechem|bread}.",
+"I have to buy bread."
 ]
 ],
 "s": [
@@ -7405,6 +7788,14 @@ const BKSP = [
 [
 "Gladly!",
 "{בְּשִׂמְחָה|besimcha|gladly, with pleasure}!"
+],
+[
+"I'm forty-five.",
+"{אֲנִי|ani|I} {בֶּן|ben|aged (a man, a boy) · בֶּן כַּמָּה? = how old?} {אַרְבָּעִים|arba'im|forty} {וְחָמֵשׁ|vechamesh|and five}. // {אֲנִי|ani|I} {בַּת|bat|aged (a woman, a girl) · בַּת כַּמָּה? = how old?} {אַרְבָּעִים|arba'im|forty} {וְחָמֵשׁ|vechamesh|and five}."
+],
+[
+"You must see the sea! (it's worth it)",
+"{כְּדַאי|kedai|it's worth it; you should} {לִרְאוֹת|lir'ot|to see} {אֶת|et|(marks a definite object; not translated)} {הַיָּם|hayam|the sea}!"
 ]
 ]
 },
@@ -7826,6 +8217,177 @@ const BKSP = [
 ]
 },
 {
+"n": 32.5,
+"id": "sp32b",
+"u": 5,
+"t": "More, less, the most",
+"he": "יותר, פחות, הכי",
+"sub": "Compare things: better, cheaper, the best.",
+"tb": [],
+"cj": [],
+"w": [
+[
+"יוֹתֵר",
+"yoter",
+"more"
+],
+[
+"פָּחוֹת",
+"pachot",
+"less"
+],
+[
+"כְּמוֹ",
+"kmo",
+"like, as"
+],
+[
+"הֲכִי",
+"hachi",
+"the most · הֲכִי טוֹב = the best"
+],
+[
+"טָעִים",
+"ta'im",
+"tasty (masculine)"
+],
+[
+"יִשְׂרְאֵלִי",
+"yisra'eli",
+"an Israeli (a man)"
+]
+],
+"p": [
+"<span class=bkin dir=rtl>{יוֹתֵר|yoter|more}</span> = more, <span class=bkin dir=rtl>{פָּחוֹת|pachot|less}</span> = less. They come before the describing word: <span class=bkin dir=rtl>{יוֹתֵר|yoter|more} {טוֹב|tov|good, well}</span> = better. <span class=bkin dir=rtl>{פָּחוֹת|pachot|less} {יָקָר|yakar|expensive (masculine)}</span> = less expensive.",
+"<b>Than</b> is <span class=bkin dir=rtl>{מִ|mi|than (stuck to the next word)}</span> (or <span class=bkin dir=rtl>{מֵ|me|than (before ha-)}</span> before <b>ha-</b>), stuck to the next word: <span class=bkin dir=rtl>{הַתֵּה|hate|the tea} {יוֹתֵר|yoter|more} {זוֹל|zol|cheap (masculine)} {מֵהַקָּפֶה|mehakafe|than the coffee}.</span> = The tea is cheaper than the coffee.",
+"<span class=bkin dir=rtl>{הֲכִי|hachi|the most · הֲכִי טוֹב = the best}</span> = the most: <span class=bkin dir=rtl>{הֲכִי|hachi|the most · הֲכִי טוֹב = the best} {טוֹב|tov|good, well}</span> = the best. <span class=bkin dir=rtl>{זֶה|ze|this, it} {הַקָּפֶה|hakafe|the coffee} {הֲכִי|hachi|the most · הֲכִי טוֹב = the best} {טוֹב|tov|good, well} {בָּעִיר|ba'ir|in the city}!</span> = This is the best coffee in the city!",
+"<span class=bkin dir=rtl>{כְּמוֹ|kmo|like, as}</span> = like, as: <span class=bkin dir=rtl>{הוּא|hu|he} {מְדַבֵּר|medaber|speak, speaks (a man)} {כְּמוֹ|kmo|like, as} {יִשְׂרְאֵלִי|yisra'eli|an Israeli (a man)}!</span> = He talks like an Israeli!"
+],
+"d": [
+[
+"יוסי",
+"{הַקָּפֶה|hakafe|the coffee} {פֹּה|po|here} {יוֹתֵר|yoter|more} {טוֹב|tov|good, well} {מֵהַקָּפֶה|mehakafe|than the coffee} {בָּעֲבוֹדָה|ba'avoda|at work}.",
+"The coffee here is better than the coffee at work."
+],
+[
+"דנה",
+"{כֵּן|ken|yes}, {אֲבָל|aval|but} {הוּא|hu|he} {גַּם|gam|also, too} {יוֹתֵר|yoter|more} {יָקָר|yakar|expensive (masculine)}.",
+"Yes, but it's also more expensive."
+],
+[
+"יוסי",
+"{כַּמָּה|kama|how many, how much} {הוּא|hu|he} {עוֹלֶה|ole|cost, costs (a man)}?",
+"How much does it cost?"
+],
+[
+"דנה",
+"{עֶשְׂרִים|esrim|twenty} {שְׁקָלִים|shkalim|shekels}.",
+"Twenty shekels."
+],
+[
+"יוסי",
+"{זֶה|ze|this, it} {הַקָּפֶה|hakafe|the coffee} {הֲכִי|hachi|the most · הֲכִי טוֹב = the best} {יָקָר|yakar|expensive (masculine)} {בָּעִיר|ba'ir|in the city}!",
+"That's the most expensive coffee in the city!"
+],
+[
+"דנה",
+"{אֲבָל|aval|but} {גַּם|gam|also, too} {הֲכִי|hachi|the most · הֲכִי טוֹב = the best} {טָעִים|ta'im|tasty (masculine)}!",
+"But also the tastiest!"
+],
+[
+"יוסי",
+"{טוֹב|tov|good, well}. {מֵהַיּוֹם|mehayom|from today} {אֲנִי|ani|I} {שׁוֹתֶה|shote|drink, drinks (a man)} {פָּחוֹת|pachot|less} {קָפֶה|kafe|coffee}, {וְיוֹתֵר|veyoter|and more} {מַיִם|mayim|water}.",
+"OK. From today I drink less coffee, and more water."
+]
+],
+"q": [
+[
+"{מָה|ma|what} {יוֹתֵר|yoter|more} {טוֹב|tov|good, well}, {הַקָּפֶה|hakafe|the coffee} {פֹּה|po|here} {אוֹ|o|or} {הַקָּפֶה|hakafe|the coffee} {בָּעֲבוֹדָה|ba'avoda|at work}?",
+"Which is better, the coffee here or the coffee at work?",
+"{הַקָּפֶה|hakafe|the coffee} {פֹּה|po|here}.",
+"The coffee here."
+],
+[
+"{הַקָּפֶה|hakafe|the coffee} {פֹּה|po|here} {יוֹתֵר|yoter|more} {זוֹל|zol|cheap (masculine)}?",
+"Is the coffee here cheaper?",
+"{לֹא|lo|no, not}, {הוּא|hu|he} {יוֹתֵר|yoter|more} {יָקָר|yakar|expensive (masculine)}.",
+"No, it's more expensive."
+],
+[
+"{מָה|ma|what} {יוֹסִי|yosi|Yossi} {שׁוֹתֶה|shote|drink, drinks (a man)} {מֵהַיּוֹם|mehayom|from today}?",
+"What does Yossi drink from today?",
+"{פָּחוֹת|pachot|less} {קָפֶה|kafe|coffee}, {וְיוֹתֵר|veyoter|and more} {מַיִם|mayim|water}.",
+"Less coffee, and more water."
+],
+[
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {אוֹהֵב|ohev|love, like, loves (a man)} {יוֹתֵר|yoter|more}, {קָפֶה|kafe|coffee} {אוֹ|o|or} {תֵּה|te|tea}? // {מָה|ma|what} {אַתְּ|at|you (to a woman)} {אוֹהֶבֶת|ohevet|love, like, loves (a woman)} {יוֹתֵר|yoter|more}, {קָפֶה|kafe|coffee} {אוֹ|o|or} {תֵּה|te|tea}?",
+"What do you like more, coffee or tea?",
+"{אֲנִי|ani|I} {אוֹהֵב|ohev|love, like, loves (a man)} {תֵּה|te|tea} {יוֹתֵר|yoter|more}. // {אֲנִי|ani|I} {אוֹהֶבֶת|ohevet|love, like, loves (a woman)} {תֵּה|te|tea} {יוֹתֵר|yoter|more}.",
+"I like tea more."
+],
+[
+"{אֵיזוֹ|eizo|which (feminine)} {עִיר|ir|a city} {הֲכִי|hachi|the most · הֲכִי טוֹב = the best} {יָפָה|yafa|beautiful, nice (feminine)} {בְּיִשְׂרָאֵל|beyisra'el|in Israel}?",
+"Which city is the most beautiful in Israel?",
+"{יְרוּשָׁלַיִם|yerushalayim|Jerusalem}!",
+"Jerusalem!"
+],
+[
+"{עִבְרִית|ivrit|Hebrew} {יוֹתֵר|yoter|more} {יָפָה|yafa|beautiful, nice (feminine)} {מֵאַנְגְלִית|me'anglit|than English}?",
+"Is Hebrew more beautiful than English?",
+"{כֵּן|ken|yes}, {הִיא|hi|she} {הֲכִי|hachi|the most · הֲכִי טוֹב = the best} {יָפָה|yafa|beautiful, nice (feminine)}!",
+"Yes, it's the most beautiful!"
+],
+[
+"{הַתֵּה|hate|the tea} {יוֹתֵר|yoter|more} {זוֹל|zol|cheap (masculine)} {מֵהַקָּפֶה|mehakafe|than the coffee}?",
+"Is the tea cheaper than the coffee?",
+"{כֵּן|ken|yes}, {הוּא|hu|he} {יוֹתֵר|yoter|more} {זוֹל|zol|cheap (masculine)}.",
+"Yes, it's cheaper."
+],
+[
+"{מִי|mi|who} {מְדַבֵּר|medaber|speak, speaks (a man)} {עִבְרִית|ivrit|Hebrew} {כְּמוֹ|kmo|like, as} {יִשְׂרְאֵלִי|yisra'eli|an Israeli (a man)}?",
+"Who speaks Hebrew like an Israeli?",
+"{הַמּוֹרֶה|hamore|the teacher (a man)}!",
+"The teacher!"
+]
+],
+"s": [
+[
+"What do you like more, coffee or tea?",
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {אוֹהֵב|ohev|love, like, loves (a man)} {יוֹתֵר|yoter|more}, {קָפֶה|kafe|coffee} {אוֹ|o|or} {תֵּה|te|tea}?"
+],
+[
+"Which city is the most beautiful?",
+"{אֵיזוֹ|eizo|which (feminine)} {עִיר|ir|a city} {הֲכִי|hachi|the most · הֲכִי טוֹב = the best} {יָפָה|yafa|beautiful, nice (feminine)}?"
+],
+[
+"Is it cheaper?",
+"{זֶה|ze|this, it} {יוֹתֵר|yoter|more} {זוֹל|zol|cheap (masculine)}?"
+]
+],
+"x": [
+[
+"The tea is cheaper than the coffee.",
+"{הַתֵּה|hate|the tea} {יוֹתֵר|yoter|more} {זוֹל|zol|cheap (masculine)} {מֵהַקָּפֶה|mehakafe|than the coffee}."
+],
+[
+"This is the best restaurant in the city.",
+"{זֹאת|zot|this (for a feminine word)} {הַמִּסְעָדָה|hamis'ada|the restaurant} {הֲכִי|hachi|the most · הֲכִי טוֹב = the best} {טוֹבָה|tova|good (feminine)} {בָּעִיר|ba'ir|in the city}."
+],
+[
+"I drink less coffee.",
+"{אֲנִי|ani|I} {שׁוֹתֶה|shote|drink, drinks (a man)} {פָּחוֹת|pachot|less} {קָפֶה|kafe|coffee}. // {אֲנִי|ani|I} {שׁוֹתָה|shota|drink, drinks (a woman)} {פָּחוֹת|pachot|less} {קָפֶה|kafe|coffee}."
+],
+[
+"She speaks like an Israeli.",
+"{הִיא|hi|she} {מְדַבֶּרֶת|medaberet|speak, speaks (a woman)} {כְּמוֹ|kmo|like, as} {יִשְׂרְאֵלִית|yisra'elit|an Israeli (a woman)}."
+],
+[
+"The coffee here is very tasty.",
+"{הַקָּפֶה|hakafe|the coffee} {פֹּה|po|here} {טָעִים|ta'im|tasty (masculine)} {מְאוֹד|me'od|very}."
+]
+]
+},
+{
 "n": 33,
 "id": "sp33",
 "u": 5,
@@ -8219,6 +8781,182 @@ const BKSP = [
 ]
 },
 {
+"n": 34.5,
+"id": "sp34b",
+"u": 5,
+"t": "Two words together",
+"he": "בית קפה, כוס מים",
+"sub": "Join two words into one idea: a café, a school, a cup of coffee.",
+"tb": [],
+"cj": [],
+"w": [
+[
+"כּוֹס",
+"kos",
+"a cup, a glass · כּוֹס קָפֶה = a cup of coffee"
+],
+[
+"בֵּית",
+"beit",
+"house of · בֵּית קָפֶה = a café, בֵּית סֵפֶר = a school"
+],
+[
+"אֲרוּחָה",
+"arucha",
+"a meal"
+],
+[
+"חֲדַר",
+"chadar",
+"room of · חֲדַר שֵׁינָה = a bedroom"
+],
+[
+"שֵׁינָה",
+"shena",
+"sleep · חֲדַר שֵׁינָה = a bedroom"
+],
+[
+"הוּלֶדֶת",
+"huledet",
+"birth · יוֹם הוּלֶדֶת = a birthday"
+],
+[
+"מְסִיבָּה",
+"mesiba",
+"a party"
+]
+],
+"p": [
+"Hebrew joins two words: first the thing, then what kind: <span class=bkin dir=rtl>{כּוֹס|kos|a cup, a glass · כּוֹס קָפֶה = a cup of coffee} {קָפֶה|kafe|coffee}</span> = a cup of coffee. <span class=bkin dir=rtl>{כּוֹס|kos|a cup, a glass · כּוֹס קָפֶה = a cup of coffee} {מַיִם|mayim|water}</span> = a glass of water.",
+"The first word sometimes changes its sound. <span class=bkin dir=rtl>{בַּיִת|bayit|a house}</span> becomes <span class=bkin dir=rtl>{בֵּית|beit|house of · בֵּית קָפֶה = a café, בֵּית סֵפֶר = a school}</span>: <span class=bkin dir=rtl>{בֵּית|beit|house of · בֵּית קָפֶה = a café, בֵּית סֵפֶר = a school} {קָפֶה|kafe|coffee · בֵּית קָפֶה = a café}</span> = a café. <span class=bkin dir=rtl>{בֵּית|beit|house of · בֵּית קָפֶה = a café, בֵּית סֵפֶר = a school} {סֵפֶר|sefer|book · בֵּית סֵפֶר = a school (a house of books)}</span> = a school.",
+"A word ending in <b>-a</b> changes to <b>-at</b>: <span class=bkin dir=rtl>{אֲרוּחָה|arucha|a meal}</span> → <span class=bkin dir=rtl>{אֲרוּחַת|aruchat|a meal of · אֲרוּחַת בֹּקֶר = breakfast} {בֹּקֶר|boker|morning}</span> = breakfast. <span class=bkin dir=rtl>{יוֹם|yom|day} {הוּלֶדֶת|huledet|birth · יוֹם הוּלֶדֶת = a birthday}</span> = a birthday.",
+"<b>The</b> goes on the second word only: <span class=bkin dir=rtl>{בֵּית|beit|house of · בֵּית קָפֶה = a café, בֵּית סֵפֶר = a school} {הַסֵּפֶר|hasefer|the book · בֵּית הַסֵּפֶר = the school}</span> = the school. <span class=bkin dir=rtl>{חֲדַר|chadar|room of · חֲדַר שֵׁינָה = a bedroom} {הַשֵּׁינָה|hashena|the sleep · חֲדַר הַשֵּׁינָה = the bedroom}</span> = the bedroom."
+],
+"d": [
+[
+"מיכל",
+"{מָחָר|machar|tomorrow} {יוֹם|yom|day} {הוּלֶדֶת|huledet|birth · יוֹם הוּלֶדֶת = a birthday} {לַבַּת|labat|to the daughter} {שֶׁלִּי|sheli|my, mine}.",
+"Tomorrow is my daughter's birthday."
+],
+[
+"דנה",
+"{בַּת|bat|aged (a woman, a girl) · בַּת כַּמָּה? = how old?} {כַּמָּה|kama|how many, how much} {הִיא|hi|she}?",
+"How old is she?"
+],
+[
+"מיכל",
+"{שֶׁבַע|sheva|seven}. {הִיא|hi|she} {לוֹמֶדֶת|lomedet|learn, study (a woman)} {בְּבֵית|bebeit|in house of} {סֵפֶר|sefer|book · בֵּית סֵפֶר = a school (a house of books)} {לְיַד|leyad|near, next to} {הַבַּיִת|habayit|the house}.",
+"Seven. She goes to a school near the house."
+],
+[
+"דנה",
+"{יֵשׁ|yesh|there is, there are} {מְסִיבָּה|mesiba|a party}?",
+"Is there a party?"
+],
+[
+"מיכל",
+"{כֵּן|ken|yes}, {בָּעֶרֶב|ba'erev|in the evening}, {בְּבֵית|bebeit|in house of} {קָפֶה|kafe|coffee · בֵּית קָפֶה = a café} {קָטָן|katan|small (masculine)}.",
+"Yes, in the evening, in a small café."
+],
+[
+"דנה",
+"{אֲנִי|ani|I} {יְכוֹלָה|yechola|can, is able (a woman)} {לָבוֹא|lavo|to come}?",
+"Can I come?"
+],
+[
+"מיכל",
+"{בֶּטַח|betach|sure!}!",
+"Sure!"
+]
+],
+"q": [
+[
+"{מָתַי|matai|when} {יוֹם|yom|day} {הַהוּלֶדֶת|hahuledet|the birth · יוֹם הַהוּלֶדֶת = the birthday} {שֶׁל|shel|of, belonging to} {הַבַּת|habat|the daughter}?",
+"When is the daughter's birthday?",
+"{מָחָר|machar|tomorrow}.",
+"Tomorrow."
+],
+[
+"{אֵיפֹה|eifo|where} {הִיא|hi|she} {לוֹמֶדֶת|lomedet|learn, study (a woman)}?",
+"Where does she study?",
+"{בְּבֵית|bebeit|in house of} {סֵפֶר|sefer|book · בֵּית סֵפֶר = a school (a house of books)} {לְיַד|leyad|near, next to} {הַבַּיִת|habayit|the house}.",
+"At a school near the house."
+],
+[
+"{אֵיפֹה|eifo|where} {הַמְּסִיבָּה|hamesiba|the party}?",
+"Where is the party?",
+"{בְּבֵית|bebeit|in house of} {קָפֶה|kafe|coffee · בֵּית קָפֶה = a café} {קָטָן|katan|small (masculine)}.",
+"In a small café."
+],
+[
+"{אֵיפֹה|eifo|where} {הַיְּלָדִים|hayeladim|the children} {בַּבֹּקֶר|baboker|in the morning}?",
+"Where are the children in the morning?",
+"{בְּבֵית|bebeit|in house of} {הַסֵּפֶר|hasefer|the book · בֵּית הַסֵּפֶר = the school}.",
+"At school."
+],
+[
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {אוֹכֵל|ochel|eat, eats (a man)} {בַּאֲרוּחַת|ba'aruchat|in the meal of} {בֹּקֶר|boker|morning}? // {מָה|ma|what} {אַתְּ|at|you (to a woman)} {אוֹכֶלֶת|ochelet|eat, eats (a woman)} {בַּאֲרוּחַת|ba'aruchat|in the meal of} {בֹּקֶר|boker|morning}?",
+"What do you eat for breakfast?",
+"{לֶחֶם|lechem|bread} {וְסָלָט|vesalat|and a salad}.",
+"Bread and salad."
+],
+[
+"{אַתָּה|ata|you (to a man)} {שׁוֹתֶה|shote|drink, drinks (a man)} {כּוֹס|kos|a cup, a glass · כּוֹס קָפֶה = a cup of coffee} {קָפֶה|kafe|coffee} {בַּבֹּקֶר|baboker|in the morning}? // {אַתְּ|at|you (to a woman)} {שׁוֹתָה|shota|drink, drinks (a woman)} {כּוֹס|kos|a cup, a glass · כּוֹס קָפֶה = a cup of coffee} {קָפֶה|kafe|coffee} {בַּבֹּקֶר|baboker|in the morning}?",
+"Do you drink a cup of coffee in the morning?",
+"{כֵּן|ken|yes}, {כּוֹס|kos|a cup, a glass · כּוֹס קָפֶה = a cup of coffee} {קָפֶה|kafe|coffee} {וְכוֹס|vekos|and a cup, a glass} {מַיִם|mayim|water}.",
+"Yes, a cup of coffee and a glass of water."
+],
+[
+"{יֵשׁ|yesh|there is, there are} {בֵּית|beit|house of · בֵּית קָפֶה = a café, בֵּית סֵפֶר = a school} {קָפֶה|kafe|coffee · בֵּית קָפֶה = a café} {לְיַד|leyad|near, next to} {הַבַּיִת|habayit|the house} {שֶׁלְּךָ|shelcha|your, yours (to a man)}? // {יֵשׁ|yesh|there is, there are} {בֵּית|beit|house of · בֵּית קָפֶה = a café, בֵּית סֵפֶר = a school} {קָפֶה|kafe|coffee · בֵּית קָפֶה = a café} {לְיַד|leyad|near, next to} {הַבַּיִת|habayit|the house} {שֶׁלָּךְ|shelach|your, yours (to a woman)}?",
+"Is there a café near your house?",
+"{כֵּן|ken|yes}, {יֵשׁ|yesh|there is, there are} {בֵּית|beit|house of · בֵּית קָפֶה = a café, בֵּית סֵפֶר = a school} {קָפֶה|kafe|coffee · בֵּית קָפֶה = a café} {טוֹב|tov|good, well} {מְאוֹד|me'od|very}.",
+"Yes, there's a very good café."
+],
+[
+"{חֲדַר|chadar|room of · חֲדַר שֵׁינָה = a bedroom} {הַשֵּׁינָה|hashena|the sleep · חֲדַר הַשֵּׁינָה = the bedroom} {שֶׁלְּךָ|shelcha|your, yours (to a man)} {גָּדוֹל|gadol|big (masculine)}? // {חֲדַר|chadar|room of · חֲדַר שֵׁינָה = a bedroom} {הַשֵּׁינָה|hashena|the sleep · חֲדַר הַשֵּׁינָה = the bedroom} {שֶׁלָּךְ|shelach|your, yours (to a woman)} {גָּדוֹל|gadol|big (masculine)}?",
+"Is your bedroom big?",
+"{לֹא|lo|no, not}, {הוּא|hu|he} {קָטָן|katan|small (masculine)}.",
+"No, it's small."
+]
+],
+"s": [
+[
+"Is there a café here?",
+"{יֵשׁ|yesh|there is, there are} {פֹּה|po|here} {בֵּית|beit|house of · בֵּית קָפֶה = a café, בֵּית סֵפֶר = a school} {קָפֶה|kafe|coffee · בֵּית קָפֶה = a café}?"
+],
+[
+"When is your birthday? (to a man)",
+"{מָתַי|matai|when} {יוֹם|yom|day} {הַהוּלֶדֶת|hahuledet|the birth · יוֹם הַהוּלֶדֶת = the birthday} {שֶׁלְּךָ|shelcha|your, yours (to a man)}?"
+],
+[
+"What do you eat for breakfast? (to a man)",
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {אוֹכֵל|ochel|eat, eats (a man)} {בַּאֲרוּחַת|ba'aruchat|in the meal of} {בֹּקֶר|boker|morning}?"
+]
+],
+"x": [
+[
+"A cup of coffee, please.",
+"{כּוֹס|kos|a cup, a glass · כּוֹס קָפֶה = a cup of coffee} {קָפֶה|kafe|coffee}, {בְּבַקָּשָׁה|bevakasha|please · also: here you go, you're welcome}."
+],
+[
+"A glass of water, please.",
+"{כּוֹס|kos|a cup, a glass · כּוֹס קָפֶה = a cup of coffee} {מַיִם|mayim|water}, {בְּבַקָּשָׁה|bevakasha|please · also: here you go, you're welcome}."
+],
+[
+"The school is next to the house.",
+"{בֵּית|beit|house of · בֵּית קָפֶה = a café, בֵּית סֵפֶר = a school} {הַסֵּפֶר|hasefer|the book · בֵּית הַסֵּפֶר = the school} {לְיַד|leyad|near, next to} {הַבַּיִת|habayit|the house}."
+],
+[
+"I eat breakfast at eight.",
+"{אֲנִי|ani|I} {אוֹכֵל|ochel|eat, eats (a man)} {אֲרוּחַת|aruchat|a meal of · אֲרוּחַת בֹּקֶר = breakfast} {בֹּקֶר|boker|morning} {בִּשְׁמוֹנֶה|bishmone|at eight}. // {אֲנִי|ani|I} {אוֹכֶלֶת|ochelet|eat, eats (a woman)} {אֲרוּחַת|aruchat|a meal of · אֲרוּחַת בֹּקֶר = breakfast} {בֹּקֶר|boker|morning} {בִּשְׁמוֹנֶה|bishmone|at eight}."
+],
+[
+"The bedroom is small.",
+"{חֲדַר|chadar|room of · חֲדַר שֵׁינָה = a bedroom} {הַשֵּׁינָה|hashena|the sleep · חֲדַר הַשֵּׁינָה = the bedroom} {קָטָן|katan|small (masculine)}."
+]
+]
+},
+{
 "n": 35,
 "id": "sp35",
 "u": 5,
@@ -8507,6 +9245,30 @@ const BKSP = [
 "Is your work far?",
 "{לֹא|lo|no, not}, {הִיא|hi|she} {קְרוֹבָה|kroba|close (feminine)}.",
 "No, it's close."
+],
+[
+"{מָה|ma|what} {יוֹתֵר|yoter|more} {טָעִים|ta'im|tasty (masculine)}, {קָפֶה|kafe|coffee} {אוֹ|o|or} {תֵּה|te|tea}?",
+"Which is tastier, coffee or tea?",
+"{קָפֶה|kafe|coffee} {יוֹתֵר|yoter|more} {טָעִים|ta'im|tasty (masculine)}.",
+"Coffee is tastier."
+],
+[
+"{אֵיפֹה|eifo|where} {הַקָּפֶה|hakafe|the coffee} {הֲכִי|hachi|the most · הֲכִי טוֹב = the best} {טוֹב|tov|good, well} {בָּעִיר|ba'ir|in the city}?",
+"Where is the best coffee in the city?",
+"{בְּבֵית|bebeit|in house of} {קָפֶה|kafe|coffee · בֵּית קָפֶה = a café} {קָטָן|katan|small (masculine)} {לְיַד|leyad|near, next to} {הַיָּם|hayam|the sea}.",
+"In a small café by the sea."
+],
+[
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {שׁוֹתֶה|shote|drink, drinks (a man)} {בַּאֲרוּחַת|ba'aruchat|in the meal of} {בֹּקֶר|boker|morning}? // {מָה|ma|what} {אַתְּ|at|you (to a woman)} {שׁוֹתָה|shota|drink, drinks (a woman)} {בַּאֲרוּחַת|ba'aruchat|in the meal of} {בֹּקֶר|boker|morning}?",
+"What do you drink at breakfast?",
+"{כּוֹס|kos|a cup, a glass · כּוֹס קָפֶה = a cup of coffee} {תֵּה|te|tea}.",
+"A cup of tea."
+],
+[
+"{מִי|mi|who} {מְדַבֵּר|medaber|speak, speaks (a man)} {עִבְרִית|ivrit|Hebrew} {כְּמוֹ|kmo|like, as} {יִשְׂרְאֵלִי|yisra'eli|an Israeli (a man)}?",
+"Who speaks Hebrew like an Israeli?",
+"{הַמּוֹרֶה|hamore|the teacher (a man)} {שֶׁלִּי|sheli|my, mine}.",
+"My teacher."
 ]
 ],
 "s": [
@@ -8543,6 +9305,14 @@ const BKSP = [
 [
 "I'm calling because I'm excited!",
 "{אֲנִי|ani|I} {מִתְקַשֵּׁר|mitkasher|call, calls (a man)} {כִּי|ki|because} {אֲנִי|ani|I} {מִתְרַגֵּשׁ|mitragesh|be excited, is excited (a man)}! // {אֲנִי|ani|I} {מִתְקַשֶּׁרֶת|mitkasheret|call, calls (a woman)} {כִּי|ki|because} {אֲנִי|ani|I} {מִתְרַגֶּשֶׁת|mitrageshet|be excited, is excited (a woman)}!"
+],
+[
+"The tea is cheaper than the coffee.",
+"{הַתֵּה|hate|the tea} {יוֹתֵר|yoter|more} {זוֹל|zol|cheap (masculine)} {מֵהַקָּפֶה|mehakafe|than the coffee}."
+],
+[
+"A glass of water, please.",
+"{כּוֹס|kos|a cup, a glass · כּוֹס קָפֶה = a cup of coffee} {מַיִם|mayim|water}, {בְּבַקָּשָׁה|bevakasha|please · also: here you go, you're welcome}."
 ]
 ]
 },
@@ -8764,6 +9534,209 @@ const BKSP = [
 ]
 },
 {
+"n": 37.5,
+"id": "sp37b",
+"u": 6,
+"t": "Give and take",
+"he": "נותן, לוקח",
+"sub": "Two verbs you need every day: give and take.",
+"tb": [
+{
+"inf": "{לָתֵת|latet|to give}",
+"root": "נ-ת-ן",
+"f": [
+"{נוֹתֵן|noten|give, gives (a man)}",
+"{נוֹתֶנֶת|notenet|give, gives (a woman)}",
+"{נוֹתְנִים|notnim|give (men, or a group)}",
+"{נוֹתְנוֹת|notnot|give (women)}"
+],
+"k": "p"
+},
+{
+"inf": "{לָקַחַת|lakachat|to take}",
+"root": "ל-ק-ח",
+"f": [
+"{לוֹקֵחַ|loke'ach|take, takes (a man)}",
+"{לוֹקַחַת|lokachat|take, takes (a woman)}",
+"{לוֹקְחִים|lokchim|take (men, or a group)}",
+"{לוֹקְחוֹת|lokchot|take (women)}"
+],
+"k": "p"
+}
+],
+"cj": [
+[
+"{לָתֵת|latet|to give} · {הִיא|hi|she}",
+"{הִיא|hi|she} {נוֹתֶנֶת|notenet|give, gives (a woman)}"
+],
+[
+"{לָתֵת|latet|to give} · {אֲנַחְנוּ|anachnu|we}",
+"{אֲנַחְנוּ|anachnu|we} {נוֹתְנִים|notnim|give (men, or a group)}"
+],
+[
+"{לָתֵת|latet|to give} · {אַתָּה|ata|you (to a man)}",
+"{אַתָּה|ata|you (to a man)} {נוֹתֵן|noten|give, gives (a man)}"
+],
+[
+"{לָקַחַת|lakachat|to take} · {אַתְּ|at|you (to a woman)}",
+"{אַתְּ|at|you (to a woman)} {לוֹקַחַת|lokachat|take, takes (a woman)}"
+],
+[
+"{לָקַחַת|lakachat|to take} · {הֵם|hem|they (men, or a group)}",
+"{הֵם|hem|they (men, or a group)} {לוֹקְחִים|lokchim|take (men, or a group)}"
+],
+[
+"{לָקַחַת|lakachat|to take} · {הֵן|hen|they (women)}",
+"{הֵן|hen|they (women)} {לוֹקְחוֹת|lokchot|take (women)}"
+]
+],
+"w": [
+[
+"לָתֵת",
+"latet",
+"to give"
+],
+[
+"לָקַחַת",
+"lakachat",
+"to take"
+],
+[
+"מַתָּנָה",
+"matana",
+"a gift, a present"
+],
+[
+"מוֹנִית",
+"monit",
+"a taxi"
+]
+],
+"p": [
+"<span class=bkin dir=rtl>{נוֹתֵן|noten|give, gives (a man)}</span> = give, gives. Give <b>to</b> someone with <span class=bkin dir=rtl>{לְ|le|to}</span> and its endings: <span class=bkin dir=rtl>{הִיא|hi|she} {נוֹתֶנֶת|notenet|give, gives (a woman)} {לִי|li|to me · יֵשׁ לִי = I have} {סֵפֶר|sefer|a book}.</span> = She gives me a book.",
+"<span class=bkin dir=rtl>{לוֹקֵחַ|loke'ach|take, takes (a man)}</span> = take, takes: <span class=bkin dir=rtl>{אֲנִי|ani|I} {לוֹקֵחַ|loke'ach|take, takes (a man)} {אוֹטוֹבּוּס|otobus|a bus}.</span> = I take a bus.",
+"Their to-forms are short and different. Learn them as they are: <span class=bkin dir=rtl>{לָתֵת|latet|to give}</span> = to give, <span class=bkin dir=rtl>{לָקַחַת|lakachat|to take}</span> = to take."
+],
+"d": [
+[
+"דנה",
+"{יוֹסִי|yosi|Yossi}, {מָה|ma|what} {אַתָּה|ata|you (to a man)} {נוֹתֵן|noten|give, gives (a man)} {לְאִמָּא|le'ima|to mom, mother} {שֶׁלְּךָ|shelcha|your, yours (to a man)} {לְיוֹם|leyom|to day} {הַהוּלֶדֶת|hahuledet|the birth · יוֹם הַהוּלֶדֶת = the birthday}?",
+"Yossi, what are you giving your mom for her birthday?"
+],
+[
+"יוסי",
+"{אֲנִי|ani|I} {נוֹתֵן|noten|give, gives (a man)} {לָהּ|la|to her · יֵשׁ לָהּ = she has} {סֵפֶר|sefer|a book}. {הִיא|hi|she} {אוֹהֶבֶת|ohevet|love, like, loves (a woman)} {לִקְרוֹא|likro|to read}.",
+"I'm giving her a book. She likes to read."
+],
+[
+"דנה",
+"{אַתָּה|ata|you (to a man)} {נוֹסֵעַ|nose'a|go, travel, goes (a man)} {בְּאוֹטוֹבּוּס|be'otobus|in a bus}?",
+"Are you going by bus?"
+],
+[
+"יוסי",
+"{לֹא|lo|no, not}, {אֲנִי|ani|I} {לוֹקֵחַ|loke'ach|take, takes (a man)} {מוֹנִית|monit|a taxi}. {אֵין|ein|there isn't, there aren't} {לִי|li|to me · יֵשׁ לִי = I have} {זְמַן|zman|time}.",
+"No, I'm taking a taxi. I don't have time."
+],
+[
+"דנה",
+"{גַּם|gam|also, too} {אֲנִי|ani|I} {רוֹצָה|rotsa|want, wants (a woman)} {לָתֵת|latet|to give} {לָהּ|la|to her · יֵשׁ לָהּ = she has} {מַתָּנָה|matana|a gift, a present} {קְטַנָּה|ktana|small (feminine)}. {אַתָּה|ata|you (to a man)} {יָכוֹל|yachol|can, is able (a man)} {לָקַחַת|lakachat|to take} {אֶת|et|(marks a definite object; not translated)} {הַמַּתָּנָה|hamatana|the gift, a present} {שֶׁלִּי|sheli|my, mine}?",
+"I also want to give her a small gift. Can you take my gift?"
+],
+[
+"יוסי",
+"{בֶּטַח|betach|sure!}!",
+"Sure!"
+]
+],
+"q": [
+[
+"{מָה|ma|what} {יוֹסִי|yosi|Yossi} {נוֹתֵן|noten|give, gives (a man)} {לְאִמָּא|le'ima|to mom, mother} {שֶׁלּוֹ|shelo|his}?",
+"What is Yossi giving his mom?",
+"{הוּא|hu|he} {נוֹתֵן|noten|give, gives (a man)} {לָהּ|la|to her · יֵשׁ לָהּ = she has} {סֵפֶר|sefer|a book}.",
+"He's giving her a book."
+],
+[
+"{לָמָּה|lama|why} {הוּא|hu|he} {לוֹקֵחַ|loke'ach|take, takes (a man)} {מוֹנִית|monit|a taxi}?",
+"Why is he taking a taxi?",
+"{כִּי|ki|because} {אֵין|ein|there isn't, there aren't} {לוֹ|lo|to him · יֵשׁ לוֹ = he has} {זְמַן|zman|time}.",
+"Because he doesn't have time."
+],
+[
+"{מָה|ma|what} {דָּנָה|dana|Dana} {נוֹתֶנֶת|notenet|give, gives (a woman)} {לְיוֹסִי|leyosi|to Yossi}?",
+"What is Dana giving Yossi?",
+"{הִיא|hi|she} {נוֹתֶנֶת|notenet|give, gives (a woman)} {לוֹ|lo|to him · יֵשׁ לוֹ = he has} {מַתָּנָה|matana|a gift, a present} {לְאִמָּא|le'ima|to mom, mother} {שֶׁלּוֹ|shelo|his}.",
+"She's giving him a gift for his mom."
+],
+[
+"{אַתָּה|ata|you (to a man)} {לוֹקֵחַ|loke'ach|take, takes (a man)} {אוֹטוֹבּוּס|otobus|a bus} {לָעֲבוֹדָה|la'avoda|to work}? // {אַתְּ|at|you (to a woman)} {לוֹקַחַת|lokachat|take, takes (a woman)} {אוֹטוֹבּוּס|otobus|a bus} {לָעֲבוֹדָה|la'avoda|to work}?",
+"Do you take a bus to work?",
+"{כֵּן|ken|yes}, {אֲנִי|ani|I} {לוֹקֵחַ|loke'ach|take, takes (a man)} {אוֹטוֹבּוּס|otobus|a bus} {כָּל|kol|every · כָּל יוֹם = every day} {יוֹם|yom|day}. // {כֵּן|ken|yes}, {אֲנִי|ani|I} {לוֹקַחַת|lokachat|take, takes (a woman)} {אוֹטוֹבּוּס|otobus|a bus} {כָּל|kol|every · כָּל יוֹם = every day} {יוֹם|yom|day}.",
+"Yes, I take a bus every day."
+],
+[
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {נוֹתֵן|noten|give, gives (a man)} {לַחֲבֵרִים|lachaverim|to the friends} {לְיוֹם|leyom|to day} {הוּלֶדֶת|huledet|birth · יוֹם הוּלֶדֶת = a birthday}? // {מָה|ma|what} {אַתְּ|at|you (to a woman)} {נוֹתֶנֶת|notenet|give, gives (a woman)} {לַחֲבֵרִים|lachaverim|to the friends} {לְיוֹם|leyom|to day} {הוּלֶדֶת|huledet|birth · יוֹם הוּלֶדֶת = a birthday}?",
+"What do you give friends for a birthday?",
+"{אֲנִי|ani|I} {נוֹתֵן|noten|give, gives (a man)} {לָהֶם|lahem|to them · יֵשׁ לָהֶם = they have} {סֵפֶר|sefer|a book}. // {אֲנִי|ani|I} {נוֹתֶנֶת|notenet|give, gives (a woman)} {לָהֶם|lahem|to them · יֵשׁ לָהֶם = they have} {סֵפֶר|sefer|a book}.",
+"I give them a book."
+],
+[
+"{אַתָּה|ata|you (to a man)} {לוֹקֵחַ|loke'ach|take, takes (a man)} {מוֹנִית|monit|a taxi} {בַּלַּיְלָה|balaila|in the night}? // {אַתְּ|at|you (to a woman)} {לוֹקַחַת|lokachat|take, takes (a woman)} {מוֹנִית|monit|a taxi} {בַּלַּיְלָה|balaila|in the night}?",
+"Do you take a taxi at night?",
+"{כֵּן|ken|yes}, {בַּלַּיְלָה|balaila|in the night} {אֲנִי|ani|I} {לוֹקֵחַ|loke'ach|take, takes (a man)} {מוֹנִית|monit|a taxi}. // {כֵּן|ken|yes}, {בַּלַּיְלָה|balaila|in the night} {אֲנִי|ani|I} {לוֹקַחַת|lokachat|take, takes (a woman)} {מוֹנִית|monit|a taxi}.",
+"Yes, at night I take a taxi."
+],
+[
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {לוֹקֵחַ|loke'ach|take, takes (a man)} {לַיָּם|layam|to the sea}? // {מָה|ma|what} {אַתְּ|at|you (to a woman)} {לוֹקַחַת|lokachat|take, takes (a woman)} {לַיָּם|layam|to the sea}?",
+"What do you take to the beach?",
+"{אֲנִי|ani|I} {לוֹקֵחַ|loke'ach|take, takes (a man)} {מַיִם|mayim|water} {וְסֵפֶר|vesefer|and a book}. // {אֲנִי|ani|I} {לוֹקַחַת|lokachat|take, takes (a woman)} {מַיִם|mayim|water} {וְסֵפֶר|vesefer|and a book}.",
+"I take water and a book."
+],
+[
+"{אֶפְשָׁר|efshar|it's possible; may I…?} {לָקַחַת|lakachat|to take} {אֶת|et|(marks a definite object; not translated)} {הַסֵּפֶר|hasefer|the book}?",
+"May I take the book?",
+"{בֶּטַח|betach|sure!}, {בְּבַקָּשָׁה|bevakasha|please · also: here you go, you're welcome}.",
+"Sure, go ahead."
+]
+],
+"s": [
+[
+"What are you giving her? (to a man)",
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {נוֹתֵן|noten|give, gives (a man)} {לָהּ|la|to her · יֵשׁ לָהּ = she has}?"
+],
+[
+"May I take this?",
+"{אֶפְשָׁר|efshar|it's possible; may I…?} {לָקַחַת|lakachat|to take} {אֶת|et|(marks a definite object; not translated)} {זֶה|ze|this, it}?"
+],
+[
+"Do you take the bus? (to a man)",
+"{אַתָּה|ata|you (to a man)} {לוֹקֵחַ|loke'ach|take, takes (a man)} {אוֹטוֹבּוּס|otobus|a bus}?"
+]
+],
+"x": [
+[
+"I'm giving you a gift.",
+"{אֲנִי|ani|I} {נוֹתֵן|noten|give, gives (a man)} {לְךָ|lecha|to you (to a man) · יֵשׁ לְךָ = you have} {מַתָּנָה|matana|a gift, a present}. // {אֲנִי|ani|I} {נוֹתֶנֶת|notenet|give, gives (a woman)} {לָךְ|lach|to you (to a woman) · יֵשׁ לָךְ = you have} {מַתָּנָה|matana|a gift, a present}."
+],
+[
+"We're taking a taxi.",
+"{אֲנַחְנוּ|anachnu|we} {לוֹקְחִים|lokchim|take (men, or a group)} {מוֹנִית|monit|a taxi}."
+],
+[
+"Can you give me water? (to a man)",
+"{אַתָּה|ata|you (to a man)} {יָכוֹל|yachol|can, is able (a man)} {לָתֵת|latet|to give} {לִי|li|to me · יֵשׁ לִי = I have} {מַיִם|mayim|water}?"
+],
+[
+"They give us a lot of work.",
+"{הֵם|hem|they (men, or a group)} {נוֹתְנִים|notnim|give (men, or a group)} {לָנוּ|lanu|to us · יֵשׁ לָנוּ = we have} {הַרְבֵּה|harbe|a lot of, many} {עֲבוֹדָה|avoda|work, a job}."
+],
+[
+"She takes the bus to work.",
+"{הִיא|hi|she} {לוֹקַחַת|lokachat|take, takes (a woman)} {אוֹטוֹבּוּס|otobus|a bus} {לָעֲבוֹדָה|la'avoda|to work}."
+]
+]
+},
+{
 "n": 38,
 "id": "sp38",
 "u": 6,
@@ -8981,6 +9954,177 @@ const BKSP = [
 [
 "At our place everything is fine.",
 "{אֶצְלֵנוּ|etslenu|at our place} {הַכֹּל|hakol|everything} {בְּסֵדֶר|beseder|fine, OK}."
+]
+]
+},
+{
+"n": 38.5,
+"id": "sp38b",
+"u": 6,
+"t": "Someone, no one, nothing, never",
+"he": "מישהו, אף אחד, כלום",
+"sub": "Say someone and something, and say no one, nothing and never.",
+"tb": [],
+"cj": [],
+"w": [
+[
+"מִישֶׁהוּ",
+"mishehu",
+"someone; anyone"
+],
+[
+"כְּלוּם",
+"klum",
+"nothing, anything (with לֹא)"
+],
+[
+"שׁוּם",
+"shum",
+"no, not any · שׁוּם דָּבָר = nothing"
+],
+[
+"דָּבָר",
+"davar",
+"a thing · שׁוּם דָּבָר = nothing"
+],
+[
+"פַּעַם",
+"pa'am",
+"once; a time · אַף פַּעַם = never"
+],
+[
+"לִפְעָמִים",
+"lif'amim",
+"sometimes"
+],
+[
+"סוּפֶּר",
+"super",
+"a supermarket"
+]
+],
+"p": [
+"<span class=bkin dir=rtl>{מִישֶׁהוּ|mishehu|someone; anyone}</span> = someone. <span class=bkin dir=rtl>{מַשֶּׁהוּ|mashehu|something}</span> = something.",
+"Hebrew says the <i>no</i> twice, with <span class=bkin dir=rtl>{לֹא|lo|no, not}</span>: <span class=bkin dir=rtl>{אַף|af|no (one) · אַף אֶחָד = nobody} {אֶחָד|echad|one (masculine)} {לֹא|lo|no, not} {בַּבַּיִת|babayit|at home}.</span> = No one is home. <span class=bkin dir=rtl>{אֲנִי|ani|I} {לֹא|lo|no, not} {רוֹצֶה|rotse|want, wants (a man)} {כְּלוּם|klum|nothing, anything (with לֹא)}.</span> = I don't want anything.",
+"<span class=bkin dir=rtl>{שׁוּם|shum|no, not any · שׁוּם דָּבָר = nothing} {דָּבָר|davar|a thing · שׁוּם דָּבָר = nothing}</span> = nothing, like <span class=bkin dir=rtl>{כְּלוּם|klum|nothing, anything (with לֹא)}</span>. <span class=bkin dir=rtl>{אַף|af|no (one) · אַף אֶחָד = nobody} {פַּעַם|pa'am|once; a time · אַף פַּעַם = never}</span> = never: <span class=bkin dir=rtl>{אֲנִי|ani|I} {אַף|af|no (one) · אַף אֶחָד = nobody} {פַּעַם|pa'am|once; a time · אַף פַּעַם = never} {לֹא|lo|no, not} {שׁוֹתֶה|shote|drink, drinks (a man)} {קָפֶה|kafe|coffee} {בָּעֶרֶב|ba'erev|in the evening}.</span> = I never drink coffee in the evening.",
+"<span class=bkin dir=rtl>{לִפְעָמִים|lif'amim|sometimes}</span> = sometimes. <span class=bkin dir=rtl>{תָּמִיד|tamid|always}</span> = always."
+],
+"d": [
+[
+"יוסי",
+"{הַלּוֹ|halo|hello? (when calling out)}? {יֵשׁ|yesh|there is, there are} {מִישֶׁהוּ|mishehu|someone; anyone} {בַּבַּיִת|babayit|at home}?",
+"Hello? Is anyone home?"
+],
+[
+"דנה",
+"{כֵּן|ken|yes}, {אֲנִי|ani|I} {פֹּה|po|here}. {אֵין|ein|there isn't, there aren't} {פֹּה|po|here} {אַף|af|no (one) · אַף אֶחָד = nobody} {אֶחָד|echad|one (masculine)}, {רַק|rak|only, just} {אֲנִי|ani|I}.",
+"Yes, I'm here. There's no one here, only me."
+],
+[
+"יוסי",
+"{אַתְּ|at|you (to a woman)} {רוֹצָה|rotsa|want, wants (a woman)} {מַשֶּׁהוּ|mashehu|something} {מֵהַסּוּפֶּר|mehasuper|from the supermarket}?",
+"Do you want something from the supermarket?"
+],
+[
+"דנה",
+"{לֹא|lo|no, not}, {תּוֹדָה|toda|thank you, thanks}. {אֲנִי|ani|I} {לֹא|lo|no, not} {צְרִיכָה|tsricha|need, must (a woman)} {כְּלוּם|klum|nothing, anything (with לֹא)}.",
+"No, thanks. I don't need anything."
+],
+[
+"יוסי",
+"{אַתְּ|at|you (to a woman)} {אַף|af|no (one) · אַף אֶחָד = nobody} {פַּעַם|pa'am|once; a time · אַף פַּעַם = never} {לֹא|lo|no, not} {צְרִיכָה|tsricha|need, must (a woman)} {שׁוּם|shum|no, not any · שׁוּם דָּבָר = nothing} {דָּבָר|davar|a thing · שׁוּם דָּבָר = nothing}!",
+"You never need anything!"
+],
+[
+"דנה",
+"{כִּי|ki|because} {לִפְעָמִים|lif'amim|sometimes} {אֲנִי|ani|I} {הוֹלֶכֶת|holechet|go, goes (a woman)} {לַסּוּפֶּר|lasuper|to the supermarket} {בַּבֹּקֶר|baboker|in the morning}.",
+"Because sometimes I go to the supermarket in the morning."
+]
+],
+"q": [
+[
+"{מִי|mi|who} {בַּבַּיִת|babayit|at home}?",
+"Who is home?",
+"{רַק|rak|only, just} {דָּנָה|dana|Dana}.",
+"Only Dana."
+],
+[
+"{דָּנָה|dana|Dana} {רוֹצָה|rotsa|want, wants (a woman)} {מַשֶּׁהוּ|mashehu|something} {מֵהַסּוּפֶּר|mehasuper|from the supermarket}?",
+"Does Dana want something from the supermarket?",
+"{לֹא|lo|no, not}, {הִיא|hi|she} {לֹא|lo|no, not} {צְרִיכָה|tsricha|need, must (a woman)} {כְּלוּם|klum|nothing, anything (with לֹא)}.",
+"No, she doesn't need anything."
+],
+[
+"{מָתַי|matai|when} {הִיא|hi|she} {הוֹלֶכֶת|holechet|go, goes (a woman)} {לַסּוּפֶּר|lasuper|to the supermarket}?",
+"When does she go to the supermarket?",
+"{לִפְעָמִים|lif'amim|sometimes} {בַּבֹּקֶר|baboker|in the morning}.",
+"Sometimes in the morning."
+],
+[
+"{יֵשׁ|yesh|there is, there are} {מִישֶׁהוּ|mishehu|someone; anyone} {בַּבַּיִת|babayit|at home} {שֶׁלְּךָ|shelcha|your, yours (to a man)} {עַכְשָׁיו|achshav|now}? // {יֵשׁ|yesh|there is, there are} {מִישֶׁהוּ|mishehu|someone; anyone} {בַּבַּיִת|babayit|at home} {שֶׁלָּךְ|shelach|your, yours (to a woman)} {עַכְשָׁיו|achshav|now}?",
+"Is anyone in your home now?",
+"{לֹא|lo|no, not}, {אֵין|ein|there isn't, there aren't} {אַף|af|no (one) · אַף אֶחָד = nobody} {אֶחָד|echad|one (masculine)}.",
+"No, there's no one."
+],
+[
+"{אַתָּה|ata|you (to a man)} {רוֹצֶה|rotse|want, wants (a man)} {מַשֶּׁהוּ|mashehu|something} {לִשְׁתּוֹת|lishtot|to drink}? // {אַתְּ|at|you (to a woman)} {רוֹצָה|rotsa|want, wants (a woman)} {מַשֶּׁהוּ|mashehu|something} {לִשְׁתּוֹת|lishtot|to drink}?",
+"Do you want something to drink?",
+"{לֹא|lo|no, not}, {תּוֹדָה|toda|thank you, thanks}, {אֲנִי|ani|I} {לֹא|lo|no, not} {רוֹצֶה|rotse|want, wants (a man)} {כְּלוּם|klum|nothing, anything (with לֹא)}. // {לֹא|lo|no, not}, {תּוֹדָה|toda|thank you, thanks}, {אֲנִי|ani|I} {לֹא|lo|no, not} {רוֹצָה|rotsa|want, wants (a woman)} {כְּלוּם|klum|nothing, anything (with לֹא)}.",
+"No, thanks, I don't want anything."
+],
+[
+"{מִי|mi|who} {מְדַבֵּר|medaber|speak, speaks (a man)} {עִבְרִית|ivrit|Hebrew} {בַּבַּיִת|babayit|at home} {שֶׁלְּךָ|shelcha|your, yours (to a man)}? // {מִי|mi|who} {מְדַבֵּר|medaber|speak, speaks (a man)} {עִבְרִית|ivrit|Hebrew} {בַּבַּיִת|babayit|at home} {שֶׁלָּךְ|shelach|your, yours (to a woman)}?",
+"Who speaks Hebrew in your home?",
+"{אַף|af|no (one) · אַף אֶחָד = nobody} {אֶחָד|echad|one (masculine)}. {רַק|rak|only, just} {אֲנִי|ani|I}!",
+"No one. Only me!"
+],
+[
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {עוֹשֶׂה|ose|do, does (a man)} {לִפְעָמִים|lif'amim|sometimes} {בְּשַׁבָּת|beshabat|on Saturday}? // {מָה|ma|what} {אַתְּ|at|you (to a woman)} {עוֹשָׂה|osa|do, does (a woman)} {לִפְעָמִים|lif'amim|sometimes} {בְּשַׁבָּת|beshabat|on Saturday}?",
+"What do you sometimes do on Saturday?",
+"{לִפְעָמִים|lif'amim|sometimes} {אֲנִי|ani|I} {הוֹלֵךְ|holech|go, goes (a man)} {לַיָּם|layam|to the sea}. // {לִפְעָמִים|lif'amim|sometimes} {אֲנִי|ani|I} {הוֹלֶכֶת|holechet|go, goes (a woman)} {לַיָּם|layam|to the sea}.",
+"Sometimes I go to the beach."
+],
+[
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {אַף|af|no (one) · אַף אֶחָד = nobody} {פַּעַם|pa'am|once; a time · אַף פַּעַם = never} {לֹא|lo|no, not} {עוֹשֶׂה|ose|do, does (a man)}? // {מָה|ma|what} {אַתְּ|at|you (to a woman)} {אַף|af|no (one) · אַף אֶחָד = nobody} {פַּעַם|pa'am|once; a time · אַף פַּעַם = never} {לֹא|lo|no, not} {עוֹשָׂה|osa|do, does (a woman)}?",
+"What do you never do?",
+"{אֲנִי|ani|I} {אַף|af|no (one) · אַף אֶחָד = nobody} {פַּעַם|pa'am|once; a time · אַף פַּעַם = never} {לֹא|lo|no, not} {שׁוֹתֶה|shote|drink, drinks (a man)} {קָפֶה|kafe|coffee} {בָּעֶרֶב|ba'erev|in the evening}. // {אֲנִי|ani|I} {אַף|af|no (one) · אַף אֶחָד = nobody} {פַּעַם|pa'am|once; a time · אַף פַּעַם = never} {לֹא|lo|no, not} {שׁוֹתָה|shota|drink, drinks (a woman)} {קָפֶה|kafe|coffee} {בָּעֶרֶב|ba'erev|in the evening}.",
+"I never drink coffee in the evening."
+]
+],
+"s": [
+[
+"Is anyone here?",
+"{יֵשׁ|yesh|there is, there are} {פֹּה|po|here} {מִישֶׁהוּ|mishehu|someone; anyone}?"
+],
+[
+"Do you need anything? (to a man)",
+"{אַתָּה|ata|you (to a man)} {צָרִיךְ|tsarich|need, must (a man)} {מַשֶּׁהוּ|mashehu|something}?"
+],
+[
+"What do you never do? (to a man)",
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {אַף|af|no (one) · אַף אֶחָד = nobody} {פַּעַם|pa'am|once; a time · אַף פַּעַם = never} {לֹא|lo|no, not} {עוֹשֶׂה|ose|do, does (a man)}?"
+]
+],
+"x": [
+[
+"No one is home.",
+"{אַף|af|no (one) · אַף אֶחָד = nobody} {אֶחָד|echad|one (masculine)} {לֹא|lo|no, not} {בַּבַּיִת|babayit|at home}."
+],
+[
+"I don't need anything.",
+"{אֲנִי|ani|I} {לֹא|lo|no, not} {צָרִיךְ|tsarich|need, must (a man)} {כְּלוּם|klum|nothing, anything (with לֹא)}. // {אֲנִי|ani|I} {לֹא|lo|no, not} {צְרִיכָה|tsricha|need, must (a woman)} {כְּלוּם|klum|nothing, anything (with לֹא)}."
+],
+[
+"Nothing!",
+"{שׁוּם|shum|no, not any · שׁוּם דָּבָר = nothing} {דָּבָר|davar|a thing · שׁוּם דָּבָר = nothing}!"
+],
+[
+"I never drink coffee in the evening.",
+"{אֲנִי|ani|I} {אַף|af|no (one) · אַף אֶחָד = nobody} {פַּעַם|pa'am|once; a time · אַף פַּעַם = never} {לֹא|lo|no, not} {שׁוֹתֶה|shote|drink, drinks (a man)} {קָפֶה|kafe|coffee} {בָּעֶרֶב|ba'erev|in the evening}. // {אֲנִי|ani|I} {אַף|af|no (one) · אַף אֶחָד = nobody} {פַּעַם|pa'am|once; a time · אַף פַּעַם = never} {לֹא|lo|no, not} {שׁוֹתָה|shota|drink, drinks (a woman)} {קָפֶה|kafe|coffee} {בָּעֶרֶב|ba'erev|in the evening}."
+],
+[
+"Sometimes I work on Friday.",
+"{לִפְעָמִים|lif'amim|sometimes} {אֲנִי|ani|I} {עוֹבֵד|oved|work, works (a man)} {בְּיוֹם|beyom|on (… day)} {שִׁישִׁי|shishi|Friday}. // {לִפְעָמִים|lif'amim|sometimes} {אֲנִי|ani|I} {עוֹבֶדֶת|ovedet|work, works (a woman)} {בְּיוֹם|beyom|on (… day)} {שִׁישִׁי|shishi|Friday}."
 ]
 ]
 },
@@ -9388,6 +10532,317 @@ const BKSP = [
 ]
 },
 {
+"n": 40.3,
+"id": "sp40b",
+"u": 6,
+"t": "The book that I'm reading",
+"he": "הספר שאני קורא",
+"sub": "Join a sentence to a word with שֶׁ: the man who, the thing that.",
+"tb": [],
+"cj": [],
+"w": [
+[
+"אִישׁ",
+"ish",
+"a man"
+],
+[
+"מַה",
+"ma",
+"what · מַה שֶּׁ = what, whatever"
+],
+[
+"מִדְבָּר",
+"midbar",
+"a desert"
+],
+[
+"מֵבִין",
+"mevin",
+"understand, understands (a man)"
+]
+],
+"p": [
+"<span class=bkin dir=rtl>{שֶׁ|she|that}</span> also joins a sentence to a word, like <i>that</i> or <i>who</i>: <span class=bkin dir=rtl>{הַסֵּפֶר|hasefer|the book} {שֶׁאֲנִי|she'ani|that I} {קוֹרֵא|kore|read, reads (a man)}</span> = the book (that) I'm reading. <span class=bkin dir=rtl>{הָאִישׁ|ha'ish|the man} {שֶׁגָּר|shegar|that live, lives (a man)} {פֹּה|po|here}</span> = the man who lives here.",
+"<span class=bkin dir=rtl>{מִי|mi|who} {שֶׁ|she|that}</span> = whoever, the one who: <span class=bkin dir=rtl>{מִי|mi|who} {שֶׁרוֹצֶה|sherotse|that want, wants (a man)}, {יָכוֹל|yachol|can, is able (a man)} {לָבוֹא|lavo|to come}.</span> = Whoever wants can come.",
+"<span class=bkin dir=rtl>{מַה|ma|what · מַה שֶּׁ = what, whatever} {שֶּׁ|she|that, which · מַה שֶּׁ = what, whatever}</span> = what, whatever: <span class=bkin dir=rtl>{זֶה|ze|this, it} {מַה|ma|what · מַה שֶּׁ = what, whatever} {שֶּׁאֲנִי|she'ani|that I} {רוֹצֶה|rotse|want, wants (a man)}.</span> = That's what I want."
+],
+"d": [
+[
+"דנה",
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {קוֹרֵא|kore|read, reads (a man)}?",
+"What are you reading?"
+],
+[
+"יוסי",
+"{אֶת|et|(marks a definite object; not translated)} {הַסֵּפֶר|hasefer|the book} {שֶׁמִּיכַל|shemichal|that Michal} {אוֹהֶבֶת|ohevet|love, like, loves (a woman)}.",
+"The book that Michal loves."
+],
+[
+"דנה",
+"{הוּא|hu|he} {טוֹב|tov|good, well}?",
+"Is it good?"
+],
+[
+"יוסי",
+"{מְאוֹד|me'od|very}. {הוּא|hu|he} {עַל|al|about; on} {אִישׁ|ish|a man} {שֶׁגָּר|shegar|that live, lives (a man)} {לְבַד|levad|alone, by myself} {בַּמִּדְבָּר|bamidbar|in the desert}.",
+"Very. It's about a man who lives alone in the desert."
+],
+[
+"דנה",
+"{אֲנִי|ani|I} {מְחַפֶּשֶׂת|mechapeset|look for, looks for (a woman)} {סֵפֶר|sefer|a book} {שֶׁאֲנִי|she'ani|that I} {יְכוֹלָה|yechola|can, is able (a woman)} {לִקְרוֹא|likro|to read} {בְּעִבְרִית|be'ivrit|in Hebrew}.",
+"I'm looking for a book that I can read in Hebrew."
+],
+[
+"יוסי",
+"{זֶה|ze|this, it} {מַה|ma|what · מַה שֶּׁ = what, whatever} {שֶּׁאַתְּ|she'at|that you (to a woman)} {צְרִיכָה|tsricha|need, must (a woman)}! {הוּא|hu|he} {בְּעִבְרִית|be'ivrit|in Hebrew} {קַלָּה|kala|easy (feminine)}.",
+"This is what you need! It's in easy Hebrew."
+]
+],
+"q": [
+[
+"{אֵיזֶה|eize|which (masculine); what a…} {סֵפֶר|sefer|a book} {יוֹסִי|yosi|Yossi} {קוֹרֵא|kore|read, reads (a man)}?",
+"Which book is Yossi reading?",
+"{אֶת|et|(marks a definite object; not translated)} {הַסֵּפֶר|hasefer|the book} {שֶׁמִּיכַל|shemichal|that Michal} {אוֹהֶבֶת|ohevet|love, like, loves (a woman)}.",
+"The book that Michal loves."
+],
+[
+"{עַל|al|about; on} {מָה|ma|what} {הַסֵּפֶר|hasefer|the book}?",
+"What is the book about?",
+"{עַל|al|about; on} {אִישׁ|ish|a man} {שֶׁגָּר|shegar|that live, lives (a man)} {לְבַד|levad|alone, by myself} {בַּמִּדְבָּר|bamidbar|in the desert}.",
+"About a man who lives alone in the desert."
+],
+[
+"{מָה|ma|what} {דָּנָה|dana|Dana} {מְחַפֶּשֶׂת|mechapeset|look for, looks for (a woman)}?",
+"What is Dana looking for?",
+"{סֵפֶר|sefer|a book} {שֶׁהִיא|shehi|that she} {יְכוֹלָה|yechola|can, is able (a woman)} {לִקְרוֹא|likro|to read} {בְּעִבְרִית|be'ivrit|in Hebrew}.",
+"A book that she can read in Hebrew."
+],
+[
+"{מָה|ma|what} {הַסֵּפֶר|hasefer|the book} {שֶׁאַתָּה|she'ata|that you (to a man)} {קוֹרֵא|kore|read, reads (a man)} {עַכְשָׁיו|achshav|now}? // {מָה|ma|what} {הַסֵּפֶר|hasefer|the book} {שֶׁאַתְּ|she'at|that you (to a woman)} {קוֹרֵאת|koret|read, reads (a woman)} {עַכְשָׁיו|achshav|now}?",
+"What's the book you're reading now?",
+"{הַסֵּפֶר|hasefer|the book} {שֶׁאֲנִי|she'ani|that I} {קוֹרֵא|kore|read, reads (a man)} {עַכְשָׁיו|achshav|now} {הוּא|hu|he} … // {הַסֵּפֶר|hasefer|the book} {שֶׁאֲנִי|she'ani|that I} {קוֹרֵאת|koret|read, reads (a woman)} {עַכְשָׁיו|achshav|now} {הוּא|hu|he} …",
+"The book I'm reading now is …"
+],
+[
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {רוֹצֶה|rotse|want, wants (a man)} {לֶאֱכוֹל|le'echol|to eat}? // {מָה|ma|what} {אַתְּ|at|you (to a woman)} {רוֹצָה|rotsa|want, wants (a woman)} {לֶאֱכוֹל|le'echol|to eat}?",
+"What do you want to eat?",
+"{מַה|ma|what · מַה שֶּׁ = what, whatever} {שֶּׁיֵּשׁ|sheyesh|that there is · מַה שֶּׁיֵּשׁ = whatever there is}!",
+"Whatever there is!"
+],
+[
+"{מִי|mi|who} {יָכוֹל|yachol|can, is able (a man)} {לָבוֹא|lavo|to come} {לַמְּסִיבָּה|lamesiba|to the party}?",
+"Who can come to the party?",
+"{מִי|mi|who} {שֶׁרוֹצֶה|sherotse|that want, wants (a man)}!",
+"Whoever wants!"
+],
+[
+"{יֵשׁ|yesh|there is, there are} {לְךָ|lecha|to you (to a man) · יֵשׁ לְךָ = you have} {חָבֵר|chaver|a friend (a man)} {שֶׁמְּדַבֵּר|shemedaber|that speak, speaks (a man)} {עִבְרִית|ivrit|Hebrew}? // {יֵשׁ|yesh|there is, there are} {לָךְ|lach|to you (to a woman) · יֵשׁ לָךְ = you have} {חָבֵר|chaver|a friend (a man)} {שֶׁמְּדַבֵּר|shemedaber|that speak, speaks (a man)} {עִבְרִית|ivrit|Hebrew}?",
+"Do you have a friend who speaks Hebrew?",
+"{כֵּן|ken|yes}, {יֵשׁ|yesh|there is, there are} {לִי|li|to me · יֵשׁ לִי = I have} {חָבֵר|chaver|a friend (a man)} {שֶׁגָּר|shegar|that live, lives (a man)} {בְּיִשְׂרָאֵל|beyisra'el|in Israel}.",
+"Yes, I have a friend who lives in Israel."
+],
+[
+"{אַתָּה|ata|you (to a man)} {מֵבִין|mevin|understand, understands (a man)} {מַה|ma|what · מַה שֶּׁ = what, whatever} {שֶּׁאֲנִי|she'ani|that I} {אוֹמֵר|omer|say, says (a man)}? // {אַתְּ|at|you (to a woman)} {מְבִינָה|mevina|understand, understands (a woman)} {מַה|ma|what · מַה שֶּׁ = what, whatever} {שֶּׁאֲנִי|she'ani|that I} {אוֹמֵר|omer|say, says (a man)}?",
+"Do you understand what I'm saying?",
+"{כֵּן|ken|yes}, {אֲנִי|ani|I} {מֵבִין|mevin|understand, understands (a man)} {הַכֹּל|hakol|everything}! // {כֵּן|ken|yes}, {אֲנִי|ani|I} {מְבִינָה|mevina|understand, understands (a woman)} {הַכֹּל|hakol|everything}!",
+"Yes, I understand everything!"
+]
+],
+"s": [
+[
+"What's the book you're reading? (to a man)",
+"{מָה|ma|what} {הַסֵּפֶר|hasefer|the book} {שֶׁאַתָּה|she'ata|that you (to a man)} {קוֹרֵא|kore|read, reads (a man)}?"
+],
+[
+"Do you understand what I'm saying? (to a man)",
+"{אַתָּה|ata|you (to a man)} {מֵבִין|mevin|understand, understands (a man)} {מַה|ma|what · מַה שֶּׁ = what, whatever} {שֶּׁאֲנִי|she'ani|that I} {אוֹמֵר|omer|say, says (a man)}?"
+],
+[
+"Who's the man who lives here?",
+"{מִי|mi|who} {הָאִישׁ|ha'ish|the man} {שֶׁגָּר|shegar|that live, lives (a man)} {פֹּה|po|here}?"
+]
+],
+"x": [
+[
+"That's what I want.",
+"{זֶה|ze|this, it} {מַה|ma|what · מַה שֶּׁ = what, whatever} {שֶּׁאֲנִי|she'ani|that I} {רוֹצֶה|rotse|want, wants (a man)}."
+],
+[
+"Whoever wants can come.",
+"{מִי|mi|who} {שֶׁרוֹצֶה|sherotse|that want, wants (a man)}, {יָכוֹל|yachol|can, is able (a man)} {לָבוֹא|lavo|to come}."
+],
+[
+"I have a friend who lives in Haifa.",
+"{יֵשׁ|yesh|there is, there are} {לִי|li|to me · יֵשׁ לִי = I have} {חָבֵר|chaver|a friend (a man)} {שֶׁגָּר|shegar|that live, lives (a man)} {בְּחֵיפָה|becheifa|in Haifa}."
+],
+[
+"The woman who works with me is from Eilat.",
+"{הָאִשָּׁה|ha'isha|the woman} {שֶׁעוֹבֶדֶת|she'ovedet|that work, works (a woman)} {אִתִּי|iti|with me} {מֵאֵילַת|me'eilat|from Eilat}."
+],
+[
+"Whatever there is!",
+"{מַה|ma|what · מַה שֶּׁ = what, whatever} {שֶּׁיֵּשׁ|sheyesh|that there is · מַה שֶּׁיֵּשׁ = whatever there is}!"
+]
+]
+},
+{
+"n": 40.6,
+"id": "sp40c",
+"u": 6,
+"t": "Because of, in order to",
+"he": "בגלל, כדי",
+"sub": "Give reasons and say what something is for.",
+"tb": [],
+"cj": [],
+"w": [
+[
+"בִּגְלַל",
+"biglal",
+"because of · בִּגְלַל זֶה = that's why"
+],
+[
+"כְּדֵי",
+"kedei",
+"in order to, to"
+],
+[
+"פְּקָק",
+"pkak",
+"a traffic jam"
+],
+[
+"דֶּרֶךְ",
+"derech",
+"a way, a road · בַּדֶּרֶךְ = on the way"
+],
+[
+"רַכֶּבֶת",
+"rakevet",
+"a train"
+],
+[
+"אֲנָשִׁים",
+"anashim",
+"people"
+]
+],
+"p": [
+"<span class=bkin dir=rtl>{כִּי|ki|because}</span> + a sentence: <span class=bkin dir=rtl>{אֲנִי|ani|I} {עָיֵף|ayef|tired (masculine)} {כִּי|ki|because} {אֲנִי|ani|I} {עוֹבֵד|oved|work, works (a man)} {הַרְבֵּה|harbe|a lot of, many}.</span> = I'm tired because I work a lot. <span class=bkin dir=rtl>{בִּגְלַל|biglal|because of · בִּגְלַל זֶה = that's why}</span> + a word: <span class=bkin dir=rtl>{אֲנִי|ani|I} {עָיֵף|ayef|tired (masculine)} {בִּגְלַל|biglal|because of · בִּגְלַל זֶה = that's why} {הָעֲבוֹדָה|ha'avoda|the work, a job}.</span> = I'm tired because of work.",
+"<span class=bkin dir=rtl>{בִּגְלַל|biglal|because of · בִּגְלַל זֶה = that's why} {זֶה|ze|this, it}</span> = that's why, so: <span class=bkin dir=rtl>{אֲנִי|ani|I} {רָעֵב|ra'ev|hungry (masculine)}, {בִּגְלַל|biglal|because of · בִּגְלַל זֶה = that's why} {זֶה|ze|this, it} {אֲנִי|ani|I} {אוֹכֵל|ochel|eat, eats (a man)}.</span> = I'm hungry, that's why I'm eating.",
+"<span class=bkin dir=rtl>{כְּדֵי|kedei|in order to, to}</span> + a to-form = in order to, to: <span class=bkin dir=rtl>{אֲנִי|ani|I} {לוֹמֵד|lomed|learn, study (a man)} {עִבְרִית|ivrit|Hebrew} {כְּדֵי|kedei|in order to, to} {לְדַבֵּר|ledaber|to speak, to talk} {עִם|im|with} {יִשְׂרְאֵלִים|yisre'elim|Israelis}.</span> = I'm learning Hebrew to talk with Israelis."
+],
+"d": [
+[
+"מיכל",
+"{דָּוִד|david|David}, {לָמָּה|lama|why} {אַתָּה|ata|you (to a man)} {עוֹד|od|still; more · עוֹד לֹא = not yet} {לֹא|lo|no, not} {בָּעֲבוֹדָה|ba'avoda|at work}?",
+"David, why aren't you at work yet?"
+],
+[
+"דוד",
+"{בִּגְלַל|biglal|because of · בִּגְלַל זֶה = that's why} {הַפְּקָק|hapkak|the traffic jam}. {אֲנִי|ani|I} {בָּאוֹטוֹבּוּס|ba'otobus|in the bus}, {וְיֵשׁ|veyesh|and there is, there are} {פְּקָק|pkak|a traffic jam} {גָּדוֹל|gadol|big (masculine)}.",
+"Because of the traffic jam. I'm on the bus, and there's a big jam."
+],
+[
+"מיכל",
+"{אוּלַי|ulai|maybe} {כְּדַאי|kedai|it's worth it; you should} {לָקַחַת|lakachat|to take} {רַכֶּבֶת|rakevet|a train}?",
+"Maybe you should take a train?"
+],
+[
+"דוד",
+"{אֲנִי|ani|I} {לוֹקֵחַ|loke'ach|take, takes (a man)} {אוֹטוֹבּוּס|otobus|a bus} {כְּדֵי|kedei|in order to, to} {לִקְרוֹא|likro|to read} {בַּדֶּרֶךְ|baderech|on the way}.",
+"I take the bus so I can read on the way."
+],
+[
+"מיכל",
+"{אָז|az|then; so} {בִּגְלַל|biglal|because of · בִּגְלַל זֶה = that's why} {זֶה|ze|this, it} {אַתָּה|ata|you (to a man)} {תָּמִיד|tamid|always} {שָׂמֵחַ|same'ach|happy (masculine)}!",
+"So that's why you're always happy!"
+]
+],
+"q": [
+[
+"{לָמָּה|lama|why} {דָּוִד|david|David} {עוֹד|od|still; more · עוֹד לֹא = not yet} {לֹא|lo|no, not} {בָּעֲבוֹדָה|ba'avoda|at work}?",
+"Why isn't David at work yet?",
+"{בִּגְלַל|biglal|because of · בִּגְלַל זֶה = that's why} {הַפְּקָק|hapkak|the traffic jam}.",
+"Because of the traffic jam."
+],
+[
+"{לָמָּה|lama|why} {הוּא|hu|he} {לוֹקֵחַ|loke'ach|take, takes (a man)} {אוֹטוֹבּוּס|otobus|a bus}?",
+"Why does he take the bus?",
+"{כְּדֵי|kedei|in order to, to} {לִקְרוֹא|likro|to read} {בַּדֶּרֶךְ|baderech|on the way}.",
+"To read on the way."
+],
+[
+"{לָמָּה|lama|why} {אַתָּה|ata|you (to a man)} {לוֹמֵד|lomed|learn, study (a man)} {עִבְרִית|ivrit|Hebrew}? // {לָמָּה|lama|why} {אַתְּ|at|you (to a woman)} {לוֹמֶדֶת|lomedet|learn, study (a woman)} {עִבְרִית|ivrit|Hebrew}?",
+"Why are you learning Hebrew?",
+"{כְּדֵי|kedei|in order to, to} {לְדַבֵּר|ledaber|to speak, to talk} {עִם|im|with} {יִשְׂרְאֵלִים|yisre'elim|Israelis}.",
+"To talk with Israelis."
+],
+[
+"{לָמָּה|lama|why} {אַתָּה|ata|you (to a man)} {עָיֵף|ayef|tired (masculine)} {הַיּוֹם|hayom|today}? // {לָמָּה|lama|why} {אַתְּ|at|you (to a woman)} {עֲיֵפָה|ayefa|tired (feminine)} {הַיּוֹם|hayom|today}?",
+"Why are you tired today?",
+"{בִּגְלַל|biglal|because of · בִּגְלַל זֶה = that's why} {הָעֲבוֹדָה|ha'avoda|the work, a job}.",
+"Because of work."
+],
+[
+"{לָמָּה|lama|why} {אֲנָשִׁים|anashim|people} {בָּאִים|ba'im|come (men, or a group)} {לְיִשְׂרָאֵל|leyisra'el|to Israel}?",
+"Why do people come to Israel?",
+"{כְּדֵי|kedei|in order to, to} {לִרְאוֹת|lir'ot|to see} {אֶת|et|(marks a definite object; not translated)} {יְרוּשָׁלַיִם|yerushalayim|Jerusalem} {וְאֶת|ve'et|and (marks a definite object; not translated)} {הַיָּם|hayam|the sea}.",
+"To see Jerusalem and the sea."
+],
+[
+"{אַתָּה|ata|you (to a man)} {רָעֵב|ra'ev|hungry (masculine)}? // {אַתְּ|at|you (to a woman)} {רְעֵבָה|re'eva|hungry (feminine)}?",
+"Are you hungry?",
+"{כֵּן|ken|yes}, {בִּגְלַל|biglal|because of · בִּגְלַל זֶה = that's why} {זֶה|ze|this, it} {אֲנִי|ani|I} {אוֹכֵל|ochel|eat, eats (a man)} {עַכְשָׁיו|achshav|now}. // {כֵּן|ken|yes}, {בִּגְלַל|biglal|because of · בִּגְלַל זֶה = that's why} {זֶה|ze|this, it} {אֲנִי|ani|I} {אוֹכֶלֶת|ochelet|eat, eats (a woman)} {עַכְשָׁיו|achshav|now}.",
+"Yes, that's why I'm eating now."
+],
+[
+"{לָמָּה|lama|why} {אַתָּה|ata|you (to a man)} {הוֹלֵךְ|holech|go, goes (a man)} {לַסּוּפֶּר|lasuper|to the supermarket}? // {לָמָּה|lama|why} {אַתְּ|at|you (to a woman)} {הוֹלֶכֶת|holechet|go, goes (a woman)} {לַסּוּפֶּר|lasuper|to the supermarket}?",
+"Why are you going to the supermarket?",
+"{כְּדֵי|kedei|in order to, to} {לִקְנוֹת|liknot|to buy} {לֶחֶם|lechem|bread}.",
+"To buy bread."
+],
+[
+"{לָמָּה|lama|why} {אַתָּה|ata|you (to a man)} {לֹא|lo|no, not} {שׁוֹתֶה|shote|drink, drinks (a man)} {קָפֶה|kafe|coffee} {בָּעֶרֶב|ba'erev|in the evening}? // {לָמָּה|lama|why} {אַתְּ|at|you (to a woman)} {לֹא|lo|no, not} {שׁוֹתָה|shota|drink, drinks (a woman)} {קָפֶה|kafe|coffee} {בָּעֶרֶב|ba'erev|in the evening}?",
+"Why don't you drink coffee in the evening?",
+"{כִּי|ki|because} {אֲנִי|ani|I} {רוֹצֶה|rotse|want, wants (a man)} {לִישׁוֹן|lishon|to sleep}. // {כִּי|ki|because} {אֲנִי|ani|I} {רוֹצָה|rotsa|want, wants (a woman)} {לִישׁוֹן|lishon|to sleep}.",
+"Because I want to sleep."
+]
+],
+"s": [
+[
+"Why are you learning Hebrew? (to a man)",
+"{לָמָּה|lama|why} {אַתָּה|ata|you (to a man)} {לוֹמֵד|lomed|learn, study (a man)} {עִבְרִית|ivrit|Hebrew}?"
+],
+[
+"Why are you tired? (to a man)",
+"{לָמָּה|lama|why} {אַתָּה|ata|you (to a man)} {עָיֵף|ayef|tired (masculine)}?"
+],
+[
+"Is there a traffic jam?",
+"{יֵשׁ|yesh|there is, there are} {פְּקָק|pkak|a traffic jam}?"
+]
+],
+"x": [
+[
+"I'm tired because of work.",
+"{אֲנִי|ani|I} {עָיֵף|ayef|tired (masculine)} {בִּגְלַל|biglal|because of · בִּגְלַל זֶה = that's why} {הָעֲבוֹדָה|ha'avoda|the work, a job}. // {אֲנִי|ani|I} {עֲיֵפָה|ayefa|tired (feminine)} {בִּגְלַל|biglal|because of · בִּגְלַל זֶה = that's why} {הָעֲבוֹדָה|ha'avoda|the work, a job}."
+],
+[
+"I'm learning Hebrew to talk with Israelis.",
+"{אֲנִי|ani|I} {לוֹמֵד|lomed|learn, study (a man)} {עִבְרִית|ivrit|Hebrew} {כְּדֵי|kedei|in order to, to} {לְדַבֵּר|ledaber|to speak, to talk} {עִם|im|with} {יִשְׂרְאֵלִים|yisre'elim|Israelis}. // {אֲנִי|ani|I} {לוֹמֶדֶת|lomedet|learn, study (a woman)} {עִבְרִית|ivrit|Hebrew} {כְּדֵי|kedei|in order to, to} {לְדַבֵּר|ledaber|to speak, to talk} {עִם|im|with} {יִשְׂרְאֵלִים|yisre'elim|Israelis}."
+],
+[
+"I'm hungry, that's why I'm eating.",
+"{אֲנִי|ani|I} {רָעֵב|ra'ev|hungry (masculine)}, {בִּגְלַל|biglal|because of · בִּגְלַל זֶה = that's why} {זֶה|ze|this, it} {אֲנִי|ani|I} {אוֹכֵל|ochel|eat, eats (a man)}. // {אֲנִי|ani|I} {רְעֵבָה|re'eva|hungry (feminine)}, {בִּגְלַל|biglal|because of · בִּגְלַל זֶה = that's why} {זֶה|ze|this, it} {אֲנִי|ani|I} {אוֹכֶלֶת|ochelet|eat, eats (a woman)}."
+],
+[
+"I'm going to the supermarket to buy bread.",
+"{אֲנִי|ani|I} {הוֹלֵךְ|holech|go, goes (a man)} {לַסּוּפֶּר|lasuper|to the supermarket} {כְּדֵי|kedei|in order to, to} {לִקְנוֹת|liknot|to buy} {לֶחֶם|lechem|bread}. // {אֲנִי|ani|I} {הוֹלֶכֶת|holechet|go, goes (a woman)} {לַסּוּפֶּר|lasuper|to the supermarket} {כְּדֵי|kedei|in order to, to} {לִקְנוֹת|liknot|to buy} {לֶחֶם|lechem|bread}."
+]
+]
+},
+{
 "n": 41,
 "id": "sp41",
 "u": 6,
@@ -9485,6 +10940,42 @@ const BKSP = [
 "What do you think about Hebrew?",
 "{נִרְאֶה|nir'e|seems · נִרְאֶה לִי שֶׁ… = I think that…} {לִי|li|to me · יֵשׁ לִי = I have} {שֶׁהִיא|shehi|that she} {יָפָה|yafa|beautiful, nice (feminine)}, {אֲבָל|aval|but} {קָשָׁה|kasha|hard, difficult (feminine)}.",
 "I think it's beautiful, but hard."
+],
+[
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {נוֹתֵן|noten|give, gives (a man)} {לַמִּשְׁפָּחָה|lamishpacha|to the family} {לְיוֹם|leyom|to day} {הוּלֶדֶת|huledet|birth · יוֹם הוּלֶדֶת = a birthday}? // {מָה|ma|what} {אַתְּ|at|you (to a woman)} {נוֹתֶנֶת|notenet|give, gives (a woman)} {לַמִּשְׁפָּחָה|lamishpacha|to the family} {לְיוֹם|leyom|to day} {הוּלֶדֶת|huledet|birth · יוֹם הוּלֶדֶת = a birthday}?",
+"What do you give your family for a birthday?",
+"{מַתָּנָה|matana|a gift, a present} {קְטַנָּה|ktana|small (feminine)}.",
+"A small gift."
+],
+[
+"{אַתָּה|ata|you (to a man)} {לוֹקֵחַ|loke'ach|take, takes (a man)} {מוֹנִית|monit|a taxi} {אוֹ|o|or} {רַכֶּבֶת|rakevet|a train}? // {אַתְּ|at|you (to a woman)} {לוֹקַחַת|lokachat|take, takes (a woman)} {מוֹנִית|monit|a taxi} {אוֹ|o|or} {רַכֶּבֶת|rakevet|a train}?",
+"Do you take a taxi or a train?",
+"{אֲנִי|ani|I} {לוֹקֵחַ|loke'ach|take, takes (a man)} {רַכֶּבֶת|rakevet|a train}, {כִּי|ki|because} {הִיא|hi|she} {יוֹתֵר|yoter|more} {זוֹלָה|zola|cheap (feminine)}. // {אֲנִי|ani|I} {לוֹקַחַת|lokachat|take, takes (a woman)} {רַכֶּבֶת|rakevet|a train}, {כִּי|ki|because} {הִיא|hi|she} {יוֹתֵר|yoter|more} {זוֹלָה|zola|cheap (feminine)}.",
+"I take a train, because it's cheaper."
+],
+[
+"{אַתָּה|ata|you (to a man)} {צָרִיךְ|tsarich|need, must (a man)} {מַשֶּׁהוּ|mashehu|something}? // {אַתְּ|at|you (to a woman)} {צְרִיכָה|tsricha|need, must (a woman)} {מַשֶּׁהוּ|mashehu|something}?",
+"Do you need anything?",
+"{לֹא|lo|no, not}, {תּוֹדָה|toda|thank you, thanks}, {שׁוּם|shum|no, not any · שׁוּם דָּבָר = nothing} {דָּבָר|davar|a thing · שׁוּם דָּבָר = nothing}.",
+"No, thanks, nothing."
+],
+[
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {עוֹשֶׂה|ose|do, does (a man)} {בַּדֶּרֶךְ|baderech|on the way} {לָעֲבוֹדָה|la'avoda|to work}? // {מָה|ma|what} {אַתְּ|at|you (to a woman)} {עוֹשָׂה|osa|do, does (a woman)} {בַּדֶּרֶךְ|baderech|on the way} {לָעֲבוֹדָה|la'avoda|to work}?",
+"What do you do on the way to work?",
+"{אֲנִי|ani|I} {קוֹרֵא|kore|read, reads (a man)} {סֵפֶר|sefer|a book}. // {אֲנִי|ani|I} {קוֹרֵאת|koret|read, reads (a woman)} {סֵפֶר|sefer|a book}.",
+"I read a book."
+],
+[
+"{לָמָּה|lama|why} {אַתָּה|ata|you (to a man)} {לוֹמֵד|lomed|learn, study (a man)} {עִבְרִית|ivrit|Hebrew}? // {לָמָּה|lama|why} {אַתְּ|at|you (to a woman)} {לוֹמֶדֶת|lomedet|learn, study (a woman)} {עִבְרִית|ivrit|Hebrew}?",
+"Why are you learning Hebrew?",
+"{כְּדֵי|kedei|in order to, to} {לְדַבֵּר|ledaber|to speak, to talk} {עִם|im|with} {אֲנָשִׁים|anashim|people} {בְּיִשְׂרָאֵל|beyisra'el|in Israel}.",
+"To talk with people in Israel."
+],
+[
+"{אַתָּה|ata|you (to a man)} {מֵבִין|mevin|understand, understands (a man)} {אֶת|et|(marks a definite object; not translated)} {הַשִּׁיעוּר|hashi'ur|the lesson}? // {אַתְּ|at|you (to a woman)} {מְבִינָה|mevina|understand, understands (a woman)} {אֶת|et|(marks a definite object; not translated)} {הַשִּׁיעוּר|hashi'ur|the lesson}?",
+"Do you understand the lesson?",
+"{כֵּן|ken|yes}, {הַשִּׁיעוּר|hashi'ur|the lesson} {קַל|kal|easy (masculine)}!",
+"Yes, the lesson is easy!"
 ]
 ],
 "s": [
@@ -9525,6 +11016,18 @@ const BKSP = [
 [
 "I know him well.",
 "{אֲנִי|ani|I} {מַכִּיר|makir|know, knows (a man)} {אוֹתוֹ|oto|him, it} {טוֹב|tov|good, well}. // {אֲנִי|ani|I} {מַכִּירָה|makira|know, knows (a woman)} {אוֹתוֹ|oto|him, it} {טוֹב|tov|good, well}."
+],
+[
+"No one is home.",
+"{אַף|af|no (one) · אַף אֶחָד = nobody} {אֶחָד|echad|one (masculine)} {לֹא|lo|no, not} {בַּבַּיִת|babayit|at home}."
+],
+[
+"That's what I want.",
+"{זֶה|ze|this, it} {מַה|ma|what · מַה שֶּׁ = what, whatever} {שֶּׁאֲנִי|she'ani|that I} {רוֹצֶה|rotse|want, wants (a man)}."
+],
+[
+"I'm tired because of the traffic jam.",
+"{אֲנִי|ani|I} {עָיֵף|ayef|tired (masculine)} {בִּגְלַל|biglal|because of · בִּגְלַל זֶה = that's why} {הַפְּקָק|hapkak|the traffic jam}. // {אֲנִי|ani|I} {עֲיֵפָה|ayefa|tired (feminine)} {בִּגְלַל|biglal|because of · בִּגְלַל זֶה = that's why} {הַפְּקָק|hapkak|the traffic jam}."
 ]
 ]
 },
@@ -9747,6 +11250,167 @@ const BKSP = [
 [
 "They were at home.",
 "{הֵם|hem|they (men, or a group)} {הָיוּ|hayu|they were} {בַּבַּיִת|babayit|at home}."
+]
+]
+},
+{
+"n": 42.5,
+"id": "sp42b",
+"u": 7,
+"t": "I had, I didn't have",
+"he": "היה לי, לא היה לי",
+"sub": "Say what you had, and what you didn't have.",
+"tb": [
+{
+"inf": "{הָיָה|haya|was, it was} {לְ|le|to}",
+"root": "had",
+"f": [
+"{הָיָה|haya|was, it was} {לִי|li|to me · יֵשׁ לִי = I have}",
+"{הָיָה|haya|was, it was} {לְךָ|lecha|to you (to a man) · יֵשׁ לְךָ = you have}",
+"{הָיָה|haya|was, it was} {לָךְ|lach|to you (to a woman) · יֵשׁ לָךְ = you have}",
+"{הָיָה|haya|was, it was} {לוֹ|lo|to him · יֵשׁ לוֹ = he has}",
+"{הָיָה|haya|was, it was} {לָהּ|la|to her · יֵשׁ לָהּ = she has}",
+"{הָיָה|haya|was, it was} {לָנוּ|lanu|to us · יֵשׁ לָנוּ = we have}",
+"{הָיָה|haya|was, it was} {לָכֶם|lachem|to you (to a group) · יֵשׁ לָכֶם = you have}",
+"{הָיָה|haya|was, it was} {לָהֶם|lahem|to them · יֵשׁ לָהֶם = they have}"
+],
+"k": "x"
+}
+],
+"cj": [],
+"w": [
+[
+"כֶּלֶב",
+"kelev",
+"a dog"
+],
+[
+"חָתוּל",
+"chatul",
+"a cat"
+],
+[
+"מַזָּל",
+"mazal",
+"luck · מַזָּל טוֹב = congratulations"
+]
+],
+"p": [
+"In the past, <span class=bkin dir=rtl>{יֵשׁ|yesh|there is, there are} {לִי|li|to me · יֵשׁ לִי = I have}</span> becomes <span class=bkin dir=rtl>{הָיָה|haya|was, it was} {לִי|li|to me · יֵשׁ לִי = I have}</span>: <span class=bkin dir=rtl>{הָיָה|haya|was, it was} {לִי|li|to me · יֵשׁ לִי = I have} {זְמַן|zman|time}.</span> = I had time. <span class=bkin dir=rtl>{אֵין|ein|there isn't, there aren't} {לִי|li|to me · יֵשׁ לִי = I have}</span> becomes <span class=bkin dir=rtl>{לֹא|lo|no, not} {הָיָה|haya|was, it was} {לִי|li|to me · יֵשׁ לִי = I have}</span>: <span class=bkin dir=rtl>{לֹא|lo|no, not} {הָיָה|haya|was, it was} {לִי|li|to me · יֵשׁ לִי = I have} {זְמַן|zman|time}.</span> = I didn't have time.",
+"The verb matches the thing you had: <span class=bkin dir=rtl>{הָיָה|haya|was, it was} {לִי|li|to me · יֵשׁ לִי = I have} {כֶּלֶב|kelev|a dog}</span> (masculine). <span class=bkin dir=rtl>{הָיְתָה|hayta|she was} {לִי|li|to me · יֵשׁ לִי = I have} {בְּעָיָה|be'aya|a problem}</span> (feminine). <span class=bkin dir=rtl>{הָיוּ|hayu|they were} {לִי|li|to me · יֵשׁ לִי = I have} {חֲבֵרִים|chaverim|friends}</span> (plural).",
+"The ending on <span class=bkin dir=rtl>{לְ|le|to}</span> tells who had it: <span class=bkin dir=rtl>{הָיָה|haya|was, it was} {לָנוּ|lanu|to us · יֵשׁ לָנוּ = we have}</span> = we had. <span class=bkin dir=rtl>{הָיָה|haya|was, it was} {לָהּ|la|to her · יֵשׁ לָהּ = she has}</span> = she had."
+],
+"d": [
+[
+"דנה",
+"{אֵיךְ|eich|how} {הָיָה|haya|was, it was} {בַּחוּפְשָׁה|bachufsha|on vacation}?",
+"How was the vacation?"
+],
+[
+"יוסי",
+"{הָיְתָה|hayta|she was} {לָנוּ|lanu|to us · יֵשׁ לָנוּ = we have} {בְּעָיָה|be'aya|a problem}. {לֹא|lo|no, not} {הָיָה|haya|was, it was} {לָנוּ|lanu|to us · יֵשׁ לָנוּ = we have} {מָקוֹם|makom|a place} {לִישׁוֹן|lishon|to sleep}!",
+"We had a problem. We didn't have a place to sleep!"
+],
+[
+"דנה",
+"{מָה|ma|what}? {בֶּאֱמֶת|be'emet|really}?",
+"What? Really?"
+],
+[
+"יוסי",
+"{הָיוּ|hayu|they were} {לָנוּ|lanu|to us · יֵשׁ לָנוּ = we have} {חֲבֵרִים|chaverim|friends} {בְּאֵילַת|be'eilat|in Eilat}, {וְהָיָה|vehaya|and was, it was} {לָהֶם|lahem|to them · יֵשׁ לָהֶם = they have} {חֶדֶר|cheder|a room}.",
+"We had friends in Eilat, and they had a room."
+],
+[
+"דנה",
+"{הָיָה|haya|was, it was} {לָכֶם|lachem|to you (to a group) · יֵשׁ לָכֶם = you have} {מַזָּל|mazal|luck · מַזָּל טוֹב = congratulations}!",
+"You were lucky!"
+]
+],
+"q": [
+[
+"{מָה|ma|what} {הָיְתָה|hayta|she was} {הַבְּעָיָה|habe'aya|the problem} {בַּחוּפְשָׁה|bachufsha|on vacation}?",
+"What was the problem on the vacation?",
+"{לֹא|lo|no, not} {הָיָה|haya|was, it was} {לָהֶם|lahem|to them · יֵשׁ לָהֶם = they have} {מָקוֹם|makom|a place} {לִישׁוֹן|lishon|to sleep}.",
+"They didn't have a place to sleep."
+],
+[
+"{מָה|ma|what} {הָיָה|haya|was, it was} {לַחֲבֵרִים|lachaverim|to the friends} {בְּאֵילַת|be'eilat|in Eilat}?",
+"What did the friends in Eilat have?",
+"{הָיָה|haya|was, it was} {לָהֶם|lahem|to them · יֵשׁ לָהֶם = they have} {חֶדֶר|cheder|a room}.",
+"They had a room."
+],
+[
+"{הָיָה|haya|was, it was} {לְךָ|lecha|to you (to a man) · יֵשׁ לְךָ = you have} {זְמַן|zman|time} {אֶתְמוֹל|etmol|yesterday}? // {הָיָה|haya|was, it was} {לָךְ|lach|to you (to a woman) · יֵשׁ לָךְ = you have} {זְמַן|zman|time} {אֶתְמוֹל|etmol|yesterday}?",
+"Did you have time yesterday?",
+"{כֵּן|ken|yes}, {הָיָה|haya|was, it was} {לִי|li|to me · יֵשׁ לִי = I have} {זְמַן|zman|time} {בָּעֶרֶב|ba'erev|in the evening}.",
+"Yes, I had time in the evening."
+],
+[
+"{הָיָה|haya|was, it was} {לָכֶם|lachem|to you (to a group) · יֵשׁ לָכֶם = you have} {כֶּלֶב|kelev|a dog} {בַּבַּיִת|babayit|at home}?",
+"Did you (all) have a dog at home?",
+"{לֹא|lo|no, not}, {הָיָה|haya|was, it was} {לָנוּ|lanu|to us · יֵשׁ לָנוּ = we have} {חָתוּל|chatul|a cat}.",
+"No, we had a cat."
+],
+[
+"{הָיְתָה|hayta|she was} {לְךָ|lecha|to you (to a man) · יֵשׁ לְךָ = you have} {בְּעָיָה|be'aya|a problem} {הַיּוֹם|hayom|today}? // {הָיְתָה|hayta|she was} {לָךְ|lach|to you (to a woman) · יֵשׁ לָךְ = you have} {בְּעָיָה|be'aya|a problem} {הַיּוֹם|hayom|today}?",
+"Did you have a problem today?",
+"{לֹא|lo|no, not}, {לֹא|lo|no, not} {הָיְתָה|hayta|she was} {לִי|li|to me · יֵשׁ לִי = I have} {שׁוּם|shum|no, not any · שׁוּם דָּבָר = nothing} {בְּעָיָה|be'aya|a problem}.",
+"No, I didn't have any problem."
+],
+[
+"{הָיוּ|hayu|they were} {לְךָ|lecha|to you (to a man) · יֵשׁ לְךָ = you have} {הַרְבֵּה|harbe|a lot of, many} {חֲבֵרִים|chaverim|friends} {בְּבֵית|bebeit|in house of} {הַסֵּפֶר|hasefer|the book · בֵּית הַסֵּפֶר = the school}? // {הָיוּ|hayu|they were} {לָךְ|lach|to you (to a woman) · יֵשׁ לָךְ = you have} {הַרְבֵּה|harbe|a lot of, many} {חֲבֵרִים|chaverim|friends} {בְּבֵית|bebeit|in house of} {הַסֵּפֶר|hasefer|the book · בֵּית הַסֵּפֶר = the school}?",
+"Did you have a lot of friends at school?",
+"{כֵּן|ken|yes}, {הָיוּ|hayu|they were} {לִי|li|to me · יֵשׁ לִי = I have} {הַרְבֵּה|harbe|a lot of, many} {חֲבֵרִים|chaverim|friends}.",
+"Yes, I had a lot of friends."
+],
+[
+"{הָיָה|haya|was, it was} {לָכֶם|lachem|to you (to a group) · יֵשׁ לָכֶם = you have} {יוֹם|yom|day} {טוֹב|tov|good, well}?",
+"Did you (all) have a good day?",
+"{כֵּן|ken|yes}, {הָיָה|haya|was, it was} {לָנוּ|lanu|to us · יֵשׁ לָנוּ = we have} {יוֹם|yom|day} {מְצוּיָּן|metsuyan|excellent, great}.",
+"Yes, we had a great day."
+],
+[
+"{הָיָה|haya|was, it was} {לְךָ|lecha|to you (to a man) · יֵשׁ לְךָ = you have} {שִׁיעוּר|shi'ur|a lesson} {אֶתְמוֹל|etmol|yesterday}? // {הָיָה|haya|was, it was} {לָךְ|lach|to you (to a woman) · יֵשׁ לָךְ = you have} {שִׁיעוּר|shi'ur|a lesson} {אֶתְמוֹל|etmol|yesterday}?",
+"Did you have a lesson yesterday?",
+"{כֵּן|ken|yes}, {הָיָה|haya|was, it was} {לִי|li|to me · יֵשׁ לִי = I have} {שִׁיעוּר|shi'ur|a lesson} {עִבְרִית|ivrit|Hebrew}.",
+"Yes, I had a Hebrew lesson."
+]
+],
+"s": [
+[
+"Did you have time? (to a man)",
+"{הָיָה|haya|was, it was} {לְךָ|lecha|to you (to a man) · יֵשׁ לְךָ = you have} {זְמַן|zman|time}?"
+],
+[
+"Did you have a problem? (to a woman)",
+"{הָיְתָה|hayta|she was} {לָךְ|lach|to you (to a woman) · יֵשׁ לָךְ = you have} {בְּעָיָה|be'aya|a problem}?"
+],
+[
+"Did you have a dog? (to a group)",
+"{הָיָה|haya|was, it was} {לָכֶם|lachem|to you (to a group) · יֵשׁ לָכֶם = you have} {כֶּלֶב|kelev|a dog}?"
+]
+],
+"x": [
+[
+"I didn't have time.",
+"{לֹא|lo|no, not} {הָיָה|haya|was, it was} {לִי|li|to me · יֵשׁ לִי = I have} {זְמַן|zman|time}."
+],
+[
+"We had a problem.",
+"{הָיְתָה|hayta|she was} {לָנוּ|lanu|to us · יֵשׁ לָנוּ = we have} {בְּעָיָה|be'aya|a problem}."
+],
+[
+"She had a lot of friends.",
+"{הָיוּ|hayu|they were} {לָהּ|la|to her · יֵשׁ לָהּ = she has} {הַרְבֵּה|harbe|a lot of, many} {חֲבֵרִים|chaverim|friends}."
+],
+[
+"I had a great day.",
+"{הָיָה|haya|was, it was} {לִי|li|to me · יֵשׁ לִי = I have} {יוֹם|yom|day} {מְצוּיָּן|metsuyan|excellent, great}."
+],
+[
+"You were lucky! (to a man)",
+"{הָיָה|haya|was, it was} {לְךָ|lecha|to you (to a man) · יֵשׁ לְךָ = you have} {מַזָּל|mazal|luck · מַזָּל טוֹב = congratulations}!"
 ]
 ]
 },
@@ -10782,6 +12446,153 @@ const BKSP = [
 ]
 },
 {
+"n": 47.5,
+"id": "sp47b",
+"u": 7,
+"t": "Before, after, while, until",
+"he": "לפני, אחרי, בזמן ש, עד",
+"sub": "Tell what happened first and what came next.",
+"tb": [],
+"cj": [],
+"w": [
+[
+"עַד",
+"ad",
+"until · עַד מָתַי? = until when?"
+],
+[
+"בִּזְמַן",
+"bizman",
+"during · בִּזְמַן שֶׁ = while"
+],
+[
+"מוּזִיקָה",
+"muzika",
+"music"
+]
+],
+"p": [
+"<span class=bkin dir=rtl>{לִפְנֵי|lifnei|before; ago}</span> = before, <span class=bkin dir=rtl>{אַחֲרֵי|acharei|after}</span> = after, with a word: <span class=bkin dir=rtl>{אַחֲרֵי|acharei|after} {הָעֲבוֹדָה|ha'avoda|the work, a job}</span> = after work.",
+"With a whole sentence, add <span class=bkin dir=rtl>{שֶׁ|she|that}</span>: <span class=bkin dir=rtl>{אַחֲרֵי|acharei|after} {שֶׁאָכַלְתִּי|she'achalti|that I ate}, {הָלַכְתִּי|halachti|I went} {הַבַּיְתָה|habayta|home (to home)}.</span> = After I ate, I went home.",
+"<span class=bkin dir=rtl>{בִּזְמַן|bizman|during · בִּזְמַן שֶׁ = while} {שֶׁ|she|that}</span> = while: <span class=bkin dir=rtl>{בִּזְמַן|bizman|during · בִּזְמַן שֶׁ = while} {שֶׁהוּא|shehu|that he} {עָבַד|avad|he worked}, {הִיא|hi|she} {לָמְדָה|lamda|she studied}.</span> = While he worked, she studied.",
+"<span class=bkin dir=rtl>{עַד|ad|until · עַד מָתַי? = until when?}</span> = until: <span class=bkin dir=rtl>{אֲנִי|ani|I} {עוֹבֵד|oved|work, works (a man)} {עַד|ad|until · עַד מָתַי? = until when?} {חָמֵשׁ|chamesh|five}.</span> = I work until five. With a sentence: <span class=bkin dir=rtl>{עַד|ad|until · עַד מָתַי? = until when?} {שֶׁ|she|that}</span>."
+],
+"d": [
+[
+"דנה",
+"{מָה|ma|what} {עָשִׂיתָ|asita|you did (to a man)} {אֶתְמוֹל|etmol|yesterday}?",
+"What did you do yesterday?"
+],
+[
+"יוסי",
+"{לִפְנֵי|lifnei|before; ago} {הָעֲבוֹדָה|ha'avoda|the work, a job} {הָלַכְתִּי|halachti|I went} {לַיָּם|layam|to the sea}.",
+"Before work I went to the beach."
+],
+[
+"דנה",
+"{לִפְנֵי|lifnei|before; ago} {הָעֲבוֹדָה|ha'avoda|the work, a job}? {מָתַי|matai|when} {קַמְתָּ|kamta|you got up (to a man)}?",
+"Before work? When did you get up?"
+],
+[
+"יוסי",
+"{בְּשֵׁשׁ|beshesh|at six}. {וְאַחֲרֵי|ve'acharei|and after} {שֶׁעָבַדְתִּי|she'avadeti|that I worked}, {אָכַלְתִּי|achalti|I ate} {עִם|im|with} {חֲבֵרִים|chaverim|friends}.",
+"At six. And after I worked, I ate with friends."
+],
+[
+"דנה",
+"{וּבָעֶרֶב|uba'erev|and in the evening}?",
+"And in the evening?"
+],
+[
+"יוסי",
+"{רָאִיתִי|ra'iti|I saw} {סֶרֶט|seret|a movie} {עַד|ad|until · עַד מָתַי? = until when?} {שֶׁהָיִיתִי|shehayiti|that I was} {עָיֵף|ayef|tired (masculine)} {מְאוֹד|me'od|very}.",
+"I watched a movie until I was very tired."
+]
+],
+"q": [
+[
+"{מָה|ma|what} {יוֹסִי|yosi|Yossi} {עָשָׂה|asa|he did} {לִפְנֵי|lifnei|before; ago} {הָעֲבוֹדָה|ha'avoda|the work, a job}?",
+"What did Yossi do before work?",
+"{הוּא|hu|he} {הָלַךְ|halach|he went} {לַיָּם|layam|to the sea}.",
+"He went to the beach."
+],
+[
+"{מָה|ma|what} {הוּא|hu|he} {עָשָׂה|asa|he did} {אַחֲרֵי|acharei|after} {שֶׁהוּא|shehu|that he} {עָבַד|avad|he worked}?",
+"What did he do after he worked?",
+"{הוּא|hu|he} {אָכַל|achal|he ate} {עִם|im|with} {חֲבֵרִים|chaverim|friends}.",
+"He ate with friends."
+],
+[
+"{עַד|ad|until · עַד מָתַי? = until when?} {מָתַי|matai|when} {הוּא|hu|he} {רָאָה|ra'a|he saw} {סֶרֶט|seret|a movie}?",
+"Until when did he watch a movie?",
+"{עַד|ad|until · עַד מָתַי? = until when?} {שֶׁהוּא|shehu|that he} {הָיָה|haya|was, it was} {עָיֵף|ayef|tired (masculine)} {מְאוֹד|me'od|very}.",
+"Until he was very tired."
+],
+[
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {עוֹשֶׂה|ose|do, does (a man)} {לִפְנֵי|lifnei|before; ago} {הַשִּׁיעוּר|hashi'ur|the lesson}? // {מָה|ma|what} {אַתְּ|at|you (to a woman)} {עוֹשָׂה|osa|do, does (a woman)} {לִפְנֵי|lifnei|before; ago} {הַשִּׁיעוּר|hashi'ur|the lesson}?",
+"What do you do before the lesson?",
+"{לִפְנֵי|lifnei|before; ago} {הַשִּׁיעוּר|hashi'ur|the lesson} {אֲנִי|ani|I} {שׁוֹתֶה|shote|drink, drinks (a man)} {קָפֶה|kafe|coffee}. // {לִפְנֵי|lifnei|before; ago} {הַשִּׁיעוּר|hashi'ur|the lesson} {אֲנִי|ani|I} {שׁוֹתָה|shota|drink, drinks (a woman)} {קָפֶה|kafe|coffee}.",
+"Before the lesson I drink coffee."
+],
+[
+"{מָה|ma|what} {עָשִׂיתָ|asita|you did (to a man)} {אַחֲרֵי|acharei|after} {הָעֲבוֹדָה|ha'avoda|the work, a job} {אֶתְמוֹל|etmol|yesterday}? // {מָה|ma|what} {עָשִׂית|asit|you did (to a woman)} {אַחֲרֵי|acharei|after} {הָעֲבוֹדָה|ha'avoda|the work, a job} {אֶתְמוֹל|etmol|yesterday}?",
+"What did you do after work yesterday?",
+"{אַחֲרֵי|acharei|after} {הָעֲבוֹדָה|ha'avoda|the work, a job} {הָלַכְתִּי|halachti|I went} {הַבַּיְתָה|habayta|home (to home)}.",
+"After work I went home."
+],
+[
+"{עַד|ad|until · עַד מָתַי? = until when?} {מָתַי|matai|when} {אַתָּה|ata|you (to a man)} {עוֹבֵד|oved|work, works (a man)} {הַיּוֹם|hayom|today}? // {עַד|ad|until · עַד מָתַי? = until when?} {מָתַי|matai|when} {אַתְּ|at|you (to a woman)} {עוֹבֶדֶת|ovedet|work, works (a woman)} {הַיּוֹם|hayom|today}?",
+"Until when are you working today?",
+"{עַד|ad|until · עַד מָתַי? = until when?} {חָמֵשׁ|chamesh|five}.",
+"Until five."
+],
+[
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {עוֹשֶׂה|ose|do, does (a man)} {בִּזְמַן|bizman|during · בִּזְמַן שֶׁ = while} {שֶׁאַתָּה|she'ata|that you (to a man)} {נוֹסֵעַ|nose'a|go, travel, goes (a man)} {בָּאוֹטוֹבּוּס|ba'otobus|in the bus}? // {מָה|ma|what} {אַתְּ|at|you (to a woman)} {עוֹשָׂה|osa|do, does (a woman)} {בִּזְמַן|bizman|during · בִּזְמַן שֶׁ = while} {שֶׁאַתְּ|she'at|that you (to a woman)} {נוֹסַעַת|nosa'at|go, travel, goes (a woman)} {בָּאוֹטוֹבּוּס|ba'otobus|in the bus}?",
+"What do you do while you ride the bus?",
+"{אֲנִי|ani|I} {קוֹרֵא|kore|read, reads (a man)} {אוֹ|o|or} {שׁוֹמֵעַ|shome'a|hear, hears (a man)} {מוּזִיקָה|muzika|music}. // {אֲנִי|ani|I} {קוֹרֵאת|koret|read, reads (a woman)} {אוֹ|o|or} {שׁוֹמַעַת|shoma'at|hear, hears (a woman)} {מוּזִיקָה|muzika|music}.",
+"I read or listen to music."
+],
+[
+"{מָה|ma|what} {עָשִׂיתָ|asita|you did (to a man)} {לִפְנֵי|lifnei|before; ago} {שֶׁבָּאתָ|shebata|that you came (to a man)} {לַשִּׁיעוּר|lashi'ur|to the lesson}? // {מָה|ma|what} {עָשִׂית|asit|you did (to a woman)} {לִפְנֵי|lifnei|before; ago} {שֶׁבָּאת|shebat|that you came (to a woman)} {לַשִּׁיעוּר|lashi'ur|to the lesson}?",
+"What did you do before you came to the lesson?",
+"{אָכַלְתִּי|achalti|I ate} {מַשֶּׁהוּ|mashehu|something}.",
+"I ate something."
+]
+],
+"s": [
+[
+"What did you do after work? (to a man)",
+"{מָה|ma|what} {עָשִׂיתָ|asita|you did (to a man)} {אַחֲרֵי|acharei|after} {הָעֲבוֹדָה|ha'avoda|the work, a job}?"
+],
+[
+"Until when are you working? (to a man)",
+"{עַד|ad|until · עַד מָתַי? = until when?} {מָתַי|matai|when} {אַתָּה|ata|you (to a man)} {עוֹבֵד|oved|work, works (a man)}?"
+],
+[
+"What do you do before the lesson? (to a man)",
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {עוֹשֶׂה|ose|do, does (a man)} {לִפְנֵי|lifnei|before; ago} {הַשִּׁיעוּר|hashi'ur|the lesson}?"
+]
+],
+"x": [
+[
+"Before work I went to the beach.",
+"{לִפְנֵי|lifnei|before; ago} {הָעֲבוֹדָה|ha'avoda|the work, a job} {הָלַכְתִּי|halachti|I went} {לַיָּם|layam|to the sea}."
+],
+[
+"After I ate, I went home.",
+"{אַחֲרֵי|acharei|after} {שֶׁאָכַלְתִּי|she'achalti|that I ate}, {הָלַכְתִּי|halachti|I went} {הַבַּיְתָה|habayta|home (to home)}."
+],
+[
+"I work until five.",
+"{אֲנִי|ani|I} {עוֹבֵד|oved|work, works (a man)} {עַד|ad|until · עַד מָתַי? = until when?} {חָמֵשׁ|chamesh|five}. // {אֲנִי|ani|I} {עוֹבֶדֶת|ovedet|work, works (a woman)} {עַד|ad|until · עַד מָתַי? = until when?} {חָמֵשׁ|chamesh|five}."
+],
+[
+"While he worked, she studied.",
+"{בִּזְמַן|bizman|during · בִּזְמַן שֶׁ = while} {שֶׁהוּא|shehu|that he} {עָבַד|avad|he worked}, {הִיא|hi|she} {לָמְדָה|lamda|she studied}."
+]
+]
+},
+{
 "n": 48,
 "id": "sp48",
 "u": 7,
@@ -10884,6 +12695,30 @@ const BKSP = [
 "Where were you on vacation?",
 "{הָיִיתִי|hayiti|I was} {בְּאֵילַת|be'eilat|in Eilat}.",
 "I was in Eilat."
+],
+[
+"{הָיָה|haya|was, it was} {לְךָ|lecha|to you (to a man) · יֵשׁ לְךָ = you have} {כֶּלֶב|kelev|a dog} {אוֹ|o|or} {חָתוּל|chatul|a cat}? // {הָיָה|haya|was, it was} {לָךְ|lach|to you (to a woman) · יֵשׁ לָךְ = you have} {כֶּלֶב|kelev|a dog} {אוֹ|o|or} {חָתוּל|chatul|a cat}?",
+"Did you have a dog or a cat?",
+"{הָיָה|haya|was, it was} {לִי|li|to me · יֵשׁ לִי = I have} {חָתוּל|chatul|a cat}.",
+"I had a cat."
+],
+[
+"{מָה|ma|what} {עָשִׂיתָ|asita|you did (to a man)} {לִפְנֵי|lifnei|before; ago} {הַשִּׁיעוּר|hashi'ur|the lesson}? // {מָה|ma|what} {עָשִׂית|asit|you did (to a woman)} {לִפְנֵי|lifnei|before; ago} {הַשִּׁיעוּר|hashi'ur|the lesson}?",
+"What did you do before the lesson?",
+"{שָׁתִיתִי|shatiti|I drank} {כּוֹס|kos|a cup, a glass · כּוֹס קָפֶה = a cup of coffee} {קָפֶה|kafe|coffee}.",
+"I drank a cup of coffee."
+],
+[
+"{עַד|ad|until · עַד מָתַי? = until when?} {מָתַי|matai|when} {עָבַדְתָּ|avadeta|you worked (to a man)} {אֶתְמוֹל|etmol|yesterday}? // {עַד|ad|until · עַד מָתַי? = until when?} {מָתַי|matai|when} {עָבַדְתְּ|avadet|you worked (to a woman)} {אֶתְמוֹל|etmol|yesterday}?",
+"Until when did you work yesterday?",
+"{עַד|ad|until · עַד מָתַי? = until when?} {שֵׁשׁ|shesh|six}.",
+"Until six."
+],
+[
+"{הָיְתָה|hayta|she was} {לָכֶם|lachem|to you (to a group) · יֵשׁ לָכֶם = you have} {בְּעָיָה|be'aya|a problem} {בַּחוּפְשָׁה|bachufsha|on vacation}?",
+"Did you (all) have a problem on vacation?",
+"{לֹא|lo|no, not}, {הָיָה|haya|was, it was} {לָנוּ|lanu|to us · יֵשׁ לָנוּ = we have} {מַזָּל|mazal|luck · מַזָּל טוֹב = congratulations}!",
+"No, we were lucky!"
 ]
 ],
 "s": [
@@ -10924,6 +12759,14 @@ const BKSP = [
 [
 "Last year we lived in Haifa.",
 "{בַּשָּׁנָה|bashana|in the year} {שֶׁעָבְרָה|she'avra|last (that passed, feminine) · בַּשָּׁנָה שֶׁעָבְרָה = last year} {גַּרְנוּ|garnu|we lived} {בְּחֵיפָה|becheifa|in Haifa}."
+],
+[
+"After work I went home.",
+"{אַחֲרֵי|acharei|after} {הָעֲבוֹדָה|ha'avoda|the work, a job} {הָלַכְתִּי|halachti|I went} {הַבַּיְתָה|habayta|home (to home)}."
+],
+[
+"I didn't have time yesterday.",
+"{לֹא|lo|no, not} {הָיָה|haya|was, it was} {לִי|li|to me · יֵשׁ לִי = I have} {זְמַן|zman|time} {אֶתְמוֹל|etmol|yesterday}."
 ]
 ]
 },
@@ -12273,9 +14116,1117 @@ const BKSP = [
 "{נְדַבֵּר|nedaber|we will speak}!"
 ]
 ]
+},
+{
+"n": 56,
+"id": "spx1",
+"u": "x",
+"t": "I don't feel well",
+"he": "כואב לי הראש",
+"sub": "Say what hurts, at the doctor and with friends.",
+"tb": [],
+"cj": [],
+"w": [
+[
+"כּוֹאֵב",
+"ko'ev",
+"hurts (a masculine thing) · כּוֹאֵב לִי הָרֹאשׁ = my head hurts"
+],
+[
+"רֹאשׁ",
+"rosh",
+"a head"
+],
+[
+"בֶּטֶן",
+"beten",
+"a stomach, a belly"
+],
+[
+"גָּרוֹן",
+"garon",
+"a throat"
+],
+[
+"רֶגֶל",
+"regel",
+"a leg, a foot"
+],
+[
+"רוֹפֵא",
+"rofe",
+"a doctor (a man)"
+],
+[
+"חוֹם",
+"chom",
+"a fever; heat"
+],
+[
+"תְּרוּפָה",
+"trufa",
+"a medicine"
+]
+],
+"p": [
+"What hurts: <span class=bkin dir=rtl>{כּוֹאֵב|ko'ev|hurts (a masculine thing) · כּוֹאֵב לִי הָרֹאשׁ = my head hurts} {לִי|li|to me · יֵשׁ לִי = I have} {הָרֹאשׁ|harosh|the head}.</span> = My head hurts. Word for word: <i>hurts to me the head</i>.",
+"<span class=bkin dir=rtl>{כּוֹאֵב|ko'ev|hurts (a masculine thing) · כּוֹאֵב לִי הָרֹאשׁ = my head hurts}</span> matches the body part. <span class=bkin dir=rtl>{רֹאשׁ|rosh|a head}</span> and <span class=bkin dir=rtl>{גָּרוֹן|garon|a throat}</span> are masculine: <span class=bkin dir=rtl>{כּוֹאֵב|ko'ev|hurts (a masculine thing) · כּוֹאֵב לִי הָרֹאשׁ = my head hurts} {לִי|li|to me · יֵשׁ לִי = I have} {הַגָּרוֹן|hagaron|the throat}.</span> <span class=bkin dir=rtl>{בֶּטֶן|beten|a stomach, a belly}</span> and <span class=bkin dir=rtl>{רֶגֶל|regel|a leg, a foot}</span> are feminine: <span class=bkin dir=rtl>{כּוֹאֶבֶת|ko'evet|hurts (a feminine thing) · כּוֹאֶבֶת לִי הַבֶּטֶן = my stomach hurts} {לִי|li|to me · יֵשׁ לִי = I have} {הַבֶּטֶן|habeten|the stomach}.</span>",
+"<span class=bkin dir=rtl>{אֲנִי|ani|I} {לֹא|lo|no, not} {מַרְגִּישׁ|margish|feel, feels (a man)} {טוֹב|tov|good, well}.</span> = I don't feel well. <span class=bkin dir=rtl>{יֵשׁ|yesh|there is, there are} {לִי|li|to me · יֵשׁ לִי = I have} {חוֹם|chom|a fever; heat}.</span> = I have a fever.",
+"To someone who is sick: <span class=bkin dir=rtl>{רְפוּאָה|refu'a|healing · רְפוּאָה שְׁלֵמָה = get well soon} {שְׁלֵמָה|shlema|complete · רְפוּאָה שְׁלֵמָה = get well soon}!</span> = Get well soon!"
+],
+"d": [
+[
+"רופאה",
+"{שָׁלוֹם|shalom|hello}, {מָה|ma|what} {שְׁלוֹמְךָ|shlomcha|your well-being · מָה שְׁלוֹמְךָ = how are you? (to a man)}?",
+"Hello, how are you?"
+],
+[
+"יוסי",
+"{לֹא|lo|no, not} {טוֹב|tov|good, well}. {אֲנִי|ani|I} {לֹא|lo|no, not} {מַרְגִּישׁ|margish|feel, feels (a man)} {טוֹב|tov|good, well}.",
+"Not good. I don't feel well."
+],
+[
+"רופאה",
+"{מָה|ma|what} {כּוֹאֵב|ko'ev|hurts (a masculine thing) · כּוֹאֵב לִי הָרֹאשׁ = my head hurts} {לְךָ|lecha|to you (to a man) · יֵשׁ לְךָ = you have}?",
+"What hurts?"
+],
+[
+"יוסי",
+"{כּוֹאֵב|ko'ev|hurts (a masculine thing) · כּוֹאֵב לִי הָרֹאשׁ = my head hurts} {לִי|li|to me · יֵשׁ לִי = I have} {הָרֹאשׁ|harosh|the head}, {וְגַם|vegam|and also} {כּוֹאֵב|ko'ev|hurts (a masculine thing) · כּוֹאֵב לִי הָרֹאשׁ = my head hurts} {לִי|li|to me · יֵשׁ לִי = I have} {הַגָּרוֹן|hagaron|the throat}.",
+"My head hurts, and my throat hurts too."
+],
+[
+"רופאה",
+"{יֵשׁ|yesh|there is, there are} {לְךָ|lecha|to you (to a man) · יֵשׁ לְךָ = you have} {חוֹם|chom|a fever; heat}?",
+"Do you have a fever?"
+],
+[
+"יוסי",
+"{כֵּן|ken|yes}, {קְצָת|ktsat|a little}.",
+"Yes, a little."
+],
+[
+"רופאה",
+"{קַח|kach|take! (to a man)} {אֶת|et|(marks a definite object; not translated)} {הַתְּרוּפָה|hatrufa|the medicine} {הַזֹּאת|hazot|this (after a feminine word)}, {וְתִשְׁתֶּה|vetishte|and you will drink (to a man)} {הַרְבֵּה|harbe|a lot of, many} {מַיִם|mayim|water}. {רְפוּאָה|refu'a|healing · רְפוּאָה שְׁלֵמָה = get well soon} {שְׁלֵמָה|shlema|complete · רְפוּאָה שְׁלֵמָה = get well soon}!",
+"Take this medicine, and drink a lot of water. Get well soon!"
+]
+],
+"q": [
+[
+"{מָה|ma|what} {כּוֹאֵב|ko'ev|hurts (a masculine thing) · כּוֹאֵב לִי הָרֹאשׁ = my head hurts} {לְיוֹסִי|leyosi|to Yossi}?",
+"What hurts Yossi?",
+"{כּוֹאֵב|ko'ev|hurts (a masculine thing) · כּוֹאֵב לִי הָרֹאשׁ = my head hurts} {לוֹ|lo|to him · יֵשׁ לוֹ = he has} {הָרֹאשׁ|harosh|the head} {וְהַגָּרוֹן|vehagaron|and the throat}.",
+"His head and his throat hurt."
+],
+[
+"{יֵשׁ|yesh|there is, there are} {לוֹ|lo|to him · יֵשׁ לוֹ = he has} {חוֹם|chom|a fever; heat}?",
+"Does he have a fever?",
+"{כֵּן|ken|yes}, {קְצָת|ktsat|a little}.",
+"Yes, a little."
+],
+[
+"{מָה|ma|what} {הָרוֹפְאָה|harof'a|the doctor (a woman)} {אוֹמֶרֶת|omeret|say, says (a woman)} {לוֹ|lo|to him · יֵשׁ לוֹ = he has} {לַעֲשׂוֹת|la'asot|to do}?",
+"What does the doctor tell him to do?",
+"{לָקַחַת|lakachat|to take} {תְּרוּפָה|trufa|a medicine} {וְלִשְׁתּוֹת|velishtot|and to drink} {הַרְבֵּה|harbe|a lot of, many} {מַיִם|mayim|water}.",
+"To take medicine and drink a lot of water."
+],
+[
+"{אַתָּה|ata|you (to a man)} {מַרְגִּישׁ|margish|feel, feels (a man)} {טוֹב|tov|good, well} {הַיּוֹם|hayom|today}? // {אַתְּ|at|you (to a woman)} {מַרְגִּישָׁה|margisha|feel, feels (a woman)} {טוֹב|tov|good, well} {הַיּוֹם|hayom|today}?",
+"Do you feel well today?",
+"{כֵּן|ken|yes}, {אֲנִי|ani|I} {מַרְגִּישׁ|margish|feel, feels (a man)} {מְצוּיָּן|metsuyan|excellent, great}. // {כֵּן|ken|yes}, {אֲנִי|ani|I} {מַרְגִּישָׁה|margisha|feel, feels (a woman)} {מְצוּיָּן|metsuyan|excellent, great}.",
+"Yes, I feel great."
+],
+[
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {עוֹשֶׂה|ose|do, does (a man)} {כְּשֶׁכּוֹאֵב|ksheko'ev|when hurts (a masculine thing)} {לְךָ|lecha|to you (to a man) · יֵשׁ לְךָ = you have} {הָרֹאשׁ|harosh|the head}? // {מָה|ma|what} {אַתְּ|at|you (to a woman)} {עוֹשָׂה|osa|do, does (a woman)} {כְּשֶׁכּוֹאֵב|ksheko'ev|when hurts (a masculine thing)} {לָךְ|lach|to you (to a woman) · יֵשׁ לָךְ = you have} {הָרֹאשׁ|harosh|the head}?",
+"What do you do when your head hurts?",
+"{אֲנִי|ani|I} {שׁוֹתֶה|shote|drink, drinks (a man)} {מַיִם|mayim|water} {וְהוֹלֵךְ|veholech|and go, goes (a man)} {לִישׁוֹן|lishon|to sleep}. // {אֲנִי|ani|I} {שׁוֹתָה|shota|drink, drinks (a woman)} {מַיִם|mayim|water} {וְהוֹלֶכֶת|veholechet|and go, goes (a woman)} {לִישׁוֹן|lishon|to sleep}.",
+"I drink water and go to sleep."
+],
+[
+"{כּוֹאֶבֶת|ko'evet|hurts (a feminine thing) · כּוֹאֶבֶת לִי הַבֶּטֶן = my stomach hurts} {לְךָ|lecha|to you (to a man) · יֵשׁ לְךָ = you have} {הַבֶּטֶן|habeten|the stomach}? // {כּוֹאֶבֶת|ko'evet|hurts (a feminine thing) · כּוֹאֶבֶת לִי הַבֶּטֶן = my stomach hurts} {לָךְ|lach|to you (to a woman) · יֵשׁ לָךְ = you have} {הַבֶּטֶן|habeten|the stomach}?",
+"Does your stomach hurt?",
+"{לֹא|lo|no, not}, {הַבֶּטֶן|habeten|the stomach} {בְּסֵדֶר|beseder|fine, OK}.",
+"No, my stomach is fine."
+],
+[
+"{מָתַי|matai|when} {אַתָּה|ata|you (to a man)} {הוֹלֵךְ|holech|go, goes (a man)} {לָרוֹפֵא|larofe|to the doctor}? // {מָתַי|matai|when} {אַתְּ|at|you (to a woman)} {הוֹלֶכֶת|holechet|go, goes (a woman)} {לָרוֹפֵא|larofe|to the doctor}?",
+"When do you go to the doctor?",
+"{כְּשֶׁאֲנִי|ksheani|when I} {חוֹלֶה|chole|sick, ill (masculine)}. // {כְּשֶׁאֲנִי|ksheani|when I} {חוֹלָה|chola|sick, ill (feminine)}.",
+"When I'm sick."
+],
+[
+"{מָה|ma|what} {אוֹמְרִים|omrim|say (men, or a group)} {לְמִישֶׁהוּ|lemishehu|to someone; anyone} {שֶׁחוֹלֶה|shechole|that sick, ill (masculine)}?",
+"What do you say to someone who is sick?",
+"{רְפוּאָה|refu'a|healing · רְפוּאָה שְׁלֵמָה = get well soon} {שְׁלֵמָה|shlema|complete · רְפוּאָה שְׁלֵמָה = get well soon}!",
+"Get well soon!"
+]
+],
+"s": [
+[
+"What hurts? (to a man)",
+"{מָה|ma|what} {כּוֹאֵב|ko'ev|hurts (a masculine thing) · כּוֹאֵב לִי הָרֹאשׁ = my head hurts} {לְךָ|lecha|to you (to a man) · יֵשׁ לְךָ = you have}?"
+],
+[
+"Do you have a fever? (to a man)",
+"{יֵשׁ|yesh|there is, there are} {לְךָ|lecha|to you (to a man) · יֵשׁ לְךָ = you have} {חוֹם|chom|a fever; heat}?"
+],
+[
+"Do you feel well? (to a woman)",
+"{אַתְּ|at|you (to a woman)} {מַרְגִּישָׁה|margisha|feel, feels (a woman)} {טוֹב|tov|good, well}?"
+]
+],
+"x": [
+[
+"My head hurts.",
+"{כּוֹאֵב|ko'ev|hurts (a masculine thing) · כּוֹאֵב לִי הָרֹאשׁ = my head hurts} {לִי|li|to me · יֵשׁ לִי = I have} {הָרֹאשׁ|harosh|the head}."
+],
+[
+"My stomach hurts.",
+"{כּוֹאֶבֶת|ko'evet|hurts (a feminine thing) · כּוֹאֶבֶת לִי הַבֶּטֶן = my stomach hurts} {לִי|li|to me · יֵשׁ לִי = I have} {הַבֶּטֶן|habeten|the stomach}."
+],
+[
+"I don't feel well.",
+"{אֲנִי|ani|I} {לֹא|lo|no, not} {מַרְגִּישׁ|margish|feel, feels (a man)} {טוֹב|tov|good, well}. // {אֲנִי|ani|I} {לֹא|lo|no, not} {מַרְגִּישָׁה|margisha|feel, feels (a woman)} {טוֹב|tov|good, well}."
+],
+[
+"I need a doctor.",
+"{אֲנִי|ani|I} {צָרִיךְ|tsarich|need, must (a man)} {רוֹפֵא|rofe|a doctor (a man)}. // {אֲנִי|ani|I} {צְרִיכָה|tsricha|need, must (a woman)} {רוֹפֵא|rofe|a doctor (a man)}."
+],
+[
+"Get well soon!",
+"{רְפוּאָה|refu'a|healing · רְפוּאָה שְׁלֵמָה = get well soon} {שְׁלֵמָה|shlema|complete · רְפוּאָה שְׁלֵמָה = get well soon}!"
+]
+]
+},
+{
+"n": 57,
+"id": "spx2",
+"u": "x",
+"t": "The weather and the seasons",
+"he": "מה מזג האוויר?",
+"sub": "Hot, cold, rain and sun: talk about the weather.",
+"tb": [],
+"cj": [],
+"w": [
+[
+"מֶזֶג",
+"mezeg",
+"temper · מֶזֶג אֲוִויר = the weather"
+],
+[
+"שֶׁמֶשׁ",
+"shemesh",
+"sun · יֵשׁ שֶׁמֶשׁ = it's sunny"
+],
+[
+"נָעִים",
+"na'im",
+"pleasant, nice"
+],
+[
+"מְעוּנָּן",
+"me'unan",
+"cloudy"
+],
+[
+"חֹרֶף",
+"choref",
+"winter"
+],
+[
+"אָבִיב",
+"aviv",
+"spring"
+],
+[
+"סְתָיו",
+"stav",
+"autumn, fall"
+]
+],
+"p": [
+"<span class=bkin dir=rtl>{מָה|ma|what} {מֶזֶג|mezeg|temper · מֶזֶג אֲוִויר = the weather} {הָאֲוִויר|ha'avir|the air · מֶזֶג הָאֲוִויר = the weather}?</span> = What's the weather like? Answers: <span class=bkin dir=rtl>{חַם|cham|hot, warm}</span> = hot. <span class=bkin dir=rtl>{קַר|kar|cold}</span> = cold. <span class=bkin dir=rtl>{נָעִים|na'im|pleasant, nice}</span> = nice, pleasant.",
+"<span class=bkin dir=rtl>{יֵשׁ|yesh|there is, there are} {שֶׁמֶשׁ|shemesh|sun · יֵשׁ שֶׁמֶשׁ = it's sunny}.</span> = It's sunny. <span class=bkin dir=rtl>{יוֹרֵד|yored|comes down · יוֹרֵד גֶּשֶׁם = it's raining} {גֶּשֶׁם|geshem|rain}.</span> = It's raining (rain comes down). <span class=bkin dir=rtl>{מְעוּנָּן|me'unan|cloudy}.</span> = It's cloudy.",
+"The seasons: <span class=bkin dir=rtl>{קַיִץ|kayits|summer}</span> summer, <span class=bkin dir=rtl>{סְתָיו|stav|autumn, fall}</span> autumn, <span class=bkin dir=rtl>{חֹרֶף|choref|winter}</span> winter, <span class=bkin dir=rtl>{אָבִיב|aviv|spring}</span> spring. In the summer: <span class=bkin dir=rtl>{בַּקַּיִץ|bakayits|in the summer}</span>."
+],
+"d": [
+[
+"דנה",
+"{מָה|ma|what} {מֶזֶג|mezeg|temper · מֶזֶג אֲוִויר = the weather} {הָאֲוִויר|ha'avir|the air · מֶזֶג הָאֲוִויר = the weather} {בִּירוּשָׁלַיִם|birushalayim|in Jerusalem}?",
+"What's the weather like in Jerusalem?"
+],
+[
+"דוד",
+"{קַר|kar|cold}, {וְיוֹרֵד|veyored|and comes down} {גֶּשֶׁם|geshem|rain}. {וְאֶצְלֵךְ|ve'etslech|and at your place (to a woman)}?",
+"Cold, and it's raining. And where you are?"
+],
+[
+"דנה",
+"{בְּתֵל|betel|in Tel} {אָבִיב|aviv|Aviv} {נָעִים|na'im|pleasant, nice}. {יֵשׁ|yesh|there is, there are} {שֶׁמֶשׁ|shemesh|sun · יֵשׁ שֶׁמֶשׁ = it's sunny}.",
+"In Tel Aviv it's nice. It's sunny."
+],
+[
+"דוד",
+"{כֵּן|ken|yes}, {בִּירוּשָׁלַיִם|birushalayim|in Jerusalem} {תָּמִיד|tamid|always} {יוֹתֵר|yoter|more} {קַר|kar|cold} {בַּחֹרֶף|bachoref|in the winter}.",
+"Yes, in Jerusalem it's always colder in the winter."
+],
+[
+"דנה",
+"{אָז|az|then; so} {בּוֹא|bo|come! (to a man)} {לְתֵל|letel|to Tel} {אָבִיב|aviv|Aviv}!",
+"So come to Tel Aviv!"
+],
+[
+"דוד",
+"{אָבוֹא|avo|I will come} {בָּאָבִיב|ba'aviv|in the spring}!",
+"I'll come in the spring!"
+]
+],
+"q": [
+[
+"{מָה|ma|what} {מֶזֶג|mezeg|temper · מֶזֶג אֲוִויר = the weather} {הָאֲוִויר|ha'avir|the air · מֶזֶג הָאֲוִויר = the weather} {בִּירוּשָׁלַיִם|birushalayim|in Jerusalem}?",
+"What's the weather like in Jerusalem?",
+"{קַר|kar|cold}, {וְיוֹרֵד|veyored|and comes down} {גֶּשֶׁם|geshem|rain}.",
+"Cold, and it's raining."
+],
+[
+"{וּמָה|uma|and what} {מֶזֶג|mezeg|temper · מֶזֶג אֲוִויר = the weather} {הָאֲוִויר|ha'avir|the air · מֶזֶג הָאֲוִויר = the weather} {בְּתֵל|betel|in Tel} {אָבִיב|aviv|Aviv}?",
+"And what's the weather like in Tel Aviv?",
+"{נָעִים|na'im|pleasant, nice}, {וְיֵשׁ|veyesh|and there is, there are} {שֶׁמֶשׁ|shemesh|sun · יֵשׁ שֶׁמֶשׁ = it's sunny}.",
+"Nice, and it's sunny."
+],
+[
+"{מָתַי|matai|when} {דָּוִד|david|David} {יָבוֹא|yavo|he will come} {לְתֵל|letel|to Tel} {אָבִיב|aviv|Aviv}?",
+"When will David come to Tel Aviv?",
+"{בָּאָבִיב|ba'aviv|in the spring}.",
+"In the spring."
+],
+[
+"{מָה|ma|what} {מֶזֶג|mezeg|temper · מֶזֶג אֲוִויר = the weather} {הָאֲוִויר|ha'avir|the air · מֶזֶג הָאֲוִויר = the weather} {אֶצְלְךָ|etslecha|at your place (to a man)} {הַיּוֹם|hayom|today}? // {מָה|ma|what} {מֶזֶג|mezeg|temper · מֶזֶג אֲוִויר = the weather} {הָאֲוִויר|ha'avir|the air · מֶזֶג הָאֲוִויר = the weather} {אֶצְלֵךְ|etslech|at your place (to a woman)} {הַיּוֹם|hayom|today}?",
+"What's the weather like where you are today?",
+"{הַיּוֹם|hayom|today} {חַם|cham|hot, warm}, {וְיֵשׁ|veyesh|and there is, there are} {שֶׁמֶשׁ|shemesh|sun · יֵשׁ שֶׁמֶשׁ = it's sunny}.",
+"Today it's hot, and it's sunny."
+],
+[
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {אוֹהֵב|ohev|love, like, loves (a man)} {יוֹתֵר|yoter|more}, {קַיִץ|kayits|summer} {אוֹ|o|or} {חֹרֶף|choref|winter}? // {מָה|ma|what} {אַתְּ|at|you (to a woman)} {אוֹהֶבֶת|ohevet|love, like, loves (a woman)} {יוֹתֵר|yoter|more}, {קַיִץ|kayits|summer} {אוֹ|o|or} {חֹרֶף|choref|winter}?",
+"What do you like more, summer or winter?",
+"{אֲנִי|ani|I} {אוֹהֵב|ohev|love, like, loves (a man)} {יוֹתֵר|yoter|more} {אֶת|et|(marks a definite object; not translated)} {הַחֹרֶף|hachoref|the winter}. // {אֲנִי|ani|I} {אוֹהֶבֶת|ohevet|love, like, loves (a woman)} {יוֹתֵר|yoter|more} {אֶת|et|(marks a definite object; not translated)} {הַחֹרֶף|hachoref|the winter}.",
+"I like the winter more."
+],
+[
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {עוֹשֶׂה|ose|do, does (a man)} {כְּשֶׁיּוֹרֵד|ksheyored|when … comes down · כְּשֶׁיּוֹרֵד גֶּשֶׁם = when it rains} {גֶּשֶׁם|geshem|rain}? // {מָה|ma|what} {אַתְּ|at|you (to a woman)} {עוֹשָׂה|osa|do, does (a woman)} {כְּשֶׁיּוֹרֵד|ksheyored|when … comes down · כְּשֶׁיּוֹרֵד גֶּשֶׁם = when it rains} {גֶּשֶׁם|geshem|rain}?",
+"What do you do when it rains?",
+"{אֲנִי|ani|I} {נִשְׁאָר|nish'ar|stay, stays (a man)} {בַּבַּיִת|babayit|at home}. // {אֲנִי|ani|I} {נִשְׁאֶרֶת|nish'eret|stay, stays (a woman)} {בַּבַּיִת|babayit|at home}.",
+"I stay home."
+],
+[
+"{חַם|cham|hot, warm} {בְּיִשְׂרָאֵל|beyisra'el|in Israel} {בַּקַּיִץ|bakayits|in the summer}?",
+"Is it hot in Israel in the summer?",
+"{כֵּן|ken|yes}, {חַם|cham|hot, warm} {מְאוֹד|me'od|very}!",
+"Yes, very hot!"
+],
+[
+"{מָתַי|matai|when} {כְּדַאי|kedai|it's worth it; you should} {לְטַיֵּל|letayel|to go out and about; to travel, to take a trip} {בְּיִשְׂרָאֵל|beyisra'el|in Israel}?",
+"When is it worth traveling in Israel?",
+"{בָּאָבִיב|ba'aviv|in the spring} {אוֹ|o|or} {בַּסְּתָיו|bastav|in the autumn}.",
+"In the spring or in the autumn."
+]
+],
+"s": [
+[
+"What's the weather like?",
+"{מָה|ma|what} {מֶזֶג|mezeg|temper · מֶזֶג אֲוִויר = the weather} {הָאֲוִויר|ha'avir|the air · מֶזֶג הָאֲוִויר = the weather}?"
+],
+[
+"Is it cold there?",
+"{קַר|kar|cold} {שָׁם|sham|there}?"
+],
+[
+"Do you like the winter? (to a man)",
+"{אַתָּה|ata|you (to a man)} {אוֹהֵב|ohev|love, like, loves (a man)} {אֶת|et|(marks a definite object; not translated)} {הַחֹרֶף|hachoref|the winter}?"
+]
+],
+"x": [
+[
+"It's hot today.",
+"{הַיּוֹם|hayom|today} {חַם|cham|hot, warm}."
+],
+[
+"It's raining.",
+"{יוֹרֵד|yored|comes down · יוֹרֵד גֶּשֶׁם = it's raining} {גֶּשֶׁם|geshem|rain}."
+],
+[
+"In the summer it's very hot.",
+"{בַּקַּיִץ|bakayits|in the summer} {חַם|cham|hot, warm} {מְאוֹד|me'od|very}."
+],
+[
+"It's cloudy and cold.",
+"{מְעוּנָּן|me'unan|cloudy} {וְקַר|vekar|and cold}."
+],
+[
+"It's nice today.",
+"{הַיּוֹם|hayom|today} {נָעִים|na'im|pleasant, nice}."
+]
+]
+},
+{
+"n": 58,
+"id": "spx3",
+"u": "x",
+"t": "Months, dates and years",
+"he": "מתי יום ההולדת שלך?",
+"sub": "Say a date, a month and a year: birthdays, trips and plans.",
+"tb": [],
+"cj": [],
+"w": [
+[
+"תַּאֲרִיךְ",
+"ta'arich",
+"a date"
+],
+[
+"יָנוּאָר",
+"yanu'ar",
+"January"
+],
+[
+"מֶרְץ",
+"merts",
+"March"
+],
+[
+"מַאי",
+"mai",
+"May"
+],
+[
+"יוּנִי",
+"yuni",
+"June"
+],
+[
+"אוֹגוּסְט",
+"ogust",
+"August"
+],
+[
+"אַלְפַּיִם",
+"alpayim",
+"two thousand"
+]
+],
+"p": [
+"The months sound almost like in English: <span class=bkin dir=rtl>{יָנוּאָר|yanu'ar|January}</span>, <span class=bkin dir=rtl>{פֶבְּרוּאָר|febru'ar|February}</span>, <span class=bkin dir=rtl>{מֶרְץ|merts|March}</span>, <span class=bkin dir=rtl>{אַפְּרִיל|april|April}</span>, <span class=bkin dir=rtl>{מַאי|mai|May}</span>, <span class=bkin dir=rtl>{יוּנִי|yuni|June}</span>, <span class=bkin dir=rtl>{יוּלִי|yuli|July}</span>, <span class=bkin dir=rtl>{אוֹגוּסְט|ogust|August}</span>, <span class=bkin dir=rtl>{סֶפְּטֶמְבֶּר|september|September}</span>, <span class=bkin dir=rtl>{אוֹקְטוֹבֶּר|oktober|October}</span>, <span class=bkin dir=rtl>{נוֹבֶמְבֶּר|november|November}</span>, <span class=bkin dir=rtl>{דֶּצֶמְבֶּר|detsember|December}</span>. In May: <span class=bkin dir=rtl>{בְּמַאי|bemai|in May}</span>.",
+"A date: the day, then <span class=bkin dir=rtl>{בְּ|be|in}</span> + the month: <span class=bkin dir=rtl>{עֶשְׂרִים|esrim|twenty} {בְּמֶרְץ|bemerts|in March}</span> = March 20. The day uses the price numbers: <span class=bkin dir=rtl>{חֲמִשָּׁה|chamisha|five (with a masculine word)} {בְּיוּנִי|beyuni|in June}</span> = June 5.",
+"Years: <span class=bkin dir=rtl>{אַלְפַּיִם|alpayim|two thousand}</span> = 2000. <span class=bkin dir=rtl>{אַלְפַּיִם|alpayim|two thousand} {עֶשְׂרִים|esrim|twenty} {וְאַרְבַּע|ve'arba|and four}</span> = 2024.",
+"<span class=bkin dir=rtl>{מָה|ma|what} {הַתַּאֲרִיךְ|hata'arich|the date} {הַיּוֹם|hayom|today}?</span> = What's the date today?"
+],
+"d": [
+[
+"מיכל",
+"{יוֹסִי|yosi|Yossi}, {מָתַי|matai|when} {יוֹם|yom|day} {הַהוּלֶדֶת|hahuledet|the birth · יוֹם הַהוּלֶדֶת = the birthday} {שֶׁלְּךָ|shelcha|your, yours (to a man)}?",
+"Yossi, when is your birthday?"
+],
+[
+"יוסי",
+"{בַּחֲמִשָּׁה|bachamisha|in the five (with a masculine word)} {בְּיוּנִי|beyuni|in June}. {וְשֶׁלָּךְ|veshelach|and your, yours (to a woman)}?",
+"On June 5. And yours?"
+],
+[
+"מיכל",
+"{בְּעֶשְׂרִים|be'esrim|in twenty} {בְּמֶרְץ|bemerts|in March}.",
+"On March 20."
+],
+[
+"יוסי",
+"{עֶשְׂרִים|esrim|twenty} {בְּמֶרְץ|bemerts|in March}? {זֶה|ze|this, it} {בְּעוֹד|be'od|in (… from now) · בְּעוֹד שָׁבוּעַ = in a week} {שָׁבוּעַ|shavu'a|a week}!",
+"March 20? That's in a week!"
+],
+[
+"מיכל",
+"{כֵּן|ken|yes}! {וְהַשָּׁנָה|vehashana|and this year} {אֲנִי|ani|I} {בַּת|bat|aged (a woman, a girl) · בַּת כַּמָּה? = how old?} {שְׁלוֹשִׁים|shloshim|thirty}.",
+"Yes! And this year I'm thirty."
+],
+[
+"יוסי",
+"{וַאו|wow|wow!}! {מַזָּל|mazal|luck · מַזָּל טוֹב = congratulations} {טוֹב|tov|good, well}!",
+"Wow! Congratulations!"
+]
+],
+"q": [
+[
+"{מָתַי|matai|when} {יוֹם|yom|day} {הַהוּלֶדֶת|hahuledet|the birth · יוֹם הַהוּלֶדֶת = the birthday} {שֶׁל|shel|of, belonging to} {יוֹסִי|yosi|Yossi}?",
+"When is Yossi's birthday?",
+"{בַּחֲמִשָּׁה|bachamisha|in the five (with a masculine word)} {בְּיוּנִי|beyuni|in June}.",
+"On June 5."
+],
+[
+"{מָתַי|matai|when} {יוֹם|yom|day} {הַהוּלֶדֶת|hahuledet|the birth · יוֹם הַהוּלֶדֶת = the birthday} {שֶׁל|shel|of, belonging to} {מִיכַל|michal|Michal}?",
+"When is Michal's birthday?",
+"{בְּעֶשְׂרִים|be'esrim|in twenty} {בְּמֶרְץ|bemerts|in March}.",
+"On March 20."
+],
+[
+"{בַּת|bat|aged (a woman, a girl) · בַּת כַּמָּה? = how old?} {כַּמָּה|kama|how many, how much} {מִיכַל|michal|Michal} {הַשָּׁנָה|hashana|this year}?",
+"How old is Michal this year?",
+"{שְׁלוֹשִׁים|shloshim|thirty}.",
+"Thirty."
+],
+[
+"{מָתַי|matai|when} {יוֹם|yom|day} {הַהוּלֶדֶת|hahuledet|the birth · יוֹם הַהוּלֶדֶת = the birthday} {שֶׁלְּךָ|shelcha|your, yours (to a man)}? // {מָתַי|matai|when} {יוֹם|yom|day} {הַהוּלֶדֶת|hahuledet|the birth · יוֹם הַהוּלֶדֶת = the birthday} {שֶׁלָּךְ|shelach|your, yours (to a woman)}?",
+"When is your birthday?",
+"{בְּעֶשְׂרִים|be'esrim|in twenty} {בְּאוֹגוּסְט|beogust|in August}.",
+"On August 20."
+],
+[
+"{בְּאֵיזֶה|be'eize|in which (masculine); what a…} {חוֹדֶשׁ|chodesh|a month} {הֲכִי|hachi|the most · הֲכִי טוֹב = the best} {חַם|cham|hot, warm} {בְּיִשְׂרָאֵל|beyisra'el|in Israel}?",
+"In which month is it hottest in Israel?",
+"{בְּאוֹגוּסְט|beogust|in August}.",
+"In August."
+],
+[
+"{בְּאֵיזֶה|be'eize|in which (masculine); what a…} {חוֹדֶשׁ|chodesh|a month} {אַתָּה|ata|you (to a man)} {נוֹסֵעַ|nose'a|go, travel, goes (a man)} {לְחוּפְשָׁה|lechufsha|to a vacation, a holiday}? // {בְּאֵיזֶה|be'eize|in which (masculine); what a…} {חוֹדֶשׁ|chodesh|a month} {אַתְּ|at|you (to a woman)} {נוֹסַעַת|nosa'at|go, travel, goes (a woman)} {לְחוּפְשָׁה|lechufsha|to a vacation, a holiday}?",
+"In which month are you going on vacation?",
+"{בְּמַאי|bemai|in May}.",
+"In May."
+],
+[
+"{בְּאֵיזוֹ|be'eizo|at which · בְּאֵיזוֹ שָׁעָה = at what time} {שָׁנָה|shana|a year} {הָיִיתָ|hayita|you were (to a man)} {בְּיִשְׂרָאֵל|beyisra'el|in Israel}? // {בְּאֵיזוֹ|be'eizo|at which · בְּאֵיזוֹ שָׁעָה = at what time} {שָׁנָה|shana|a year} {הָיִית|hayit|you were (to a woman)} {בְּיִשְׂרָאֵל|beyisra'el|in Israel}?",
+"In which year were you in Israel?",
+"{בְּאַלְפַּיִם|be'alpayim|in two thousand} {עֶשְׂרִים|esrim|twenty} {וְאַרְבַּע|ve'arba|and four}.",
+"In 2024."
+],
+[
+"{מָה|ma|what} {הַתַּאֲרִיךְ|hata'arich|the date} {הַיּוֹם|hayom|today}?",
+"What's the date today?",
+"{הַיּוֹם|hayom|today} {עֶשְׂרִים|esrim|twenty} {בְּמֶרְץ|bemerts|in March}.",
+"Today is March 20."
+]
+],
+"s": [
+[
+"When is your birthday? (to a man)",
+"{מָתַי|matai|when} {יוֹם|yom|day} {הַהוּלֶדֶת|hahuledet|the birth · יוֹם הַהוּלֶדֶת = the birthday} {שֶׁלְּךָ|shelcha|your, yours (to a man)}?"
+],
+[
+"What's the date today?",
+"{מָה|ma|what} {הַתַּאֲרִיךְ|hata'arich|the date} {הַיּוֹם|hayom|today}?"
+],
+[
+"In which month?",
+"{בְּאֵיזֶה|be'eize|in which (masculine); what a…} {חוֹדֶשׁ|chodesh|a month}?"
+]
+],
+"x": [
+[
+"My birthday is on June 5.",
+"{יוֹם|yom|day} {הַהוּלֶדֶת|hahuledet|the birth · יוֹם הַהוּלֶדֶת = the birthday} {שֶׁלִּי|sheli|my, mine} {בַּחֲמִשָּׁה|bachamisha|in the five (with a masculine word)} {בְּיוּנִי|beyuni|in June}."
+],
+[
+"In August it's very hot.",
+"{בְּאוֹגוּסְט|beogust|in August} {חַם|cham|hot, warm} {מְאוֹד|me'od|very}."
+],
+[
+"I was in Israel in 2024.",
+"{הָיִיתִי|hayiti|I was} {בְּיִשְׂרָאֵל|beyisra'el|in Israel} {בְּאַלְפַּיִם|be'alpayim|in two thousand} {עֶשְׂרִים|esrim|twenty} {וְאַרְבַּע|ve'arba|and four}."
+],
+[
+"Today is March 20.",
+"{הַיּוֹם|hayom|today} {עֶשְׂרִים|esrim|twenty} {בְּמֶרְץ|bemerts|in March}."
+]
+]
+},
+{
+"n": 59,
+"id": "spx4",
+"u": "x",
+"t": "Colors and clothes",
+"he": "חולצה כחולה",
+"sub": "Colors, clothes, and what you're wearing.",
+"tb": [
+{
+"inf": "{לִלְבּוֹשׁ|lilbosh|to wear}",
+"root": "ל-ב-שׁ",
+"f": [
+"{לוֹבֵשׁ|lovesh|wear, wears (a man)}",
+"{לוֹבֶשֶׁת|loveshet|wear, wears (a woman)}",
+"{לוֹבְשִׁים|lovshim|wear (men, or a group)}",
+"{לוֹבְשׁוֹת|lovshot|wear (women)}"
+],
+"k": "p"
+}
+],
+"cj": [],
+"w": [
+[
+"צֶבַע",
+"tseva",
+"a color"
+],
+[
+"אָדוֹם",
+"adom",
+"red (masculine)"
+],
+[
+"כָּחוֹל",
+"kachol",
+"blue (masculine)"
+],
+[
+"יָרוֹק",
+"yarok",
+"green (masculine)"
+],
+[
+"צָהוֹב",
+"tsahov",
+"yellow (masculine)"
+],
+[
+"שָׁחוֹר",
+"shachor",
+"black (masculine)"
+],
+[
+"לָבָן",
+"lavan",
+"white (masculine)"
+],
+[
+"חוּלְצָה",
+"chultsa",
+"a shirt"
+],
+[
+"מִכְנָסַיִם",
+"michnasayim",
+"trousers, pants (plural)"
+],
+[
+"נַעֲלַיִים",
+"na'alayim",
+"shoes (plural)"
+],
+[
+"לִלְבּוֹשׁ",
+"lilbosh",
+"to wear"
+]
+],
+"p": [
+"Colors are describing words. They come after the thing, and they match it: <span class=bkin dir=rtl>{כּוֹבַע|kova|a hat} {אָדוֹם|adom|red (masculine)}</span> (masculine), <span class=bkin dir=rtl>{חוּלְצָה|chultsa|a shirt} {אֲדוּמָּה|aduma|red (feminine)}</span> (feminine).",
+"Plural: <span class=bkin dir=rtl>{מִכְנָסַיִם|michnasayim|trousers, pants (plural)} {כְּחוּלִּים|kchulim|blue (masculine plural)}</span> (masculine), <span class=bkin dir=rtl>{נַעֲלַיִים|na'alayim|shoes (plural)} {שְׁחוֹרוֹת|shchorot|black (feminine plural)}</span> (feminine).",
+"<span class=bkin dir=rtl>{לוֹבֵשׁ|lovesh|wear, wears (a man)}</span> / <span class=bkin dir=rtl>{לוֹבֶשֶׁת|loveshet|wear, wears (a woman)}</span> = wear, wears: <span class=bkin dir=rtl>{הִיא|hi|she} {לוֹבֶשֶׁת|loveshet|wear, wears (a woman)} {שִׂמְלָה|simla|a dress} {לְבָנָה|levana|white (feminine)}.</span> = She's wearing a white dress.",
+"<span class=bkin dir=rtl>{אֵיזֶה|eize|which (masculine); what a…} {צֶבַע|tseva|a color}?</span> = What color?"
+],
+"d": [
+[
+"מוכרת",
+"{שָׁלוֹם|shalom|hello}, {אֶפְשָׁר|efshar|it's possible; may I…?} {לַעֲזוֹר|la'azor|to help}?",
+"Hello, can I help?"
+],
+[
+"דנה",
+"{כֵּן|ken|yes}, {אֲנִי|ani|I} {מְחַפֶּשֶׂת|mechapeset|look for, looks for (a woman)} {חוּלְצָה|chultsa|a shirt}.",
+"Yes, I'm looking for a shirt."
+],
+[
+"מוכרת",
+"{אֵיזֶה|eize|which (masculine); what a…} {צֶבַע|tseva|a color}?",
+"What color?"
+],
+[
+"דנה",
+"{כְּחוּלָּה|kchula|blue (feminine)} {אוֹ|o|or} {יְרוּקָּה|yeruka|green (feminine)}.",
+"Blue or green."
+],
+[
+"מוכרת",
+"{יֵשׁ|yesh|there is, there are} {לָנוּ|lanu|to us · יֵשׁ לָנוּ = we have} {חוּלְצָה|chultsa|a shirt} {כְּחוּלָּה|kchula|blue (feminine)} {יָפָה|yafa|beautiful, nice (feminine)} {מְאוֹד|me'od|very}.",
+"We have a very nice blue shirt."
+],
+[
+"דנה",
+"{כַּמָּה|kama|how many, how much} {הִיא|hi|she} {עוֹלָה|ola|cost, costs (a woman)}?",
+"How much does it cost?"
+],
+[
+"מוכרת",
+"{מֵאָה|me'a|a hundred} {שְׁקָלִים|shkalim|shekels}.",
+"A hundred shekels."
+],
+[
+"דנה",
+"{טוֹב|tov|good, well}, {אֲנִי|ani|I} {לוֹקַחַת|lokachat|take, takes (a woman)} {אוֹתָהּ|ota|her, it}!",
+"OK, I'll take it!"
+]
+],
+"q": [
+[
+"{מָה|ma|what} {דָּנָה|dana|Dana} {מְחַפֶּשֶׂת|mechapeset|look for, looks for (a woman)}?",
+"What is Dana looking for?",
+"{חוּלְצָה|chultsa|a shirt}.",
+"A shirt."
+],
+[
+"{אֵיזֶה|eize|which (masculine); what a…} {צֶבַע|tseva|a color} {הִיא|hi|she} {רוֹצָה|rotsa|want, wants (a woman)}?",
+"What color does she want?",
+"{כְּחוּלָּה|kchula|blue (feminine)} {אוֹ|o|or} {יְרוּקָּה|yeruka|green (feminine)}.",
+"Blue or green."
+],
+[
+"{כַּמָּה|kama|how many, how much} {עוֹלָה|ola|cost, costs (a woman)} {הַחוּלְצָה|hachultsa|the shirt}?",
+"How much does the shirt cost?",
+"{מֵאָה|me'a|a hundred} {שְׁקָלִים|shkalim|shekels}.",
+"A hundred shekels."
+],
+[
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {לוֹבֵשׁ|lovesh|wear, wears (a man)} {עַכְשָׁיו|achshav|now}? // {מָה|ma|what} {אַתְּ|at|you (to a woman)} {לוֹבֶשֶׁת|loveshet|wear, wears (a woman)} {עַכְשָׁיו|achshav|now}?",
+"What are you wearing now?",
+"{אֲנִי|ani|I} {לוֹבֵשׁ|lovesh|wear, wears (a man)} {חוּלְצָה|chultsa|a shirt} {לְבָנָה|levana|white (feminine)} {וּמִכְנָסַיִם|umichnasayim|and trousers} {כְּחוּלִּים|kchulim|blue (masculine plural)}. // {אֲנִי|ani|I} {לוֹבֶשֶׁת|loveshet|wear, wears (a woman)} {חוּלְצָה|chultsa|a shirt} {לְבָנָה|levana|white (feminine)} {וּמִכְנָסַיִם|umichnasayim|and trousers} {כְּחוּלִּים|kchulim|blue (masculine plural)}.",
+"I'm wearing a white shirt and blue trousers."
+],
+[
+"{מָה|ma|what} {הַצֶּבַע|hatseva|the color} {שֶׁאַתָּה|she'ata|that you (to a man)} {הֲכִי|hachi|the most · הֲכִי טוֹב = the best} {אוֹהֵב|ohev|love, like, loves (a man)}? // {מָה|ma|what} {הַצֶּבַע|hatseva|the color} {שֶׁאַתְּ|she'at|that you (to a woman)} {הֲכִי|hachi|the most · הֲכִי טוֹב = the best} {אוֹהֶבֶת|ohevet|love, like, loves (a woman)}?",
+"What's the color you like best?",
+"{כָּחוֹל|kachol|blue (masculine)}.",
+"Blue."
+],
+[
+"{אֵיזֶה|eize|which (masculine); what a…} {צֶבַע|tseva|a color} {הַנַּעֲלַיִים|hana'alayim|the shoes} {שֶׁלְּךָ|shelcha|your, yours (to a man)}? // {אֵיזֶה|eize|which (masculine); what a…} {צֶבַע|tseva|a color} {הַנַּעֲלַיִים|hana'alayim|the shoes} {שֶׁלָּךְ|shelach|your, yours (to a woman)}?",
+"What color are your shoes?",
+"{הֵן|hen|they (women)} {שְׁחוֹרוֹת|shchorot|black (feminine plural)}.",
+"They're black."
+],
+[
+"{אֵיזֶה|eize|which (masculine); what a…} {צֶבַע|tseva|a color} {הַשָּׁמַיִם|hashamayim|the sky}?",
+"What color is the sky?",
+"{הַשָּׁמַיִם|hashamayim|the sky} {כְּחוּלִּים|kchulim|blue (masculine plural)}.",
+"The sky is blue."
+],
+[
+"{מָה|ma|what} {אַתָּה|ata|you (to a man)} {לוֹבֵשׁ|lovesh|wear, wears (a man)} {בַּחֹרֶף|bachoref|in the winter}? // {מָה|ma|what} {אַתְּ|at|you (to a woman)} {לוֹבֶשֶׁת|loveshet|wear, wears (a woman)} {בַּחֹרֶף|bachoref|in the winter}?",
+"What do you wear in the winter?",
+"{בַּחֹרֶף|bachoref|in the winter} {אֲנִי|ani|I} {לוֹבֵשׁ|lovesh|wear, wears (a man)} {מְעִיל|me'il|a coat}. // {בַּחֹרֶף|bachoref|in the winter} {אֲנִי|ani|I} {לוֹבֶשֶׁת|loveshet|wear, wears (a woman)} {מְעִיל|me'il|a coat}.",
+"In the winter I wear a coat."
+]
+],
+"s": [
+[
+"What color?",
+"{אֵיזֶה|eize|which (masculine); what a…} {צֶבַע|tseva|a color}?"
+],
+[
+"How much does the shirt cost?",
+"{כַּמָּה|kama|how many, how much} {עוֹלָה|ola|cost, costs (a woman)} {הַחוּלְצָה|hachultsa|the shirt}?"
+],
+[
+"Is there this in blue?",
+"{יֵשׁ|yesh|there is, there are} {אֶת|et|(marks a definite object; not translated)} {זֶה|ze|this, it} {בְּכָחוֹל|bechachol|in blue}?"
+]
+],
+"x": [
+[
+"I'm looking for a red shirt.",
+"{אֲנִי|ani|I} {מְחַפֵּשׂ|mechapes|look for, looks for (a man)} {חוּלְצָה|chultsa|a shirt} {אֲדוּמָּה|aduma|red (feminine)}. // {אֲנִי|ani|I} {מְחַפֶּשֶׂת|mechapeset|look for, looks for (a woman)} {חוּלְצָה|chultsa|a shirt} {אֲדוּמָּה|aduma|red (feminine)}."
+],
+[
+"He's wearing a black hat.",
+"{הוּא|hu|he} {לוֹבֵשׁ|lovesh|wear, wears (a man)} {כּוֹבַע|kova|a hat} {שָׁחוֹר|shachor|black (masculine)}."
+],
+[
+"My shoes are white.",
+"{הַנַּעֲלַיִים|hana'alayim|the shoes} {שֶׁלִּי|sheli|my, mine} {לְבָנוֹת|levanot|white (feminine plural)}."
+],
+[
+"She's wearing a yellow dress.",
+"{הִיא|hi|she} {לוֹבֶשֶׁת|loveshet|wear, wears (a woman)} {שִׂמְלָה|simla|a dress} {צְהוּבָּה|tsehuba|yellow (feminine)}."
+]
+]
+},
+{
+"n": 60,
+"id": "spx5",
+"u": "x",
+"t": "For me, to me, about me, from me",
+"he": "בשבילי, אליי, עליי, ממני",
+"sub": "Four more small words with the endings you know.",
+"tb": [
+{
+"inf": "{בִּשְׁבִיל|bishvil|for}",
+"root": "for",
+"f": [
+"{בִּשְׁבִילִי|bishvili|for me}",
+"{בִּשְׁבִילְךָ|bishvilcha|for you (to a man)}",
+"{בִּשְׁבִילֵךְ|bishvilech|for you (to a woman)}",
+"{בִּשְׁבִילוֹ|bishvilo|for him}",
+"{בִּשְׁבִילָהּ|bishvila|for her}",
+"{בִּשְׁבִילֵנוּ|bishvilenu|for us}",
+"{בִּשְׁבִילְכֶם|bishvilchem|for you (to a group)}",
+"{בִּשְׁבִילָם|bishvilam|for them}"
+],
+"k": "x"
+},
+{
+"inf": "{אֶל|el|to (toward someone)}",
+"root": "to",
+"f": [
+"{אֵלַי|elay|to me}",
+"{אֵלֶיךָ|elecha|to you (to a man)}",
+"{אֵלַיִךְ|elayich|to you (to a woman)}",
+"{אֵלָיו|elav|to him}",
+"{אֵלֶיהָ|eleha|to her}",
+"{אֵלֵינוּ|elenu|to us}",
+"{אֲלֵיכֶם|alechem|to you (to a group)}",
+"{אֲלֵיהֶם|alehem|to them}"
+],
+"k": "x"
+},
+{
+"inf": "{עַל|al|about; on}",
+"root": "about",
+"f": [
+"{עָלַי|alay|about me, on me}",
+"{עָלֶיךָ|alecha|about you (to a man)}",
+"{עָלַיִךְ|alayich|about you (to a woman)}",
+"{עָלָיו|alav|about him}",
+"{עָלֶיהָ|aleha|about her}",
+"{עָלֵינוּ|alenu|about us}",
+"{עֲלֵיכֶם|alechem|about you (to a group)}",
+"{עֲלֵיהֶם|alehem|about them}"
+],
+"k": "x"
+},
+{
+"inf": "{מִן|min|from}",
+"root": "from",
+"f": [
+"{מִמֶּנִּי|mimeni|from me}",
+"{מִמְּךָ|mimcha|from you (to a man)}",
+"{מִמֵּךְ|mimech|from you (to a woman)}",
+"{מִמֶּנּוּ|mimenu|from him}",
+"{מִמֶּנָּה|mimena|from her}",
+"{מֵאִיתָּנוּ|me'itanu|from us}",
+"{מִכֶּם|mikem|from you (to a group)}",
+"{מֵהֶם|mehem|from them}"
+],
+"k": "x"
+}
+],
+"cj": [],
+"w": [
+[
+"בִּשְׁבִיל",
+"bishvil",
+"for"
+],
+[
+"אֶל",
+"el",
+"to (toward someone)"
+],
+[
+"מִן",
+"min",
+"from"
+]
+],
+"p": [
+"You know <span class=bkin dir=rtl>{לִי|li|to me · יֵשׁ לִי = I have}</span>, <span class=bkin dir=rtl>{אִתִּי|iti|with me}</span>, <span class=bkin dir=rtl>{אֶצְלִי|etsli|at my place}</span>. More small words take the same endings, so you can often guess them.",
+"<span class=bkin dir=rtl>{בִּשְׁבִיל|bishvil|for}</span> = for: <span class=bkin dir=rtl>{זֶה|ze|this, it} {בִּשְׁבִילְךָ|bishvilcha|for you (to a man)}!</span> = This is for you!",
+"<span class=bkin dir=rtl>{אֶל|el|to (toward someone)}</span> = to (toward someone): <span class=bkin dir=rtl>{תִּתְקַשֵּׁר|titkasher|you will call (to a man)} {אֵלַי|elay|to me}!</span> = Call me! Israelis often say <span class=bkin dir=rtl>{לִי|li|to me · יֵשׁ לִי = I have}</span> here too.",
+"<span class=bkin dir=rtl>{עַל|al|about; on}</span> = about: <span class=bkin dir=rtl>{אֲנִי|ani|I} {חוֹשֵׁב|choshev|think, thinks (a man)} {עָלַיִךְ|alayich|about you (to a woman)}.</span> = I'm thinking about you.",
+"<span class=bkin dir=rtl>{מִן|min|from}</span> = from: <span class=bkin dir=rtl>{קִיבַּלְתִּי|kibalti|I got, I received} {מִמֶּנּוּ|mimenu|from him} {הוֹדָעָה|hoda'a|a message}.</span> = I got a message from him."
+],
+"d": [
+[
+"דנה",
+"{יוֹסִי|yosi|Yossi}, {זֶה|ze|this, it} {בִּשְׁבִילְךָ|bishvilcha|for you (to a man)}!",
+"Yossi, this is for you!"
+],
+[
+"יוסי",
+"{מַתָּנָה|matana|a gift, a present}? {מִמִּי|mimi|from whom}?",
+"A gift? From whom?"
+],
+[
+"דנה",
+"{מִמֶּנִּי|mimeni|from me} {וּמִמִּיכַל|umimichal|and from Michal}.",
+"From me and from Michal."
+],
+[
+"יוסי",
+"{תּוֹדָה|toda|thank you, thanks}! {אֲנִי|ani|I} {אֶתְקַשֵּׁר|etkasher|I will call} {אֵלֶיהָ|eleha|to her} {הָעֶרֶב|ha'erev|this evening, tonight}.",
+"Thanks! I'll call her this evening."
+],
+[
+"דנה",
+"{הִיא|hi|she} {דִּבְּרָה|dibra|she spoke} {עָלֶיךָ|alecha|about you (to a man)} {כָּל|kol|every · כָּל יוֹם = every day} {הַיּוֹם|hayom|today}!",
+"She talked about you all day!"
+],
+[
+"יוסי",
+"{עָלַי|alay|about me, on me}? {מָה|ma|what} {הִיא|hi|she} {אָמְרָה|amra|she said}?",
+"About me? What did she say?"
+],
+[
+"דנה",
+"{שֶׁאַתָּה|she'ata|that you (to a man)} {הֶחָבֵר|hechaver|the friend (a man)} {הֲכִי|hachi|the most · הֲכִי טוֹב = the best} {טוֹב|tov|good, well} {שֶׁלָּהּ|shela|her, hers}.",
+"That you're her best friend."
+]
+],
+"q": [
+[
+"{בִּשְׁבִיל|bishvil|for} {מִי|mi|who} {הַמַּתָּנָה|hamatana|the gift, a present}?",
+"Who is the gift for?",
+"{בִּשְׁבִיל|bishvil|for} {יוֹסִי|yosi|Yossi}.",
+"For Yossi."
+],
+[
+"{מִמִּי|mimi|from whom} {הַמַּתָּנָה|hamatana|the gift, a present}?",
+"Who is the gift from?",
+"{מִדָּנָה|midana|from Dana} {וּמִמִּיכַל|umimichal|and from Michal}.",
+"From Dana and from Michal."
+],
+[
+"{לְמִי|lemi|to who} {יוֹסִי|yosi|Yossi} {יִתְקַשֵּׁר|yitkasher|he will call} {הָעֶרֶב|ha'erev|this evening, tonight}?",
+"Who will Yossi call this evening?",
+"{לְמִיכַל|lemichal|to Michal}.",
+"Michal."
+],
+[
+"{עַל|al|about; on} {מִי|mi|who} {מִיכַל|michal|Michal} {דִּבְּרָה|dibra|she spoke}?",
+"Who did Michal talk about?",
+"{עַל|al|about; on} {יוֹסִי|yosi|Yossi}.",
+"About Yossi."
+],
+[
+"{מִי|mi|who} {מִתְקַשֵּׁר|mitkasher|call, calls (a man)} {אֵלֶיךָ|elecha|to you (to a man)} {הֲכִי|hachi|the most · הֲכִי טוֹב = the best} {הַרְבֵּה|harbe|a lot of, many}? // {מִי|mi|who} {מִתְקַשֵּׁר|mitkasher|call, calls (a man)} {אֵלַיִךְ|elayich|to you (to a woman)} {הֲכִי|hachi|the most · הֲכִי טוֹב = the best} {הַרְבֵּה|harbe|a lot of, many}?",
+"Who calls you the most?",
+"{אִמָּא|ima|mom, mother} {שֶׁלִּי|sheli|my, mine}!",
+"My mom!"
+],
+[
+"{עַל|al|about; on} {מָה|ma|what} {אַתָּה|ata|you (to a man)} {חוֹשֵׁב|choshev|think, thinks (a man)} {עַכְשָׁיו|achshav|now}? // {עַל|al|about; on} {מָה|ma|what} {אַתְּ|at|you (to a woman)} {חוֹשֶׁבֶת|choshevet|think, thinks (a woman)} {עַכְשָׁיו|achshav|now}?",
+"What are you thinking about now?",
+"{עַל|al|about; on} {הַשִּׁיעוּר|hashi'ur|the lesson}.",
+"About the lesson."
+],
+[
+"{מִמִּי|mimi|from whom} {אַתָּה|ata|you (to a man)} {לוֹמֵד|lomed|learn, study (a man)} {עִבְרִית|ivrit|Hebrew}? // {מִמִּי|mimi|from whom} {אַתְּ|at|you (to a woman)} {לוֹמֶדֶת|lomedet|learn, study (a woman)} {עִבְרִית|ivrit|Hebrew}?",
+"Who are you learning Hebrew from?",
+"{מִמְּךָ|mimcha|from you (to a man)}!",
+"From you!"
+],
+[
+"{לְמִי|lemi|to who} {אַתָּה|ata|you (to a man)} {קוֹנֶה|kone|buy, buys (a man)} {מַתָּנוֹת|matanot|gifts}? // {לְמִי|lemi|to who} {אַתְּ|at|you (to a woman)} {קוֹנָה|kona|buy, buys (a woman)} {מַתָּנוֹת|matanot|gifts}?",
+"Who do you buy gifts for?",
+"{לַמִּשְׁפָּחָה|lamishpacha|to the family} {וְלַחֲבֵרִים|velachaverim|and to the friends}.",
+"For my family and friends."
+]
+],
+"s": [
+[
+"Is this for me?",
+"{זֶה|ze|this, it} {בִּשְׁבִילִי|bishvili|for me}?"
+],
+[
+"Can you call me? (to a man)",
+"{אַתָּה|ata|you (to a man)} {יָכוֹל|yachol|can, is able (a man)} {לְהִתְקַשֵּׁר|lehitkasher|to call (on the phone)} {אֵלַי|elay|to me}?"
+],
+[
+"What are you thinking about? (to a man)",
+"{עַל|al|about; on} {מָה|ma|what} {אַתָּה|ata|you (to a man)} {חוֹשֵׁב|choshev|think, thinks (a man)}?"
+]
+],
+"x": [
+[
+"This is for you!",
+"{זֶה|ze|this, it} {בִּשְׁבִילְךָ|bishvilcha|for you (to a man)}! // {זֶה|ze|this, it} {בִּשְׁבִילֵךְ|bishvilech|for you (to a woman)}!"
+],
+[
+"Call me tomorrow!",
+"{תִּתְקַשֵּׁר|titkasher|you will call (to a man)} {אֵלַי|elay|to me} {מָחָר|machar|tomorrow}! // {תִּתְקַשְּׁרִי|titkashri|you will call (to a woman)} {אֵלַי|elay|to me} {מָחָר|machar|tomorrow}!"
+],
+[
+"We're talking about you.",
+"{אֲנַחְנוּ|anachnu|we} {מְדַבְּרִים|medabrim|speak (men, or a group)} {עָלֶיךָ|alecha|about you (to a man)}. // {אֲנַחְנוּ|anachnu|we} {מְדַבְּרִים|medabrim|speak (men, or a group)} {עָלַיִךְ|alayich|about you (to a woman)}."
+],
+[
+"I got a message from her.",
+"{קִיבַּלְתִּי|kibalti|I got, I received} {מִמֶּנָּה|mimena|from her} {הוֹדָעָה|hoda'a|a message}."
+]
+]
+},
+{
+"n": 61,
+"id": "spx6",
+"u": "x",
+"t": "What to say when…",
+"he": "מזל טוב! בהצלחה!",
+"sub": "The short phrases Israelis say all the time: congratulations, good luck, enjoy.",
+"tb": [],
+"cj": [],
+"w": [
+[
+"בְּהַצְלָחָה",
+"behatslacha",
+"good luck!"
+],
+[
+"תִּתְחַדֵּשׁ",
+"titchadesh",
+"enjoy it! (to a man with something new)"
+],
+[
+"בְּתֵאָבוֹן",
+"bete'avon",
+"enjoy your meal!"
+],
+[
+"נְסִיעָה",
+"nesi'a",
+"a trip · נְסִיעָה טוֹבָה = have a good trip"
+],
+[
+"כָּבוֹד",
+"kavod",
+"respect · כָּל הַכָּבוֹד = well done!"
+],
+[
+"בְּרוּכִים",
+"bruchim",
+"blessed · בְּרוּכִים הַבָּאִים = welcome!"
+],
+[
+"חַג",
+"chag",
+"a holiday · חַג שָׂמֵחַ = happy holiday"
+]
+],
+"p": [
+"<span class=bkin dir=rtl>{מַזָּל|mazal|luck · מַזָּל טוֹב = congratulations} {טוֹב|tov|good, well}!</span> = Congratulations! For a birthday, a new job, any good news.",
+"<span class=bkin dir=rtl>{בְּהַצְלָחָה|behatslacha|good luck!}!</span> = Good luck! Before a test, an interview, a new start.",
+"<span class=bkin dir=rtl>{תִּתְחַדֵּשׁ|titchadesh|enjoy it! (to a man with something new)}!</span> / <span class=bkin dir=rtl>{תִּתְחַדְּשִׁי|titchadshi|enjoy it! (to a woman with something new)}!</span> = Enjoy it! To someone with something new: clothes, a phone, a car.",
+"<span class=bkin dir=rtl>{בְּתֵאָבוֹן|bete'avon|enjoy your meal!}!</span> = Enjoy your meal! <span class=bkin dir=rtl>{נְסִיעָה|nesi'a|a trip · נְסִיעָה טוֹבָה = have a good trip} {טוֹבָה|tova|good (feminine)}!</span> = Have a good trip! <span class=bkin dir=rtl>{רְפוּאָה|refu'a|healing · רְפוּאָה שְׁלֵמָה = get well soon} {שְׁלֵמָה|shlema|complete · רְפוּאָה שְׁלֵמָה = get well soon}!</span> = Get well soon!",
+"<span class=bkin dir=rtl>{כָּל|kol|every · כָּל יוֹם = every day} {הַכָּבוֹד|hakavod|the respect · כָּל הַכָּבוֹד = well done!}!</span> = Well done! <span class=bkin dir=rtl>{בְּרוּכִים|bruchim|blessed · בְּרוּכִים הַבָּאִים = welcome!} {הַבָּאִים|haba'im|the ones who come · בְּרוּכִים הַבָּאִים = welcome!}!</span> = Welcome! <span class=bkin dir=rtl>{שַׁבָּת|shabat|Saturday, Shabbat} {שָׁלוֹם|shalom|hello}!</span> on Friday and Saturday. <span class=bkin dir=rtl>{חַג|chag|a holiday · חַג שָׂמֵחַ = happy holiday} {שָׂמֵחַ|same'ach|happy (masculine)}!</span> = Happy holiday!"
+],
+"d": [
+[
+"דנה",
+"{יוֹסִי|yosi|Yossi}! {יֵשׁ|yesh|there is, there are} {לְךָ|lecha|to you (to a man) · יֵשׁ לְךָ = you have} {עֲבוֹדָה|avoda|work, a job} {חֲדָשָׁה|chadasha|new (feminine)}? {מַזָּל|mazal|luck · מַזָּל טוֹב = congratulations} {טוֹב|tov|good, well}!",
+"Yossi! You have a new job? Congratulations!"
+],
+[
+"יוסי",
+"{תּוֹדָה|toda|thank you, thanks}! {אֲנִי|ani|I} {מַתְחִיל|matchil|start, starts (a man)} {מָחָר|machar|tomorrow}.",
+"Thanks! I start tomorrow."
+],
+[
+"דנה",
+"{בְּהַצְלָחָה|behatslacha|good luck!}! {וְזֹאת|vezot|and this (for a feminine word)} {חוּלְצָה|chultsa|a shirt} {חֲדָשָׁה|chadasha|new (feminine)}? {תִּתְחַדֵּשׁ|titchadesh|enjoy it! (to a man with something new)}!",
+"Good luck! And is that a new shirt? Enjoy it!"
+],
+[
+"יוסי",
+"{תּוֹדָה|toda|thank you, thanks} {רַבָּה|raba|much · תּוֹדָה רַבָּה = thank you very much}! {בּוֹאִי|bo'i|come! (to a woman)}, {נֹאכַל|nochal|we'll eat} {מַשֶּׁהוּ|mashehu|something}.",
+"Thank you very much! Come, let's eat something."
+],
+[
+"דנה",
+"{יוֹפִי|yofi|great!}. {בְּתֵאָבוֹן|bete'avon|enjoy your meal!}!",
+"Great. Enjoy your meal!"
+]
+],
+"q": [
+[
+"{מָה|ma|what} {אוֹמְרִים|omrim|say (men, or a group)} {לְמִישֶׁהוּ|lemishehu|to someone; anyone} {שֶׁיֵּשׁ|sheyesh|that there is, there are} {לוֹ|lo|to him · יֵשׁ לוֹ = he has} {יוֹם|yom|day} {הוּלֶדֶת|huledet|birth · יוֹם הוּלֶדֶת = a birthday}?",
+"What do you say to someone who has a birthday?",
+"{מַזָּל|mazal|luck · מַזָּל טוֹב = congratulations} {טוֹב|tov|good, well}!",
+"Congratulations!"
+],
+[
+"{מָה|ma|what} {אוֹמְרִים|omrim|say (men, or a group)} {לִפְנֵי|lifnei|before; ago} {מִבְחָן|mivchan|a test, an exam}?",
+"What do you say before a test?",
+"{בְּהַצְלָחָה|behatslacha|good luck!}!",
+"Good luck!"
+],
+[
+"{מָה|ma|what} {אוֹמְרִים|omrim|say (men, or a group)} {לְמִישֶׁהוּ|lemishehu|to someone; anyone} {שֶׁקָּנָה|shekana|who bought} {בֶּגֶד|beged|a piece of clothing} {חָדָשׁ|chadash|new (masculine)}?",
+"What do you say to someone who bought new clothes?",
+"{תִּתְחַדֵּשׁ|titchadesh|enjoy it! (to a man with something new)}!",
+"Enjoy it!"
+],
+[
+"{מָה|ma|what} {אוֹמְרִים|omrim|say (men, or a group)} {לִפְנֵי|lifnei|before; ago} {שֶׁאוֹכְלִים|she'ochlim|that eat (men, or a group)}?",
+"What do you say before eating?",
+"{בְּתֵאָבוֹן|bete'avon|enjoy your meal!}!",
+"Enjoy your meal!"
+],
+[
+"{מָה|ma|what} {אוֹמְרִים|omrim|say (men, or a group)} {לְמִישֶׁהוּ|lemishehu|to someone; anyone} {שֶׁנּוֹסֵעַ|shenose'a|who is traveling}?",
+"What do you say to someone who is traveling?",
+"{נְסִיעָה|nesi'a|a trip · נְסִיעָה טוֹבָה = have a good trip} {טוֹבָה|tova|good (feminine)}!",
+"Have a good trip!"
+],
+[
+"{מָה|ma|what} {אוֹמְרִים|omrim|say (men, or a group)} {לְמִישֶׁהוּ|lemishehu|to someone; anyone} {שֶׁעָשָׂה|she'asa|who did} {עֲבוֹדָה|avoda|work, a job} {טוֹבָה|tova|good (feminine)}?",
+"What do you say to someone who did a good job?",
+"{כָּל|kol|every · כָּל יוֹם = every day} {הַכָּבוֹד|hakavod|the respect · כָּל הַכָּבוֹד = well done!}!",
+"Well done!"
+],
+[
+"{מָה|ma|what} {אוֹמְרִים|omrim|say (men, or a group)} {לְאוֹרְחִים|le'orchim|to guests} {שֶׁבָּאִים|sheba'im|who come}?",
+"What do you say to guests who arrive?",
+"{בְּרוּכִים|bruchim|blessed · בְּרוּכִים הַבָּאִים = welcome!} {הַבָּאִים|haba'im|the ones who come · בְּרוּכִים הַבָּאִים = welcome!}!",
+"Welcome!"
+],
+[
+"{מָה|ma|what} {אוֹמְרִים|omrim|say (men, or a group)} {בְּיוֹם|beyom|on (… day)} {שִׁישִׁי|shishi|Friday}?",
+"What do you say on Friday?",
+"{שַׁבָּת|shabat|Saturday, Shabbat} {שָׁלוֹם|shalom|hello}!",
+"Shabbat shalom!"
+]
+],
+"s": [
+[
+"Good luck!",
+"{בְּהַצְלָחָה|behatslacha|good luck!}!"
+],
+[
+"Enjoy your meal!",
+"{בְּתֵאָבוֹן|bete'avon|enjoy your meal!}!"
+],
+[
+"Get well soon!",
+"{רְפוּאָה|refu'a|healing · רְפוּאָה שְׁלֵמָה = get well soon} {שְׁלֵמָה|shlema|complete · רְפוּאָה שְׁלֵמָה = get well soon}!"
+]
+],
+"x": [
+[
+"Congratulations on the new job!",
+"{מַזָּל|mazal|luck · מַזָּל טוֹב = congratulations} {טוֹב|tov|good, well} {עַל|al|about; on} {הָעֲבוֹדָה|ha'avoda|the work, a job} {הַחֲדָשָׁה|hachadasha|the new (feminine)}!"
+],
+[
+"Have a good trip!",
+"{נְסִיעָה|nesi'a|a trip · נְסִיעָה טוֹבָה = have a good trip} {טוֹבָה|tova|good (feminine)}!"
+],
+[
+"Welcome!",
+"{בְּרוּכִים|bruchim|blessed · בְּרוּכִים הַבָּאִים = welcome!} {הַבָּאִים|haba'im|the ones who come · בְּרוּכִים הַבָּאִים = welcome!}!"
+],
+[
+"Well done!",
+"{כָּל|kol|every · כָּל יוֹם = every day} {הַכָּבוֹד|hakavod|the respect · כָּל הַכָּבוֹד = well done!}!"
+],
+[
+"Happy holiday!",
+"{חַג|chag|a holiday · חַג שָׂמֵחַ = happy holiday} {שָׂמֵחַ|same'ach|happy (masculine)}!"
+]
+]
 }
 ];
-const BKPATHDEF = ["alef","sp1","sp2","sp3","sp4","sp5","sp6","sp7","sp8","sp9","cp","sp10","sp11","sp12","sp13","sp14","sp15","sp16","sp17","sp18","sp19","cp","sp20","sp21","sp22","sp23","sp24","sp25","cp","sp26","sp27","sp28","sp29","sp30","cp","sp31","sp32","sp33","sp34","sp35","sp36","cp","sp37","sp38","sp39","sp40","sp41","cp","sp42","sp43","sp44","sp45","sp46","sp47","sp48","cp","sp49","sp50","sp51","sp52","sp53","sp54","sp55","cp"];
+const BKPATHDEF = ["alef","sp1","sp2","sp3","sp4","sp5","sp6","sp7","sp8","sp9","cp","sp10","sp11","sp12","sp13","sp14","sp15","sp16","sp17","sp18","sp19","cp","sp20","sp21","sp22","sp23","sp24","sp25","cp","sp26","sp27","sp28","sp28b","sp29","sp29b","sp30","cp","sp31","sp32","sp32b","sp33","sp34","sp34b","sp35","sp36","cp","sp37","sp37b","sp38","sp38b","sp39","sp40","sp40b","sp40c","sp41","cp","sp42","sp42b","sp43","sp44","sp45","sp46","sp47","sp47b","sp48","cp","sp49","sp50","sp51","sp52","sp53","sp54","sp55","cp"];
 
 /* ---- months and dates ---- */
 BKC.date = { t: "Months and dates", he: "מה התאריך?", sub: "The months, the seasons, and how to say a date.",

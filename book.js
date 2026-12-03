@@ -85,7 +85,7 @@ body.notr .bktbl td.t{display:none}
 .bkmb{padding:2px 0 14px}
 .bkrule .bkpt{padding:14px 0 4px;border-top:1px dashed var(--bkrl)}.bkrule .bkpt:first-of-type{border-top:0;padding-top:4px}
 .bkaen{margin:12px 0 4px;display:flex;flex-direction:column;gap:2px}.bkaent{font-size:1.15rem;color:var(--fg)}
-.bknwr{white-space:nowrap}
+.bknwr{white-space:nowrap}.bkinl{white-space:nowrap}.bkinh{font-size:1.12em;font-weight:600}.bkinh .hw.hwi>span{font-size:1em}.bkint{color:var(--mut);font-size:.82em}
 .bkabln{margin:0 0 6px;line-height:1.55}.bkabln:last-child{margin:0}
 .bkpt .bkp{line-height:1.65;margin:0 0 12px;max-width:640px}
 .bk .hw.hwi{display:inline-flex;flex-direction:row;direction:ltr;align-items:baseline;gap:.3em;vertical-align:baseline;padding:0 2px;margin:0}
@@ -434,7 +434,7 @@ function bkBlocks(bs){let out="",grid=[];const flush=()=>{if(grid.length){out+=`
 // the alphabet, letter by letter, each with words made from the letters learned so far
 function bkAB(data,only){let n=0;const CH="alef";const notes=typeof BKABN!="undefined"?BKABN:{},brk=typeof BKABR!="undefined"?BKABR:{};return `<div class=bkab>${data.split("\n").map(r=>{const f=r.split("|"),L=f[0],F=f[1],ws=[];n++;for(let i=4;i+2<f.length+1;i+=3)if(f[i])ws.push([f[i],f[i+1],f[i+2]]);
   const rx=new RegExp("(["+L+(F||"")+"])([\\u0591-\\u05C7]*)","g"),au=ws.map(w=>w[0]).join(", "),nt=notes[n];
-  if(only&&!only.has("L"+n)&&!only.has("B"+n))return"";const cb=bkCovBtn(CH+"|cov:L"+n),card=only&&!only.has("L"+n)?"":`<div class=bkabc data-covc="${CH}|cov:L${n}">${cb?`<div class=bkabtk>${cb}</div>`:""}<div class=bkabh><span class=bkabtop><span class=bkabn>${n}</span><span class=bkabL data-nonk=1>${L}${F?`<i>${F}</i>`:""}</span><span class=bkabi><b>${esc(f[2])}</b><small>${esc(f[3])}</small></span>${auBtn(au)}${bkNqBtn(L)}</span>${nt?`<div class=bkabnote>${nt.split(/<br>/).flatMap(x=>x.split(/(?<=[.!])\s+(?=[A-Z<{])/)).filter(x=>x.trim()).map(x=>`<p class=bkabln>${bkTNi(bkNwr(x))}</p>`).join("")}</div>`:""}</div><div class=bkabw dir=rtl>${ws.map(w=>`<span class=bkabx>${bkW(w[0].replace(rx,"[$1$2]"),w[1],w[2])}<small>${esc(w[2])}</small></span>`).join("")}</div></div>`;
+  if(only&&!only.has("L"+n)&&!only.has("B"+n))return"";const cb=bkCovBtn(CH+"|cov:L"+n),card=only&&!only.has("L"+n)?"":`<div class=bkabc data-covc="${CH}|cov:L${n}">${cb?`<div class=bkabtk>${cb}</div>`:""}<div class=bkabh><span class=bkabtop><span class=bkabn>${n}</span><span class=bkabL data-nonk=1>${L}${F?`<i>${F}</i>`:""}</span><span class=bkabi><b>${esc(f[2])}</b><small>${esc(f[3])}</small></span>${auBtn(au)}${bkNqBtn(L)}</span>${nt?`<div class=bkabnote>${nt.split(/<br>/).flatMap(x=>x.split(/(?<=[.!])\s+(?=[A-Z<{])/)).filter(x=>x.trim()).map(x=>`<p class=bkabln>${bkInl(x)}</p>`).join("")}</div>`:""}</div><div class=bkabw dir=rtl>${ws.map(w=>`<span class=bkabx>${bkW(w[0].replace(rx,"[$1$2]"),w[1],w[2])}<small>${esc(w[2])}</small></span>`).join("")}</div></div>`;
   const b=brk[n];return card+(b&&(!only||only.has("B"+n))?bkBrk(n,b):"")}).join("")}</div>`}
 // a reading break: short sentences with the letters learned so far, the meaning hidden until tapped
 const BKNQ={"א":"","ב":"b","ג":"g","ד":"d","ה":"h","ו":"v","ז":"z","ח":"ch","ט":"t","י":"y","כ":"k","ל":"l","מ":"m","נ":"n","ס":"s","ע":"","פ":"p","צ":"ts","ק":"k","ר":"r","ש":"sh","ת":"t"};
@@ -454,14 +454,18 @@ const bkTNi=s=>String(s).replace(/\{([^{}|]+)\|([^{}|]*)\|([^{}]*)\}/g,(m,h,t,g)
 // an explanation made easy to read: words inside the sentence stay small, and every "Hebrew = English" example gets its own line below
 function bkProse(s){const P=String(s).split(/(<span class=bkin dir=rtl>[^]*?<\/span>)/),out=[];let ex=[],pre="";
  const flushEx=()=>{if(ex.length){out.push(`<div class="bkpills bkexs">${ex.map(([h,e])=>`<div class=bkpill><div class=bkrow><span class=bkhe dir=rtl>${bkTN(h)}</span>${auBtn(bkPlainN(h))}</div>${e?`<small>${e}</small>`:""}</div>`).join("")}</div>`);ex=[]}};
- const flushPre=()=>{const t=pre.replace(/^[\s,.;]+/,"");if(t.replace(/<[^>]*>/g,"").trim()){flushEx();out.push(`<p class=bkp>${bkTNi(bkNwr(t))}</p>`)}pre=""};
+ const flushPre=()=>{const t=pre.replace(/^[\s,.;]+/,"");if(t.replace(/<[^>]*>/g,"").trim()){flushEx();out.push(`<p class=bkp>${bkInl(t)}</p>`)}pre=""};
  for(let i=0;i<P.length;i++){const x=P[i];if(i%2==0){pre+=x;continue}
-  const inner=x.replace(/^<span class=bkin dir=rtl>/,"").replace(/<\/span>$/,""),after=P[i+1]||"",m=after.match(/^([.?!…]?)\s*=\s*([^]*)$/);
-  if(!m&&/[.!?]$/.test(inner.replace(/<[^>]*>/g,"").trim())&&(inner.match(/\{/g)||[]).length>1&&(/:\s*$/.test(pre.replace(/<[^>]*>/g,""))||(ex.length&&!pre.replace(/<[^>]*>/g,"").trim()))){flushPre();ex.push([inner,""]);continue}
-  if(m&&/\{/.test(inner)){const rest=m[2],rm=rest.match(/^([^]*?)(?:([.!?:])(?=\s|$)|$)/);let mean=(rm[1]+(rm[2]&&!/[.:]/.test(rm[2])?rm[2]:"")).replace(/[\s,;]+$/,"");
-   flushPre();ex.push([inner+m[1],mean]);P[i+1]=rest.slice(rm[0].length)}
-  else pre+=`<span class=bkin dir=rtl>${inner}</span>`}
+  const inner=x.replace(/^<span class=bkin dir=rtl>/,"").replace(/<\/span>$/,""),after=P[i+1]||"",m=after.match(/^([.?!…]?)\s*=\s*([^]*)$/),nt=(inner.match(/\{/g)||[]).length,par=after.match(/^\s*\(([^)]*)\)[.,;]?/);
+  if(!m&&nt>1&&par){flushPre();ex.push([inner,par[1]]);P[i+1]=after.slice(par[0].length);continue}
+  if(!m&&((nt>1&&/[.!?]$/.test(inner.replace(/<[^>]*>/g,"").trim()))||nt>2||(nt>1&&ex.length&&!pre.replace(/<[^>]*>/g,"").replace(/[\s,.;]|and|or/g,"")))){flushPre();ex.push([inner,""]);continue}
+  if(m&&/\{/.test(inner)){const rest=m[2],rm=rest.match(/^([^]*?)(?:([.!?:])(?=\s|$)|$)/);let mean=(rm[1]+(rm[2]&&!/[.:]/.test(rm[2])?rm[2]:"")).replace(/[\s,;]+$/,"");let rest2=rest.slice(rm[0].length);const p2=rest2.match(/^\s*\(([^)]*)\)\.?/);if(p2){mean+=" ("+p2[1]+")";rest2=rest2.slice(p2[0].length)}
+   flushPre();ex.push([inner+m[1],mean]);P[i+1]=rest2}
+  else pre+=`<span class=bkin dir=rtl>${inner.replace(/[.?!…]+\s*$/,"")}</span>`}
  flushPre();flushEx();return out.join("")}
+// Hebrew inside an English sentence: the Hebrew words together, then their sound in grey, as one unit
+function bkInl(t){return bkTNi(String(t).replace(/<span class=bkin dir=rtl>([^]*?)<\/span>([.,:;!?]*)/g,(m0,inner,p)=>{const toks=[...inner.matchAll(/\{([^{}|]+)\|([^{}|]*)\|([^{}]*)\}/g)];if(!toks.length)return m0;
+  return `<span class=bkinl><span dir=rtl class=bkinh>${toks.map(t=>bkWN(t[1],"",t[3],1)).join(" ")}</span> <small class=bkint>${esc(toks.map(t=>t[2]).join(" "))}</small>${p}</span>`}))}
 const bkNwr=t=>String(t).replace(/(<span class=bkin dir=rtl>[^<]*?<\/span>)([.,:;!?]+)/g,'<span class=bknwr>$1$2</span>');
 const bkPlainN=s=>String(s).replace(/\{([^{}|]+)\|[^{}]*\}/g,"$1");
 const bkTrN=s=>[...String(s).matchAll(/\{[^{}|]+\|([^{}|]*)\|/g)].map(m=>m[1]).join(" ");
@@ -516,7 +520,7 @@ function bkChapters(){
    Object.assign({t:"Your turn: ask me",lead:"Now you ask, in Hebrew, out loud. Then tap to check yourself."},fl(L.s,"s",["Ask in Hebrew","Hebrew"])),
    Object.assign({t:"Say it in Hebrew",lead:"Say the whole sentence out loud. Then tap to check yourself."},fl(L.x,"x",["Say in Hebrew","Hebrew"]))],
   talk:()=>bkTalkN(id,L.d)}};
- if(typeof BKSP!="undefined"){const UT={1:"Unit 1 · Start speaking",2:"Unit 2 · We, they, and what I have",3:"Unit 3 · Work, time and the days",4:"Unit 4 · Out in the city",5:"Unit 5 · My day",6:"Unit 6 · People and plans",7:"Unit 7 · The past",8:"Unit 8 · The future"};[...new Set(BKSP.map(L=>L.u||1))].forEach(u=>G.push({t:UT[u]||"Unit "+u,ch:BKSP.filter(L=>(L.u||1)==u).map(sp)}))}
+ if(typeof BKSP!="undefined"){const UT={1:"Unit 1 · Start speaking",2:"Unit 2 · We, they, and what I have",3:"Unit 3 · Work, time and the days",4:"Unit 4 · Out in the city",5:"Unit 5 · My day",6:"Unit 6 · People and plans",7:"Unit 7 · The past",8:"Unit 8 · The future",x:"Extra topics · everyday life"};[...new Set(BKSP.map(L=>L.u||1))].forEach(u=>G.push({t:UT[u]||"Unit "+u,ch:BKSP.filter(L=>(L.u||1)==u).map(sp)}))}
  G.push({t:"First steps",ch:["alef","pron","gender","ze","ha"].map(hand)});
  G.push({t:"Building sentences",ch:["yesh","neg","et","inf","conn","smi","haya","was","feel","cmp","kol","time","root"].map(hand)});
  G.push({t:"Everyday life",ch:["fam","ord","date","shop","dir"].map(hand)});
@@ -593,7 +597,7 @@ function bkChapters(){
   const c=BKMAP.get(id);if(!c)return;c.ln=++ln;BKPATH.push(c);seg.push(c)});
  // review cards made from a chapter's own words and sentences
  if(typeof wMake=="function"&&!wMake._bk){const w0=wMake;wMake=function(id){if(id.startsWith("w:bk:")){const p=id.split(":"),x=bkCards(p[2])[+p[3]];return{meta:"From the Book · "+BKMAP.get(p[2]).t,full:{he:x.he,en:x.en},ans:{t:x.t}}}return w0(id)};wMake._bk=1;try{HDECK.bk="From the Book"}catch(e){}}
- G.forEach(g=>{if(!/^Unit /.test(g.t)&&!/^Library/.test(g.t))g.t="Library · "+g.t});
+ G.forEach(g=>{if(!/^(Unit |Library|Extra)/.test(g.t))g.t="Library · "+g.t});
  return G}
 let BKPATH=[],BKLTC=[];
 function bkStory(L){const all=L.map(l=>l.split("|")[0]).join(" ");return `<div class="bkcard bkstory"><div class=bkstb><span class=bkstp>${auBtn(all,1)}<span>Listen to the whole story</span></span><button type=button class="bkbtn gh sm" data-bk=sten>Show the English</button></div>${L.map(l=>{const[h,e]=l.split("|");return `<div class=bkstl><div class=bkrow><span class=bkhe>${bkS(h,"",e)}</span>${auBtn(h)}</div><small>${esc(e)}</small></div>`}).join("")}</div>`}
