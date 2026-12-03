@@ -732,7 +732,20 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 // a signed-in student: fetch the book (and any homework) when the app opens
 addEventListener("load",()=>setTimeout(async()=>{try{if(typeof TCH!="undefined"&&TCH)return;if(bkGet("hvacct:on")!=="1")return;const fb=await bkFb();if(!fb||!fb.auth.currentUser)return;BK.user=fb.auth.currentUser;if(!BK._init){BK.stu="";bkLoad()}await bkPull(1);try{const pd=JSON.parse(bkGet("hvbk_inpend")||"[]");if(pd.length){bkLoad();pd.forEach(k=>BK.dirty[k]=1);bkSet("hvbk_inpend","[]");bkFlush()}}catch(e){}bkHwInject();if(tab=="book"&&BK.view=="home")book()}catch(e){}},1200));
 const bkDate=s=>new Date(s*1000).toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"});
-function bkSummary(){
+function bkSummary(){if(BK.stu||Object.keys(bkCovAll()).length||!(typeof TCH!="undefined"&&TCH))return bkCovSummary();return bkSummary0()}
+// "where we left off": only what was ticked as covered
+function bkCovPart(c,p){if(c=="alef")return p[0]=="L"?"Letter "+p.slice(1):"Reading break after letter "+p.slice(1);if(p=="learn")return"The overview";if(p=="talk")return"Read it together";
+ if(p.startsWith("v:")){const ch=BKMAP.get(c),[,vid,t]=p.split(":"),v=ch&&ch.verbs&&ch.verbs.find(x=>x.id==vid);return v?v.infinitive.h+", "+t:""}
+ const ch=BKMAP.get(c);if(!ch||ch.verbs)return"";const k=c+"|"+p,secs=bkSecs(ch);for(let i=0;i<secs.length;i++){const j=secs[i].keys.indexOf(k);if(j>=0)return (secs.length>1?"Exercise "+(i+1)+", ":"")+(ch.lt?"question ":"sentence ")+(j+1)}return""}
+function bkCovSummary(){const who=bkWho(),recs=Object.entries(BK.st).filter(([k,r])=>k.indexOf("|cov:")>0&&r&&r.d&&BKMAP.get(k.split("|cov:")[0])).map(([k,r])=>({c:k.split("|cov:")[0],p:k.split("|cov:")[1],t:r.t0||r.l||0}));
+ if(!recs.length)return `<div class=bkleft><span class=bktag>${who?esc(who):"Your book"}</span><h3>Nothing covered yet</h3><p class=bkp style="color:var(--mut)">${who?"Tick “Covered” on the parts you do together. They show here, and in the link you send.":"When your teacher sends what you covered, it shows here."}</p><div class=bkbtns><button type=button class=bkbtn data-bk="ch:${bkChapters()[0].ch[0].id}">Start lesson 1: ${esc(bkChapters()[0].ch[0].t)}</button></div></div>`;
+ const o=bkCovOrder(),lastC=o[o.length-1],inLast=recs.filter(r=>r.c==lastC),last=inLast.sort((a,b)=>a.t-b.t)[inLast.length-1],ch=BKMAP.get(last.c);
+ const days=new Map();recs.forEach(r=>{const d=dstr(new Date(r.t*1000));if(!days.has(d))days.set(d,{t:r.t,n:0,ch:[]});const x=days.get(d);x.n++;if(!x.ch.includes(r.c))x.ch.push(r.c)});
+ const list=[...days.entries()].sort((a,b)=>b[0]<a[0]?-1:1).slice(0,4);
+ return `<div class=bkleft><span class=bktag>${who?esc(who)+" · where we stopped":"Where we stopped"}</span>
+ <div class=bkwhere><div><h3>${esc(ch.t)}</h3><div style="color:var(--mut);font-size:.92rem">${esc(bkCovPart(last.c,last.p))}${last.t?" · "+bkDate(last.t):""}</div></div><button type=button class=bkbtn data-bk=contcov data-c="${last.c}">Continue →</button></div>
+ <div class=bkdays>${list.map(([d,x])=>`<div class=bkday><b>${bkDate(x.t)}</b><span>${x.ch.map(c=>esc(BKMAP.get(c).t)).join(", ")}</span><span style="color:var(--mut)">${x.n} ${x.n==1?"part":"parts"} covered</span></div>`).join("")}</div></div>`}
+function bkSummary0(){
  const days=new Map();Object.entries(BK.st).forEach(([k,r])=>{if(k[0]=="_"||!r||!r.l)return;const d=dstr(new Date(r.l*1000));if(!days.has(d))days.set(d,{l:r.l,n:0,m:0,ch:new Map(),t:0});const x=days.get(d);x.l=Math.max(x.l,r.l);if(r.d)x.n++;if(r.w&&r.w.length||r.d&&r.r===0||r.f)x.m++;if(r.by=="t")x.t=1;const c=k.split("|")[0];x.ch.set(c,(x.ch.get(c)||0)+1)});
  const list=[...days.entries()].sort((a,b)=>b[0]<a[0]?-1:1).slice(0,4),pos=BK.st._pos,who=bkWho();
  if(!list.length)return `<div class=bkleft><span class=bktag>${who?esc(who):"Your book"}</span><h3>${who?"Nothing recorded yet":"Start with the first chapter"}</h3><p class=bkp style="color:var(--mut)">${who?"Open a chapter and work through it together. Everything you click is remembered.":"Each chapter has a short explanation and exercises. Your work is remembered, so you can stop at any time and continue later."}</p><div class=bkbtns><button type=button class=bkbtn data-bk="ch:${bkChapters()[0].ch[0].id}">Start lesson 1: ${esc(bkChapters()[0].ch[0].t)}</button></div></div>`;
@@ -829,6 +842,7 @@ document.addEventListener("click",e=>{
  if(a=="grp"){const open=b.getAttribute("aria-expanded")!="true";b.setAttribute("aria-expanded",open);BK.ui.open[arg]=open;bkUiSave();return}
  if(a=="pracall"){const ids=bkCovIds(null);if(!ids.length)return;bkFlush();tab="home";document.body.classList.remove("bkm");window.scrollTo(0,0);return rvStart(bkShuf(ids),{from:"home",cap:20})}
  if(a=="covv")return bkGo("cov");
+ if(a=="contcov"){try{sessionStorage.setItem("hvbk_tostop","1")}catch(x){}return bkGo("ch",b.dataset.c)}
  if(a=="pracov"){const ids=bkCovIds([BK.ch]);if(!ids.length)return;bkFlush();tab="home";document.body.classList.remove("bkm");window.scrollTo(0,0);return rvStart(bkShuf(ids),{from:"home",cap:20})}
  if(a=="prac"){const ch=BKMAP.get(BK.ch);if(!ch)return;const ids=bkPracIds(ch);if(!ids.length)return;bkFlush();tab="home";document.body.classList.remove("bkm");window.scrollTo(0,0);return rvStart(ids,{from:"home",cap:20})}
  if(a=="cont"){const p=BK.st._pos;if(!p)return;if(p.x){const[v,t]=p.x.split(":");BK.vs[p.c]={v,t}}BK.here=bkNextOpen(p)||p.k;return bkGo("ch",p.c,1)}
