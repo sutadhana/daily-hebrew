@@ -29,6 +29,21 @@ RAW={
 # 7
 "נִשְׁמָע":("nishma","heard · מָה נִשְׁמָע = what's up?",7),"שְׁלוֹמְךָ":("shlomcha","your well-being · מָה שְׁלוֹמְךָ = how are you? (to a man)",7),"שְׁלוֹמֵךְ":("shlomech","your well-being · מָה שְׁלוֹמֵךְ = how are you? (to a woman)",7),
 "טוֹב":("tov","good, well",7),"בְּסֵדֶר":("beseder","fine, OK",7),"מְצוּיָּן":("metsuyan","excellent, great",7),"הַכֹּל":("hakol","everything",7),"הַיּוֹם":("hayom","today",7),
+# 10
+"אֲנַחְנוּ":("anachnu","we",10),"אַתֶּם":("atem","you (to men, or a group)",10),"אַתֶּן":("aten","you (to women)",10),"הֵם":("hem","they (men, or a group)",10),"הֵן":("hen","they (women)",10),
+"גָּרִים":("garim","live (men, or a group)",10,"גָּר"),"גָּרוֹת":("garot","live (women)",10,"גָּר"),"רוֹצִים":("rotsim","want (men, or a group)",10,"רוֹצֶה"),"רוֹצוֹת":("rotsot","want (women)",10,"רוֹצֶה"),
+"לוֹמְדִים":("lomdim","learn, study (men, or a group)",10,"לוֹמֵד"),"לוֹמְדוֹת":("lomdot","learn, study (women)",10,"לוֹמֵד"),"מְדַבְּרִים":("medabrim","speak (men, or a group)",10,"מְדַבֵּר"),"מְדַבְּרוֹת":("medabrot","speak (women)",10,"מְדַבֵּר"),
+"מוֹרִים":("morim","teachers (men, or a group)",10,"מוֹרֶה"),"מוֹרוֹת":("morot","teachers (women)",10,"מוֹרֶה"),"סְטוּדֶנְטִים":("studentim","students (men, or a group)",10,"סְטוּדֶנְט"),"סְטוּדֶנְטִיּוֹת":("studentiyot","students (women)",10,"סְטוּדֶנְט"),
+"בְּיַחַד":("beyachad","together",10),"וּמִיכַל":("umichal","and Michal",0),"וְיוֹסִי":("veyosi","and Yossi",0),"וְהֵם":("vehem","and they",10,"הֵם"),
+# 11
+"לָגוּר":("lagur","to live",11),"לָקוּם":("lakum","to get up",11),"לָרוּץ":("laruts","to run",11),"לָבוֹא":("lavo","to come",11),"לָטוּס":("latus","to fly",11),"לָשִׁיר":("lashir","to sing",11),
+"קָם":("kam","get up, gets up (a man)",11,"לָקוּם"),"קָמָה":("kama","get up, gets up (a woman)",11,"לָקוּם"),"קָמִים":("kamim","get up (men, or a group)",11,"לָקוּם"),"קָמוֹת":("kamot","get up (women)",11,"לָקוּם"),
+"רָץ":("rats","run, runs (a man)",11,"לָרוּץ"),"רָצָה":("ratsa","run, runs (a woman)",11,"לָרוּץ"),"רָצִים":("ratsim","run (men, or a group)",11,"לָרוּץ"),"רָצוֹת":("ratsot","run (women)",11,"לָרוּץ"),
+"בָּא":("ba","come, comes (a man)",11,"לָבוֹא"),"בָּאָה":("ba'a","come, comes (a woman)",11,"לָבוֹא"),"בָּאִים":("ba'im","come (men, or a group)",11,"לָבוֹא"),"בָּאוֹת":("ba'ot","come (women)",11,"לָבוֹא"),
+"טָס":("tas","fly, flies (a man)",11,"לָטוּס"),"טָסָה":("tasa","fly, flies (a woman)",11,"לָטוּס"),"טָסִים":("tasim","fly (men, or a group)",11,"לָטוּס"),"טָסוֹת":("tasot","fly (women)",11,"לָטוּס"),
+"שָׁר":("shar","sing, sings (a man)",11,"לָשִׁיר"),"שָׁרָה":("shara","sing, sings (a woman)",11,"לָשִׁיר"),"שָׁרִים":("sharim","sing (men, or a group)",11,"לָשִׁיר"),"שָׁרוֹת":("sharot","sing (women)",11,"לָשִׁיר"),
+"מָתַי":("matai","when",11),"בַּבֹּקֶר":("baboker","in the morning",11),"מָחָר":("machar","tomorrow",11),"לְ":("le","to",11),"עִם":("im","with",11),
+"לְלוֹנְדוֹן":("lelondon","to London",11,"לְ"),"לְיִשְׂרָאֵל":("leyisra'el","to Israel",11,"לְ"),"וְרָצָה":("veratsa","and run (a woman)",11,"לָרוּץ"),
 # 9 (no new words; small built forms only)
 "וְגַם":("vegam","and also",9,"גַּם"),"וְעִבְרִית":("ve'ivrit","and Hebrew",9,"עִבְרִית"),"וּקְצָת":("uktsat","and a little",9,"קְצָת"),"וּמִיץ":("umits","and juice",9,"מִיץ"),
 # 8
@@ -41,7 +56,8 @@ errs=[]
 def br(s,les):
     out=[]
     for tok in s.split(' '):
-        if re.fullmatch(r'[.,?!…]+',tok): out.append(tok);continue
+        if re.fullmatch(r'[.,?!…·]+',tok): out.append(tok);continue
+        if re.fullmatch(r'\(?[A-Za-z]+\)?',tok): out.append(tok);continue
         m=re.match(r'^(.*?)([.,?!…]*)$',tok);w,p=N(m.group(1)),m.group(2)
         if w not in D: errs.append(f"L{les}: unknown word {w} in: {s}");continue
         e=D[w]
@@ -53,8 +69,10 @@ def br(s,les):
 def sent(s,les): return ' // '.join(br(x.strip(),les) for x in s.split('//'))
 def pat(s,les): return re.sub(r'\[\[(.+?)\]\]',lambda m:'<span class=bkin dir=rtl>'+br(m.group(1),les)+'</span>',s)
 LESS=[]
-def L(n,t,he,sub,words,pats,dlg,ask,you,say):
-    LESS.append({"id":"sp%d"%n,"t":t,"he":he,"sub":sub,
+def L(n,t,he,sub,words,pats,dlg,ask,you,say,tbl=None,cj=None,u=1):
+    LESS.append({"id":"sp%d"%n,"u":u,"t":t,"he":he,"sub":sub,
+     "tb":[{"inf":br(i,n),"root":r,"f":[br(x,n) for x in fs]} for i,r,fs in (tbl or [])],
+     "cj":[[sent(a,n),sent(b,n)] for a,b in (cj or [])],
      "w":[[w,D[N(w)][0],D[N(w)][1]] for w in words],
      "p":[pat(x,n) for x in pats],
      "d":[[sp,sent(h,n),e] for sp,h,e in dlg],
@@ -204,10 +222,49 @@ L(9,"All together now","מי, מה, איפה","No new words. Use everything you 
  [("What's up?","מָה נִשְׁמָע?"),("Where do you live now?","אֵיפֹה אַתָּה גָּר עַכְשָׁיו?"),("Do you speak English?","אַתָּה מְדַבֵּר אַנְגְלִית?"),("What do you want, tea or coffee?","מָה אַתָּה רוֹצֶה, תֵּה אוֹ קָפֶה?"),("Are you from Israel?","אַתָּה מִיִּשְׂרָאֵל?")],
  [("Hello, nice to meet you.","שָׁלוֹם, נָעִים מְאוֹד."),("I'm a student, and I'm learning Hebrew.","אֲנִי סְטוּדֶנְט, וַאֲנִי לוֹמֵד עִבְרִית. // אֲנִי סְטוּדֶנְטִית, וַאֲנִי לוֹמֶדֶת עִבְרִית."),("I'm from …, but now I live in …","אֲנִי מִ…, אֲבָל עַכְשָׁיו אֲנִי גָּר בְּ… // אֲנִי מִ…, אֲבָל עַכְשָׁיו אֲנִי גָּרָה בְּ…"),("I speak English and a little Hebrew.","אֲנִי מְדַבֵּר אַנְגְלִית וּקְצָת עִבְרִית. // אֲנִי מְדַבֶּרֶת אַנְגְלִית וּקְצָת עִבְרִית."),("Everything is fine today.","הַיּוֹם הַכֹּל בְּסֵדֶר."),("I want a salad, bread and juice, please.","אֲנִי רוֹצֶה סָלָט, לֶחֶם וּמִיץ, בְּבַקָּשָׁה. // אֲנִי רוֹצָה סָלָט, לֶחֶם וּמִיץ, בְּבַקָּשָׁה.")])
 
+L(10,"We, you all, they","אנחנו, אתם, הם","Talk about more than one person. Every verb you know gets its four forms.",
+ ["אֲנַחְנוּ","אַתֶּם","אַתֶּן","הֵם","הֵן","בְּיַחַד"],
+ ["[[אֲנַחְנוּ]] = we. [[אַתֶּם]] = you, to men or a mixed group. [[אַתֶּן]] = you, to women. [[הֵם]] = they, men or a mixed group. [[הֵן]] = they, women.",
+  "Every verb has four forms. For more than one person, add <b>-im</b> (men, or a mixed group) or <b>-ot</b> (women): [[גָּר]] [[גָּרָה]] [[גָּרִים]] [[גָּרוֹת]].",
+  "The same endings work for people: [[מוֹרֶה]] [[מוֹרָה]] [[מוֹרִים]] [[מוֹרוֹת]]."],
+ [("יוסי","מִי הֵם?","Who are they?"),("מיכל","הֵם דָּוִד וְדָנָה. הֵם מֵאַנְגְלִיָּה.","They're David and Dana. They're from England."),("יוסי","הֵם גָּרִים בְּתֵל אָבִיב?","Do they live in Tel Aviv?"),("מיכל","כֵּן, וְהֵם לוֹמְדִים עִבְרִית בְּיַחַד.","Yes, and they study Hebrew together."),("יוסי","גַּם אֲנַחְנוּ לוֹמְדִים עִבְרִית!","We're learning Hebrew too!"),("מיכל","כֵּן, וְעַכְשָׁיו אֲנַחְנוּ מְדַבְּרִים עִבְרִית!","Yes, and now we're speaking Hebrew!")],
+ [("מִי לוֹמֵד עִבְרִית בְּיַחַד?","Who studies Hebrew together?","דָּוִד וְדָנָה לוֹמְדִים עִבְרִית בְּיַחַד.","David and Dana study Hebrew together."),
+  ("אֵיפֹה דָּוִד וְדָנָה גָּרִים?","Where do David and Dana live?","הֵם גָּרִים בְּתֵל אָבִיב.","They live in Tel Aviv."),
+  ("מֵאֵיפֹה הֵם?","Where are they from?","הֵם מֵאַנְגְלִיָּה.","They're from England."),
+  ("אֲנַחְנוּ מְדַבְּרִים עִבְרִית עַכְשָׁיו?","Are we speaking Hebrew now?","כֵּן, אֲנַחְנוּ מְדַבְּרִים עִבְרִית.","Yes, we're speaking Hebrew."),
+  ("דָּנָה וּמִיכַל סְטוּדֶנְטִיּוֹת?","Are Dana and Michal students?","לֹא. דָּנָה סְטוּדֶנְטִית, וּמִיכַל מוֹרָה.","No. Dana is a student, and Michal is a teacher."),
+  ("אַתֶּם רוֹצִים קָפֶה אוֹ תֵּה?","Do you (all) want coffee or tea?","אֲנַחְנוּ רוֹצִים תֵּה, בְּבַקָּשָׁה.","We want tea, please."),
+  ("אַתֶּן רוֹצוֹת מַיִם?","Do you (women) want water?","כֵּן, תּוֹדָה.","Yes, thanks."),
+  ("מָה הֵן לוֹמְדוֹת?","What are they (women) learning?","הֵן לוֹמְדוֹת עִבְרִית.","They're learning Hebrew.")],
+ [("Who are they?","מִי הֵם?"),("Where do you (all) live?","אֵיפֹה אַתֶּם גָּרִים?"),("Do you (women) speak English?","אַתֶּן מְדַבְּרוֹת אַנְגְלִית?"),("What do they want?","מָה הֵם רוֹצִים?")],
+ [("We live here together.","אֲנַחְנוּ גָּרִים פֹּה בְּיַחַד."),("They (women) are teachers.","הֵן מוֹרוֹת."),("We want coffee.","אֲנַחְנוּ רוֹצִים קָפֶה."),("They speak a little Hebrew.","הֵם מְדַבְּרִים קְצָת עִבְרִית."),("Are you students? (to a group)","אַתֶּם סְטוּדֶנְטִים?")],
+ tbl=[("גָּר","ג-ו-ר",["גָּר","גָּרָה","גָּרִים","גָּרוֹת"]),("רוֹצֶה","ר-צ-ה",["רוֹצֶה","רוֹצָה","רוֹצִים","רוֹצוֹת"]),("לוֹמֵד","ל-מ-ד",["לוֹמֵד","לוֹמֶדֶת","לוֹמְדִים","לוֹמְדוֹת"]),("מְדַבֵּר","ד-ב-ר",["מְדַבֵּר","מְדַבֶּרֶת","מְדַבְּרִים","מְדַבְּרוֹת"])],
+ cj=[("גָּר · הֵן","הֵן גָּרוֹת"),("רוֹצֶה · אַתֶּם","אַתֶּם רוֹצִים"),("לוֹמֵד · הִיא","הִיא לוֹמֶדֶת"),("מְדַבֵּר · אֲנַחְנוּ","אֲנַחְנוּ מְדַבְּרִים"),("גָּר · אַתֶּם","אַתֶּם גָּרִים"),("רוֹצֶה · הֵן","הֵן רוֹצוֹת"),("לוֹמֵד · הֵם","הֵם לוֹמְדִים"),("מְדַבֵּר · אַתֶּן","אַתֶּן מְדַבְּרוֹת")],u=2)
+
+L(11,"The גר family","קם, רץ, בא, טס, שר","Learn one pattern, and conjugate five new verbs by yourself.",
+ ["לָגוּר","לָקוּם","לָרוּץ","לָבוֹא","לָטוּס","לָשִׁיר","מָתַי","בַּבֹּקֶר","מָחָר","לְ","עִם"],
+ ["[[גָּר]] belongs to a family of verbs. In the to-form there is a ו or a י in the middle: [[לָגוּר]], [[לָקוּם]], [[לָשִׁיר]]. In the present, that middle letter drops out.",
+  "So once you know [[גָּר]] [[גָּרָה]] [[גָּרִים]] [[גָּרוֹת]], you can say every verb in the family. Try the new ones yourself before you look.",
+  "After [[רוֹצֶה]], use the to-form: [[אֲנִי רוֹצֶה לָרוּץ.]] = I want to run.",
+  "[[לְ]] at the front of a word means <b>to</b>: [[לְיִשְׂרָאֵל]], [[לְלוֹנְדוֹן]]. Israelis use the present for plans: [[מָחָר אֲנִי טָס.]] = I'm flying tomorrow."],
+ [("יוסי","מִיכַל, מָתַי אַתְּ קָמָה?","Michal, when do you get up?"),("מיכל","אֲנִי קָמָה בַּבֹּקֶר וְרָצָה.","I get up in the morning and run."),("יוסי","גַּם אֲנִי רָץ בַּבֹּקֶר!","I run in the morning too!"),("מיכל","אַתָּה רוֹצֶה לָרוּץ בְּיַחַד מָחָר?","Do you want to run together tomorrow?"),("יוסי","כֵּן, אֲבָל מָחָר אֲנִי טָס לְלוֹנְדוֹן.","Yes, but tomorrow I'm flying to London."),("מיכל","בְּסֵדֶר. אֲנִי רָצָה מָחָר עִם דָּנָה.","OK. I'll run with Dana tomorrow.")],
+ [("מָתַי אַתָּה קָם? // מָתַי אַתְּ קָמָה?","When do you get up?","אֲנִי קָם בַּבֹּקֶר. // אֲנִי קָמָה בַּבֹּקֶר.","I get up in the morning."),
+  ("אַתָּה רָץ בַּבֹּקֶר? // אַתְּ רָצָה בַּבֹּקֶר?","Do you run in the morning?","לֹא, אֲנִי לֹא רָץ. // לֹא, אֲנִי לֹא רָצָה.","No, I don't run."),
+  ("מִי רָץ בַּבֹּקֶר?","Who runs in the morning?","מִיכַל וְיוֹסִי רָצִים בַּבֹּקֶר.","Michal and Yossi run in the morning."),
+  ("יוֹסִי טָס לְלוֹנְדוֹן הַיּוֹם?","Is Yossi flying to London today?","לֹא, הוּא טָס מָחָר.","No, he's flying tomorrow."),
+  ("מִיכַל רָצָה מָחָר עִם יוֹסִי?","Is Michal running with Yossi tomorrow?","לֹא, הִיא רָצָה עִם דָּנָה.","No, she's running with Dana."),
+  ("אַתָּה רוֹצֶה לָשִׁיר? // אַתְּ רוֹצָה לָשִׁיר?","Do you want to sing?","לֹא, תּוֹדָה!","No, thanks!"),
+  ("מָתַי אַתֶּם בָּאִים?","When are you (all) coming?","אֲנַחְנוּ בָּאִים מָחָר.","We're coming tomorrow."),
+  ("אַתָּה רוֹצֶה לָטוּס לְיִשְׂרָאֵל? // אַתְּ רוֹצָה לָטוּס לְיִשְׂרָאֵל?","Do you want to fly to Israel?","כֵּן, מְאוֹד!","Yes, very much!")],
+ [("When do you get up?","מָתַי אַתָּה קָם?"),("Do you want to run tomorrow?","אַתָּה רוֹצֶה לָרוּץ מָחָר?"),("When are they coming?","מָתַי הֵם בָּאִים?"),("Who is flying to Israel?","מִי טָס לְיִשְׂרָאֵל?")],
+ [("I get up in the morning.","אֲנִי קָם בַּבֹּקֶר. // אֲנִי קָמָה בַּבֹּקֶר."),("We're flying to London tomorrow.","אֲנַחְנוּ טָסִים לְלוֹנְדוֹן מָחָר."),("She sings very well.","הִיא שָׁרָה טוֹב מְאוֹד."),("I want to come too.","גַּם אֲנִי רוֹצֶה לָבוֹא. // גַּם אֲנִי רוֹצָה לָבוֹא."),("They (women) run together.","הֵן רָצוֹת בְּיַחַד.")],
+ tbl=[("לָגוּר","ג-ו-ר",["גָּר","גָּרָה","גָּרִים","גָּרוֹת"])],
+ cj=[("לָקוּם · הִיא","הִיא קָמָה"),("לָקוּם · אֲנַחְנוּ","אֲנַחְנוּ קָמִים"),("לָרוּץ · הוּא","הוּא רָץ"),("לָרוּץ · הֵן","הֵן רָצוֹת"),("לָבוֹא · אַתֶּם","אַתֶּם בָּאִים"),("לָבוֹא · הִיא","הִיא בָּאָה"),("לָטוּס · הֵם","הֵם טָסִים"),("לָטוּס · אַתְּ","אַתְּ טָסָה"),("לָשִׁיר · אַתֶּן","אַתֶּן שָׁרוֹת"),("לָשִׁיר · אֲנִי (a man)","אֲנִי שָׁר"),("לָקוּם · אַתָּה","אַתָּה קָם"),("לָרוּץ · אֲנַחְנוּ","אֲנַחְנוּ רָצִים")],u=2)
+
 # ---- checker ----
 if errs: print("\n".join(errs)); sys.exit(1)
 print("lesson | new words | words that never come back later")
-for n in range(1,9):
+for n in range(1,12):
     new=[w for w,e in D.items() if e[2]==n and not (len(e)>3 and e[3]) and w!=N('וְ')]
     lonely=[w for w in new if not any(x>n for x in used.get(w,[]))]
     cnt=min([len([x for x in used.get(w,[]) if x>n]) for w in new] or [0])

@@ -1678,9 +1678,12 @@ time: `יוסי|מה השעה?|What time is it?
 const BKSP = [
 {
 "id": "sp1",
+"u": 1,
 "t": "Who are you?",
 "he": "מי אתה?",
 "sub": "Your first words: hello, I, you, yes and no.",
+"tb": [],
+"cj": [],
 "w": [
 [
 "שָׁלוֹם",
@@ -1837,9 +1840,12 @@ const BKSP = [
 },
 {
 "id": "sp2",
+"u": 1,
 "t": "He, she, and, or, too",
 "he": "הוא והיא",
 "sub": "Talk about other people, and join words together.",
+"tb": [],
+"cj": [],
 "w": [
 [
 "הוּא",
@@ -2020,9 +2026,12 @@ const BKSP = [
 },
 {
 "id": "sp3",
+"u": 1,
 "t": "Where are you from?",
 "he": "מאיפה אתה?",
 "sub": "Say where you are from, and meet someone new.",
+"tb": [],
+"cj": [],
 "w": [
 [
 "מֵאֵיפֹה",
@@ -2194,9 +2203,12 @@ const BKSP = [
 },
 {
 "id": "sp4",
+"u": 1,
 "t": "Where do you live?",
 "he": "איפה אתה גר?",
 "sub": "Your first verb: live. And the little word for “in”.",
+"tb": [],
+"cj": [],
 "w": [
 [
 "אֵיפֹה",
@@ -2348,9 +2360,12 @@ const BKSP = [
 },
 {
 "id": "sp5",
+"u": 1,
 "t": "What is this?",
 "he": "מה זה?",
 "sub": "Point at things, ask what they are, and say please and thank you.",
+"tb": [],
+"cj": [],
 "w": [
 [
 "מָה",
@@ -2521,9 +2536,12 @@ const BKSP = [
 },
 {
 "id": "sp6",
+"u": 1,
 "t": "I want",
 "he": "אני רוצה",
 "sub": "Say what you want and what you don't.",
+"tb": [],
+"cj": [],
 "w": [
 [
 "רוֹצֶה",
@@ -2684,9 +2702,12 @@ const BKSP = [
 },
 {
 "id": "sp7",
+"u": 1,
 "t": "How are you?",
 "he": "מה נשמע?",
 "sub": "Open every conversation the way Israelis do.",
+"tb": [],
+"cj": [],
 "w": [
 [
 "נִשְׁמָע",
@@ -2853,9 +2874,12 @@ const BKSP = [
 },
 {
 "id": "sp8",
+"u": 1,
 "t": "I speak, I learn",
 "he": "אני לומד עברית",
 "sub": "Two more verbs, and you can already tell your whole story.",
+"tb": [],
+"cj": [],
 "w": [
 [
 "מְדַבֵּר",
@@ -3022,9 +3046,12 @@ const BKSP = [
 },
 {
 "id": "sp9",
+"u": 1,
 "t": "All together now",
 "he": "מי, מה, איפה",
 "sub": "No new words. Use everything you know in one real conversation.",
+"tb": [],
+"cj": [],
 "w": [],
 "p": [
 "You now know enough to meet someone, say who you are, where you are from and where you live, what you learn, and what you want. This lesson only mixes it all."
@@ -3185,9 +3212,505 @@ const BKSP = [
 "{אֲנִי|ani|I} {רוֹצֶה|rotse|want, wants (a man)} {סָלָט|salat|a salad}, {לֶחֶם|lechem|bread} {וּמִיץ|umits|and juice}, {בְּבַקָּשָׁה|bevakasha|please · also: here you go, you're welcome}. // {אֲנִי|ani|I} {רוֹצָה|rotsa|want, wants (a woman)} {סָלָט|salat|a salad}, {לֶחֶם|lechem|bread} {וּמִיץ|umits|and juice}, {בְּבַקָּשָׁה|bevakasha|please · also: here you go, you're welcome}."
 ]
 ]
+},
+{
+"id": "sp10",
+"u": 2,
+"t": "We, you all, they",
+"he": "אנחנו, אתם, הם",
+"sub": "Talk about more than one person. Every verb you know gets its four forms.",
+"tb": [
+{
+"inf": "{גָּר|gar|live, lives (a man)}",
+"root": "ג-ו-ר",
+"f": [
+"{גָּר|gar|live, lives (a man)}",
+"{גָּרָה|gara|live, lives (a woman)}",
+"{גָּרִים|garim|live (men, or a group)}",
+"{גָּרוֹת|garot|live (women)}"
+]
+},
+{
+"inf": "{רוֹצֶה|rotse|want, wants (a man)}",
+"root": "ר-צ-ה",
+"f": [
+"{רוֹצֶה|rotse|want, wants (a man)}",
+"{רוֹצָה|rotsa|want, wants (a woman)}",
+"{רוֹצִים|rotsim|want (men, or a group)}",
+"{רוֹצוֹת|rotsot|want (women)}"
+]
+},
+{
+"inf": "{לוֹמֵד|lomed|learn, study (a man)}",
+"root": "ל-מ-ד",
+"f": [
+"{לוֹמֵד|lomed|learn, study (a man)}",
+"{לוֹמֶדֶת|lomedet|learn, study (a woman)}",
+"{לוֹמְדִים|lomdim|learn, study (men, or a group)}",
+"{לוֹמְדוֹת|lomdot|learn, study (women)}"
+]
+},
+{
+"inf": "{מְדַבֵּר|medaber|speak, speaks (a man)}",
+"root": "ד-ב-ר",
+"f": [
+"{מְדַבֵּר|medaber|speak, speaks (a man)}",
+"{מְדַבֶּרֶת|medaberet|speak, speaks (a woman)}",
+"{מְדַבְּרִים|medabrim|speak (men, or a group)}",
+"{מְדַבְּרוֹת|medabrot|speak (women)}"
+]
+}
+],
+"cj": [
+[
+"{גָּר|gar|live, lives (a man)} · {הֵן|hen|they (women)}",
+"{הֵן|hen|they (women)} {גָּרוֹת|garot|live (women)}"
+],
+[
+"{רוֹצֶה|rotse|want, wants (a man)} · {אַתֶּם|atem|you (to men, or a group)}",
+"{אַתֶּם|atem|you (to men, or a group)} {רוֹצִים|rotsim|want (men, or a group)}"
+],
+[
+"{לוֹמֵד|lomed|learn, study (a man)} · {הִיא|hi|she}",
+"{הִיא|hi|she} {לוֹמֶדֶת|lomedet|learn, study (a woman)}"
+],
+[
+"{מְדַבֵּר|medaber|speak, speaks (a man)} · {אֲנַחְנוּ|anachnu|we}",
+"{אֲנַחְנוּ|anachnu|we} {מְדַבְּרִים|medabrim|speak (men, or a group)}"
+],
+[
+"{גָּר|gar|live, lives (a man)} · {אַתֶּם|atem|you (to men, or a group)}",
+"{אַתֶּם|atem|you (to men, or a group)} {גָּרִים|garim|live (men, or a group)}"
+],
+[
+"{רוֹצֶה|rotse|want, wants (a man)} · {הֵן|hen|they (women)}",
+"{הֵן|hen|they (women)} {רוֹצוֹת|rotsot|want (women)}"
+],
+[
+"{לוֹמֵד|lomed|learn, study (a man)} · {הֵם|hem|they (men, or a group)}",
+"{הֵם|hem|they (men, or a group)} {לוֹמְדִים|lomdim|learn, study (men, or a group)}"
+],
+[
+"{מְדַבֵּר|medaber|speak, speaks (a man)} · {אַתֶּן|aten|you (to women)}",
+"{אַתֶּן|aten|you (to women)} {מְדַבְּרוֹת|medabrot|speak (women)}"
+]
+],
+"w": [
+[
+"אֲנַחְנוּ",
+"anachnu",
+"we"
+],
+[
+"אַתֶּם",
+"atem",
+"you (to men, or a group)"
+],
+[
+"אַתֶּן",
+"aten",
+"you (to women)"
+],
+[
+"הֵם",
+"hem",
+"they (men, or a group)"
+],
+[
+"הֵן",
+"hen",
+"they (women)"
+],
+[
+"בְּיַחַד",
+"beyachad",
+"together"
+]
+],
+"p": [
+"<span class=bkin dir=rtl>{אֲנַחְנוּ|anachnu|we}</span> = we. <span class=bkin dir=rtl>{אַתֶּם|atem|you (to men, or a group)}</span> = you, to men or a mixed group. <span class=bkin dir=rtl>{אַתֶּן|aten|you (to women)}</span> = you, to women. <span class=bkin dir=rtl>{הֵם|hem|they (men, or a group)}</span> = they, men or a mixed group. <span class=bkin dir=rtl>{הֵן|hen|they (women)}</span> = they, women.",
+"Every verb has four forms. For more than one person, add <b>-im</b> (men, or a mixed group) or <b>-ot</b> (women): <span class=bkin dir=rtl>{גָּר|gar|live, lives (a man)}</span> <span class=bkin dir=rtl>{גָּרָה|gara|live, lives (a woman)}</span> <span class=bkin dir=rtl>{גָּרִים|garim|live (men, or a group)}</span> <span class=bkin dir=rtl>{גָּרוֹת|garot|live (women)}</span>.",
+"The same endings work for people: <span class=bkin dir=rtl>{מוֹרֶה|more|a teacher (a man)}</span> <span class=bkin dir=rtl>{מוֹרָה|mora|a teacher (a woman)}</span> <span class=bkin dir=rtl>{מוֹרִים|morim|teachers (men, or a group)}</span> <span class=bkin dir=rtl>{מוֹרוֹת|morot|teachers (women)}</span>."
+],
+"d": [
+[
+"יוסי",
+"{מִי|mi|who} {הֵם|hem|they (men, or a group)}?",
+"Who are they?"
+],
+[
+"מיכל",
+"{הֵם|hem|they (men, or a group)} {דָּוִד|david|David} {וְדָנָה|vedana|and Dana}. {הֵם|hem|they (men, or a group)} {מֵאַנְגְלִיָּה|me'angliya|from England}.",
+"They're David and Dana. They're from England."
+],
+[
+"יוסי",
+"{הֵם|hem|they (men, or a group)} {גָּרִים|garim|live (men, or a group)} {בְּתֵל|betel|in Tel} {אָבִיב|aviv|Aviv}?",
+"Do they live in Tel Aviv?"
+],
+[
+"מיכל",
+"{כֵּן|ken|yes}, {וְהֵם|vehem|and they} {לוֹמְדִים|lomdim|learn, study (men, or a group)} {עִבְרִית|ivrit|Hebrew} {בְּיַחַד|beyachad|together}.",
+"Yes, and they study Hebrew together."
+],
+[
+"יוסי",
+"{גַּם|gam|also, too} {אֲנַחְנוּ|anachnu|we} {לוֹמְדִים|lomdim|learn, study (men, or a group)} {עִבְרִית|ivrit|Hebrew}!",
+"We're learning Hebrew too!"
+],
+[
+"מיכל",
+"{כֵּן|ken|yes}, {וְעַכְשָׁיו|ve'achshav|and now} {אֲנַחְנוּ|anachnu|we} {מְדַבְּרִים|medabrim|speak (men, or a group)} {עִבְרִית|ivrit|Hebrew}!",
+"Yes, and now we're speaking Hebrew!"
+]
+],
+"q": [
+[
+"{מִי|mi|who} {לוֹמֵד|lomed|learn, study (a man)} {עִבְרִית|ivrit|Hebrew} {בְּיַחַד|beyachad|together}?",
+"Who studies Hebrew together?",
+"{דָּוִד|david|David} {וְדָנָה|vedana|and Dana} {לוֹמְדִים|lomdim|learn, study (men, or a group)} {עִבְרִית|ivrit|Hebrew} {בְּיַחַד|beyachad|together}.",
+"David and Dana study Hebrew together."
+],
+[
+"{אֵיפֹה|eifo|where} {דָּוִד|david|David} {וְדָנָה|vedana|and Dana} {גָּרִים|garim|live (men, or a group)}?",
+"Where do David and Dana live?",
+"{הֵם|hem|they (men, or a group)} {גָּרִים|garim|live (men, or a group)} {בְּתֵל|betel|in Tel} {אָבִיב|aviv|Aviv}.",
+"They live in Tel Aviv."
+],
+[
+"{מֵאֵיפֹה|me'eifo|where from} {הֵם|hem|they (men, or a group)}?",
+"Where are they from?",
+"{הֵם|hem|they (men, or a group)} {מֵאַנְגְלִיָּה|me'angliya|from England}.",
+"They're from England."
+],
+[
+"{אֲנַחְנוּ|anachnu|we} {מְדַבְּרִים|medabrim|speak (men, or a group)} {עִבְרִית|ivrit|Hebrew} {עַכְשָׁיו|achshav|now}?",
+"Are we speaking Hebrew now?",
+"{כֵּן|ken|yes}, {אֲנַחְנוּ|anachnu|we} {מְדַבְּרִים|medabrim|speak (men, or a group)} {עִבְרִית|ivrit|Hebrew}.",
+"Yes, we're speaking Hebrew."
+],
+[
+"{דָּנָה|dana|Dana} {וּמִיכַל|umichal|and Michal} {סְטוּדֶנְטִיּוֹת|studentiyot|students (women)}?",
+"Are Dana and Michal students?",
+"{לֹא|lo|no, not}. {דָּנָה|dana|Dana} {סְטוּדֶנְטִית|studentit|a student (a woman)}, {וּמִיכַל|umichal|and Michal} {מוֹרָה|mora|a teacher (a woman)}.",
+"No. Dana is a student, and Michal is a teacher."
+],
+[
+"{אַתֶּם|atem|you (to men, or a group)} {רוֹצִים|rotsim|want (men, or a group)} {קָפֶה|kafe|coffee} {אוֹ|o|or} {תֵּה|te|tea}?",
+"Do you (all) want coffee or tea?",
+"{אֲנַחְנוּ|anachnu|we} {רוֹצִים|rotsim|want (men, or a group)} {תֵּה|te|tea}, {בְּבַקָּשָׁה|bevakasha|please · also: here you go, you're welcome}.",
+"We want tea, please."
+],
+[
+"{אַתֶּן|aten|you (to women)} {רוֹצוֹת|rotsot|want (women)} {מַיִם|mayim|water}?",
+"Do you (women) want water?",
+"{כֵּן|ken|yes}, {תּוֹדָה|toda|thank you, thanks}.",
+"Yes, thanks."
+],
+[
+"{מָה|ma|what} {הֵן|hen|they (women)} {לוֹמְדוֹת|lomdot|learn, study (women)}?",
+"What are they (women) learning?",
+"{הֵן|hen|they (women)} {לוֹמְדוֹת|lomdot|learn, study (women)} {עִבְרִית|ivrit|Hebrew}.",
+"They're learning Hebrew."
+]
+],
+"s": [
+[
+"Who are they?",
+"{מִי|mi|who} {הֵם|hem|they (men, or a group)}?"
+],
+[
+"Where do you (all) live?",
+"{אֵיפֹה|eifo|where} {אַתֶּם|atem|you (to men, or a group)} {גָּרִים|garim|live (men, or a group)}?"
+],
+[
+"Do you (women) speak English?",
+"{אַתֶּן|aten|you (to women)} {מְדַבְּרוֹת|medabrot|speak (women)} {אַנְגְלִית|anglit|English}?"
+],
+[
+"What do they want?",
+"{מָה|ma|what} {הֵם|hem|they (men, or a group)} {רוֹצִים|rotsim|want (men, or a group)}?"
+]
+],
+"x": [
+[
+"We live here together.",
+"{אֲנַחְנוּ|anachnu|we} {גָּרִים|garim|live (men, or a group)} {פֹּה|po|here} {בְּיַחַד|beyachad|together}."
+],
+[
+"They (women) are teachers.",
+"{הֵן|hen|they (women)} {מוֹרוֹת|morot|teachers (women)}."
+],
+[
+"We want coffee.",
+"{אֲנַחְנוּ|anachnu|we} {רוֹצִים|rotsim|want (men, or a group)} {קָפֶה|kafe|coffee}."
+],
+[
+"They speak a little Hebrew.",
+"{הֵם|hem|they (men, or a group)} {מְדַבְּרִים|medabrim|speak (men, or a group)} {קְצָת|ktsat|a little} {עִבְרִית|ivrit|Hebrew}."
+],
+[
+"Are you students? (to a group)",
+"{אַתֶּם|atem|you (to men, or a group)} {סְטוּדֶנְטִים|studentim|students (men, or a group)}?"
+]
+]
+},
+{
+"id": "sp11",
+"u": 2,
+"t": "The גר family",
+"he": "קם, רץ, בא, טס, שר",
+"sub": "Learn one pattern, and conjugate five new verbs by yourself.",
+"tb": [
+{
+"inf": "{לָגוּר|lagur|to live}",
+"root": "ג-ו-ר",
+"f": [
+"{גָּר|gar|live, lives (a man)}",
+"{גָּרָה|gara|live, lives (a woman)}",
+"{גָּרִים|garim|live (men, or a group)}",
+"{גָּרוֹת|garot|live (women)}"
+]
+}
+],
+"cj": [
+[
+"{לָקוּם|lakum|to get up} · {הִיא|hi|she}",
+"{הִיא|hi|she} {קָמָה|kama|get up, gets up (a woman)}"
+],
+[
+"{לָקוּם|lakum|to get up} · {אֲנַחְנוּ|anachnu|we}",
+"{אֲנַחְנוּ|anachnu|we} {קָמִים|kamim|get up (men, or a group)}"
+],
+[
+"{לָרוּץ|laruts|to run} · {הוּא|hu|he}",
+"{הוּא|hu|he} {רָץ|rats|run, runs (a man)}"
+],
+[
+"{לָרוּץ|laruts|to run} · {הֵן|hen|they (women)}",
+"{הֵן|hen|they (women)} {רָצוֹת|ratsot|run (women)}"
+],
+[
+"{לָבוֹא|lavo|to come} · {אַתֶּם|atem|you (to men, or a group)}",
+"{אַתֶּם|atem|you (to men, or a group)} {בָּאִים|ba'im|come (men, or a group)}"
+],
+[
+"{לָבוֹא|lavo|to come} · {הִיא|hi|she}",
+"{הִיא|hi|she} {בָּאָה|ba'a|come, comes (a woman)}"
+],
+[
+"{לָטוּס|latus|to fly} · {הֵם|hem|they (men, or a group)}",
+"{הֵם|hem|they (men, or a group)} {טָסִים|tasim|fly (men, or a group)}"
+],
+[
+"{לָטוּס|latus|to fly} · {אַתְּ|at|you (to a woman)}",
+"{אַתְּ|at|you (to a woman)} {טָסָה|tasa|fly, flies (a woman)}"
+],
+[
+"{לָשִׁיר|lashir|to sing} · {אַתֶּן|aten|you (to women)}",
+"{אַתֶּן|aten|you (to women)} {שָׁרוֹת|sharot|sing (women)}"
+],
+[
+"{לָשִׁיר|lashir|to sing} · {אֲנִי|ani|I} (a man)",
+"{אֲנִי|ani|I} {שָׁר|shar|sing, sings (a man)}"
+],
+[
+"{לָקוּם|lakum|to get up} · {אַתָּה|ata|you (to a man)}",
+"{אַתָּה|ata|you (to a man)} {קָם|kam|get up, gets up (a man)}"
+],
+[
+"{לָרוּץ|laruts|to run} · {אֲנַחְנוּ|anachnu|we}",
+"{אֲנַחְנוּ|anachnu|we} {רָצִים|ratsim|run (men, or a group)}"
+]
+],
+"w": [
+[
+"לָגוּר",
+"lagur",
+"to live"
+],
+[
+"לָקוּם",
+"lakum",
+"to get up"
+],
+[
+"לָרוּץ",
+"laruts",
+"to run"
+],
+[
+"לָבוֹא",
+"lavo",
+"to come"
+],
+[
+"לָטוּס",
+"latus",
+"to fly"
+],
+[
+"לָשִׁיר",
+"lashir",
+"to sing"
+],
+[
+"מָתַי",
+"matai",
+"when"
+],
+[
+"בַּבֹּקֶר",
+"baboker",
+"in the morning"
+],
+[
+"מָחָר",
+"machar",
+"tomorrow"
+],
+[
+"לְ",
+"le",
+"to"
+],
+[
+"עִם",
+"im",
+"with"
+]
+],
+"p": [
+"<span class=bkin dir=rtl>{גָּר|gar|live, lives (a man)}</span> belongs to a family of verbs. In the to-form there is a ו or a י in the middle: <span class=bkin dir=rtl>{לָגוּר|lagur|to live}</span>, <span class=bkin dir=rtl>{לָקוּם|lakum|to get up}</span>, <span class=bkin dir=rtl>{לָשִׁיר|lashir|to sing}</span>. In the present, that middle letter drops out.",
+"So once you know <span class=bkin dir=rtl>{גָּר|gar|live, lives (a man)}</span> <span class=bkin dir=rtl>{גָּרָה|gara|live, lives (a woman)}</span> <span class=bkin dir=rtl>{גָּרִים|garim|live (men, or a group)}</span> <span class=bkin dir=rtl>{גָּרוֹת|garot|live (women)}</span>, you can say every verb in the family. Try the new ones yourself before you look.",
+"After <span class=bkin dir=rtl>{רוֹצֶה|rotse|want, wants (a man)}</span>, use the to-form: <span class=bkin dir=rtl>{אֲנִי|ani|I} {רוֹצֶה|rotse|want, wants (a man)} {לָרוּץ|laruts|to run}.</span> = I want to run.",
+"<span class=bkin dir=rtl>{לְ|le|to}</span> at the front of a word means <b>to</b>: <span class=bkin dir=rtl>{לְיִשְׂרָאֵל|leyisra'el|to Israel}</span>, <span class=bkin dir=rtl>{לְלוֹנְדוֹן|lelondon|to London}</span>. Israelis use the present for plans: <span class=bkin dir=rtl>{מָחָר|machar|tomorrow} {אֲנִי|ani|I} {טָס|tas|fly, flies (a man)}.</span> = I'm flying tomorrow."
+],
+"d": [
+[
+"יוסי",
+"{מִיכַל|michal|Michal}, {מָתַי|matai|when} {אַתְּ|at|you (to a woman)} {קָמָה|kama|get up, gets up (a woman)}?",
+"Michal, when do you get up?"
+],
+[
+"מיכל",
+"{אֲנִי|ani|I} {קָמָה|kama|get up, gets up (a woman)} {בַּבֹּקֶר|baboker|in the morning} {וְרָצָה|veratsa|and run (a woman)}.",
+"I get up in the morning and run."
+],
+[
+"יוסי",
+"{גַּם|gam|also, too} {אֲנִי|ani|I} {רָץ|rats|run, runs (a man)} {בַּבֹּקֶר|baboker|in the morning}!",
+"I run in the morning too!"
+],
+[
+"מיכל",
+"{אַתָּה|ata|you (to a man)} {רוֹצֶה|rotse|want, wants (a man)} {לָרוּץ|laruts|to run} {בְּיַחַד|beyachad|together} {מָחָר|machar|tomorrow}?",
+"Do you want to run together tomorrow?"
+],
+[
+"יוסי",
+"{כֵּן|ken|yes}, {אֲבָל|aval|but} {מָחָר|machar|tomorrow} {אֲנִי|ani|I} {טָס|tas|fly, flies (a man)} {לְלוֹנְדוֹן|lelondon|to London}.",
+"Yes, but tomorrow I'm flying to London."
+],
+[
+"מיכל",
+"{בְּסֵדֶר|beseder|fine, OK}. {אֲנִי|ani|I} {רָצָה|ratsa|run, runs (a woman)} {מָחָר|machar|tomorrow} {עִם|im|with} {דָּנָה|dana|Dana}.",
+"OK. I'll run with Dana tomorrow."
+]
+],
+"q": [
+[
+"{מָתַי|matai|when} {אַתָּה|ata|you (to a man)} {קָם|kam|get up, gets up (a man)}? // {מָתַי|matai|when} {אַתְּ|at|you (to a woman)} {קָמָה|kama|get up, gets up (a woman)}?",
+"When do you get up?",
+"{אֲנִי|ani|I} {קָם|kam|get up, gets up (a man)} {בַּבֹּקֶר|baboker|in the morning}. // {אֲנִי|ani|I} {קָמָה|kama|get up, gets up (a woman)} {בַּבֹּקֶר|baboker|in the morning}.",
+"I get up in the morning."
+],
+[
+"{אַתָּה|ata|you (to a man)} {רָץ|rats|run, runs (a man)} {בַּבֹּקֶר|baboker|in the morning}? // {אַתְּ|at|you (to a woman)} {רָצָה|ratsa|run, runs (a woman)} {בַּבֹּקֶר|baboker|in the morning}?",
+"Do you run in the morning?",
+"{לֹא|lo|no, not}, {אֲנִי|ani|I} {לֹא|lo|no, not} {רָץ|rats|run, runs (a man)}. // {לֹא|lo|no, not}, {אֲנִי|ani|I} {לֹא|lo|no, not} {רָצָה|ratsa|run, runs (a woman)}.",
+"No, I don't run."
+],
+[
+"{מִי|mi|who} {רָץ|rats|run, runs (a man)} {בַּבֹּקֶר|baboker|in the morning}?",
+"Who runs in the morning?",
+"{מִיכַל|michal|Michal} {וְיוֹסִי|veyosi|and Yossi} {רָצִים|ratsim|run (men, or a group)} {בַּבֹּקֶר|baboker|in the morning}.",
+"Michal and Yossi run in the morning."
+],
+[
+"{יוֹסִי|yosi|Yossi} {טָס|tas|fly, flies (a man)} {לְלוֹנְדוֹן|lelondon|to London} {הַיּוֹם|hayom|today}?",
+"Is Yossi flying to London today?",
+"{לֹא|lo|no, not}, {הוּא|hu|he} {טָס|tas|fly, flies (a man)} {מָחָר|machar|tomorrow}.",
+"No, he's flying tomorrow."
+],
+[
+"{מִיכַל|michal|Michal} {רָצָה|ratsa|run, runs (a woman)} {מָחָר|machar|tomorrow} {עִם|im|with} {יוֹסִי|yosi|Yossi}?",
+"Is Michal running with Yossi tomorrow?",
+"{לֹא|lo|no, not}, {הִיא|hi|she} {רָצָה|ratsa|run, runs (a woman)} {עִם|im|with} {דָּנָה|dana|Dana}.",
+"No, she's running with Dana."
+],
+[
+"{אַתָּה|ata|you (to a man)} {רוֹצֶה|rotse|want, wants (a man)} {לָשִׁיר|lashir|to sing}? // {אַתְּ|at|you (to a woman)} {רוֹצָה|rotsa|want, wants (a woman)} {לָשִׁיר|lashir|to sing}?",
+"Do you want to sing?",
+"{לֹא|lo|no, not}, {תּוֹדָה|toda|thank you, thanks}!",
+"No, thanks!"
+],
+[
+"{מָתַי|matai|when} {אַתֶּם|atem|you (to men, or a group)} {בָּאִים|ba'im|come (men, or a group)}?",
+"When are you (all) coming?",
+"{אֲנַחְנוּ|anachnu|we} {בָּאִים|ba'im|come (men, or a group)} {מָחָר|machar|tomorrow}.",
+"We're coming tomorrow."
+],
+[
+"{אַתָּה|ata|you (to a man)} {רוֹצֶה|rotse|want, wants (a man)} {לָטוּס|latus|to fly} {לְיִשְׂרָאֵל|leyisra'el|to Israel}? // {אַתְּ|at|you (to a woman)} {רוֹצָה|rotsa|want, wants (a woman)} {לָטוּס|latus|to fly} {לְיִשְׂרָאֵל|leyisra'el|to Israel}?",
+"Do you want to fly to Israel?",
+"{כֵּן|ken|yes}, {מְאוֹד|me'od|very}!",
+"Yes, very much!"
+]
+],
+"s": [
+[
+"When do you get up?",
+"{מָתַי|matai|when} {אַתָּה|ata|you (to a man)} {קָם|kam|get up, gets up (a man)}?"
+],
+[
+"Do you want to run tomorrow?",
+"{אַתָּה|ata|you (to a man)} {רוֹצֶה|rotse|want, wants (a man)} {לָרוּץ|laruts|to run} {מָחָר|machar|tomorrow}?"
+],
+[
+"When are they coming?",
+"{מָתַי|matai|when} {הֵם|hem|they (men, or a group)} {בָּאִים|ba'im|come (men, or a group)}?"
+],
+[
+"Who is flying to Israel?",
+"{מִי|mi|who} {טָס|tas|fly, flies (a man)} {לְיִשְׂרָאֵל|leyisra'el|to Israel}?"
+]
+],
+"x": [
+[
+"I get up in the morning.",
+"{אֲנִי|ani|I} {קָם|kam|get up, gets up (a man)} {בַּבֹּקֶר|baboker|in the morning}. // {אֲנִי|ani|I} {קָמָה|kama|get up, gets up (a woman)} {בַּבֹּקֶר|baboker|in the morning}."
+],
+[
+"We're flying to London tomorrow.",
+"{אֲנַחְנוּ|anachnu|we} {טָסִים|tasim|fly (men, or a group)} {לְלוֹנְדוֹן|lelondon|to London} {מָחָר|machar|tomorrow}."
+],
+[
+"She sings very well.",
+"{הִיא|hi|she} {שָׁרָה|shara|sing, sings (a woman)} {טוֹב|tov|good, well} {מְאוֹד|me'od|very}."
+],
+[
+"I want to come too.",
+"{גַּם|gam|also, too} {אֲנִי|ani|I} {רוֹצֶה|rotse|want, wants (a man)} {לָבוֹא|lavo|to come}. // {גַּם|gam|also, too} {אֲנִי|ani|I} {רוֹצָה|rotsa|want, wants (a woman)} {לָבוֹא|lavo|to come}."
+],
+[
+"They (women) run together.",
+"{הֵן|hen|they (women)} {רָצוֹת|ratsot|run (women)} {בְּיַחַד|beyachad|together}."
+]
+]
 }
 ];
-const BKPATHDEF = ["alef","sp1","sp2","sp3","sp4","sp5","sp6","sp7","sp8","sp9","cp","pron","ph-gr","gender","ze","ha","cp","st1",
+const BKPATHDEF = ["alef","sp1","sp2","sp3","sp4","sp5","sp6","sp7","sp8","sp9","cp","sp10","sp11","pron","ph-gr","gender","ze","ha","cp","st1",
  "yesh","pr-shel","pr-yesh","pr-ein","fam","qw","nm-n1","cp","st2",
  "vintro","vg0","inf","neg","et","pr-et","pr-l","ph-t1","cp","st3",
  "aj-adj1","vg2","conn","tp-pl","time","nm-n2","feel","oops","cp","st4",
