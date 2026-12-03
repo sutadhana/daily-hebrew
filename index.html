@@ -340,7 +340,7 @@ body{text-wrap:pretty}h1,h2,h3,h4,button,small,label,.bkci span{text-wrap:balanc
 <script src="book-content.js?v=9"></script><script src="book.js?v=14"></script>
 <script>
 // ---- teacher mode: practise as one of my students; each profile keeps its own progress on this device ----
-const PROFS=[["david","David"],["diana","Diana"],["ezra","Ezra"],["sarah","Sarah"],["sarai","Sarai"],["valeria","Valeria"]];
+const PROFS=[["barbara","Barbara"],["david","David"],["diana","Diana"],["ezra","Ezra"],["sarah","Sarah"],["sarai","Sarai"],["valeria","Valeria"]];
 let TCH=false,PROF="";
 try{const q=new URLSearchParams(location.search).get("teacher");if(q==="off")localStorage.removeItem("hvp_teach");else if(q!==null)localStorage.setItem("hvp_teach","1");TCH=localStorage.getItem("hvp_teach")==="1";PROF=localStorage.getItem("hvp_prof")||"";if(!PROFS.some(p=>p[0]==PROF))PROF=""}catch(e){}
 {const PK=new Set(["hvp1","hvp_nd","hvp_inc","hvp_lv","hvg1","hvp_act"]),sfx=k=>PROF&&PK.has(k)?k+"@"+PROF:k,P=Storage.prototype,g=P.getItem,st=P.setItem,rm=P.removeItem;
@@ -6370,7 +6370,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&GRS.pop){GRS.pop=nul
 <script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script><script>
 // ---- automatic update: check a tiny version file when the app opens, when it comes back to the screen,
 // and every 30 minutes. Reload only when something changed, and only when the student is not in the middle of something.
-const APP_VER="v58";let verNew=0;
+const APP_VER="v59";let verNew=0;
 async function verCheck(){if(document.hidden||!navigator.onLine||!/^https?:$/.test(location.protocol))return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();if(v&&v!==APP_VER){verNew=1;verTry()}}catch(e){}}
 function verBusy(){const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return true;if(typeof R!="undefined"&&R&&R.cur)return true;if(document.querySelector(".bkline:not(:empty):not(.ok)"))return true;if(document.querySelector("#ov.on,#a2ov"))return true;return false}
 async function verTry(){if(!verNew||verBusy())return;verNew=0;try{if(typeof acPush=="function")await acPush()}catch(e){}try{if(typeof bkFlush=="function")await bkFlush()}catch(e){}
