@@ -229,7 +229,7 @@ body.notr .bktbl td.t{display:none}
 .bkab .bkabx{font-size:2.05rem;line-height:1.25}.bkab .bkabx .hw .hwt{font-size:.95rem;margin-top:4px}.bkab .bkabx>small{font-size:.9rem;max-width:150px;margin-top:2px}
 .bkabh{flex-wrap:wrap}.bkabnote{flex:1 1 260px;font-size:.92rem;line-height:1.55;background:var(--bkgs);border-radius:12px;padding:8px 12px;color:var(--fg)}
 .bkabnote .bkin .hw{font-size:1.05rem}.bkl{font:600 1.15em/1 Assistant,Heebo,"Noto Sans Hebrew",Arial,sans-serif;color:var(--bkgold);padding:0 2px}
-.bkabtop{display:flex;align-items:center;gap:14px;flex:1 1 220px}
+.bkabtop{display:flex;align-items:center;gap:10px 14px;flex:1 1 220px;flex-wrap:wrap}
 .bkbrk{background:var(--bkrb);border:1px solid var(--bkrl);border-radius:16px;padding:14px 16px}
 .bkbrk h4{margin:0 0 2px;font-size:1.05rem}.bkbrk>p{margin:0 0 10px;color:var(--mut);font-size:.9rem}
 .bkbrs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.bkbr{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border-radius:12px;padding:10px 12px}
@@ -240,6 +240,14 @@ body.notr .bktbl td.t{display:none}
 .bkcov.on{background:var(--ok,#4f7a4a);border-color:var(--ok,#4f7a4a);color:#fff}.bkcov.on i{border-color:#fff}
 span.bkcov{cursor:default}.bkcovro{display:inline-flex;align-items:center;gap:4px;font:600 .72rem/1 inherit;color:var(--ok,#4f7a4a);white-space:nowrap}
 .bkstop{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--bkgold);font-weight:600;font-size:.88rem}.bkstop:before,.bkstop:after{content:"";flex:1;border-top:2px dashed var(--bkrl)}
+.bknqb{font:600 .78rem/1 inherit;border:1.5px solid var(--bkrl);background:var(--bkgs);color:var(--fg);border-radius:99px;padding:5px 10px;cursor:pointer;white-space:nowrap}.bknqb span{font:600 1.05rem/1 Assistant,Heebo,"Noto Sans Hebrew",sans-serif;color:var(--bkgold)}
+.bknqo{position:fixed;inset:0;z-index:200;background:rgba(20,24,18,.45);display:flex;align-items:center;justify-content:center;padding:14px}
+.bknqd{position:relative;background:var(--card,#fff);color:var(--fg);border-radius:18px;padding:18px 16px 16px;max-width:620px;width:100%;max-height:92vh;overflow:auto}
+.bknqd h4{margin:0 0 2px;font-size:1.15rem}.bknqd>p{margin:0 0 14px;color:var(--mut);font-size:.9rem}.bknqc{position:absolute;top:10px;right:12px;border:0;background:none;font-size:1.1rem;cursor:pointer;color:var(--mut)}
+.bknqg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.bknqcol{display:flex;flex-direction:column;align-items:center;gap:6px}
+.bknqv{width:46px;height:46px;border-radius:50%;color:#fff;display:grid;place-items:center;font:700 1.35rem/1 system-ui,sans-serif}
+.bknqm{display:flex;flex-direction:column;align-items:center;background:var(--bkgs);border-radius:12px;padding:6px 2px;width:100%}.bknqm b{font:600 2rem/1.25 Assistant,Heebo,"Noto Sans Hebrew",sans-serif}.bknqm small{font-size:.85rem}.bknqm i{font-style:normal;font-size:.68rem;color:var(--mut);text-align:center}
+.bknqn{margin-top:12px;display:grid;gap:6px;font-size:.88rem}.bknqn>div{display:flex;gap:10px;align-items:center}.bknqn b[dir]{font:600 1.5rem/1 Assistant,Heebo,"Noto Sans Hebrew",sans-serif;min-width:70px;text-align:center}
 .bkhwlink{width:100%;font:inherit;font-size:.85rem;padding:8px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--fg);margin:8px 0}
 .bkpart{border-top:2px solid var(--bkgold);padding-top:22px;margin-bottom:14px}.bkpart h3{font-size:1.5rem;margin-top:4px}
 .bklrow{display:flex;align-items:center;gap:10px;direction:rtl;margin:2px 0}
@@ -409,9 +417,16 @@ function bkBlocks(bs){let out="",grid=[];const flush=()=>{if(grid.length){out+=`
 // the alphabet, letter by letter, each with words made from the letters learned so far
 function bkAB(data){let n=0;const notes=typeof BKABN!="undefined"?BKABN:{},brk=typeof BKABR!="undefined"?BKABR:{};return `<div class=bkab>${data.split("\n").map(r=>{const f=r.split("|"),L=f[0],F=f[1],ws=[];n++;for(let i=4;i+2<f.length+1;i+=3)if(f[i])ws.push([f[i],f[i+1],f[i+2]]);
   const rx=new RegExp("(["+L+(F||"")+"])([\\u0591-\\u05C7]*)","g"),au=ws.map(w=>w[0]).join(", "),nt=notes[n];
-  const card=`<div class=bkabc data-covc="${BK.ch}|cov:L${n}"><div class=bkabh><span class=bkabtop><span class=bkabn>${n}</span><span class=bkabL data-nonk=1>${L}${F?`<i>${F}</i>`:""}</span><span class=bkabi><b>${esc(f[2])}</b><small>${esc(f[3])}</small></span>${auBtn(au)}${bkCovBtn(BK.ch+"|cov:L"+n)}</span>${nt?`<div class=bkabnote>${bkTN(nt)}</div>`:""}</div><div class=bkabw dir=rtl>${ws.map(w=>`<span class=bkabx>${bkW(w[0].replace(rx,"[$1$2]"),w[1],w[2])}<small>${esc(w[2])}</small></span>`).join("")}</div></div>`;
+  const card=`<div class=bkabc data-covc="${BK.ch}|cov:L${n}"><div class=bkabh><span class=bkabtop><span class=bkabn>${n}</span><span class=bkabL data-nonk=1>${L}${F?`<i>${F}</i>`:""}</span><span class=bkabi><b>${esc(f[2])}</b><small>${esc(f[3])}</small></span>${auBtn(au)}${bkNqBtn(L)}${bkCovBtn(BK.ch+"|cov:L"+n)}</span>${nt?`<div class=bkabnote>${bkTN(nt)}</div>`:""}</div><div class=bkabw dir=rtl>${ws.map(w=>`<span class=bkabx>${bkW(w[0].replace(rx,"[$1$2]"),w[1],w[2])}<small>${esc(w[2])}</small></span>`).join("")}</div></div>`;
   const b=brk[n];return card+(b?bkBrk(n,b):"")}).join("")}</div>`}
 // a reading break: short sentences with the letters learned so far, the meaning hidden until tapped
+const BKNQ={"א":"","ב":"b","ג":"g","ד":"d","ה":"h","ו":"v","ז":"z","ח":"ch","ט":"t","י":"y","כ":"k","ל":"l","מ":"m","נ":"n","ס":"s","ע":"","פ":"p","צ":"ts","ק":"k","ר":"r","ש":"sh","ת":"t"};
+function bkNqBtn(L){return `<button type=button class=bknqb data-bk="nq:${L}" title="The vowels (nikud) with this letter"><span data-nonk=1 dir=rtl>${L}ַ</span> Vowels</button>`}
+function bkNikud(L){const dg={"ב":"ּ","כ":"ּ","פ":"ּ"}[L]||"",c=L=="ש"?"שׁ":L+dg,q=BKNQ[L]!==undefined?BKNQ[L]:"",sy=v=>(q+v)||v;
+ const col=[["A","#2f6fd8",[[c+"ַ","patach"],[c+"ָ","kamatz"]],"a"],["E","#5fb8ad",[[c+"ֵ","tsere"],[c+"ֶ","segol"]],"e"],["I","#d9a520",[[c+"ִ","chirik"],[c+"ִי","chirik + י"]],"i"],["O","#c0394f",[[c+"ֹ","cholam"],[c+"וֹ","cholam + ו"]],"o"],["U","#8a3fae",[[c+"ֻ","kubuts"],[c+"וּ","shuruk"]],"u"]];
+ return `<div class="bknqo bk" data-bk=nqx><div class=bknqd role=dialog aria-label="The vowels"><button type=button class=bknqc data-bk=nqx aria-label="Close">✕</button><h4>The vowels <span style="color:var(--mut);font-weight:400">· nikud</span></h4><p>Only five vowel sounds. Different marks, the same sound.</p>
+ <div class=bknqg>${col.map(([V,cl,ms,v])=>`<div class=bknqcol><div class=bknqv style="background:${cl}">${V}</div>${ms.map(([h,n])=>`<div class=bknqm><b data-nonk=1 dir=rtl>${h}</b><small>${esc(sy(v))}</small><i>${n}</i></div>`).join("")}</div>`).join("")}</div>
+ <div class=bknqn><div><b data-nonk=1 dir=rtl>${c}ְ</b> <span><b>Shva</b>: a short e, or no vowel at all.</span></div><div><b data-nonk=1 dir=rtl>אֲ אֱ אֳ</b> <span>Two dots added: a short a, e, o. Mostly under א ה ח ע.</span></div></div></div></div>`}
 function bkBrk(n,rows){const ck=BK.ch+"|cov:B"+n;return `<div class=bkbrk data-covc="${ck}"><div class=bkabh><span class=bkabtop><span><h4>📖 Let's read</h4></span>${bkCovBtn(ck)}</span></div><p>Read each sentence out loud. Then tap to see what it means.</p><div class=bkbrs>${rows.map(([h,e])=>`<div class=bkbr><span class=bkhe dir=rtl>${bkTN(h)}</span><span class=bkbre>${esc(e)}</span><button type=button class=bkbrb data-bk=bren>Show the meaning</button></div>`).join("")}</div></div>`}
 // a word with its own vowels, transliteration and meaning: {הַבַּיִת|habayit|the house}
 function bkWN(he,tr,g){const mk=he+"|"+tr+"|"+g;let id=BKHM.get(mk);if(!id){id="bk:"+(BKHV++);BKHM.set(mk,id);HOMV[id]=[tr||"",g||""]}const k=he.replace(/[\u0591-\u05C7]/g,""),sh=(typeof NKD=="undefined"||NKD)?he:k;
@@ -692,7 +707,7 @@ function bkHwPanel(){const td=bkToday(),nx=bkNextCh(),who=esc(bkWho()),u=BK.stu.
 // everything ticked as covered for this student: {chapter: [part, …]}
 function bkCovAll(){const o={};Object.entries(BK.st).forEach(([k,r])=>{const i=k.indexOf("|cov:");if(i<0||!r||!r.d)return;const c=k.slice(0,i);if(!BKMAP.get(c))return;(o[c]=o[c]||[]).push(k.slice(i+5))});return o}
 function bkHwData(){const ch=[...document.querySelectorAll(".bkhwc:checked")].map(x=>x.value),nx=(document.querySelector(".bkhwn:checked")||{}).value||"",note=((document.getElementById("bkhwnote")||{}).value||"").trim();
- const k=bkCovAll();return{n:bkWho(),s:Date.now(),c:ch.length?ch:Object.keys(k),x:nx,m:note,k}}
+ const k=bkCovAll();let best=null;Object.entries(BK.st).forEach(([key,r])=>{if(key.indexOf("|cov:")>0&&r&&r.d&&(!best||(r.l||0)>=(best[1].l||0)))best=[key,r]});const p=best?best[0].split("|cov:"):null;return{n:bkWho(),s:Date.now(),c:Object.keys(k).length?Object.keys(k):ch,x:nx,m:note,k,p}}
 function bkHwUrl(d){const j=JSON.stringify(d),b=btoa(unescape(encodeURIComponent(j))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");return "https://practice.hebrew-with-mor.com/?hw="+b}
 // homework: student side, a card at the top of the app
 function bkHwCard(){const h=BK.st._hw;if(!h||h.d||!h.sent||Date.now()-h.sent>21*864e5)return"";if(typeof TCH!="undefined"&&TCH)return"";bkChapters();
@@ -791,6 +806,8 @@ document.addEventListener("click",e=>{
  const b=e.target.closest&&e.target.closest("[data-bk]");if(!b||tab!="book")return;
  const[a,arg]=b.dataset.bk.split(":"),k=b.dataset.k,it=k?BK.items.get(k):null;
  if(a=="cov"){const ck=b.dataset.ck;bkRec(ck,{d:bkCovOn(ck)?0:1});document.querySelectorAll(".bkcov").forEach(x=>{if(x.dataset.ck===ck){const d=document.createElement("div");d.innerHTML=bkCovBtn(ck);x.replaceWith(d.firstChild)}});const root=document.querySelector(".bkm2");if(root)bkStopMark(root);return}
+ if(a=="nq"){document.querySelectorAll(".bknqo").forEach(x=>x.remove());document.body.insertAdjacentHTML("beforeend",bkNikud(arg));return}
+ if(a=="nqx"){if(b.classList.contains("bknqo")&&e.target!==b)return;document.querySelectorAll(".bknqo").forEach(x=>x.remove());return}
  if(a=="bren"){const x=b.closest(".bkbr");x.classList.toggle("en");b.textContent=x.classList.contains("en")?"Hide the meaning":"Show the meaning";return}
  if(a=="hwopen"){BK.hwOpen=!BK.hwOpen;BK.hwLink="";const y=scrollY;book();window.scrollTo(0,y);return}
  if(a=="hwlink"||a=="hwshare"){const d=bkHwData(),url=bkHwUrl(d),note=d.m;BK.hwLink=url;
@@ -993,7 +1010,7 @@ function bkRealWrap(G){if(typeof BKNIK!="undefined"){for(const k in BKNIK){NKV.s
 
 /* ---------- after each page: new words, the listening bar, the player ---------- */
 function bkAfter(){const root=document.querySelector(".bkm2");if(BK.pl&&(BK.view!="ch"||BK.ch!=BK.pl.ch))bkPlStop();
- if(BK.view=="ch"&&root){bkMarkNew(root);try{bkStopMark(root)}catch(e){}bkLbInit();if(BK.pl)bkPlUi()}}
+ if(BK.view=="ch"&&root){bkMarkNew(root);try{bkStopMark(root)}catch(e){}try{if(sessionStorage.getItem("hvbk_tostop")){sessionStorage.removeItem("hvbk_tostop");setTimeout(()=>{const x=document.querySelector(".bkstop")||[...document.querySelectorAll(".bkcovro")].pop();if(x)x.scrollIntoView({block:"center"})},350)}}catch(e){}bkLbInit();if(BK.pl)bkPlUi()}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-bk=realen],[data-bk=slow],[data-bk=plall]");if(!b||tab!="book")return;const a=b.dataset.bk;
  if(a=="realen"){const s=b.closest(".bkreal");s.classList.toggle("en");b.textContent=s.classList.contains("en")?"Hide the English":"Show the English"}
  else if(a=="slow")bkSetSlow(!bkSlow());else if(a=="plall")bkPlayAll()});
@@ -1025,8 +1042,8 @@ function bkHwIn(){let q="";try{q=new URLSearchParams(location.search).get("hw")|
  if(typeof TCH!="undefined"&&TCH)return;let d;try{d=JSON.parse(decodeURIComponent(escape(atob(q.replace(/-/g,"+").replace(/_/g,"/")))))}catch(e){return}
  let st={};try{st=JSON.parse(bkGet("hvbk")||"{}")||{}}catch(e){}const l=Math.floor((d.s||Date.now())/1000),cov=[];
  Object.entries(d.k||{}).forEach(([c,a])=>a.forEach(x=>{const k=c+"|cov:"+x;cov.push(k);const r=st[k];if(!r||!r.d||(r.l||0)<l)st[k]={d:1,l,by:"t"}}));
- const chs=d.c&&d.c.length?d.c:Object.keys(d.k||{});st._hw={l,sent:d.s||Date.now(),ch:chs,next:d.x||"",note:d.m||"",d:0,cov};
- const first=chs[0]||"";if(first){const last=cov.filter(k=>k.startsWith(first+"|")).pop();st._pos={c:first,k:last||"",x:"",l}}
+ const ck=Object.keys(d.k||{}),chs=ck.length?ck:(d.c||[]);st._hw={l,sent:d.s||Date.now(),ch:chs,next:d.x||"",note:d.m||"",d:0,cov};
+ const first=(d.p&&d.p[0])||chs[chs.length-1]||"";if(first){const last=d.p?d.p[0]+"|cov:"+d.p[1]:cov.filter(k=>k.startsWith(first+"|")).pop();st._pos={c:first,k:last||"",x:"",l};try{sessionStorage.setItem("hvbk_tostop","1")}catch(e){}}
  bkSet("hvbk",JSON.stringify(st));bkSet("hvbk_inpend",JSON.stringify(cov.concat(["_hw","_pos"])));
  if(first){let ui={};try{ui=JSON.parse(bkGet("hvbk_ui")||"{}")||{}}catch(e){}ui.view="ch";ui.ch=first;bkSet("hvbk_ui",JSON.stringify(ui));try{sessionStorage.setItem("hvp_rbk","1")}catch(e){}tab="book"}}
 
