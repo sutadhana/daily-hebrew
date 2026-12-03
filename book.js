@@ -464,7 +464,7 @@ function bkProse(s){
    fc();out.push(`<div class="bkpills bkexs"><div class=bkpill><div class=bkrow><span class=bkhe dir=rtl>${bkTN(h)}</span>${auBtn(bkPlainN(h))}</div>${e?`<small>${e}</small>`:""}</div></div>`)});fc();ex=[]};
  const emph=t=>t.replace(/\bmeans (?!<)([a-z][a-z' ]{0,24}?)(?=\s*[:.,;)]|$)/g,'means <b>$1</b>');
  const flushPre=()=>{const t=pre.replace(/^[\s,.;]+/,"");if(t.replace(/<[^>]*>/g,"").replace(/\b(and|or)\b/g,"").replace(/[\s,.;:]/g,"")){flushEx();out.push(`<p class=bkp>${bkInl(emph(t))}</p>`)}pre=""};
- const upd=txt=>{const plain=txt.replace(/<[^>]*>/g,"");const segs=plain.split(/[.!?](?:\s+|$)(?=[A-Z<"(]|$)/);if(segs.length>1)colon=/:/.test(segs[segs.length-1]);else if(/:/.test(plain))colon=true};
+ const upd=txt=>{const plain=txt.replace(/<[^>]*>/g,"");if(/^[\s.,;!?]*[A-Z]/.test(plain))colon=false;const segs=plain.split(/[.!?](?:\s+|$)(?=[A-Z<"(]|$)/);if(segs.length>1)colon=/:/.test(segs[segs.length-1]);else if(/:/.test(plain))colon=true};
  upd(P[0]||"");pre=P[0]||"";
  for(let i=1;i<P.length;i+=2){const x=P[i];let after=P[i+1]||"";
   const inner=x.replace(/^<span class=bkin dir=rtl>/,"").replace(/<\/span>$/,""),nt=(inner.match(/\{/g)||[]).length,ip=inner.replace(/<[^>]*>/g,"").replace(/\{([^{}|]+)\|[^{}]*\}/g,"$1").trim();

@@ -188,7 +188,7 @@ L(3,"Where are you from?","מאיפה אתה?","Say where you are from, and meet
 
 L(4,"Where do you live?","איפה אתה גר?","Your first verb: live. And the little word for “in”.",
  ["אֵיפֹה","גָּר","גָּרָה","בְּ","פֹּה","עַכְשָׁיו"],
- ["Verbs are masculine or feminine too. A man says [[אֲנִי גָּר]]. A woman says [[אֲנִי גָּרָה]], with the same <b>-a</b> ending as [[מוֹרָה]]. The word does not change for <i>I</i>, <i>you</i> or <i>he</i>: [[אַתָּה גָּר]], [[הוּא גָּר]], [[הִיא גָּרָה]].",
+ ["Verbs are masculine or feminine too. A man says [[אֲנִי גָּר]]. A woman says [[אֲנִי גָּרָה]], with the same <b>-a</b> ending as [[מוֹרָה]].", "In the present, the verb changes only for a man or a woman, not for the person. For a man, it's always [[גָּר]]: [[אֲנִי גָּר]], [[אַתָּה גָּר]], [[הוּא גָּר]]. For a woman, always [[גָּרָה]]: [[אֲנִי גָּרָה]], [[אַתְּ גָּרָה]], [[הִיא גָּרָה]].",
   "[[בְּ]] at the front of a word means <b>in</b>: [[בְּיִשְׂרָאֵל]], [[בְּלוֹנְדוֹן]], [[בְּתֵל אָבִיב]].",
   "[[לֹא]] comes before the verb: [[אֲנִי לֹא גָּר פֹּה.]]"],
  [("מיכל","דָּוִד, אֵיפֹה אַתָּה גָּר?","David, where do you live?"),("דוד","עַכְשָׁיו אֲנִי גָּר בְּתֵל אָבִיב. וְאַתְּ?","Now I live in Tel Aviv. And you?"),("מיכל","אֲנִי גָּרָה בִּירוּשָׁלַיִם.","I live in Jerusalem."),("דוד","גַּם דָּנָה גָּרָה בִּירוּשָׁלַיִם?","Does Dana live in Jerusalem too?"),("מיכל","לֹא, הִיא לֹא גָּרָה פֹּה. הִיא גָּרָה בְּלוֹנְדוֹן.","No, she doesn't live here. She lives in London.")],
