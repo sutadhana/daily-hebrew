@@ -6384,7 +6384,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&GRS.pop){GRS.pop=nul
 <script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script><script>
 // ---- automatic update: check a tiny version file when the app opens, when it comes back to the screen,
 // and every 30 minutes. Reload only when something changed, and only when the student is not in the middle of something.
-const APP_VER="v76";let verNew=0;
+const APP_VER="v77";let verNew=0;
 let verTo="";
 async function verCheck(){if(document.hidden||!navigator.onLine||!/^https?:$/.test(location.protocol))return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
  if(v&&v!==APP_VER){let tried="";try{tried=sessionStorage.getItem("hvp_vtry")||""}catch(e){}if(tried===v)return;verTo=v;verNew=1;verTry()}}catch(e){}}
@@ -6408,7 +6408,7 @@ document.addEventListener("click",()=>{if(verNew)setTimeout(verTry,300)});
 })();
 </script><style>
 #wbtog{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9998;width:38px;height:38px;opacity:.85;border-radius:50%;border:1px solid var(--bd);background:var(--card);box-shadow:var(--sh);font-size:1.05rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
-#wbtog.hid{display:none}
+#wbtog[aria-pressed=true]{background:var(--ac);color:var(--acfg);opacity:1;bottom:calc(56px + env(safe-area-inset-bottom,0px))}
 #wb{position:fixed;inset:0;z-index:9997;display:none;pointer-events:none}
 #wb.on{display:block}
 #wb canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
@@ -6439,11 +6439,11 @@ document.addEventListener("click",()=>{if(verNew)setTimeout(verTry,300)});
  bar.innerHTML=`<span class=grip title="Drag to move">⠿</span><button data-w=ptr title="Pointer: click the page as usual">🖱️</button><button data-w=pen title="Draw">✏️</button><button data-w=text title="Type text">T</button><button data-w=erase title="Eraser">⌫</button><i></i>${COL.map((c,i)=>`<button class=sw data-c="${c}" style="background:${c}" aria-pressed=${i==1} title="Colour"></button>`).join("")}<i></i><button data-s=3 aria-pressed=false title="Thin">•</button><button data-s=6 aria-pressed=true title="Thick">●</button><i></i><button data-w=board aria-pressed=false title="Plain white board">⬜</button><button data-w=undo title="Undo">↶</button><button data-w=clear title="Clear everything">Clear</button><button data-w=close title="Hide the whiteboard">✕</button><span class=rsz title="Drag to resize">◢</span>`;
  document.body.append(wb,bar,tog);const ctx=cv.getContext("2d");
  function fit(){const d=devicePixelRatio||1,img=cv.width?ctx.getImageData(0,0,cv.width,cv.height):null;cv.width=innerWidth*d;cv.height=innerHeight*d;ctx.setTransform(d,0,0,d,0,0);if(img)ctx.putImageData(img,0,0);ctx.lineCap="round";ctx.lineJoin="round"}
- addEventListener("resize",()=>{if(wb.classList.contains("on"))fit()});
+ addEventListener("resize",()=>{if(wb.classList.contains("on")){fit();keepIn()}});
  const snap=()=>{hist.push({img:ctx.getImageData(0,0,cv.width,cv.height)});if(hist.length>40)hist.shift()};
  const pt=e=>({x:e.clientX,y:e.clientY});let fitted=false;
- function open(on){wb.classList.toggle("on",on);bar.classList.toggle("on",on);tog.classList.toggle("hid",on);if(on){if(!fitted){fit();fitted=true}setTool(tool)}else endText()}
- tog.onclick=()=>open(true);
+ function open(on){wb.classList.toggle("on",on);bar.classList.toggle("on",on);tog.setAttribute("aria-pressed",on);if(on){if(!fitted){fit();fitted=true}setTool(tool);requestAnimationFrame(keepIn)}else endText()}
+ tog.onclick=()=>open(!bar.classList.contains("on"));
  bar.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.c){col=b.dataset.c;bar.querySelectorAll("[data-c]").forEach(x=>x.setAttribute("aria-pressed",x==b));if(tool=="erase"||tool=="ptr")setTool("pen");return}
   if(b.dataset.s){size=+b.dataset.s;bar.querySelectorAll("[data-s]").forEach(x=>x.setAttribute("aria-pressed",x==b));if(tool=="ptr")setTool("pen");return}
@@ -6465,13 +6465,17 @@ document.addEventListener("click",()=>{if(verNew)setTimeout(verTry,300)});
  function endText(){if(!inp)return;const t=inp.innerText.trim(),r=inp.getBoundingClientRect(),c=inp.style.color;inp.remove();inp=null;if(!t)return;
   const d=document.createElement("div");d.className="wbt";d.dir="auto";d.textContent=t;d.style.left=r.left+"px";d.style.top=r.top+"px";d.style.color=c;wb.appendChild(d);hist.push({el:d})}
  // move the bar (drag the ⠿) and resize it (drag the ◢); remembered on this device
- function place(){if(pos){bar.style.left=pos.x+"px";bar.style.top=pos.y+"px";bar.style.bottom="auto";bar.style.transform=`scale(${scale})`;bar.style.transformOrigin="top left"}else{bar.style.transform=`translateX(-50%) scale(${scale})`}}
- try{const v=JSON.parse(localStorage.getItem("hvp_wbbar")||"null");if(v){pos=v.pos||null;scale=v.scale||1}}catch(e){}place();
+ function place(){if(!(scale>=.7&&scale<=1.8))scale=1;if(pos){bar.style.left=pos.x+"px";bar.style.top=pos.y+"px";bar.style.bottom="auto";bar.style.transform=`scale(${scale})`;bar.style.transformOrigin="top left"}else{bar.style.left="50%";bar.style.top="auto";bar.style.bottom="";bar.style.transform=`translateX(-50%) scale(${scale})`;bar.style.transformOrigin="bottom center"}}
+ // keep the bar on the screen: if it ended up outside (moved too far, smaller window), bring it back to the bottom
+ function keepIn(){if(!bar.classList.contains("on"))return;const r=bar.getBoundingClientRect();if(!r.width||r.right<60||r.left>innerWidth-60||r.bottom<20||r.top>innerHeight-20){pos=null;scale=1;place();save()}}
  const save=()=>{try{localStorage.setItem("hvp_wbbar",JSON.stringify({pos,scale}))}catch(e){}};
+ try{const v=JSON.parse(localStorage.getItem("hvp_wbbar")||"null");if(v){pos=v.pos||null;scale=v.scale||1}}catch(e){}place();
  function drag(el,onMove){el.addEventListener("pointerdown",e=>{e.preventDefault();el.setPointerCapture(e.pointerId);const r=bar.getBoundingClientRect(),st={x:e.clientX,y:e.clientY,l:r.left,t:r.top,s:scale,w:r.width};
-  const mv=ev=>onMove(ev,st),fin=()=>{el.removeEventListener("pointermove",mv);el.removeEventListener("pointerup",fin);save()};el.addEventListener("pointermove",mv);el.addEventListener("pointerup",fin)})}
- drag(bar.querySelector(".grip"),(e,st)=>{pos={x:Math.max(0,Math.min(innerWidth-40,st.l+e.clientX-st.x)),y:Math.max(0,Math.min(innerHeight-30,st.t+e.clientY-st.y))};place()});
- drag(bar.querySelector(".rsz"),(e,st)=>{if(!pos)pos={x:st.l,y:st.t};scale=Math.max(.7,Math.min(1.8,st.s*(st.w+e.clientX-st.x)/st.w));place()});
+  const mv=ev=>{if(Math.abs(ev.clientX-st.x)+Math.abs(ev.clientY-st.y)<3)return;onMove(ev,st)},fin=()=>{el.removeEventListener("pointermove",mv);el.removeEventListener("pointerup",fin);save()};el.addEventListener("pointermove",mv);el.addEventListener("pointerup",fin)})}
+ bar.querySelector(".grip").addEventListener("dblclick",()=>{pos=null;scale=1;place();save()});
+ const Z=()=>parseFloat(getComputedStyle(document.documentElement).zoom)||1;
+ drag(bar.querySelector(".grip"),(e,st)=>{const z=Z();pos={x:Math.max(0,Math.min(innerWidth-60,st.l+e.clientX-st.x))/z,y:Math.max(0,Math.min(innerHeight-40,st.t+e.clientY-st.y))/z};place()});
+ drag(bar.querySelector(".rsz"),(e,st)=>{if(!pos)pos={x:st.l/Z(),y:st.t/Z()};scale=Math.max(.7,Math.min(1.8,st.s*(st.w+e.clientX-st.x)/st.w));place()});
  addEventListener("keydown",e=>{if(e.key=="Escape"&&wb.classList.contains("on")&&!inp&&tool!="ptr")setTool("ptr")});
 })();
 </script>
