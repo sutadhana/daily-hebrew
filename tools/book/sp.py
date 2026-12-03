@@ -1,5 +1,5 @@
 # Unit 1 of the speaking-first path: source text, word table, checker and generator.
-import re,json,unicodedata,sys
+import re,json,unicodedata,sys,os
 N=lambda x:unicodedata.normalize('NFD',x)
 # word: (translit, meaning in context, lesson it enters, base word it is built on or None)
 RAW={
@@ -60,14 +60,64 @@ RAW={
 D={N(k):v for k,v in RAW.items()}
 used={}  # word -> list of lessons it appears in
 errs=[]
+DAG='ּ';SHVA='ְ';HIR='ִ';TSE='ֵ';SEG='ֶ';PAT='ַ';KAM='ָ'
+PFL={'ו':2,'ה':14,'ב':4,'ל':11,'מ':3,'ש':40,'כ':45}
+def clus(w):
+    k=1
+    while k<len(w) and '֑'<=w[k]<='ׇ': k+=1
+    return w[:k],w[k:]
+def base_gl(g,the):
+    g=g.split(' · ')[0]
+    if the: g=re.sub(r'^(a|an) ','',g)
+    return g
+def derive(w,depth=0):
+    if w in D: return D[w]
+    if depth>2 or len(w)<3: return None
+    K=N('כְּשֶׁ')
+    if w.startswith(K) and len(w)>len(K):
+        e=derive(w[len(K):],depth+1)
+        if e: return ('kshe'+e[0],'when '+base_gl(e[1],False),max(e[2],54),e[3] if len(e)>3 and e[3] else w[len(K):])
+    c,rest=clus(w);L0=c[0]
+    if L0 not in PFL or not rest: return None
+    marks=c[1:]
+    if L0=='ו':
+        tr='u' if DAG in marks else 'va' if (PAT in marks or KAM in marks) else 've';m='and';the=False
+    elif L0=='ה':
+        if not (PAT in marks or KAM in marks or SEG in marks): return None
+        tr='he' if SEG in marks else 'ha';m='the';the=True
+    elif L0 in 'בלכ':
+        the=PAT in marks or KAM in marks
+        v='a' if the else 'i' if HIR in marks else 'e'
+        tr={'ב':'b','ל':'l','כ':'k'}[L0]+v;m={'ב':'in','ל':'to','כ':'like'}[L0]+(' the' if the else '')
+    elif L0=='מ':
+        tr='me' if TSE in marks else 'mi';m='from';the=False
+    elif L0=='ש':
+        tr='she';m='that';the=False
+    cands=[rest]
+    c2,r2=clus(rest)
+    cands.append(c2.replace(DAG,'')+r2)
+    if DAG not in c2: cands.append(c2[0]+DAG+c2[1:]+r2)
+    cands=[N(c) for c in cands]
+    cands=[c for c in cands if c in D]+[c for c in cands if c not in D]
+    for cand in cands:
+        e=derive(cand,depth+1)
+        if not e: continue
+        bt=e[0]
+        sep="'" if bt[:1] in 'aeiou' and tr[-1] in 'aeiou' else ''
+        les=max(e[2],PFL[L0])
+        return (tr+sep+bt, m+' '+base_gl(e[1],the), les, e[3] if len(e)>3 and e[3] else cand)
+    return None
 def br(s,les):
     out=[]
     for tok in s.split(' '):
-        if re.fullmatch(r'[.,?!…·]+',tok): out.append(tok);continue
-        if re.fullmatch(r'\(?[A-Za-z]+\)?',tok): out.append(tok);continue
-        m=re.match(r'^(.*?)([.,?!…]*)$',tok);w,p=N(m.group(1)),m.group(2)
-        if w not in D: errs.append(f"L{les}: unknown word {w} in: {s}");continue
-        e=D[w]
+        if not tok: continue
+        if re.fullmatch(r'[.,?!…·=→]+',tok): out.append(tok);continue
+        if re.fullmatch(r'\(?[A-Za-z0-9:.]+\)?,?',tok): out.append(tok);continue
+        m=re.match(r'^(.*?)([.,?!…:;]*)$',tok);w,p=N(m.group(1)),m.group(2)
+        tag=''
+        if '@' in w: w,tag=w.split('@',1)
+        e=D.get(w+'@'+tag) if tag else derive(w)
+        if not e: errs.append(f"L{les}: unknown word {w}{'@'+tag if tag else ''} in: {s}");continue
         if e[2]>les: errs.append(f"L{les}: {w} is used before its lesson ({e[2]}) in: {s}")
         used.setdefault(w,set()).add(les)
         if len(e)>3 and e[3]: used.setdefault(N(e[3]),set()).add(les)
@@ -77,8 +127,8 @@ def sent(s,les): return ' // '.join(br(x.strip(),les) for x in s.split('//'))
 def pat(s,les): return re.sub(r'\[\[(.+?)\]\]',lambda m:'<span class=bkin dir=rtl>'+br(m.group(1),les)+'</span>',s)
 LESS=[]
 def L(n,t,he,sub,words,pats,dlg,ask,you,say,tbl=None,cj=None,u=1):
-    LESS.append({"id":"sp%d"%n,"u":u,"t":t,"he":he,"sub":sub,
-     "tb":[{"inf":br(i,n),"root":r,"f":[br(x,n) for x in fs]} for i,r,fs in (tbl or [])],
+    LESS.append({"n":n,"id":"sp%d"%n,"u":u,"t":t,"he":he,"sub":sub,
+     "tb":[{"inf":br(t[0],n),"root":t[1],"f":[br(x,n) for x in t[2]],"k":(t[3] if len(t)>3 else "p")} for t in (tbl or [])],
      "cj":[[sent(a,n),sent(b,n)] for a,b in (cj or [])],
      "w":[[w,D[N(w)][0],D[N(w)][1]] for w in words],
      "p":[pat(x,n) for x in pats],
@@ -292,12 +342,47 @@ L(12,"The רוצה family","שותה, רואה, עושה, קונה","The biggest
  tbl=[("לִרְצוֹת","ר-צ-ה",["רוֹצֶה","רוֹצָה","רוֹצִים","רוֹצוֹת"])],
  cj=[("לִשְׁתּוֹת · הִיא","הִיא שׁוֹתָה"),("לִשְׁתּוֹת · אֲנַחְנוּ","אֲנַחְנוּ שׁוֹתִים"),("לִרְאוֹת · הוּא","הוּא רוֹאֶה"),("לִרְאוֹת · הֵן","הֵן רוֹאוֹת"),("לַעֲשׂוֹת · אַתָּה","אַתָּה עוֹשֶׂה"),("לַעֲשׂוֹת · אַתֶּם","אַתֶּם עוֹשִׂים"),("לִקְנוֹת · אַתְּ","אַתְּ קוֹנָה"),("לִקְנוֹת · הֵם","הֵם קוֹנִים"),("לִשְׁתּוֹת · אַתֶּן","אַתֶּן שׁוֹתוֹת"),("לַעֲשׂוֹת · הִיא","הִיא עוֹשָׂה"),("לִרְאוֹת · אֲנִי (a woman)","אֲנִי רוֹאָה"),("לִקְנוֹת · אֲנִי (a man)","אֲנִי קוֹנֶה")],u=2)
 
+def add(d):
+    for k,v in d.items():
+        kk=N(k.split('@')[0])+('@'+k.split('@')[1] if '@' in k else '')
+        D[kk]=v
+SUBP=["(a man)","(a woman)","(men, or a group)","(women)"]
+def V(les,inf,itr,ig,fs,trs,g1,g3,base=None):
+    """present: fs/trs = 4 forms; g1 = 'write', g3 = 'writes'"""
+    d={inf:(itr,ig,les)}
+    gl=[f"{g1}, {g3} (a man)",f"{g1}, {g3} (a woman)",f"{g1} (men, or a group)",f"{g1} (women)"]
+    for f,t,g in zip(fs,trs,gl):
+        k=f if N(f) not in D or D[N(f)][1]==g else f  # same key overwrites
+        d[k]=(t,g,les,inf)
+    add(d)
+PRN8=["I","you (a man)","you (a woman)","he","she","we","you (a group)","they"]
+def PAST(les,inf,fs,trs,g,tag=None):
+    """8 past forms: אני אתה את הוא היא אנחנו אתם הם"""
+    d={}
+    gl=[f"I {g}",f"you {g} (to a man)",f"you {g} (to a woman)",f"he {g}",f"she {g}",f"we {g}",f"you {g} (to a group)",f"they {g}"]
+    for i,(f,t) in enumerate(zip(fs,trs)):
+        key=f+('@'+tag if tag and i in (3,4) else '')
+        if N(f) in D and not tag: continue
+        d[key]=(t,gl[i],les,inf)
+    add(d)
+def FUT(les,inf,fs,trs,g):
+    """8 future forms; the you(m) and she forms are spelled the same: she gets @she"""
+    d={}
+    gl=[f"I will {g}",f"you will {g} (to a man)",f"you will {g} (to a woman)",f"he will {g}",f"she will {g}",f"we will {g}",f"you will {g} (to a group)",f"they will {g}"]
+    for i,(f,t) in enumerate(zip(fs,trs)):
+        key=f+('@she' if i==4 else '')
+        d[key]=(t,gl[i],les,inf)
+    add(d)
+import glob
+for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),"u*.py"))): exec(open(f).read())
 # ---- checker ----
 if errs: print("\n".join(errs)); sys.exit(1)
 print("lesson | new words | words that never come back later")
-for n in range(1,13):
+for n in range(1,max(x["n"] for x in LESS)+1):
     new=[w for w,e in D.items() if e[2]==n and not (len(e)>3 and e[3]) and w!=N('וְ')]
     lonely=[w for w in new if not any(x>n for x in used.get(w,[]))]
     cnt=min([len([x for x in used.get(w,[]) if x>n]) for w in new] or [0])
     print(n,"|",len(new),"|",len(lonely),' '.join(lonely))
-open('sp.js','w').write("const BKSP = "+json.dumps(LESS,ensure_ascii=False,indent=0)+";\n")
+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"sp.js"),'w').write("const BKSP = "+json.dumps(LESS,ensure_ascii=False,indent=0)+";\n")
+if __name__=="__main__" and len(sys.argv)>1:
+    for w in sys.argv[1:]: print(w, derive(N(w)))
