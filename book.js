@@ -941,7 +941,7 @@ document.addEventListener("click",e=>{
  if(a=="bchk"){const ans=[...line.children].map(c=>it._w[+c.dataset.j].w).join(" ");if(!ans)return;const ok=it.a.find(x=>bkPlain(x)==bkPlain(ans));
   if(ok){bkRec(k,{d:1,r:r.w&&r.w.length?0:1,ok});bkRedraw(k)}else{const w=[...(r.w||[])];if(!w.includes(ans))w.push(ans);const first=!(r.w&&r.w.length);bkRec(k,Object.assign({w,w0:w,m:(r.m||0)+(first?1:0)},bkSnap(it,r)));line.classList.add("bad");if(!card.querySelector(".bqw")){const d=document.createElement("div");d.className="bqw bad";d.textContent="Almost! Check the word order and the forms.";card.appendChild(d)}card.classList.add("miss")}return}
  if(a=="bshow"){bkRec(k,Object.assign({d:1,r:0,sh:1,ok:it.a[0],m:(r.m||0)+(r.w&&r.w.length?0:1)},bkSnap(it,r)));return bkRedraw(k)}
- if(a=="frev"){it._open=1;return bkRedraw(k)}
+ if(a=="frev"){it._open=1;bkAutoCov(card);return bkRedraw(k)}
  if(a=="fgot"){bkRec(k,{d:1,r:1});return bkRedraw(k)}
  if(a=="fmiss"){bkRec(k,Object.assign({d:1,r:0,m:(r.m||0)+1},bkSnap(it,r)));return bkRedraw(k)}
 });
@@ -1127,6 +1127,8 @@ function bkCovView(){bkChapters();const all=bkCovAll(),o=bkCovOrder(),who=bkWho(
    if(parts.has("talk")&&ch.talk)body+=ch.talk()}
   return `<section class=bksec style="margin-top:26px"><div class=bksh2><span class=bknum data-nonk=1>${++n}</span><h3>${esc(ch.t)}</h3><button type=button class="bkbtn gh sm" style="margin-left:auto" data-bk="ch:${c}">The whole chapter →</button></div>${body}</section>`}).join("")}`}
 /* ---------- "covered in class": the teacher ticks what was done together ---------- */
+// Showing the answer in a lesson counts as covered: no second click on "Covered?"
+function bkAutoCov(card){try{if(!(typeof TCH!="undefined"&&TCH&&BK.stu)||!card)return;const b=card.querySelector(".bkcov[data-ck]");if(!b)return;const ck=b.dataset.ck;if(bkCovOn(ck))return;const r0=BK.st[ck]||{};bkRec(ck,{d:1,t0:r0.t0||bkNow()});const root=document.querySelector(".bkm2");if(root)setTimeout(()=>bkStopMark(root),0)}catch(e){}}
 const bkCovKey=k=>{const i=k.indexOf("|");return k.slice(0,i)+"|cov:"+k.slice(i+1)};
 const bkCovOn=ck=>!!(BK.st[ck]&&BK.st[ck].d);
 function bkCovBtn(ck){const on=bkCovOn(ck);if(BK.view=="cov"&&!(typeof TCH!="undefined"&&TCH&&BK.stu))return"";

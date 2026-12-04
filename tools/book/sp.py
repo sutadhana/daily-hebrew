@@ -384,6 +384,8 @@ for n in sorted(set(x["n"] for x in LESS)):
     cnt=min([len([x for x in used.get(w,[]) if x>n]) for w in new] or [0])
     print(n,"|",len(new),"|",len(lonely),' '.join(lonely))
 LESS.sort(key=lambda x:x["n"])
-open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"sp.js"),'w').write("const BKSP = "+json.dumps(LESS,ensure_ascii=False,indent=0)+";\n")
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from vfix import fix_text   # "and" is always "ve": וּ -> וְ / וֶ, u- -> ve-
+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"sp.js"),'w').write(fix_text("const BKSP = "+json.dumps(LESS,ensure_ascii=False,indent=0)+";\n")[0])
 if __name__=="__main__" and len(sys.argv)>1:
     for w in sys.argv[1:]: print(w, derive(N(w)))
