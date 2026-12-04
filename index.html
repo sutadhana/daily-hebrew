@@ -347,7 +347,7 @@ body{text-wrap:pretty}h1,h2,h3,h4,button,small,label,.bkci span{text-wrap:balanc
 <p><noscript>This app needs JavaScript to run. Please turn it on in your browser.</noscript></p>
 </section></main><div id="ov"></div>
 <footer class=appcredit><a href="https://resightit.com/?utm_source=practice-app&utm_medium=footer&utm_campaign=website-credit" target="_blank" rel="noopener"><svg width=18 height=18 viewBox="0 0 64 64" fill=none aria-hidden=true><circle cx=32 cy=32 r=29 fill="#E9E3DC" stroke="currentColor" stroke-width=3 /><path d="M23 46V18h10.5a8 8 0 0 1 0 16H23M33.5 34l8.5 12" stroke="currentColor" stroke-width=5 stroke-linecap=round stroke-linejoin=round /><circle cx=48.5 cy=45.5 r=4.5 fill="#B47B5E"/></svg><span>Website by <b>ReSight·it</b></span></a></footer>
-<script src="book-content.js?v=19"></script><script src="book.js?v=31"></script>
+<script src="book-content.js?v=19"></script><script src="book.js?v=32"></script>
 <script>
 // ---- teacher mode: practise as one of my students; each profile keeps its own progress on this device ----
 const PROFS=[["barbara","Barbara"],["david","David"],["diana","Diana"],["ezra","Ezra"],["sarah","Sarah"],["sarai","Sarai"],["valeria","Valeria"]];
@@ -2798,7 +2798,7 @@ const mlist=a=>a.length?`<ul class=ml>${a.map(m=>`<li><b dir=rtl>${m.he}</b><sma
 let UID=null,DB=null,TEACH=false,tab='home',NAME='';
 try{history.scrollRestoration='manual'}catch(e){}
 try{const u=new URL(location.href);if(u.searchParams.has('v')){u.searchParams.delete('v');history.replaceState(null,'',u.toString())}}catch(e){}
-try{const t=sessionStorage.getItem('hvp_rtab');if(t){tab=t;sessionStorage.removeItem('hvp_rtab');sessionStorage.setItem('hvp_rbk','1')}}catch(e){}
+try{const t=sessionStorage.getItem('hvp_rtab');if(t){tab=t;sessionStorage.removeItem('hvp_rtab');sessionStorage.setItem('hvp_rbk','1')}else{const c=sessionStorage.getItem('hvp_curtab');if(c){tab=c;if(c=='book')sessionStorage.setItem('hvp_rbk','1')}}}catch(e){}
 try{NAME=localStorage.getItem('hvpn')||''}catch(e){}
 const esc=s=>{const d=document.createElement('div');d.textContent=s;return d.innerHTML.replace(/'/g,'&#39;')};
 const pct=(a,b)=>b?Math.round(a/b*100):0;
@@ -4625,7 +4625,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-trt]");if(
 try{if(localStorage.getItem("hvp_tr")==="0"){opt.tr=false;document.body.classList.add("notr")}}catch(e){}
 let syT=0;
 function sync(){if(!DB||!UID||PROF)return;clearTimeout(syT);syT=setTimeout(()=>{DB.doc('progress/'+UID).set({name:NAME||'Student',store,u:Date.now(),sum:mkSum()}).catch(()=>{})},1500)}
-const show=()=>{tab=='book'&&typeof book=='function'?book():tab=='read'?reader():tab=='words'?words():tab=='prog'?prog():tab=='stu'?stu():tab=='hist'?hist():home();if(typeof bkHwInject=='function')bkHwInject();if(typeof verTry=='function')verTry()};
+const show=()=>{try{sessionStorage.setItem('hvp_curtab',tab)}catch(e){}tab=='book'&&typeof book=='function'?book():tab=='read'?reader():tab=='words'?words():tab=='prog'?prog():tab=='stu'?stu():tab=='hist'?hist():home();if(typeof bkHwInject=='function')bkHwInject();if(typeof verTry=='function')verTry()};
 const APPN="Daily Hebrew";
 function profBar(){
  const bk=tab=='book'&&typeof BK!='undefined',acc=bk&&BK.studs&&BK.studs.length?BK.studs:[],cu=bk&&BK.stu.startsWith('u:')?BK.stu:'';
@@ -6028,6 +6028,7 @@ function nkSet(on){NKD=!!on;try{localStorage.setItem("hvp_nkd",on?"1":"0")}catch
  document.querySelectorAll("[data-nkd]").forEach(b=>b.setAttribute("aria-pressed",NKD));
  if(NKD)nkWalk(document.body);else{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;const a=[];while(n=w.nextNode())if(NKOUT.get(n)===n.nodeValue)a.push(n);a.forEach(n=>{n.nodeValue=NKORIG.get(n);NKOUT.delete(n)})}}
 document.addEventListener("click",e=>{if(e.target.closest("[data-nkd]"))nkSet(!NKD)});
+addEventListener('pagehide',()=>{try{sessionStorage.setItem('hvp_curtab',tab);sessionStorage.setItem('hvp_rsy',String(Math.round(scrollY)));if(tab=='book'&&typeof bkUiSave=='function')bkUiSave()}catch(e){}});
 lesLoad();if(typeof bkHwIn=="function")bkHwIn();show();try{const sy=sessionStorage.getItem('hvp_rsy');if(sy!==null){sessionStorage.removeItem('hvp_rsy');setTimeout(()=>scrollTo(0,+sy),60)}else scrollTo(0,0)}catch(e){}nkWalk(document.body);
 </script>
 <script>
@@ -6411,7 +6412,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&GRS.pop){GRS.pop=nul
 <script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script><script>
 // ---- automatic update: check a tiny version file when the app opens, when it comes back to the screen,
 // and every 30 minutes. Reload only when something changed, and only when the student is not in the middle of something.
-const APP_VER="v84";let verNew=0;
+const APP_VER="v85";let verNew=0;
 let verTo="";
 async function verCheck(){if(document.hidden||!navigator.onLine||!/^https?:$/.test(location.protocol))return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
  if(v&&v!==APP_VER){let tried="";try{tried=sessionStorage.getItem("hvp_vtry")||""}catch(e){}if(tried===v)return;verTo=v;verNew=1;verTry()}}catch(e){}}

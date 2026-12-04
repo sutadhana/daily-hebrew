@@ -86,7 +86,7 @@ body.notr .bktbl td.t{display:none}
 .bkrule .bkpt{padding:14px 0 4px;border-top:1px dashed var(--bkrl)}.bkrule .bkpt:first-of-type{border-top:0;padding-top:4px}
 .bkaen{margin:12px 0 4px;display:flex;flex-direction:column;gap:2px}.bkaent{font-size:1.15rem;color:var(--fg)}
 .bkchips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}.bkchip{display:inline-flex;flex-direction:column;align-items:center;gap:1px;background:var(--card);border:1px solid var(--bkrl);border-radius:14px;padding:8px 14px 7px;min-width:84px}.bkchh{font-size:1.35rem;font-weight:600;line-height:1.2}.bkchh .hw.hwi>span{font-size:1em}.bkcht{color:var(--mut);font-size:.82rem;font-weight:400;font-family:inherit}.bkchg{color:var(--fg);font-size:.82rem;font-weight:400;font-family:inherit;font-style:italic;opacity:.85;text-align:center;max-width:180px}
-.bknwr{white-space:nowrap}.bkinl{white-space:nowrap}.bkinh{font-size:1.12em;font-weight:600}.bkinh .hw.hwi>span{font-size:1em}.bkint{color:var(--mut);font-size:.82em}
+.bkmean{font-weight:700;background:rgba(197,138,18,.17);border-radius:5px;padding:0 4px;color:var(--fg);font-style:normal}.bknwr{white-space:nowrap}.bkinl{white-space:nowrap}.bkinh{font-size:1.12em;font-weight:600}.bkinh .hw.hwi>span{font-size:1em}.bkint{color:var(--mut);font-size:.82em}
 .bkabln{margin:0 0 6px;line-height:1.55}.bkabln:last-child{margin:0}
 .bkpt .bkp{line-height:1.65;margin:0 0 12px;max-width:640px}
 .bk .hw.hwi{display:inline-flex;flex-direction:row;direction:ltr;align-items:baseline;gap:.3em;vertical-align:baseline;padding:0 2px;margin:0}
@@ -463,7 +463,7 @@ function bkProse(s){
   ex.forEach(([h,e,kind])=>{if(kind=="chip"){const T=[...h.matchAll(/\{([^{}|]+)\|([^{}|]*)\|([^{}]*)\}/g)];if(T.length){const g=T.length==1?T[0][3].split(" · ")[0]:"";chips.push(`<span class=bkchip><span class=bkchh dir=rtl>${T.map(t=>bkWN(t[1],"",t[3],1)).join(" ")}</span><small class=bkcht>${esc(T.map(t=>t[2]).join(" "))}</small>${g?`<small class=bkchg>${esc(g)}</small>`:""}</span>`);return}}
    fc();out.push(`<div class="bkpills bkexs"><div class=bkpill><div class=bkrow><span class=bkhe dir=rtl>${bkTN(h)}</span>${auBtn(bkPlainN(h))}</div>${e?`<small>${e}</small>`:""}</div></div>`)});fc();ex=[]};
  const emph=t=>t.replace(/\bmeans (?!<)([a-z][a-z' ]{0,24}?)(?=\s*[:.,;)]|$)/g,'means <b>$1</b>');
- const flushPre=()=>{const t=pre.replace(/^[\s,.;]+/,"");if(t.replace(/<[^>]*>/g,"").replace(/\b(and|or)\b/g,"").replace(/[\s,.;:]/g,"")){flushEx();out.push(`<p class=bkp>${bkInl(emph(t))}</p>`)}pre=""};
+ const flushPre=()=>{const t=pre.replace(/^[\s,.;]+/,"");if(t.replace(/<[^>]*>/g,"").replace(/\b(and|or)\b/g,"").replace(/[\s,.;:]/g,"")){flushEx();out.push(`<p class=bkp>${bkInl(t)}</p>`)}pre=""};
  const upd=txt=>{const plain=txt.replace(/<[^>]*>/g,"");if(/^[\s.,;!?]*[A-Z]/.test(plain))colon=false;const segs=plain.split(/[.!?](?:\s+|$)(?=[A-Z<"(]|$)/);if(segs.length>1)colon=/:/.test(segs[segs.length-1]);else if(/:/.test(plain))colon=true};
  upd(P[0]||"");pre=P[0]||"";
  for(let i=1;i<P.length;i+=2){const x=P[i];let after=P[i+1]||"";
@@ -484,7 +484,14 @@ function bkProse(s){
   P[i+1]=after;upd(after);pre+=after}
  flushPre();flushEx();return out.join("")}
 // Hebrew inside an English sentence: the Hebrew words together, then their sound in grey, as one unit
-function bkInl(t){t=String(t).replace(/(^|[\s(])([\u05D0-\u05EA][\u0591-\u05C7]*)(?=[\s,.)]|$)/g,'$1<span class=bkinh dir=rtl>$2</span>');return bkTNi(String(t).replace(/<span class=bkin dir=rtl>([^]*?)<\/span>([.,:;!?]*)/g,(m0,inner,p)=>{const toks=[...inner.matchAll(/\{([^{}|]+)\|([^{}|]*)\|([^{}]*)\}/g)];if(!toks.length)return m0;
+// The English meaning of a Hebrew word stands out, so it reads as "this is what it means", not as part of the sentence
+function bkEm(t){return String(t)
+ .replace(/\bmeans:?\s+(?:<b>([^<]{1,40})<\/b>|(?!<)([a-zA-Z][a-zA-Z' \-]{0,30}?))(?=\s*[:.,;)!?]|$)/g,(m,a,b)=>`means <b class=bkmean>${a||b}</b>`)
+ .replace(/(<\/span>)(\s*=\s*)(?!<)([A-Za-z][^<.,;:!?]{0,40})/g,'$1$2<b class=bkmean>$3</b>')
+ .replace(/(<\/span>)\s*\((?!<)([a-z][^)<]{0,30})\)/g,'$1 (<b class=bkmean>$2</b>)')
+ .replace(/(\b(?:is|are|means)\s+(?:both\s+|also\s+)?)<b>([^<]{1,30})<\/b>/g,'$1<b class=bkmean>$2</b>')
+ .replace(/(<b class=bkmean>[^<]*<\/b>\s+(?:and|or)\s+)<b>([^<]{1,30})<\/b>/g,'$1<b class=bkmean>$2</b>')}
+function bkInl(t){t=bkEm(t);t=String(t).replace(/(^|[\s(])([\u05D0-\u05EA][\u0591-\u05C7]*)(?=[\s,.)]|$)/g,'$1<span class=bkinh dir=rtl>$2</span>');return bkTNi(String(t).replace(/<span class=bkin dir=rtl>([^]*?)<\/span>([.,:;!?]*)/g,(m0,inner,p)=>{const toks=[...inner.matchAll(/\{([^{}|]+)\|([^{}|]*)\|([^{}]*)\}/g)];if(!toks.length)return m0;
   return `<span class=bkinl><span dir=rtl class=bkinh>${toks.map(t=>bkWN(t[1],"",t[3],1)).join(" ")}</span> <small class=bkint>${esc(toks.map(t=>t[2]).join(" "))}</small>${p}</span>`}))}
 const bkNwr=t=>String(t).replace(/(<span class=bkin dir=rtl>[^<]*?<\/span>)([.,:;!?]+)/g,'<span class=bknwr>$1$2</span>');
 const bkPlainN=s=>String(s).replace(/\{([^{}|]+)\|[^{}]*\}/g,"$1");
