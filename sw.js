@@ -1,5 +1,5 @@
 // Offline support. Bump VERSION whenever you publish a new index.html.
-const VERSION = "v82";
+const VERSION = "v83";
 const CACHE = "daily-hebrew-" + VERSION;
 // Sentence audio: kept in its own store that survives app updates, so a clip played once works offline.
 const AUDIO = "daily-hebrew-audio-4"; // raise the number whenever clips are re-recorded, so phones drop the old ones

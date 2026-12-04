@@ -6390,7 +6390,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&GRS.pop){GRS.pop=nul
 <script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script><script>
 // ---- automatic update: check a tiny version file when the app opens, when it comes back to the screen,
 // and every 30 minutes. Reload only when something changed, and only when the student is not in the middle of something.
-const APP_VER="v82";let verNew=0;
+const APP_VER="v83";let verNew=0;
 let verTo="";
 async function verCheck(){if(document.hidden||!navigator.onLine||!/^https?:$/.test(location.protocol))return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
  if(v&&v!==APP_VER){let tried="";try{tried=sessionStorage.getItem("hvp_vtry")||""}catch(e){}if(tried===v)return;verTo=v;verNew=1;verTry()}}catch(e){}}
@@ -6432,7 +6432,7 @@ document.addEventListener("click",()=>{if(verNew)setTimeout(verTry,300)});
 #wbbar .grip{cursor:grab;color:var(--mut);padding:3px 4px;touch-action:none}
 #wbbar .rsz{cursor:nwse-resize;color:var(--mut);touch-action:none}
 .wbt{position:fixed;font:500 34px "Calibri Light",Calibri,"Noto Sans Hebrew",Arial,sans-serif;padding:3px 7px;white-space:pre;pointer-events:none;line-height:1.25}
-#wbin{position:fixed;z-index:9999;border:1px dashed var(--ac);background:rgba(255,255,255,.85);font:500 34px "Calibri Light",Calibri,"Noto Sans Hebrew",Arial,sans-serif;padding:2px 6px;outline:0;min-width:120px;border-radius:6px;pointer-events:auto}
+#wbin{position:fixed;z-index:9999;border:1px dashed var(--ac);background:rgba(255,255,255,.9);font:500 34px "Calibri Light",Calibri,"Noto Sans Hebrew",Arial,sans-serif;padding:2px 6px;outline:0;width:140px;border-radius:6px;pointer-events:auto;box-sizing:content-box}
 </style>
 <script>
 // Teacher whiteboard: draw or type on top of the page during a lesson. Nothing is saved.
@@ -6466,10 +6466,14 @@ document.addEventListener("click",()=>{if(verNew)setTimeout(verTry,300)});
  function line(a,b){style();ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
  function dot(a){style();ctx.beginPath();ctx.arc(a.x,a.y,(tool=="erase"?size*5:size)/2,0,7);ctx.fill()}
  let inp=null;
- function startText(p){endText();inp=document.createElement("div");inp.id="wbin";inp.contentEditable="true";inp.dir="auto";inp.style.left=p.x+"px";inp.style.top=(p.y-24)+"px";inp.style.color=col;document.body.appendChild(inp);setTimeout(()=>inp&&inp.focus(),0);
-  inp.addEventListener("keydown",e=>{if(e.key=="Enter"&&!e.shiftKey){e.preventDefault();endText()}if(e.key=="Escape"){inp.remove();inp=null}})}
- function endText(){if(!inp)return;const t=inp.innerText.trim(),r=inp.getBoundingClientRect(),c=inp.style.color;inp.remove();inp=null;if(!t)return;
-  const d=document.createElement("div");d.className="wbt";d.dir="auto";d.textContent=t;d.style.left=r.left+"px";d.style.top=r.top+"px";d.style.color=c;wb.appendChild(d);hist.push({el:d})}
+ // text: a plain input box (so the app's automatic vowels never touch what you type), placed exactly at the click
+ const ZZ=()=>parseFloat(getComputedStyle(document.documentElement).zoom)||1;
+ function startText(p){endText();const z=ZZ();inp=document.createElement("input");inp.type="text";inp.id="wbin";inp.dir="auto";inp.setAttribute("data-nonk","1");inp.autocomplete="off";inp.spellcheck=false;
+  inp.style.left=(p.x/z)+"px";inp.style.top=(p.y/z-26)+"px";inp.style.color=col;document.body.appendChild(inp);setTimeout(()=>inp&&inp.focus(),0);
+  inp.addEventListener("keydown",e=>{e.stopPropagation();if(e.key=="Enter"){e.preventDefault();endText()}if(e.key=="Escape"){inp.remove();inp=null}});
+  inp.addEventListener("input",()=>{inp.style.width=Math.max(140,(inp.value.length+2)*19)+"px"});const me=inp;inp.addEventListener("blur",()=>setTimeout(()=>{if(inp===me)endText()},0))}
+ function endText(){if(!inp)return;const t=inp.value.trim(),l=inp.style.left,tp=inp.style.top,c=inp.style.color;inp.remove();inp=null;if(!t)return;
+  const d=document.createElement("div");d.className="wbt";d.dir="auto";d.setAttribute("data-nonk","1");d.textContent=t;d.style.left=l;d.style.top=tp;d.style.color=c;wb.appendChild(d);hist.push({el:d})}
  // move the bar (drag the ⠿) and resize it (drag the ◢); remembered on this device
  function place(){if(!(scale>=.7&&scale<=1.8))scale=1;if(pos){bar.style.left=pos.x+"px";bar.style.top=pos.y+"px";bar.style.bottom="auto";bar.style.transform=`scale(${scale})`;bar.style.transformOrigin="top left"}else{bar.style.left="50%";bar.style.top="auto";bar.style.bottom="";bar.style.transform=`translateX(-50%) scale(${scale})`;bar.style.transformOrigin="bottom center"}}
  // keep the bar on the screen: if it ended up outside (moved too far, smaller window), bring it back to the bottom
