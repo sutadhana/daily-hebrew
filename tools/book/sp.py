@@ -125,8 +125,31 @@ def br(s,les):
     return ' '.join(out)
 def sent(s,les): return ' // '.join(br(x.strip(),les) for x in s.split('//'))
 def pat(s,les): return re.sub(r'\[\[(.+?)\]\]',lambda m:'<span class=bkin dir=rtl>'+br(m.group(1),les)+'</span>',s)
+NIK=re.compile('[\u0591-\u05C7]')
+def fem(f):
+    """the women's form next to a men's form: a final ם becomes ן (לָכֶם → לָכֶן, כְּתַבְתֶּם → כְּתַבְתֶּן); other forms are the same for both"""
+    w,_,tag=f.partition('@');last=w.split(' ')[-1]
+    if NIK.sub('',last).endswith('ם'): return w[:w.rfind('ם')]+'ן'+w[w.rfind('ם')+1:]
+    return f
+def ten(t,les):
+    """person tables: אני אתה את הוא היא / אנחנו אתם אתן הם הן"""
+    if len(t)<4 or t[3]!='x' or len(t[2])!=8: return t
+    f=list(t[2]);w2,w3=fem(f[6]),fem(f[7])
+    for m,w,who in ((f[6],w2,2),(f[7],w3,3)):
+        if w==m: continue
+        for a,b in zip(m.split(' '),w.split(' ')):
+            if a==b or N(b) in D: continue
+            e=D.get(N(a))
+            assert e,('no entry for',a)
+            g=e[1].split(' · ')[0]
+            g=g.replace('(to men, or a group)','(to women)').replace('(men, or a group)','(women)')
+            assert 'women)' in g,('gloss',a,g)
+            tr=e[0][:-1]+'n' if e[0].endswith('m') else e[0]
+            D[N(b)]=(tr,g,e[2],e[3] if len(e)>3 else None)
+    return (t[0],t[1],f[:7]+[w2,f[7],w3],'x')
 LESS=[]
 def L(n,t,he,sub,words,pats,dlg,ask,you,say,tbl=None,cj=None,u=1,id=None):
+    if tbl: tbl=[ten(t,n) for t in tbl]
     LESS.append({"n":n,"id":id or "sp%d"%n,"u":u,"t":t,"he":he,"sub":sub,
      "tb":[{"inf":br(t[0],n),"root":t[1],"f":[br(x,n) for x in t[2]],"k":(t[3] if len(t)>3 else "p")} for t in (tbl or [])],
      "cj":[[sent(a,n),sent(b,n)] for a,b in (cj or [])],
@@ -359,7 +382,7 @@ PRN8=["I","you (a man)","you (a woman)","he","she","we","you (a group)","they"]
 def PAST(les,inf,fs,trs,g,tag=None):
     """8 past forms: אני אתה את הוא היא אנחנו אתם הם"""
     d={}
-    gl=[f"I {g}",f"you {g} (to a man)",f"you {g} (to a woman)",f"he {g}",f"she {g}",f"we {g}",f"you {g} (to a group)",f"they {g}"]
+    gl=[f"I {g}",f"you {g} (to a man)",f"you {g} (to a woman)",f"he {g}",f"she {g}",f"we {g}",f"you {g} (to men, or a group)",f"they {g}"]
     for i,(f,t) in enumerate(zip(fs,trs)):
         key=f+('@'+tag if tag and i in (3,4) else '')
         if N(f) in D and not tag: continue
@@ -374,7 +397,7 @@ def FUT(les,inf,fs,trs,g):
         d[key]=(t,gl[i],les,inf)
     add(d)
 import glob
-for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),"u*.py"))): exec(open(f).read())
+for f in sorted(glob.glob("/home/claude/gen/u*.py")): exec(open(f).read())
 # ---- checker ----
 if errs: print("\n".join(errs)); sys.exit(1)
 print("lesson | new words | words that never come back later")
@@ -386,6 +409,6 @@ for n in sorted(set(x["n"] for x in LESS)):
 LESS.sort(key=lambda x:x["n"])
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from vfix import fix_text   # "and" is always "ve": וּ -> וְ / וֶ, u- -> ve-
-open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"sp.js"),'w').write(fix_text("const BKSP = "+json.dumps(LESS,ensure_ascii=False,indent=0)+";\n")[0])
+open('/home/claude/gen/sp.js','w').write(fix_text("const BKSP = "+json.dumps(LESS,ensure_ascii=False,indent=0)+";\n")[0])
 if __name__=="__main__" and len(sys.argv)>1:
     for w in sys.argv[1:]: print(w, derive(N(w)))

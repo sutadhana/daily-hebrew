@@ -12,10 +12,10 @@ V(40,"לְקַוּוֹת","lekavot","to hope",["מְקַוֶּה","מְקַוָ�
 V(40,"לִמְצוֹא","limtso","to find",["מוֹצֵא","מוֹצֵאת","מוֹצְאִים","מוֹצְאוֹת"],["motse","motset","motsim","motsot"],"find","finds")
 add({
 "קוֹלְנוֹעַ":("kolno'a","a cinema",37),"תָּמִיד":("tamid","always",37),"מַהֵר":("maher","quickly, fast",37),"בַּסֶּרֶט":("baseret","in the movie (at the cinema)",37,"סֶרֶט"),
-"אִתִּי":("iti","with me",38),"אִתְּךָ":("itcha","with you (to a man)",38,"אִתִּי"),"אִתָּךְ":("itach","with you (to a woman)",38,"אִתִּי"),"אִתּוֹ":("ito","with him",38,"אִתִּי"),"אִתָּהּ":("ita","with her",38,"אִתִּי"),"אִתָּנוּ":("itanu","with us",38,"אִתִּי"),"אִתְּכֶם":("itchem","with you (to a group)",38,"אִתִּי"),"אִתָּם":("itam","with them",38,"אִתִּי"),
-"אֵצֶל":("etsel","at (someone's place)",38),"אֶצְלִי":("etsli","at my place",38,"אֵצֶל"),"אֶצְלְךָ":("etslecha","at your place (to a man)",38,"אֵצֶל"),"אֶצְלֵךְ":("etslech","at your place (to a woman)",38,"אֵצֶל"),"אֶצְלוֹ":("etslo","at his place",38,"אֵצֶל"),"אֶצְלָהּ":("etsla","at her place",38,"אֵצֶל"),"אֶצְלֵנוּ":("etslenu","at our place",38,"אֵצֶל"),"אֶצְלְכֶם":("etslechem","at your place (to a group)",38,"אֵצֶל"),"אֶצְלָם":("etslam","at their place",38,"אֵצֶל"),
+"אִתִּי":("iti","with me",38),"אִתְּךָ":("itcha","with you (to a man)",38,"אִתִּי"),"אִתָּךְ":("itach","with you (to a woman)",38,"אִתִּי"),"אִתּוֹ":("ito","with him",38,"אִתִּי"),"אִתָּהּ":("ita","with her",38,"אִתִּי"),"אִתָּנוּ":("itanu","with us",38,"אִתִּי"),"אִתְּכֶם":("itchem","with you (to men, or a group)",38,"אִתִּי"),"אִתָּם":("itam","with them (men, or a group)",38,"אִתִּי"),
+"אֵצֶל":("etsel","at (someone's place)",38),"אֶצְלִי":("etsli","at my place",38,"אֵצֶל"),"אֶצְלְךָ":("etslecha","at your place (to a man)",38,"אֵצֶל"),"אֶצְלֵךְ":("etslech","at your place (to a woman)",38,"אֵצֶל"),"אֶצְלוֹ":("etslo","at his place",38,"אֵצֶל"),"אֶצְלָהּ":("etsla","at her place",38,"אֵצֶל"),"אֶצְלֵנוּ":("etslenu","at our place",38,"אֵצֶל"),"אֶצְלְכֶם":("etslechem","at your place (to men, or a group)",38,"אֵצֶל"),"אֶצְלָם":("etslam","at their place (men, or a group)",38,"אֵצֶל"),
 "אוּלַי":("ulai","maybe",38),"הַבָּאָה":("haba'a","next (feminine) · בְּשַׁבָּת הַבָּאָה = next Saturday",38),"הַבָּא":("haba","next (masculine) · בַּשָּׁבוּעַ הַבָּא = next week",38,"הַבָּאָה"),"אַף":("af","no (one) · אַף אֶחָד = nobody",38),
-"אוֹתִי":("oti","me",39),"אוֹתְךָ":("otcha","you (to a man)",39,"אוֹתִי"),"אוֹתָךְ":("otach","you (to a woman)",39,"אוֹתִי"),"אוֹתוֹ":("oto","him, it",39,"אוֹתִי"),"אוֹתָהּ":("ota","her, it",39,"אוֹתִי"),"אוֹתָנוּ":("otanu","us",39,"אוֹתִי"),"אֶתְכֶם":("etchem","you (to a group)",39,"אוֹתִי"),"אוֹתָם":("otam","them",39,"אוֹתִי"),
+"אוֹתִי":("oti","me",39),"אוֹתְךָ":("otcha","you (to a man)",39,"אוֹתִי"),"אוֹתָךְ":("otach","you (to a woman)",39,"אוֹתִי"),"אוֹתוֹ":("oto","him, it",39,"אוֹתִי"),"אוֹתָהּ":("ota","her, it",39,"אוֹתִי"),"אוֹתָנוּ":("otanu","us",39,"אוֹתִי"),"אֶתְכֶם":("etchem","you (to men, or a group)",39,"אוֹתִי"),"אוֹתָם":("otam","them (men, or a group)",39,"אוֹתִי"),
 "יוֹפִי":("yofi","great!",39),"מְסִיבָּה":("mesiba","a party",39),"מְסִיבּוֹת":("mesibot","parties",39,"מְסִיבָּה"),"הַזֹּאת":("hazot","this (after a feminine word)",39,"זֹאת"),"הַזֶּה":("haze","this (after a masculine word)",39,"זֶה"),
 "שֶׁ":("she","that",40),"נִרְאֶה":("nir'e","seems · נִרְאֶה לִי שֶׁ… = I think that…",40),"נָכוֹן":("nachon","right, true",40),"רַעְיוֹן":("ra'ayon","an idea",40),"קָשֶׁה":("kashe","hard, difficult (masculine)",40),"קָשָׁה":("kasha","hard, difficult (feminine)",40,"קָשֶׁה"),
 })
@@ -42,7 +42,7 @@ L(37,"The נכנס family","נכנס, נשאר, נפגש","Go in, stay, meet, fa
 
 L(38,"With me, at my place","איתי, אצלי","Two small words with endings: with (עִם) and at someone's place (אֵצֶל).",
  ["אִתִּי","אֵצֶל","אוּלַי","הַבָּאָה","אַף"],
- ["First with a name: [[אֲנִי הוֹלֵךְ לַיָּם עִם דָּנָה.]] Then with an ending: [[עִם]] → [[אִתִּי]] (with me), [[אִתְּךָ]], [[אִתָּךְ]], [[אִתּוֹ]], [[אִתָּהּ]], [[אִתָּנוּ]], [[אִתְּכֶם]], [[אִתָּם]].",
+ ["First with a name: [[אֲנִי הוֹלֵךְ לַיָּם עִם דָּנָה.]] Then with an ending: [[עִם]] → [[אִתִּי]] (with me), [[אִתְּךָ]], [[אִתָּךְ]], [[אִתּוֹ]], [[אִתָּהּ]], [[אִתָּנוּ]], [[אִתְּכֶם]], [[אִתְּכֶן]], [[אִתָּם]], [[אִתָּן]].",
   "[[אֵצֶל]] = at someone's place: [[אֲנִי אֵצֶל דָּנָה.]] = I'm at Dana's. With an ending: [[אֶצְלִי]] = at my place, [[אֶצְלָהּ]] = at her place…",
   "[[אוּלַי]] = maybe. [[בְּשַׁבָּת הַבָּאָה]] = next Saturday. [[אַף אֶחָד]] = nobody."],
  [("יוסי","דָּנָה, אַתְּ רוֹצָה לָבוֹא אִתִּי לַיָּם?","Dana, do you want to come to the beach with me?"),("דנה","מָתַי?","When?"),("יוסי","בְּשַׁבָּת. גַּם דָּוִד בָּא אִתָּנוּ.","On Saturday. David is coming with us too."),("דנה","אֲנִי לֹא יְכוֹלָה. בְּשַׁבָּת אֲנִי אֵצֶל הַהוֹרִים שֶׁלִּי.","I can't. On Saturday I'm at my parents'."),("יוסי","אֵיפֹה הֵם גָּרִים?","Where do they live?"),("דנה","בְּחֵיפָה. אֲנִי אֶצְלָם כָּל שַׁבָּת.","In Haifa. I'm at their place every Saturday."),("יוסי","אָז אוּלַי בְּשַׁבָּת הַבָּאָה?","So maybe next Saturday?")],
@@ -61,7 +61,7 @@ L(38,"With me, at my place","איתי, אצלי","Two small words with endings: 
 
 L(39,"Me, you, him","אותי, אותך, אותו","אֶת with endings: I see you, I hear you, I know him.",
  ["אוֹתִי","לִשְׁמוֹעַ","לְהַכִּיר","יוֹפִי","מְסִיבָּה"],
- ["Remember [[אֶת]] from lesson 25? With a person-ending it means me, you, him…: [[אוֹתִי]] [[אוֹתְךָ]] [[אוֹתָךְ]] [[אוֹתוֹ]] [[אוֹתָהּ]] [[אוֹתָנוּ]] [[אֶתְכֶם]] [[אוֹתָם]].",
+ ["Remember [[אֶת]] from lesson 25? With a person-ending it means me, you, him…: [[אוֹתִי]] [[אוֹתְךָ]] [[אוֹתָךְ]] [[אוֹתוֹ]] [[אוֹתָהּ]] [[אוֹתָנוּ]] [[אֶתְכֶם]] [[אֶתְכֶן]] [[אוֹתָם]] [[אוֹתָן]].",
   "[[אֲנִי רוֹאֶה אוֹתְךָ.]] = I see you. [[אַתָּה שׁוֹמֵעַ אוֹתִי?]] = Can you hear me? (Very useful on Zoom.)",
   "[[מַכִּיר]] = know a person or a place: [[אַתָּה מַכִּיר אֶת דָּנָה?]] (Knowing a fact is another verb. It comes next lesson.)",
   "<b>This</b> after a noun: [[הַסֵּפֶר הַזֶּה]], [[הַמּוּסִיקָה הַזֹּאת]]."],
