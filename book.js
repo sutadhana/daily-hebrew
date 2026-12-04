@@ -85,6 +85,17 @@ body.notr .bktbl td.t{display:none}
 .bkmb{padding:2px 0 14px}
 .bkrule .bkpt{padding:14px 0 4px;border-top:1px dashed var(--bkrl)}.bkrule .bkpt:first-of-type{border-top:0;padding-top:4px}
 .bkaen{margin:12px 0 4px;display:flex;flex-direction:column;gap:2px}.bkaent{font-size:1.15rem;color:var(--fg)}
+.bkgoals{padding:16px 18px}.bkgoals.pre{background:var(--bkrb,var(--card))}.bkgoh{display:flex;align-items:center;gap:10px}.bkgoh small{margin-left:auto;color:var(--mut);font-weight:600}.bkgon{margin:6px 0 10px;color:var(--mut)}
+.bkgol{display:grid;gap:8px}.bkgo{display:flex;align-items:flex-start;gap:12px;text-align:left;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--bkrl,var(--bd));border-radius:12px;padding:10px 14px}button.bkgo{cursor:pointer}.bkgo i{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid var(--bkrl,var(--bd));font-style:normal;font-weight:700;color:#fff;font-size:.85rem}.bkgoals.pre .bkgo i{border:0;color:var(--bkgold,var(--ac));font-size:1.2rem;width:14px}.bkgo.on{border-color:var(--ac);background:rgba(90,120,90,.08)}.bkgo.on i{background:var(--ac);border-color:var(--ac)}
+.bkgoalsh{padding:14px 16px;margin:0 0 16px}.bkgrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}.bkgr{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--bkrl,var(--bd));border-radius:12px;padding:8px 12px;cursor:pointer;text-align:left}.bkgr span:first-child{font-weight:700}.bkgr small{color:var(--mut)}.bkgrd{display:flex;gap:4px}.bkgrd i{width:10px;height:10px;border-radius:50%;background:var(--bkrl,var(--bd))}.bkgrd i.on{background:var(--ac)}.bkgr.full{border-color:var(--ac)}
+.bkreal{padding:14px 16px}.bkreal .bkrle{display:none;color:var(--mut);font-style:italic}.bkreal.en .bkrle{display:block}.bkrlchat{display:flex;flex-direction:column;gap:8px;background:linear-gradient(180deg,rgba(120,150,110,.10),rgba(120,150,110,.04));border-radius:16px;padding:14px 12px;margin-top:10px}
+.bkrlm{align-self:flex-end;max-width:82%;background:var(--card);border:1px solid var(--bkrl,var(--bd));border-radius:16px 16px 4px 16px;padding:6px 12px 7px;box-shadow:0 1px 1px rgba(0,0,0,.05)}.bkrlm.b{align-self:flex-start;background:#e3f3d6;border-color:#cfe6bd;border-radius:16px 16px 16px 4px}:root[data-theme=dark] .bkrlm.b{background:#2f4128;border-color:#3d5434}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bkrlm.b{background:#2f4128;border-color:#3d5434}}
+.bknw{white-space:nowrap}.bkreal .bkrow,.bkwuhe .bkrow{display:flex;align-items:center;gap:8px;direction:rtl}.bkrlchat .bkrow{justify-content:flex-start}.bkreal .bkrow .bkhe{min-width:0}.bkrlchat .bkrow .bkhe,.bkrlpaper.note .bkrow .bkhe{flex:1;text-align:start}
+.bkrlw{display:block;font-size:.75rem;font-weight:700;color:var(--bkgold,var(--ac));text-align:right}.bkrlpaper{margin:10px auto 0;max-width:460px;text-align:center;border-radius:6px;padding:20px 18px 16px;background:#fffdf4;border:1px solid #e9dfc2;box-shadow:0 2px 8px rgba(80,60,20,.10);color:#2b2a26}.bkrlpaper .bkrow{justify-content:center}.bkrlpaper.sign{border-top:6px solid var(--bkgold,#c58a12)}.bkrlpaper.note{background:#fff7c2;border-color:#efe08a;transform:rotate(-.6deg);text-align:right}.bkrlpaper.note .bkrow{justify-content:flex-end}.bkrlpaper.menu{background:#2e3b30;color:#f3efe2;border:0}.bkrlpaper.menu .hwt,.bkrlpaper.menu .bkrle{color:#cfd8c8}
+.bkrlhd{font-size:1.25rem;font-weight:700;border-bottom:1px dashed rgba(0,0,0,.18);padding-bottom:8px;margin-bottom:8px}.bkrlpaper.menu .bkrlhd{border-color:rgba(255,255,255,.25)}.bkrll{padding:5px 0}
+#bkwu{position:fixed;inset:0;z-index:70;background:rgba(20,22,18,.55);display:grid;place-items:center;padding:16px}.bkwub{width:min(520px,100%);background:var(--card,#fff);color:var(--fg);border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.3);overflow:hidden}.bkwuh{display:flex;align-items:center;gap:12px;padding:14px 18px 10px}.bkwuh span{margin-left:auto;color:var(--mut);font-weight:600}.bkwux{border:0;background:none;font-size:1.1rem;cursor:pointer;color:var(--mut)}
+.bkwubar{height:5px;background:var(--bd);margin:0 18px;border-radius:9px;overflow:hidden}.bkwubar i{display:block;height:100%;background:var(--ac);transition:width .3s}.bkwuc{padding:26px 22px 14px;text-align:center;min-height:200px;display:flex;flex-direction:column;align-items:center;gap:12px}.bkwul{color:var(--mut);text-transform:uppercase;letter-spacing:.08em;font-size:.72rem;font-weight:700}.bkwuen{font-size:1.45rem;font-weight:600;line-height:1.3}.bkwuhe .bkhe{font-size:1.6rem}.bkwuhe .bkrow{justify-content:center}.bkwutr{display:block;color:var(--mut);margin-top:4px}.bkwuok{width:54px;height:54px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:1.6rem}.bkwunav{display:flex;justify-content:space-between;padding:6px 18px 18px}
+.wroot{margin-top:10px;padding-top:10px;border-top:1px solid var(--bd)}.wrh b{font-size:1.1rem}.wrh span{color:var(--mut)}.wrs{font-size:.8rem;color:var(--mut);margin:4px 0}.wrf{display:flex;flex-wrap:wrap;gap:6px}.wrw{display:inline-flex;flex-direction:column;align-items:center;background:var(--bg);border-radius:10px;padding:4px 10px}.wrw small{font-size:.75rem;color:var(--mut)}
 .bkpg{max-width:540px;margin:4px 0 18px;display:grid;gap:10px}.bkpgk{display:grid;grid-template-columns:1fr 1fr;direction:rtl;font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);text-align:center;padding:0 12px}
 .bkpgb{border:1px solid var(--bkrl,var(--bd));border-radius:16px;background:var(--card);padding:8px 12px 12px}.bkpgl{text-align:center;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bkgold,var(--ac));margin:0 0 6px}
 .bkpgg{display:grid;grid-template-columns:1fr 1fr;gap:8px;direction:rtl}.bkpgc{direction:ltr;display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center;border-radius:12px;padding:6px 8px 7px;background:var(--bg);min-width:0}.bkpgc.one{grid-column:1/-1;justify-self:center;width:calc(50% - 4px)}
@@ -630,6 +641,9 @@ function bkChapters(){
   const c=BKMAP.get(id);if(!c)return;c.ln=++ln;BKPATH.push(c);seg.push(c)});
  // review cards made from a chapter's own words and sentences
  if(typeof wMake=="function"&&!wMake._bk){const w0=wMake;wMake=function(id){if(id.startsWith("w:bk:")){const p=id.split(":"),x=bkCards(p[2])[+p[3]];return{meta:"From the Book · "+BKMAP.get(p[2]).t,full:{he:x.he,en:x.en},ans:{t:x.t}}}return w0(id)};wMake._bk=1;try{HDECK.bk="From the Book"}catch(e){}}
+ {const id="roots",c={id,t:"Roots: the logic of Hebrew",he:"שׁוֹרֶשׁ",sub:"Three letters, a whole family of words. How to guess a word you have never seen.",g:G.length,
+   learn:()=>bkRootsCh(),secs:()=>[{t:"Find the root",lead:"Read the word and say its three root letters, and what the family is about. Then tap to check.",keys:BKRQ.map((_,i)=>id+"|r:"+i),make:k=>{const q=BKRQ[+k.split(":").pop()];return{k,type:"flip",p:q[0],f:q[2],en:q[1]+" → "+q[3],pen:q[1],labs:["Word","Root"],btn:"Show answer"}}}]};
+  BKMAP.set(id,c);G.push({t:"Library · How Hebrew works",ch:[c]})}
  G.forEach(g=>{if(!/^(Unit |Library|Extra)/.test(g.t))g.t="Library · "+g.t});
  return G}
 let BKPATH=[],BKLTC=[];
@@ -642,7 +656,7 @@ function bkListenW(c){const ids=bkPracIds(c);if(ids.length<4)return null;const n
    for(const x of bkShuf(ids)){if(o.length>=3)break;let e="";try{e=wMake(x).full.en}catch(z){}if(e&&!seen.has(e)){seen.add(e);o.push({t:e,ok:false})}}
    return{k,type:"mc",listen:he,ins:"What does it mean?",o:bkOrder(o),a:en,why:"",full:{he,en},rev:1}}}}
 // one or two versions of a line ("to a man // to a woman"), each with its own audio
-function bkLines(txt,en,tags){const a=String(txt).split(" // ");return a.map((x,i)=>`<div class=bklrow><span class="bql bkhe" dir=rtl>${/\{/.test(x)?bkTN(x):bkS(x,"",en||"")}</span>${a.length>1?`<small class=bklt>${tags[i]||""}</small>`:""}${/…/.test(x)?"":auBtn(bkPlainN(x))}</div>`).join("")}
+function bkLines(txt,en,tags){const a=String(txt).split(" // ");return a.map((x,i)=>`<div class=bklrow><span class="bql bkhe" dir=rtl>${/\{/.test(x)?bkTN(x):bkS(x,"",en||"")}</span>${a.length>1?`<small class=bklt>${tags[i]||""}</small>`:""}${/…/.test(x)||/^[\u05D0-\u05EA](-[\u05D0-\u05EA])+$/.test(bkPlainN(x).trim())?"":auBtn(bkPlainN(x))}</div>`).join("")}
 addEventListener("load",()=>{try{bkChapters()}catch(e){}});
 // five sentences of the chapter to listen to
 function bkListen(c,id){const all=[];c.secs.forEach(s=>{if(s.nohw||s.plain||/^For later/.test(s.t))return;s._rows.forEach(r=>{const f=r.split("|").map(x=>x.trim());
@@ -679,7 +693,8 @@ const BKPRP=["אני","אתה","את","הוא","היא","אנחנו","אתם","�
 function bkPersonCells(rows,mk){const cells=Array(10).fill(null);for(const r of rows){const ix=String(r.p).replace(/[\u0591-\u05C7]/g,"").split("/").map(x=>BKPRP.indexOf(x.trim()));if(ix.some(i=>i<0))return null;ix.forEach(i=>cells[i]=mk(r))}return cells.every(Boolean)?cells:null}
 const BKPRG=[/\b(me|my|mine|I)\b/,/to a man/,/to a woman/,/\b(him|his|he|it)\b/,/\b(her|hers|she)\b/,/\b(us|our|ours|we)\b/,/men, or a group/,/women/,/men, or a group/,/women/];
 const BKPRN=[["אֲנִי / אַתָּה / הוּא","a man"],["אֲנִי / אַתְּ / הִיא","a woman"],["אֲנַחְנוּ / אַתֶּם / הֵם","men, or a group"],["אֲנַחְנוּ / אַתֶּן / הֵן","women"]];
-function bkSpLearn(L){const w=L.w.length?`<div class=bkab><div class=bkabc><div class=bkabw dir=rtl style="border-top:0;margin-top:0">${L.w.map(w=>`<span class=bkabx>${bkWN(w[0],w[1],w[2])}<small>${esc(w[2].split(" · ")[0])}</small></span>`).join("")}</div></div></div>`:"";
+function bkSpLearn(L){const gp=L.u&&BKUFIRST[L.u]==L.n?bkGoals(L.u,0):"";return gp+bkSpLearn0(L)}
+function bkSpLearn0(L){const w=L.w.length?`<div class=bkab><div class=bkabc><div class=bkabw dir=rtl style="border-top:0;margin-top:0">${L.w.map(w=>`<span class=bkabx>${bkWN(w[0],w[1],w[2])}<small>${esc(w[2].split(" · ")[0])}</small></span>`).join("")}</div></div></div>`:"";
  const r=`<div class=bkrule><span class=bktag>${L.w.length?"How to say it":"Where you are now"}</span>${L.p.map(x=>`<div class=bkpt>${bkProse(x)}</div>`).join("")}</div>`;
  const t=L.tb&&L.tb.length?`<div class=bkvtg>${L.tb.map(v=>`<div class="bkcard bkvt"><div class=bkvth><span class=bkhe dir=rtl>${bkTN(v.inf)}</span><small data-nonk=1 dir=rtl>${esc(v.root)}</small></div>${v.k=="x"&&v.f.length==10?bkParad(v.f.map(bkPCell)):`<table>${v.f.map((f,i)=>{const P=(v.k=="x"?BKPRX:BKPRN)[i]||["",""];return `<tr><td class=bkvtp><span data-nonk=1 dir=rtl>${P[0]}</span><small>${P[1]}</small></td><td class=bkvtf dir=rtl>${bkTN(f)}</td></tr>`}).join("")}</table>`}</div>`).join("")}</div>`:"";
  return w+r+t}
@@ -871,7 +886,7 @@ const bkWho=()=>{if(!BK.stu)return"";if(BK.stu.startsWith("p:")){const p=PROFS.f
 function bkHome(){const G=bkChapters();
  const signin=typeof ACCT!="undefined"&&ACCT&&!(typeof AC!="undefined"&&AC.user)&&bkGet("hvacct:on")!=="1"&&!(typeof TCH!="undefined"&&TCH)?`<p class=bknote>Tip: <button type=button class=link data-ac=1 style="font:inherit;color:var(--ac);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline">sign in</button> to keep your book on every device, and to see what you did in your lessons.</p>`:"";
  return `<div class=bkhero><div class=bkdeco>עברית</div><div class=bkkick>Daily Hebrew</div><div class=bkbig>הספר</div><h2>The Daily Hebrew Book</h2><p>A speaking-first course, from your first word to the past and the future. In every lesson, a few new words, then we talk.</p><div class=bktip>👆 Tap any Hebrew word to see how it sounds and what it means</div></div>
- ${bkHwCard()}${Object.keys(bkCovAll()).length?`<div class=bkprac style="margin:0 0 16px"><div><b>✓ What we covered</b><small>Only the parts we did together, in order.</small></div><button type=button class=bkbtn data-bk=covv>Open</button></div>`:""}${bkSummary()}${signin}
+ ${bkHwCard()}${bkWarmCard()}${Object.keys(bkCovAll()).length?`<div class=bkprac style="margin:0 0 16px"><div><b>✓ What we covered</b><small>Only the parts we did together, in order.</small></div><button type=button class=bkbtn data-bk=covv>Open</button></div>`:""}${bkSummary()}${bkGoalsHome()}${signin}
  <div class=bkgt>Let's talk · to open every lesson</div><div class="bktoc bkpath">${BKLTC.map(c=>{const n=bkCount(c);return `<button type=button class=bktc data-bk="ch:${c.id}"><span class=bktn>${esc(c.t.split(" · ")[0])}</span><b>${esc(c.t.split(" · ")[1]||"")}</b><small>${esc(c.sub)}</small><span class=bkmeter><i style="width:${n.n?n.d/n.n*100:0}%"></i></span></button>`}).join("")}</div>
  <div class=bkgt>The path · lesson by lesson</div><div class="bktoc bkpath">${BKPATH.map(c=>{const n=bkCount(c);return `<button type=button class="bktc${c.cp?" cp":""}" data-bk="ch:${c.id}"><span class=bktn>${c.cp?"Checkpoint":"Lesson "+c.ln}</span><b>${esc(c.cp?c.t.replace("Checkpoint ","Mixed questions "):c.t)}</b>${c.verbs?(n.d?`<small style="color:var(--ac)">${n.d} done</small>`:""):`<span class=bkmeter><i style="width:${n.n?n.d/n.n*100:0}%"></i></span>`}</button>`}).join("")}</div>
  <div class=bkgt style="margin-top:38px;font-size:.95rem;color:var(--fg)">All units, and the library</div>
@@ -892,8 +907,8 @@ function bkChap(ch){const G=bkChapters(),pi=BKPATH.indexOf(ch),flat=ch.lt?BKLTC:
  const hero=`<div class=bkhero><div class=bkdeco>${esc((ch.he||"").split(" · ")[0])}</div><div class=bkkick>${ch.story&&!ch.ln?"Stories":ch.lt?"Let's talk":ch.cp?"The path":(ch.ln?"Lesson "+ch.ln+" · ":"")+esc(G[ch.g].t)}</div><div class=bkbig data-nonk=1>${esc(ch.he||"")}</div><h2>${esc(ch.t)}</h2><p>${esc(ch.sub||"")}</p><div class=bktip>👆 Tap any Hebrew word to see how it sounds and what it means</div></div>`;
  let body="";
  if(ch.verbs)body=bkVerbPage(ch)+(ch.talk?ch.talk():"");
- else body=`<section class=bksec style="margin-top:26px"><div class=bksh2><span class=bknum data-nonk=1>א</span><h3>${ch.sp?(ch.sp.w.length?"New words":"Before you start"):ch.story?"The story":ch.lt?"Before you start":ch.cp?"What is in it":ch.id.startsWith("ph-")?"The phrases":"Quick overview"}</h3>${ch.id=="alef"||ch.lt||ch.cp?"":`<span style="margin-left:auto">${bkCovBtn(ch.id+"|cov:learn")}</span>`}</div><div style="margin-top:12px">${ch.learn()}</div></section>${bkSecHtml(bkSecs(ch))}${ch.talk?ch.talk():""}`;
- return `${hero}${bkLbHtml(ch)}${bkRemHtml(ch)}${body}${prac}<div class=bkend>${prev?`<button type=button class="bkbtn gh" data-bk="ch:${prev.id}">← ${esc(prev.t)}</button>`:"<span></span>"}${ch.verbs?"":`<button type=button class="bkbtn gh" data-bk=reset>Start this chapter again</button>`}${next?`<button type=button class=bkbtn data-bk="ch:${next.id}">${pi>=0?(next.cp?"Next: ":"Next lesson: "):""}${esc(next.t)} →</button>`:""}</div>`}
+ else body=`<section class=bksec style="margin-top:26px"><div class=bksh2><span class=bknum data-nonk=1>א</span><h3>${ch.sp?(ch.sp.w.length?"New words":"Before you start"):ch.story?"The story":ch.lt?"Before you start":ch.cp?"What is in it":ch.id.startsWith("ph-")?"The phrases":"Quick overview"}</h3>${ch.id=="alef"||ch.lt||ch.cp?"":`<span style="margin-left:auto">${bkCovBtn(ch.id+"|cov:learn")}</span>`}</div><div style="margin-top:12px">${ch.learn()}</div></section>${ch.cp?bkReal(+ch.id.slice(2)):""}${bkSecHtml(bkSecs(ch))}${ch.talk?ch.talk():""}${ch.cp?`<section class=bksec>${bkGoals(+ch.id.slice(2),1)}</section>`:""}`;
+ return `${hero}${bkWarmCard()}${bkLbHtml(ch)}${bkRemHtml(ch)}${body}${prac}<div class=bkend>${prev?`<button type=button class="bkbtn gh" data-bk="ch:${prev.id}">← ${esc(prev.t)}</button>`:"<span></span>"}${ch.verbs?"":`<button type=button class="bkbtn gh" data-bk=reset>Start this chapter again</button>`}${next?`<button type=button class=bkbtn data-bk="ch:${next.id}">${pi>=0?(next.cp?"Next: ":"Next lesson: "):""}${esc(next.t)} →</button>`:""}</div>`}
 function bkVerbPage(ch){
  const sel=BK.vs[ch.id]||(BK.vs[ch.id]={v:ch.verbs[0].id,t:"present"}),v=ch.verbs.find(x=>x.id==sel.v)||ch.verbs[0];sel.v=v.id;
  const ts=BKTN.filter(([t])=>t=="infinitive"||(t=="present"&&v.np?false:t=="imperative"?v.imp&&v.imp.length:ALLOW(v,t).length));if(!ts.some(x=>x[0]==sel.t))sel.t=ts[0][0];
@@ -935,6 +950,8 @@ document.addEventListener("click",e=>{
  const b=e.target.closest&&e.target.closest("[data-bk]");if(!b||tab!="book")return;
  const[a,arg]=b.dataset.bk.split(":"),k=b.dataset.k,it=k?BK.items.get(k):null;
  if(a=="cov"){const ck=b.dataset.ck;if(!BK.stu){b.innerHTML="Choose the student at the top first";return}const r0=BK.st[ck]||{};bkRec(ck,{d:bkCovOn(ck)?0:1,t0:r0.t0||bkNow()});document.querySelectorAll(".bkcov").forEach(x=>{if(x.dataset.ck===ck){const d=document.createElement("div");d.innerHTML=bkCovBtn(ck);x.replaceWith(d.firstChild)}});const root=document.querySelector(".bkm2");if(root)bkStopMark(root);return}
+ if(a=="goal"){if(typeof TCH!="undefined"&&TCH&&!BK.stu){b.querySelector("span").textContent="Choose the student at the top first";return}const gk=b.dataset.gk;bkRec(gk,{d:bkCovOn(gk)?0:1},false);const y=scrollY;book();window.scrollTo(0,y);return}
+ if(a=="rlen"){const x=b.closest(".bkreal");x.classList.toggle("en");b.textContent=x.classList.contains("en")?"Hide the English":"Show the English";return}
  if(a=="nq"){document.querySelectorAll(".bknqo").forEach(x=>x.remove());document.body.insertAdjacentHTML("beforeend",bkNikud(arg));return}
  if(a=="nqx"){if(b.classList.contains("bknqo")&&e.target!==b)return;document.querySelectorAll(".bknqo").forEach(x=>x.remove());return}
  if(a=="bren"){const x=b.closest(".bkbr");x.classList.toggle("en");b.textContent=x.classList.contains("en")?"Hide the meaning":"Show the meaning";return}
@@ -1222,3 +1239,125 @@ async function bkSyncAll(force){try{if(!bkIsMor()||!BK.fb)return;const last=+(bk
 // the student chosen right now, a few seconds after the teacher records something
 function bkSyncSoon(){clearTimeout(BK.syt);BK.syt=setTimeout(async()=>{try{if(!bkIsMor()||!BK.fb||!BK.stu)return;const who=bkWho(),s=(BK.studs||[]).find(x=>"u:"+x.uid==BK.stu);
  const key=BK.stu.startsWith("u:")?"u_"+BK.stu.slice(2):"p_"+BK.stu.slice(2);await bkSyncWrite({[key]:JSON.stringify(bkSumm(BK.st,who,s?s.email:""))})}catch(e){}},4000)}
+
+/* ---------- the logic of Hebrew: roots ---------- */
+// [root, what it is about, family: [word, sound, meaning]] — the first verb in a family is its infinitive
+const BKROOTS=[
+ ["כ-ת-ב","writing",[["לִכְתּוֹב","lichtov","to write"],["כּוֹתֵב","kotev","write, writes"],["מִכְתָּב","michtav","a letter"],["כְּתוֹבֶת","ktovet","an address"],["כְּתִיבָה","ktiva","writing"]]],
+ ["ל-מ-ד","learning",[["לִלְמוֹד","lilmod","to learn, to study"],["לוֹמֵד","lomed","learn, learns"],["תַּלְמִיד","talmid","a pupil"],["לְלַמֵּד","lelamed","to teach"],["מְלַמֵּד","melamed","teach, teaches"]]],
+ ["ד-ב-ר","speaking; a thing",[["לְדַבֵּר","ledaber","to speak"],["מְדַבֵּר","medaber","speak, speaks"],["דָּבָר","davar","a thing"],["דִּבּוּר","dibur","speech, speaking"]]],
+ ["ע-ב-ד","work",[["לַעֲבוֹד","la'avod","to work"],["עוֹבֵד","oved","work, works; a worker"],["עֲבוֹדָה","avoda","work, a job"]]],
+ ["א-כ-ל","eating",[["לֶאֱכוֹל","le'echol","to eat"],["אוֹכֵל","ochel","eat, eats"],["אוֹכֶל","ochel","food"],["מַאֲכָל","ma'achal","a dish"]]],
+ ["ש-ת-ה","drinking",[["לִשְׁתּוֹת","lishtot","to drink"],["שׁוֹתֶה","shote","drink, drinks"],["שְׁתִיָּה","shtiya","a drink, drinking"]]],
+ ["ר-א-ה","seeing",[["לִרְאוֹת","lir'ot","to see"],["רוֹאֶה","ro'e","see, sees"],["נִרְאֶה","nir'e","looks, seems"],["מַרְאֶה","mar'e","a look, an appearance"]]],
+ ["ש-מ-ע","hearing",[["לִשְׁמוֹעַ","lishmo'a","to hear"],["שׁוֹמֵעַ","shome'a","hear, hears"],["נִשְׁמָע","nishma","sounds · מָה נִשְׁמָע = what's up?"],["שְׁמוּעָה","shmu'a","a rumor"]]],
+ ["י-ד-ע","knowing",[["לָדַעַת","lada'at","to know"],["יוֹדֵעַ","yode'a","know, knows"],["מֵידָע","meida","information"],["יְדִיעָה","yedi'a","a piece of news"]]],
+ ["נ-ס-ע","traveling",[["לִנְסוֹעַ","linso'a","to go (by car, bus…), to travel"],["נוֹסֵעַ","nose'a","go, goes; a passenger"],["נְסִיעָה","nesi'a","a ride, a trip"]]],
+ ["ט-י-ל","trips",[["לְטַיֵּל","letayel","to travel, to go on a trip"],["טִיּוּל","tiyul","a trip"],["מְטַיֵּל","metayel","travel, travels; a traveler"]]],
+ ["ק-נ-ה","buying",[["לִקְנוֹת","liknot","to buy"],["קוֹנֶה","kone","buy, buys"],["קְנִיּוֹת","kniyot","shopping"],["קַנְיוֹן","kanyon","a shopping mall"]]],
+ ["ש-ל-ם","whole; paying",[["לְשַׁלֵּם","leshalem","to pay"],["תַּשְׁלוּם","tashlum","a payment"],["שָׁלֵם","shalem","whole, complete"],["שָׁלוֹם","shalom","hello; peace"]]],
+ ["ס-פ-ר","books, stories, numbers",[["לְסַפֵּר","lesaper","to tell"],["סֵפֶר","sefer","a book"],["סִפּוּר","sipur","a story"],["סִפְרִיָּה","sifriya","a library"],["מִסְפָּר","mispar","a number"]]],
+ ["ח-ש-ב","thinking, counting",[["לַחְשׁוֹב","lachshov","to think"],["חוֹשֵׁב","choshev","think, thinks"],["מַחְשֵׁב","machshev","a computer"],["חֶשְׁבּוֹן","cheshbon","a bill; an account"],["חָשׁוּב","chashuv","important"]]],
+ ["ש-י-ר","singing",[["לָשִׁיר","lashir","to sing"],["שָׁר","shar","sing, sings"],["שִׁיר","shir","a song"]]],
+ ["ר-ו-ץ","running",[["לָרוּץ","laruts","to run"],["רָץ","rats","run, runs"],["רִיצָה","ritsa","running"]]],
+ ["ב-ו-א","coming",[["לָבוֹא","lavo","to come"],["בָּא","ba","come, comes"],["בּוֹא!","bo","come! (to a man)"],["הַבָּא","haba","the next · הַשָּׁבוּעַ הַבָּא = next week"]]],
+ ["ק-ו-ם","getting up; standing",[["לָקוּם","lakum","to get up"],["קָם","kam","get up, gets up"],["מָקוֹם","makom","a place"]]],
+ ["י-ש-ב","sitting",[["לָשֶׁבֶת","lashevet","to sit"],["יוֹשֵׁב","yoshev","sit, sits"],["שֵׁב!","shev","sit! (to a man)"],["יְשִׁיבָה","yeshiva","a meeting; a yeshiva"]]],
+ ["ר-צ-ה","wanting",[["לִרְצוֹת","lirtsot","to want"],["רוֹצֶה","rotse","want, wants"],["רָצוֹן","ratson","a wish, will"]]],
+ ["א-ה-ב","love",[["לֶאֱהוֹב","le'ehov","to love, to like"],["אוֹהֵב","ohev","love, loves"],["אַהֲבָה","ahava","love"]]],
+ ["ק-ר-א","reading; calling",[["לִקְרוֹא","likro","to read"],["קוֹרֵא","kore","read, reads"],["קְרִיאָה","kri'a","reading"]]],
+ ["נ-ו-ח","rest",[["לָנוּחַ","lanu'ach","to rest"],["נָח","nach","rest, rests"],["נוֹחַ","no'ach","comfortable"],["מְנוּחָה","menucha","rest"]]],
+ ["ע-ז-ר","help",[["לַעֲזוֹר","la'azor","to help"],["עוֹזֵר","ozer","help, helps"],["עֶזְרָה","ezra","help"]]],
+ ["ע-ל-ה","going up",[["לַעֲלוֹת","la'alot","to go up; to cost"],["עוֹלֶה","ole","go up, goes up; costs"],["מַעֲלִית","ma'alit","an elevator"],["עֲלִיָּה","aliya","a rise; moving to Israel"]]],
+ ["י-צ-א","going out",[["לָצֵאת","latset","to go out"],["יוֹצֵא","yotse","go out, goes out"],["יְצִיאָה","yetsi'a","an exit"]]],
+ ["ק-ב-ל","getting",[["לְקַבֵּל","lekabel","to get, to receive"],["מְקַבֵּל","mekabel","get, gets"],["קַבָּלָה","kabala","a receipt"]]],
+ ["ל-ב-ש","clothes",[["לִלְבּוֹשׁ","lilbosh","to wear"],["לוֹבֵשׁ","lovesh","wear, wears"],["לְהִתְלַבֵּשׁ","lehitlabesh","to get dressed"],["מִתְלַבֵּשׁ","mitlabesh","get, gets dressed"]]],
+ ["ר-ג-ש","feeling",[["לְהַרְגִּישׁ","lehargish","to feel"],["מַרְגִּישׁ","margish","feel, feels"],["רֶגֶשׁ","regesh","a feeling"],["לְהִתְרַגֵּשׁ","lehitragesh","to get excited"],["מִתְרַגֵּשׁ","mitragesh","be excited, is excited"]]],
+ ["ק-ש-ר","connection",[["לְהִתְקַשֵּׁר","lehitkasher","to call (on the phone)"],["מִתְקַשֵּׁר","mitkasher","call, calls"],["קֶשֶׁר","kesher","a connection"]]],
+ ["כ-נ-ס","going in; gathering",[["לְהִיכָּנֵס","lehikanes","to go in, to enter"],["נִכְנָס","nichnas","go in, goes in"],["כְּנִיסָה","knisa","an entrance"],["כְּנֶסֶת","kneset","the Knesset (Israel's parliament)"]]],
+ ["פ-ג-ש","meeting",[["לִפְגּוֹשׁ","lifgosh","to meet (someone)"],["לְהִיפָּגֵשׁ","lehipagesh","to meet (each other)"],["פְּגִישָׁה","pgisha","a meeting"]]],
+ ["נ-ת-ן","giving",[["לָתֵת","latet","to give"],["נוֹתֵן","noten","give, gives"],["תֵּן!","ten","give! (to a man)"],["מַתָּנָה","matana","a gift"]]],
+ ["ל-ק-ח","taking",[["לָקַחַת","lakachat","to take"],["לוֹקֵחַ","loke'ach","take, takes"],["לָקוֹחַ","lako'ach","a customer"]]],
+ ["ג-מ-ר","finishing",[["לִגְמוֹר","ligmor","to finish"],["גּוֹמֵר","gomer","finish, finishes"],["גָּמַרְתִּי","gamarti","I finished"]]],
+ ["ז-כ-ר","remembering",[["לִזְכּוֹר","lizkor","to remember"],["זוֹכֵר","zocher","remember, remembers"],["זִכָּרוֹן","zikaron","a memory"],["מַזְכִּיר","mazkir","a secretary"]]],
+ ["ז-מ-ן","time; inviting",[["לְהַזְמִין","lehazmin","to order; to invite"],["זְמַן","zman","time"],["הַזְמָנָה","hazmana","an order; an invitation"]]],
+ ["ח-ז-ר","coming back",[["לַחֲזוֹר","lachazor","to come back"],["חוֹזֵר","chozer","come back, comes back"],["חֲזָרָה","chazara","a return; going over again"]]],
+ ["ה-ל-ך","going",[["לָלֶכֶת","lalechet","to go, to walk"],["הוֹלֵךְ","holech","go, goes"],["הָלַךְ","halach","he went"]]],
+ ["ג-ד-ל","big; growing",[["גָּדוֹל","gadol","big"],["לִגְדּוֹל","ligdol","to grow up"],["גּוֹדֶל","godel","a size"]]],
+ ["ח-ד-ש","new",[["חָדָשׁ","chadash","new"],["חוֹדֶשׁ","chodesh","a month"],["חֲדָשׁוֹת","chadashot","the news"]]],
+ ["י-ל-ד","children; birth",[["יֶלֶד","yeled","a child, a boy"],["יַלְדָּה","yalda","a girl"],["הוּלֶדֶת","huledet","birth · יוֹם הוּלֶדֶת = a birthday"]]],
+ ["שׂ-מ-ח","joy",[["שָׂמֵחַ","same'ach","happy"],["שִׂמְחָה","simcha","joy"],["בְּשִׂמְחָה","besimcha","gladly"]]],
+ ["ט-ע-ם","taste",[["טָעִים","ta'im","tasty"],["טַעַם","ta'am","a taste"],["לִטְעוֹם","lit'om","to taste"]]],
+ ["ס-ל-ח","forgiving",[["סְלִיחָה","slicha","sorry; excuse me"],["לִסְלוֹחַ","lislo'ach","to forgive"]]],
+];
+let BKRIX=null;const bkPl=s=>String(s).replace(/[֑-ׇ!]/g,"");
+// plain word → the roots it can come from (רצה can be "wanted" or "runs"; the meaning decides)
+function bkRootIx(){if(BKRIX)return BKRIX;BKRIX=new Map();const put=(p,i)=>{const a=BKRIX.get(p)||[];if(!a.includes(i))a.push(i);BKRIX.set(p,a)};BKROOTS.forEach((r,i)=>r[2].forEach(w=>put(bkPl(w[0]),i)));
+ try{if(typeof V!="undefined")V.forEach(v=>{const a=BKRIX.get(bkPl(v.infinitive.h));if(!a||a.length!=1)return;["present","past","future"].forEach(t=>(v[t]||[]).forEach(f=>{const p=bkPl(f.h);if(p)put(p,a[0])}))})}catch(e){}
+ return BKRIX}
+const bkStems=t=>String(t||"").toLowerCase().replace(/\(.*?\)|·.*$/g," ").split(/[^a-z]+/).filter(x=>x.length>2&&!/^(the|and|you|man|woman|men|women|group|was|will|did|has|have|for|not)$/.test(x)).map(x=>x.slice(0,4));
+function bkRootOf(w,g){const ix=bkRootIx(),p=bkPl(w);let a=ix.get(p);if(!a&&p.length>3&&"והבלמשכ".includes(p[0]))a=ix.get(p.slice(1));if(!a)return null;if(a.length==1)return a[0];
+ if(g){const gs=bkStems(g),m=a.filter(i=>BKROOTS[i][2].some(x=>bkStems(x[2]).some(s=>gs.includes(s)))||bkStems(BKROOTS[i][1]).some(s=>gs.includes(s)));if(m.length==1)return m[0]}return null}
+// the root part of the word pop-up
+function bkRootHtml(k,g){const i=bkRootOf(k,g);if(i==null)return"";const r=BKROOTS[i],p=bkPl(k),fam=r[2].filter(w=>bkPl(w[0])!=p&&bkPl(w[0])!=p.slice(1)).slice(0,5);
+ return `<div class=wroot><div class=wrh>Root <b dir=rtl data-nonk=1>${r[0]}</b> <span>· ${esc(r[1])}</span></div><div class=wrs>Words from the same root:</div><div class=wrf>${fam.map(w=>`<span class=wrw><b dir=rtl data-nonk=1>${esc(w[0])}</b><small>${esc(w[1])} · ${esc(w[2].split(" · ")[0])}</small></span>`).join("")}</div>${typeof tab!="undefined"&&tab=="book"?`<button class=link data-bkroots=1>How Hebrew roots work →</button>`:""}</div>`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-bkroots]");if(!b)return;e.preventDefault();try{wpopOff()}catch(x){}bkGo("ch","roots")});
+function bkRootsCh(){const fam=r=>`<div class=bkchips>${r[2].map(w=>`<span class=bkchip><span class=bkchh dir=rtl>${bkWN(w[0],"",w[2].split(" · ")[0],1)}</span><small class=bkcht>${esc(w[1])}</small><small class=bkchg>${esc(w[2].split(" · ")[0])}</small></span>`).join("")}</div>`,R=x=>BKROOTS.find(r=>r[0]==x);
+ const P=(t)=>`<p class=bkp>${t}</p>`;
+ return `<div class=bkrule><span class=bktag>How Hebrew works</span>
+ ${P("Most Hebrew words are built from a <b>root</b>: usually three letters that carry the core meaning. Vowels and a few extra letters around the root make different words from it.")}
+ <div class=bkpt>${P(`The root <b class=bkmean dir=rtl data-nonk=1>כ-ת-ב</b> is about <b class=bkmean>writing</b>:`)}${fam(R("כ-ת-ב"))}</div>
+ <div class=bkpt>${P(`The root <b class=bkmean dir=rtl data-nonk=1>ס-פ-ר</b> is about <b class=bkmean>books, stories and numbers</b>:`)}${fam(R("ס-פ-ר"))}</div>
+ <div class=bkpt>${P(`The root <b class=bkmean dir=rtl data-nonk=1>ח-ד-ש</b> is about <b class=bkmean>new</b>:`)}${fam(R("ח-ד-ש"))}</div></div>
+ <div class=bkrule><span class=bktag>Patterns</span>
+ ${P("The same shapes come back again and again. Once you know a shape, you can often guess what a new word means.")}
+ <div class=bkpt>${P(`<b>o-e</b> = someone who does it, in the present: <b class=bkmean>write(s), learn(s), work(s)</b>:`)}<div class=bkchips>${[["כּוֹתֵב","kotev","write, writes"],["לוֹמֵד","lomed","learn, learns"],["עוֹבֵד","oved","work, works"],["אוֹכֵל","ochel","eat, eats"]].map(w=>`<span class=bkchip><span class=bkchh dir=rtl>${bkWN(w[0],"",w[2],1)}</span><small class=bkcht>${w[1]}</small><small class=bkchg>${w[2]}</small></span>`).join("")}</div></div>
+ <div class=bkpt>${P(`<b>mi-a</b> = a thing: <b class=bkmean>a letter, a number</b>:`)}<div class=bkchips>${[["מִכְתָּב","michtav","a letter"],["מִסְפָּר","mispar","a number"]].map(w=>`<span class=bkchip><span class=bkchh dir=rtl>${bkWN(w[0],"",w[2],1)}</span><small class=bkcht>${w[1]}</small><small class=bkchg>${w[2]}</small></span>`).join("")}</div></div>
+ <div class=bkpt>${P(`<b>-i-a</b> = the action: <b class=bkmean>writing, a ride, a meeting, an exit</b>:`)}<div class=bkchips>${[["כְּתִיבָה","ktiva","writing"],["נְסִיעָה","nesi'a","a ride"],["פְּגִישָׁה","pgisha","a meeting"],["יְצִיאָה","yetsi'a","an exit"]].map(w=>`<span class=bkchip><span class=bkchh dir=rtl>${bkWN(w[0],"",w[2],1)}</span><small class=bkcht>${w[1]}</small><small class=bkchg>${w[2]}</small></span>`).join("")}</div></div>
+ <div class=bkpt>${P(`<b>hit-</b> is often doing it to yourself: <b class=bkmean>to get dressed, to shower</b>:`)}<div class=bkchips>${[["לְהִתְלַבֵּשׁ","lehitlabesh","to get dressed"],["לְהִתְקַלֵּחַ","lehitkale'ach","to shower"]].map(w=>`<span class=bkchip><span class=bkchh dir=rtl>${bkWN(w[0],"",w[2],1)}</span><small class=bkcht>${w[1]}</small><small class=bkchg>${w[2]}</small></span>`).join("")}</div></div></div>
+ <div class=bkrule><span class=bktag>Good to know</span>
+ ${P("Some root letters like to hide. In <b>בָּא</b> (comes) the root is ב-ו-א, and the ו is gone. In <b>תֵּן!</b> (give!) the root is נ-ת-ן, and the first נ is gone.")}
+ ${P("When you meet a new word, look for three letters you know. Tap any word in the Book: the pop-up shows its root and other words from the same family.")}</div>`}
+const BKRQ=[["מִכְתָּב","a letter","כ-ת-ב","writing"],["מִסְפָּר","a number","ס-פ-ר","books, stories, numbers"],["חוֹדֶשׁ","a month","ח-ד-ש","new"],["מָקוֹם","a place","ק-ו-ם","getting up; standing"],["מַתָּנָה","a gift","נ-ת-ן","giving"],["עֲבוֹדָה","work, a job","ע-ב-ד","work"],["תַּלְמִיד","a pupil","ל-מ-ד","learning"],["מַחְשֵׁב","a computer","ח-ש-ב","thinking, counting"],["יְצִיאָה","an exit","י-צ-א","going out"],["זְמַן","time","ז-מ-ן","time; inviting"]];
+
+/* ---------- warm-up: a few cards from the last lesson with this student ---------- */
+function bkWarmIds(){if(!(typeof TCH!="undefined"&&TCH&&BK.stu))return null;const ks=Object.keys(BK.st).filter(k=>k.indexOf("|cov:")>0&&bkCovOn(k));if(!ks.length)return null;
+ const day=t=>{const d=new Date(t*1000);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()},today=day(bkNow()),by={};
+ ks.forEach(k=>{const r=BK.st[k],t=r.t0||r.l||0,d=day(t);(by[d]=by[d]||{t:0,ks:[]}).ks.push(k);by[d].t=Math.max(by[d].t,t)});
+ const days=Object.entries(by).sort((a,b)=>b[1].t-a[1].t),pick=days.find(([d])=>d!=today)||days[0];let ids=bkCovIds(null,pick[1].ks);
+ if(ids.length<6){for(const [d,o] of days){if(d==pick[0]||d==today)continue;ids=[...new Set([...ids,...bkCovIds(null,o.ks)])];if(ids.length>=6)break}}
+ // sentences first, then single words
+ const len=id=>{try{return(wMake(id).full.he||"").trim().split(/\s+/).length}catch(e){return 0}};ids=bkShuf(ids).map(id=>[id,len(id)]).filter(x=>x[1]).sort((a,b)=>(b[1]>1)-(a[1]>1)).map(x=>x[0]);
+ return ids.length?{ids:ids.slice(0,6),t:pick[1].t,today:pick[0]==today}:null}
+function bkWarmCard(){let w=null;try{w=bkWarmIds()}catch(e){}if(!w)return"";BK._wu=w;
+ return `<div class="bkprac bkwu0"><div><b>🔥 Warm-up · 5 minutes</b><small>${w.ids.length} cards from ${w.today?"today's lesson":"the last lesson"} with ${esc(bkWho())} (${bkDate(w.t)}). Say each one in Hebrew.</small></div><button type=button class=bkbtn data-wu=o>Start the warm-up</button></div>`}
+function bkWarmDraw(){let o=document.getElementById("bkwu");const W=BK.wu;if(!W){if(o)o.remove();return}if(!o){o=document.createElement("div");o.id="bkwu";document.body.appendChild(o)}const n=W.ids.length;
+ if(W.i>=n){o.innerHTML=`<div class=bkwub role=dialog aria-modal=true><div class=bkwuh><b>🔥 Warm-up</b><button type=button class=bkwux data-wu=x aria-label=Close>✕</button></div><div class=bkwubar><i style="width:100%"></i></div><div class="bkwuc done"><div class=bkwuok>✓</div><div class=bkwuen>Warmed up!</div><p>Now on to today's lesson.</p></div><div class=bkwunav><span></span><button type=button class=bkbtn data-wu=x>Start the lesson</button></div></div>`;return}
+ let m=null;try{m=wMake(W.ids[W.i])}catch(e){}if(!m||!m.full){W.ids.splice(W.i,1);return bkWarmDraw()}
+ const he=m.full.he,en=m.full.en,tr=m.ans&&m.ans.t||"";
+ o.innerHTML=`<div class=bkwub role=dialog aria-modal=true><div class=bkwuh><b>🔥 Warm-up</b><span>${W.i+1} / ${n}</span><button type=button class=bkwux data-wu=x aria-label=Close>✕</button></div><div class=bkwubar><i style="width:${W.i/n*100}%"></i></div>
+ <div class=bkwuc><small class=bkwul>Say it in Hebrew</small><div class=bkwuen>${esc(en)}</div>${W.show?`<div class=bkwuhe><div class=bkrow><span class=bkhe dir=rtl>${esc(he)}</span>${auBtn(he)}</div>${tr?`<small class=bkwutr>${esc(tr)}</small>`:""}</div>`:`<button type=button class="bkbtn gh" data-wu=s>Show the Hebrew</button>`}</div>
+ <div class=bkwunav>${W.i?`<button type=button class="bkbtn gh sm" data-wu=p>← Back</button>`:"<span></span>"}${W.show?`<button type=button class=bkbtn data-wu=n>${W.i+1<n?"Next →":"Done ✓"}</button>`:""}</div></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-wu]");const o=document.getElementById("bkwu");if(!b){if(o&&e.target===o){BK.wu=null;bkWarmDraw()}return}const a=b.dataset.wu;
+ if(a=="o"){const w=BK._wu||bkWarmIds();if(!w)return;BK.wu={ids:w.ids.slice(),i:0,show:0};return bkWarmDraw()}const W=BK.wu;if(!W)return;
+ if(a=="x")BK.wu=null;else if(a=="s")W.show=1;else if(a=="n"){W.i++;W.show=0}else if(a=="p"){W.i--;W.show=1}bkWarmDraw()});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&BK.wu){BK.wu=null;bkWarmDraw()}});
+
+/* ---------- "I can…" goals for each unit ---------- */
+const BKUFIRST={1:1,2:10,3:20,4:26,5:31,6:37,7:42,8:49};
+const bkGoalOn=(u,i)=>bkCovOn("cp"+u+"|goal:"+i);
+function bkGoals(u,tick){const G=(typeof BKGOALS!="undefined"&&BKGOALS[u])||[];if(!G.length)return"";const T=typeof TCH!="undefined"&&TCH,dn=G.filter((_,i)=>bkGoalOn(u,i)).length;
+ const note=tick?(T?(BK.stu?`Tick each goal ${esc(bkWho())} can really do now, out loud.`:"Choose a student at the top to tick the goals."):"Tick each goal you can really do now, out loud."):"By the end of this unit, you will be able to say:";
+ return `<div class="bkcard bkgoals${tick?"":" pre"}"><div class=bkgoh><span class=bktag>🎯 I can…</span>${tick?`<small>${dn} / ${G.length}</small>`:`<small>Unit ${u}</small>`}</div><p class=bkgon>${note}</p>
+ <div class=bkgol>${G.map((g,i)=>{const on=tick&&bkGoalOn(u,i);return tick?`<button type=button class="bkgo${on?" on":""}" data-bk=goal data-gk="cp${u}|goal:${i}" aria-pressed=${on}><i>${on?"✓":""}</i><span>I can ${esc(g)}.</span></button>`:`<div class=bkgo><i>•</i><span>I can ${esc(g)}.</span></div>`}).join("")}</div></div>`}
+function bkGoalsHome(){if(typeof BKGOALS=="undefined")return"";const T=typeof TCH!="undefined"&&TCH;if(T&&!BK.stu)return"";const rows=Object.keys(BKGOALS).map(u=>{const G=BKGOALS[u],dn=G.filter((_,i)=>bkGoalOn(u,i)).length;return `<button type=button class="bkgr${dn&&dn==G.length?" full":""}" data-bk="ch:cp${u}"><span>Unit ${u}</span><span class=bkgrd>${G.map((_,i)=>`<i class="${bkGoalOn(u,i)?"on":""}"></i>`).join("")}</span><small>${dn} / ${G.length}</small></button>`}).join("");
+ return `<div class="bkcard bkgoalsh"><div class=bkgoh><span class=bktag>🎯 I can…</span><small>the goals of each unit</small></div><div class=bkgrs>${rows}</div></div>`}
+
+/* ---------- real life: one short piece per unit, only with words already learned ---------- */
+// keep a word and the punctuation after it together on one line
+const bkNwP=h=>h.replace(/(<button type=button class="hw[^"]*"[^>]*>(?:(?!<\/button>)[^])*<\/button>)([.,?!…:]+)/g,'<span class=bknw>$1$2</span>');
+function bkReal(u){const R=typeof BKUREAL!="undefined"&&BKUREAL[u];if(!R)return"";const all=[R.head,...R.lines.map(l=>l[1])].filter(Boolean).map(bkPlainN).join(" "),sp=[...new Set(R.lines.map(l=>l[0]).filter(Boolean))];
+ const line=(l,cls)=>`<div class="${cls}">${l[0]&&R.kind=="chat"?`<small class=bkrlw data-nonk=1>${esc(l[0])}</small>`:""}<div class=bkrow><span class=bkhe dir=rtl>${bkNwP(bkTN(l[1]))}</span>${auBtn(bkPlainN(l[1]))}</div><small class=bkrle>${esc(l[2])}</small></div>`;
+ const body=R.kind=="chat"?`<div class=bkrlchat>${R.lines.map(l=>line(l,"bkrlm"+(sp.indexOf(l[0])%2?" b":""))).join("")}</div>`
+  :`<div class="bkrlpaper ${R.kind}">${R.head?`<div class=bkrlhd><div class=bkrow><span class=bkhe dir=rtl>${bkTN(R.head)}</span>${auBtn(bkPlainN(R.head))}</div>${R.headen?`<small class=bkrle>${esc(R.headen)}</small>`:""}</div>`:""}${R.lines.map(l=>line(l,"bkrll")).join("")}</div>`;
+ return `<section class=bksec><div class=bksh2><span class=bknum data-nonk=1>📱</span><h3>Real life · ${esc(R.t)}</h3></div><p class=bklead>${esc(R.lead)} Every word in it is one you already know.</p><div class="bkcard bkreal"><div class=bkstb><span class=bkstp>${auBtn(all,1)}<span>Listen to all of it</span></span><button type=button class="bkbtn gh sm" data-bk=rlen>Show the English</button></div>${body}</div></section>`}
