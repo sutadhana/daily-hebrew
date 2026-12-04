@@ -11,7 +11,7 @@ def prep(t):
     out=[]
     for w in re.split(r'(\s+)',t):
         core=re.sub(r'^[^א-ת]+|[^א-ת֑-ׇ]+$','',w)
-        if core and (NK.sub('',core) in amb or NK.sub('',core) in {'שכתבת','כשאת'} or re.match('ו[ְֶ]',core)): out.append(w)
+        if core and (NK.sub('',core) in amb or NK.sub('',core) in {'שכתבת','כשאת','שם','שמה','שמו','שמת','אהבה','אהבו','קמה','באה','עלה','רצה','רצו','בכית','אוכל','שאלה','דבר','ספר','בקר','בקרה','בקרו','ספרה','ספרו','נשמע','ירד','נראה','כשהיית','היית','עברו','בנו','שכן','קורא','קוראת','יקרה'} or re.match('ו[ְֶ]',core)): out.append(w)
         else: out.append(NK.sub('',w))
     return re.sub(r'\s+',' ',''.join(out)).strip()
 todo=[(it['k'],prep(it['text'])) for it in items if not os.path.exists(OUT+it['k']+'.mp3')]

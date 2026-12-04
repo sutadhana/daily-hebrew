@@ -5,7 +5,7 @@ src=open('/home/claude/gen/sp.py').read().split("# ---- checker ----")[0]
 g={'__name__':'real'}
 with contextlib.redirect_stdout(io.StringIO()): exec(src,g)
 errs=g['errs'];errs.clear();sent=g['sent']
-UMAX={1:9,2:19,3:25,4:30,5:36,6:41,7:48,8:55,9:67}
+UMAX={1:9,2:19,3:25,4:30,5:36,6:41,7:48,8:55,9:67,10:73,11:80,12:85}
 REAL={
 1:dict(kind="chat",t="A WhatsApp chat",lead="Dana and Yossi are texting. Read it out loud, one part each. Then swap.",head="",
  lines=[("דנה","שָׁלוֹם יוֹסִי! מָה נִשְׁמָע?","Hi Yossi! What's up?"),
@@ -72,6 +72,29 @@ REAL={
         ("יוסי","וְאָז מִיכַל בָּאָה@p וּפָתְחָה לִי אֶת הַדֶּלֶת.","And then Michal came and opened the door for me."),
         ("דנה","יוֹפִי! וְאֵיפֹה הָיָה הַמַּפְתֵּחַ?","Great! And where was the key?"),
         ("יוסי","עַל הַשּׁוּלְחָן, בְּדִיּוּק אֵיפֹה שֶׁשַּׂמְתִּי אוֹתוֹ!","On the table, exactly where I put it!")]),
+10:dict(kind="note",t="A page from a diary",lead="Dana writes in her diary. Read it out loud. What did she remember in the evening?",head="יוֹם שִׁישִׁי",headen="Friday",
+ lines=[("","הַיּוֹם קַמְתִּי מְאוּחָר, הִתְקַלַּחְתִּי וְהִתְלַבַּשְׁתִּי מַהֵר.","Today I got up late, showered and got dressed quickly."),
+        ("","בַּבֹּקֶר בִּקַּרְתִּי אֶת אִמָּא, וְהִיא הִזְמִינָה אוֹתִי לַאֲרוּחַת עֶרֶב.","In the morning I visited Mom, and she invited me to dinner."),
+        ("","אַחַר כָּךְ חִכִּיתִי לְמִיכַל בַּפַּארְק חֲצִי שָׁעָה.","After that I waited for Michal in the park for half an hour."),
+        ("","הִיא שָׁכְחָה, אֲבָל בַּסּוֹף הִיא בָּאָה@p, וְנֶהֱנֵינוּ מְאוֹד.","She forgot, but in the end she came, and we really enjoyed ourselves."),
+        ("","בָּעֶרֶב פִּתְאוֹם נִזְכַּרְתִּי שֶׁעוֹד לֹא הִתְקַשַּׁרְתִּי לְיוֹסִי.","In the evening I suddenly remembered that I hadn't called Yossi yet."),
+        ("","מָחָר!","Tomorrow!")]),
+11:dict(kind="chat",t="Plans for Saturday",lead="Michal invites Dana. Read it out loud, one part each. Who will drive?",head="",
+ lines=[("מיכל","מָה תַּעֲשׂוּ בְּשַׁבָּת?","What will you (all) do on Saturday?"),
+        ("דנה","עוֹד לֹא יוֹדַעַת. לָמָּה?","Don't know yet. Why?"),
+        ("מיכל","נִסַּע לַצָּפוֹן! אֲנִי רוֹצָה שֶׁתָּבוֹאוּ אִתָּנוּ.","We'll go north! I want you to come with us."),
+        ("דנה","יוֹפִי! מָתַי נֵצֵא?","Great! When will we leave?"),
+        ("מיכל","נֵצֵא בְּשֶׁבַע. אֶקַּח אֶתְכֶם מֵהַבַּיִת.","We'll leave at seven. I'll pick you up from home."),
+        ("דנה","וּמָה נֹאכַל?","And what will we eat?"),
+        ("מיכל","נֵשֵׁב בְּמִסְעָדָה לְיַד הַיָּם. אַל תִּשְׁכְּחִי לְהַגִּיד לְיוֹסִי!","We'll sit in a restaurant by the sea. Don't forget to tell Yossi!"),
+        ("דנה","אַגִּיד לוֹ. תּוֹדָה!","I'll tell him. Thanks!")]),
+12:dict(kind="note",t="A letter to the teacher",lead="David writes to Mor after a year of lessons. Read it out loud. What does he promise?",head="מוֹר שָׁלוֹם,",headen="Dear Mor,",
+ lines=[("","כְּשֶׁהִתְחַלְתִּי לִלְמוֹד, לֹא הֵבַנְתִּי כְּלוּם.","When I started learning, I didn't understand a thing."),
+        ("","הָיִיתִי אָמוּר לִלְמוֹד חֲצִי שָׁנָה, אֲבָל אֲנִי לוֹמֵד כְּבָר שָׁנָה!","I was supposed to learn for half a year, but I've been learning for a year already!"),
+        ("","מֵאָז הִכַּרְתִּי הַרְבֵּה אֲנָשִׁים, וַאֲנִי מְדַבֵּר עִבְרִית כָּל יוֹם.","Since then I've got to know a lot of people, and I speak Hebrew every day."),
+        ("","בַּחוֹדֶשׁ הַבָּא אֶסַּע לְאֵילַת, וַאֲנִי מַבְטִיחַ שֶׁאֲדַבֵּר שָׁם רַק עִבְרִית!","Next month I'll go to Eilat, and I promise I'll speak only Hebrew there!"),
+        ("","תּוֹדָה עַל הַכֹּל,","Thanks for everything,"),
+        ("","דָּוִד","David")]),
 }
 GOALS={
 1:["introduce myself: my name, where I'm from and where I live","greet someone and ask how they are","order a coffee, tea or falafel","say which languages I speak and learn"],
@@ -81,6 +104,9 @@ GOALS={
 5:["describe my day, from the morning to the evening","order in a café","compare things: more, less, the most","ask the way and give directions"],
 6:["say who is with me and at whose place I am","give and take, and say what someone said","say what I think","give a reason: because, in order to"],
 7:["say where I was and what I had","tell what I did, with every person: I, you, he, we, they","tell about last weekend","say what happened before, after and while"],
+12:["say what I used to do","say what I was supposed to do, and what I meant to do","tell what someone said, asked or promised","say how long, since when, before and after"],
+11:["say what I will do tomorrow, next week and next month","use the future of every family: I'll close, I'll buy, I'll go out, I'll explain, I'll go in","ask for a favor, and say what I want someone to do","say don't, and you'd better"],
+10:["say what I asked for, got, waited for and tried","say what I decided, understood and explained","talk about a wedding, a party or a visit","say where I was born, and what I enjoyed"],
 9:["tell what happened, in the right order","say what I forgot, asked, opened or closed","say what someone said, thought or gave me","say what I have already done, and what I haven't done yet"],
 8:["talk about my plans","say what I will do, with every person","invite, ask someone to wait, or tell them not to worry","say what will happen if, or when, something happens"],
 }

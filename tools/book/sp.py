@@ -397,6 +397,9 @@ def FUT(les,inf,fs,trs,g):
     gl=[f"I will {g}",f"you will {g} (to a man)",f"you will {g} (to a woman)",f"he will {g}",f"she will {g}",f"we will {g}",f"you will {g} (to a group)",f"they will {g}"]
     for i,(f,t) in enumerate(zip(fs,trs)):
         key=f+('@she' if i==4 else '')
+        if key in D or (i!=4 and N(f) in D):
+            if les>=62 and 56<=D[key if key in D else N(f)][2]<62: REINTRO.add(N(f))
+            continue
         d[key]=(t,gl[i],les,inf)
     add(d)
 import glob
