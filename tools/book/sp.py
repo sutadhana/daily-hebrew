@@ -118,7 +118,7 @@ def br(s,les):
         if '@' in w: w,tag=w.split('@',1)
         e=D.get(w+'@'+tag) if tag else derive(w)
         if not e: errs.append(f"L{les}: unknown word {w}{'@'+tag if tag else ''} in: {s}");continue
-        if e[2]>les: errs.append(f"L{les}: {w} is used before its lesson ({e[2]}) in: {s}")
+        if e[2]>les or (les>=62 and 56<=e[2]<62 and w not in REINTRO): errs.append(f"L{les}: {w} is used before its lesson ({e[2]}) in: {s}")
         used.setdefault(w,set()).add(les)
         if len(e)>3 and e[3]: used.setdefault(N(e[3]),set()).add(les)
         out.append('{%s|%s|%s}%s'%(unicodedata.normalize('NFC',w),e[0],e[1],p))
@@ -379,13 +379,16 @@ def V(les,inf,itr,ig,fs,trs,g1,g3,base=None):
         d[k]=(t,g,les,inf)
     add(d)
 PRN8=["I","you (a man)","you (a woman)","he","she","we","you (a group)","they"]
+REINTRO=set()
 def PAST(les,inf,fs,trs,g,tag=None):
     """8 past forms: אני אתה את הוא היא אנחנו אתם הם"""
     d={}
     gl=[f"I {g}",f"you {g} (to a man)",f"you {g} (to a woman)",f"he {g}",f"she {g}",f"we {g}",f"you {g} (to men, or a group)",f"they {g}"]
     for i,(f,t) in enumerate(zip(fs,trs)):
         key=f+('@'+tag if tag and i in (3,4) else '')
-        if N(f) in D and not tag: continue
+        if N(f) in D and not tag:
+            if les>=62 and 56<=D[N(f)][2]<62: REINTRO.add(N(f))   # an extra topic had it; the advanced path teaches it again
+            continue
         d[key]=(t,gl[i],les,inf)
     add(d)
 def FUT(les,inf,fs,trs,g):

@@ -5,7 +5,7 @@ src=open('/home/claude/gen/sp.py').read().split("# ---- checker ----")[0]
 g={'__name__':'real'}
 with contextlib.redirect_stdout(io.StringIO()): exec(src,g)
 errs=g['errs'];errs.clear();sent=g['sent']
-UMAX={1:9,2:19,3:25,4:30,5:36,6:41,7:48,8:55}
+UMAX={1:9,2:19,3:25,4:30,5:36,6:41,7:48,8:55,9:67}
 REAL={
 1:dict(kind="chat",t="A WhatsApp chat",lead="Dana and Yossi are texting. Read it out loud, one part each. Then swap.",head="",
  lines=[("דנה","שָׁלוֹם יוֹסִי! מָה נִשְׁמָע?","Hi Yossi! What's up?"),
@@ -63,6 +63,15 @@ REAL={
         ("","אִם יֵרֵד גֶּשֶׁם, נִשָּׁאֵר בַּבַּיִת.","If it rains, we'll stay home."),
         ("","תִּתְקַשְּׁרִי כְּשֶׁאַתְּ בַּבַּיִת!","Call when you're home!"),
         ("","יוֹסִי","Yossi")]),
+9:dict(kind="chat",t="What a day!",lead="Yossi tells Dana about his day. Read it out loud, one part each. Where was the key in the end?",head="",
+ lines=[("יוסי","אֵיזֶה יוֹם! קוֹדֶם שָׁכַחְתִּי אֶת הַמַּפְתֵּחַ בַּבַּיִת.","What a day! First I forgot the key at home."),
+        ("דנה","אוֹי! וּמָה עָשִׂיתָ?","Oh no! And what did you do?"),
+        ("יוסי","הִתְקַשַּׁרְתִּי לְמִיכַל, אֲבָל הִיא לֹא עָנְתָה.","I called Michal, but she didn't answer."),
+        ("יוסי","בַּסּוֹף יָשַׁבְתִּי בַּפַּארְק שָׁעָה.","In the end I sat in the park for an hour."),
+        ("דנה","וְאָז?","And then?"),
+        ("יוסי","וְאָז מִיכַל בָּאָה@p וּפָתְחָה לִי אֶת הַדֶּלֶת.","And then Michal came and opened the door for me."),
+        ("דנה","יוֹפִי! וְאֵיפֹה הָיָה הַמַּפְתֵּחַ?","Great! And where was the key?"),
+        ("יוסי","עַל הַשּׁוּלְחָן, בְּדִיּוּק אֵיפֹה שֶׁשַּׂמְתִּי אוֹתוֹ!","On the table, exactly where I put it!")]),
 }
 GOALS={
 1:["introduce myself: my name, where I'm from and where I live","greet someone and ask how they are","order a coffee, tea or falafel","say which languages I speak and learn"],
@@ -72,6 +81,7 @@ GOALS={
 5:["describe my day, from the morning to the evening","order in a café","compare things: more, less, the most","ask the way and give directions"],
 6:["say who is with me and at whose place I am","give and take, and say what someone said","say what I think","give a reason: because, in order to"],
 7:["say where I was and what I had","tell what I did, with every person: I, you, he, we, they","tell about last weekend","say what happened before, after and while"],
+9:["tell what happened, in the right order","say what I forgot, asked, opened or closed","say what someone said, thought or gave me","say what I have already done, and what I haven't done yet"],
 8:["talk about my plans","say what I will do, with every person","invite, ask someone to wait, or tell them not to worry","say what will happen if, or when, something happens"],
 }
 # clearer meanings in these pieces

@@ -565,7 +565,7 @@ function bkChapters(){
    Object.assign({t:"Your turn: ask me",lead:"Now you ask, in Hebrew, out loud. Then tap to check yourself."},fl(L.s,"s",["Ask in Hebrew","Hebrew"])),
    Object.assign({t:"Say it in Hebrew",lead:"Say the whole sentence out loud. Then tap to check yourself."},fl(L.x,"x",["Say in Hebrew","Hebrew"]))],
   talk:()=>bkTalkN(id,L.d)}};
- if(typeof BKSP!="undefined"){const UT={1:"Unit 1 · Start speaking",2:"Unit 2 · We, they, and what I have",3:"Unit 3 · Work, time and the days",4:"Unit 4 · Out in the city",5:"Unit 5 · My day",6:"Unit 6 · People and plans",7:"Unit 7 · The past",8:"Unit 8 · The future",x:"Extra topics · everyday life"};[...new Set(BKSP.map(L=>L.u||1))].forEach(u=>G.push({t:UT[u]||"Unit "+u,ch:BKSP.filter(L=>(L.u||1)==u).map(sp)}))}
+ if(typeof BKSP!="undefined"){const UT={1:"Unit 1 · Start speaking",2:"Unit 2 · We, they, and what I have",3:"Unit 3 · Work, time and the days",4:"Unit 4 · Out in the city",5:"Unit 5 · My day",6:"Unit 6 · People and plans",7:"Unit 7 · The past",8:"Unit 8 · The future",9:"Unit 9 · Advanced · The past, family by family",x:"Extra topics · everyday life"};[...new Set(BKSP.map(L=>L.u||1))].forEach(u=>G.push({t:UT[u]||"Unit "+u,ch:BKSP.filter(L=>(L.u||1)==u).map(sp)}))}
  G.push({t:"First steps",ch:["alef","pron","gender","ze","ha"].map(hand)});
  G.push({t:"Building sentences",ch:["yesh","neg","et","inf","conn","smi","haya","was","feel","cmp","kol","time","root"].map(hand)});
  G.push({t:"Everyday life",ch:["fam","ord","date","shop","dir"].map(hand)});
@@ -1345,7 +1345,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&BK.wu){BK.wu=null;bkWarmDraw()}});
 
 /* ---------- "I can…" goals for each unit ---------- */
-const BKUFIRST={1:1,2:10,3:20,4:26,5:31,6:37,7:42,8:49};
+const BKUFIRST={1:1,2:10,3:20,4:26,5:31,6:37,7:42,8:49,9:62};
 const bkGoalOn=(u,i)=>bkCovOn("cp"+u+"|goal:"+i);
 function bkGoals(u,tick){const G=(typeof BKGOALS!="undefined"&&BKGOALS[u])||[];if(!G.length)return"";const T=typeof TCH!="undefined"&&TCH,dn=G.filter((_,i)=>bkGoalOn(u,i)).length;
  const note=tick?(T?(BK.stu?`Tick each goal ${esc(bkWho())} can really do now, out loud.`:"Choose a student at the top to tick the goals."):"Tick each goal you can really do now, out loud."):"By the end of this unit, you will be able to say:";
