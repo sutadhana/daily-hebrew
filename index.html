@@ -6427,7 +6427,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&GRS.pop){GRS.pop=nul
 <script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script><script>
 // ---- automatic update: check a tiny version file when the app opens, when it comes back to the screen,
 // and every 30 minutes. Reload only when something changed, and only when the student is not in the middle of something.
-const APP_VER="v93";let verNew=0;
+const APP_VER="v94";let verNew=0;
 let verTo="";
 async function verCheck(){if(document.hidden||!navigator.onLine||!/^https?:$/.test(location.protocol))return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
  if(v&&v!==APP_VER){let tried="";try{tried=sessionStorage.getItem("hvp_vtry")||""}catch(e){}if(tried===v)return;verTo=v;verNew=1;verTry()}}catch(e){}}

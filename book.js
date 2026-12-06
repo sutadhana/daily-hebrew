@@ -897,6 +897,8 @@ function bkLesInject(){try{if(tab!="home"||(typeof R!="undefined"&&R))return;con
  const gen=app.querySelector(".tdy2")||app.querySelector(".today:not(.bkles)");
  if(gen){const d=document.createElement("details");d.className="bkexp";d.innerHTML=`<summary>Explore more<small>All the app's verbs and phrases, also ones we haven't covered yet</small></summary>`;gen.parentNode.insertBefore(d,gen);d.appendChild(gen);d.insertAdjacentHTML("beforebegin",card)}
  else{const nav=app.querySelector("nav");(nav||app.firstChild).insertAdjacentHTML(nav?"afterend":"beforebegin",card)}}catch(e){}}
+// every way back to Practice (after a review, buttons, links) shows the homework and "Our lessons" cards
+addEventListener("load",()=>{try{if(typeof home=="function"&&!home._w){const h=home;window.home=function(){const r=h.apply(this,arguments);try{bkHwInject()}catch(e){}return r};window.home._w=1}}catch(e){}});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-hk=lesrev]");if(!b)return;e.stopPropagation();if(!bkLesIds().length)return;window.scrollTo(0,0);rvStart(()=>bkLesIds(),{from:"home",cap:20})},true);
 function bkHwInject(){try{bkLesInject();if(tab!="home"||(typeof R!="undefined"&&R))return;const app=document.getElementById("app");if(!app||app.querySelector(".bkhw"))return;const h=bkHwCard();if(!h)return;const nav=app.querySelector("nav");(nav||app.firstChild).insertAdjacentHTML(nav?"afterend":"beforebegin",h)}catch(e){}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-hk]");if(!b)return;const[a,arg]=b.dataset.hk.split(":"),h=BK.st._hw;
