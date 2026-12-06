@@ -965,6 +965,9 @@ no ending|he
 
 /* ---- words the book uses that the app's dictionary may not have yet: word|transliteration|meaning ---- */
 const BKLEX = `סטודנטית|studentit|student (f.)
+שמח|sameach|happy (m.)
+שמחה|smecha|happy (f.); also: joy (simcha)
+חולה|chole|sick (m. or f.)
 מחיפה|mechaifa|from Haifa
 בחיפה|bechaifa|in Haifa
 חיפה|chaifa|Haifa

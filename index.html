@@ -347,7 +347,7 @@ body{text-wrap:pretty}h1,h2,h3,h4,button,small,label,.bkci span{text-wrap:balanc
 <p><noscript>This app needs JavaScript to run. Please turn it on in your browser.</noscript></p>
 </section></main><div id="ov"></div>
 <footer class=appcredit><a href="https://resightit.com/?utm_source=practice-app&utm_medium=footer&utm_campaign=website-credit" target="_blank" rel="noopener"><svg width=18 height=18 viewBox="0 0 64 64" fill=none aria-hidden=true><circle cx=32 cy=32 r=29 fill="#E9E3DC" stroke="currentColor" stroke-width=3 /><path d="M23 46V18h10.5a8 8 0 0 1 0 16H23M33.5 34l8.5 12" stroke="currentColor" stroke-width=5 stroke-linecap=round stroke-linejoin=round /><circle cx=48.5 cy=45.5 r=4.5 fill="#B47B5E"/></svg><span>Website by <b>ReSight·it</b></span></a></footer>
-<script src="book-content.js?v=23"></script><script src="book.js?v=37"></script>
+<script src="book-content.js?v=24"></script><script src="book.js?v=38"></script>
 <script>
 // ---- teacher mode: practise as one of my students; each profile keeps its own progress on this device ----
 const PROFS=[["barbara","Barbara"],["david","David"],["diana","Diana"],["ezra","Ezra"],["sarah","Sarah"],["sarai","Sarai"],["valeria","Valeria"]];
@@ -3746,7 +3746,7 @@ const LEXS=`הזה|haze|this (m.)
 ילדים|yeladim|children (pl.)
 ימים|yamim|days (pl.)
 ימינה|yamina|to the right
-יפה|yafe|beautiful (m.)
+יפה|yafe / yafa|beautiful, nice (m.) / beautiful, nice (f.)
 יפות|yafot|beautiful (f. pl.)
 יפים|yafim|beautiful (m. pl.)
 יקר|yakar|expensive (m.)
@@ -4467,7 +4467,8 @@ const LEXS=`הזה|haze|this (m.)
 const LEX=new Map();LEXS.split('\n').forEach(l=>{const f=l.split('|');if(f.length>=3&&f[0]&&f[1]!='?'){const e={t:f[1],g:f[2]};if(/ \/ /.test(f[1])){const ts=f[1].split(" / "),gs=f[2].split(" / ");e.alts=ts.map((t,j)=>({t,g:gs.length==ts.length?gs[j]:f[2]}))}LEX.set(f[0],e)}});
 let VFM=null;
 const vfm=()=>{if(VFM)return VFM;VFM=new Map();const add=(h,o)=>{if(!h||/\s/.test(h))return;if(!VFM.has(h))VFM.set(h,[]);VFM.get(h).push(o)};V.forEach(v=>{["present","past","future"].forEach(t=>(v[t]||[]).forEach((f,i)=>add(f.h,{v,t,i,tr:f.t})));(v.imp||[]).forEach((f,i)=>add(f.h,{v,t:"imperative",i,tr:f.t}));add(v.infinitive.h,{v,t:"infinitive",i:0,tr:v.infinitive.t})});return VFM};
-const vgloss=o=>{const{v,t,i}=o,cap=x=>x[0].toUpperCase()+x.slice(1);
+const vgloss=(o,x)=>{const{v,t,i}=o,cap=x=>x[0].toUpperCase()+x.slice(1);
+ if(x&&v.id=="haya"&&(t=="past"||t=="future")){const w=t=="past"?"was":"will be",h=t=="past"?"had":"will have";if(i==3)return `It ${w} · there ${w} (m.) · with לי, לו… = ${h}`;if(i==4)return `It ${w} (f.) · there ${w} (f.) · with לי, לו… = ${h}`;if(i==7||i==8)return `They ${t=="past"?"were":"will be"} · there ${t=="past"?"were":"will be"} · with לי, לו… = ${h}`}
  if(t=="infinitive")return v.en[0];
  if(v.third)return cap(t)+" form of "+v.en[0];
  if(t=="present")return (i<2?v.en[2]:v.en[1])+" ("+["m. sg.","f. sg.","m. pl.","f. pl."][i]+")";
@@ -4493,11 +4494,17 @@ function hwNb(i,parts,d){for(let j=i+d;j>=0&&j<parts.length;j+=d){const w=hwKey(
 const hwVt=(k,t)=>(vfm().get(k)||[]).some(o=>o.t==t);
 const hwN=x=>(x||"").toLowerCase().replace(/[^a-z]/g,"");
 const HWFEM={present:[1,3],past:[2,4,7],future:[2,4],imperative:[1]};
+// "there was / there will be" and "had / will have": a form of היה with no pronoun before it, followed by ל־ (לי, לו, לדני…) or opening the sentence's clause; it agrees with the thing, not the person
+function hwPronBefore(i,parts){for(let j=i-1,n=0;j>=0&&n<4;j--){const w=hwKey(parts[j]).replace(/^ו/,"");if(!w)continue;n++;if(/^(אני|אתה|הוא|היא|אנחנו|אתם|אתן|הם|הן)$/.test(w)||w=="את"&&hwVar("את",j,parts)=="at")return w}return""}
+function hwExist(o,i,parts){if(!o||!o.v||o.v.id!="haya"||hwPronBefore(i,parts))return false;const nx=hwNb(i,parts,1);return /^ל/.test(nx)&&nx!="לא"}
 // choose the one verb form that fits the sentence: after אל a "you" future, otherwise follow the nearest pronoun, else masculine
 function hwVbest(vs,i,parts,tr,ctx){const g0=hwGender(i,parts,ctx);
  let c=tr?vs.filter(o=>hwN(o.tr)==hwN(tr)):vs;if(!c.length)c=vs;if(c.length<2)return c[0];
- const sc=o=>{let s=0;const fem=(HWFEM[o.t]||[]).includes(o.i);
+ const en=(ctx&&ctx.en||""),hasYou=/\byou\b/i.test(en),ex=hwExist(c[0],i,parts);
+ const sc=o=>{let s=0;const fem=(HWFEM[o.t]||[]).includes(o.i),L0=PRON[o.t]&&PRON[o.t][o.i],you=!!L0&&L0.every(p=>p[1]=="you"),third=!!L0&&L0.every(p=>/^(הוא|היא|הם|הן)$/.test(p[0]));
   if(hwNb(i,parts,-1)=="אל"&&o.t=="future"&&[1,2,6].includes(o.i))s+=8;
+  if(ex){if(third)s+=10}
+  else if(en&&!hwPronBefore(i,parts)){if(you&&!hasYou)s-=6;if(you&&hasYou)s+=3}
   let pr="";for(let j=i-1,n=0;j>=0&&n<4;j--){const w=hwKey(parts[j]).replace(/^ו/,"");if(!w)continue;n++;
    if(/^(אני|אתה|הוא|היא|אנחנו|אתם|אתן|הם|הן)$/.test(w)||w=="את"&&hwVar("את",j,parts)=="at"){pr=w;break}}
   if(pr){const L=PRON[o.t]&&PRON[o.t][o.i];if(L&&L.some(p=>p[0]==pr&&(!p[2]||!/f\./.test(p[2])||fem)))s+=4;
@@ -4515,6 +4522,7 @@ function hwAltRule(k,i,parts){const nx=hwNb(i,parts,1),pv=hwNb(i,parts,-1);
  if(k=="שני")return pv=="יום"?1:-1;
  if(k=="מדי")return nx&&!/^[.!?]/.test(nx)?0:1;
  if(k=="לך")return !pv&&nx!="יש"?2:-1;
+ if(k=="יפה"){const P={הוא:0,אתה:0,הם:0,אתם:0,היא:1,את:1,הן:1,אתן:1};if(pv in P)return P[pv];const e=pv&&LEX.get(pv),g=e?(e.alts?e.alts[0].g:e.g):"";if(/\(f\.|f\. pl/.test(g))return 1;if(/\(m\./.test(g))return 0;const b=(pv||"").replace(/^ה(?=..)/,"");if(/^(עיר|ארץ|אם|יד|רגל|דרך|עין|אוזן|שמש|כוס|בטן|נפש|חצר|מדינה)$/.test(b))return 1;if(/^(בית|לילה|מורה|זה|מה|פה|איפה|שנה)$/.test(b))return /^(מורה|שנה)$/.test(b)?1:0;if(/(ה|ות|ית|ת)$/.test(b)&&!/^(שירות|זית|מוות|צוות|רחוב)$/.test(b))return 1;if(pv)return 0;return -1}
  if(k=="ספר"||k=="דבר")return !pv&&/^(לי|לנו|לה|לו|איתי|איתה|איתו|איתם|לאט|בשקט)$/.test(nx)?1:-1;
  return -1}
 function hwGender(i,parts,ctx){const en=(ctx&&ctx.en||"").toLowerCase();
@@ -4525,7 +4533,8 @@ function hwGender(i,parts,ctx){const en=(ctx&&ctx.en||"").toLowerCase();
 function hwAlt(e,k,i,parts,ctx,soft){const r=hwAltRule(k,i,parts);if(r>=0)return r;
  if(ctx&&ctx.en){const st=w=>w.slice(0,5),E=new Set(ctx.en.toLowerCase().replace(/[^a-z ]/g," ").split(/\s+/).filter(Boolean).map(st));let best=-1,bs=0;
   e.alts.forEach((a,j)=>{const ws=a.g.toLowerCase().replace(/\(.*?\)/g," ").replace(/[^a-z ]/g," ").split(/\s+/).filter(w=>w.length>2&&!/^(the|and|you|your|from|for|with|have)$/.test(w));const sc=ws.filter(w=>E.has(st(w))).length;if(sc>bs){bs=sc;best=j}});
-  if(best>=0)return best}
+  if(best>=0&&e.alts.filter(a=>{const ws=a.g.toLowerCase().replace(/\(.*?\)/g," ").replace(/[^a-z ]/g," ").split(/\s+/).filter(w=>w.length>2&&!/^(the|and|you|your|from|for|with|have)$/.test(w));return ws.filter(w=>E.has(st(w))).length==bs}).length==1)return best;
+  if(best>=0&&!hwGender(i,parts,ctx))return best}
  if(soft)return -1;
  const g=hwGender(i,parts,ctx);if(g){const j=e.alts.findIndex(a=>(g=="f"?/\bf\./:/\bm\./).test(a.g));if(j>=0)return j}
  return 0}
@@ -4533,7 +4542,8 @@ function hwAlt(e,k,i,parts,ctx,soft){const r=hwAltRule(k,i,parts);if(r>=0)return
 function hwPastAfterPron(k,i,parts,vs){if(k=="שם")return null;let pv="";for(let j=i-1;j>=0;j--){const w=hwKey(parts[j]);if(!w)continue;if(w=="לא"||w=="גם"||w=="כבר")continue;pv=w.replace(/^ו/,"");break}
  if(!pv)return null;return vs.find(o=>o.t=="past"&&PRON.past[o.i]&&PRON.past[o.i].some(x=>x[0]==pv))||null}
 // one reading per word: the sentence's own transliteration decides when it is there, otherwise the context rules
-function hwPick(k,i,parts,tok,ctx){
+function hwPick(k,i,parts,tok,ctx){const r=hwPick0(k,i,parts,tok,ctx);if(r.hv&&r.hv.startsWith("v:")){const vs=vfm().get(k)||[];if(hwExist(vs[0],i,parts)||vs[0]&&vs[0].v.id=="haya"&&!hwPronBefore(i,parts)&&/^v:(past|future):[3478]$/.test(r.hv)&&/^(|לא|מחר|אתמול|היום|פה|כאן|שם|בשבת|בערב|בבוקר|בלילה|תמיד|גם|עוד|כבר|אז)$/.test(hwNb(i,parts,-1)))r.hv+=":x"}return r}
+function hwPick0(k,i,parts,tok,ctx){
  const e=LEX.get(k),vs=vfm().get(k)||[],v=hwVar(k,i,parts);
  if(tok){const n=hwN(tok);
   if(HOMV[v]&&hwN(HOMV[v][0])==n)return{tr:HOMV[v][0],hv:v};
@@ -4591,14 +4601,14 @@ function hwPop(k,btn){
  if(el&&el.dataset.k==k){wpopOff();return}
  wpopOff();el=document.createElement("div");el.id="wpop";el.setAttribute("role","dialog");el.dataset.k=k;
  const hv=btn&&btn.dataset.hv||"";let e=LEX.get(k),vs=(vfm().get(k)||[]).slice(0,3);if(HOMV[hv]){e={t:HOMV[hv][0],g:HOMV[hv][1]};vs=[]}
- else if(hv.startsWith("v:")){const[,t,i]=hv.split(":");e=null;vs=(vfm().get(k)||[]).filter(o=>o.t==t&&o.i==+i).slice(0,1)}
+ else if(hv.startsWith("v:")){const[,t,i,x]=hv.split(":");e=null;vs=(vfm().get(k)||[]).filter(o=>o.t==t&&o.i==+i).slice(0,1).map(o=>x?Object.assign({},o,{x:1}):o)}
  else if(hv.startsWith("lx:")&&e&&e.alts){e=e.alts[+hv.slice(3)]||e.alts[0];vs=vs.filter(o=>hwN(o.tr)==hwN(e.t)).slice(0,1)}
  else if(hv=="lex"&&e){vs=vs.filter(o=>hwN(o.tr)==hwN(e.t)).slice(0,1)}
  else if(!e&&vs.length>1)vs=[vs[0]]
  const own=btn&&btn.querySelector("span[data-nonk]");let h=`<button class=wx data-wx=1 aria-label=Close>✕</button><div class=wh dir=rtl lang=he${own?" data-nonk=1":""}>${esc(own?own.textContent.replace(/[.,?!]/g,""):k)}</div>`;
  if(e)h+=`<div class=wt>${esc(e.t)}</div><div class=wg>${esc(e.g)}</div>`;
  else if(vs.length)h+=`<div class=wt>${esc(vs[0].tr)}</div>`;
- vs.forEach(o=>{h+=`<div class=wv><b>${esc(vgloss(o))}</b>verb: <span dir=rtl>${esc(o.v.infinitive.h)}</span> · ${esc(o.v.infinitive.t)} · ${esc(o.v.en[0])}<br><button class=link data-rv="${o.v.id}" data-hl="${o.t}:${o.i}">Show the full conjugation</button></div>`});
+ vs.forEach(o=>{h+=`<div class=wv><b>${esc(vgloss(o,o.x))}</b>verb: <span dir=rtl>${esc(o.v.infinitive.h)}</span> · ${esc(o.v.infinitive.t)} · ${esc(o.v.en[0])}<br><button class=link data-rv="${o.v.id}" data-hl="${o.t}:${o.i}">Show the full conjugation</button></div>`});
  h+=hwMore(k,vs);
  try{if(typeof bkRootHtml=="function")h+=bkRootHtml(k,e?e.g:vs.length?vgloss(vs[0]):"")}catch(x){}
  el.innerHTML=h;if(typeof NKD!="undefined"&&!NKD)el.querySelectorAll(".wg").forEach(x=>x.textContent=x.textContent.replace(/[\u0591-\u05C7]/g,""));document.body.appendChild(el);if(btn)btn.classList.add("on");
@@ -6415,7 +6425,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&GRS.pop){GRS.pop=nul
 <script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script><script>
 // ---- automatic update: check a tiny version file when the app opens, when it comes back to the screen,
 // and every 30 minutes. Reload only when something changed, and only when the student is not in the middle of something.
-const APP_VER="v90";let verNew=0;
+const APP_VER="v91";let verNew=0;
 let verTo="";
 async function verCheck(){if(document.hidden||!navigator.onLine||!/^https?:$/.test(location.protocol))return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
  if(v&&v!==APP_VER){let tried="";try{tried=sessionStorage.getItem("hvp_vtry")||""}catch(e){}if(tried===v)return;verTo=v;verNew=1;verTry()}}catch(e){}}
