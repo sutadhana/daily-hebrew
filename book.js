@@ -229,6 +229,7 @@ body.notr .bktbl td.t{display:none}
 .bkhwp{background:var(--card);border:1px solid var(--bkrl,#ecd7ad);border-radius:16px;padding:16px 18px;margin:-6px 0 16px}
 .bkhwl{display:grid;gap:6px;margin:0 0 12px}.bkhwl label{display:flex;gap:8px;align-items:center;cursor:pointer}
 .bkhwp textarea{width:100%;font:inherit;border:1px solid var(--bd);border-radius:12px;padding:8px 12px;background:var(--bg);color:var(--fg)}
+.bkles{margin:0 0 16px}.bkexp{margin:0 0 18px;border:1px solid var(--bd);border-radius:18px;background:var(--card);padding:0}.bkexp>summary{cursor:pointer;list-style:none;padding:14px 20px;font:600 1rem system-ui,sans-serif;display:block}.bkexp>summary::-webkit-details-marker{display:none}.bkexp>summary:before{content:"＋ ";font-weight:400}.bkexp[open]>summary:before{content:"− "}.bkexp>summary small{display:block;margin:2px 0 0 1.25em;font:400 .85rem system-ui,sans-serif;color:var(--mut)}.bkexp>.today,.bkexp>.tdy2{margin:0 14px 14px}
 .bkhw{background:linear-gradient(135deg,#fff8ea,#fdf2dc);border:1px solid #ecd7ad;border-radius:20px;padding:20px 22px;margin:0 0 18px;color:#3a3223;box-shadow:var(--sh);font-family:"Calibri Light",Calibri,system-ui,sans-serif}
 :root[data-theme="dark"] .bkhw{background:linear-gradient(135deg,#332b18,#2c2616);border-color:#5a4a26;color:#f0e6cf}
 .bkhw .bktag{color:#b8873b;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
@@ -888,7 +889,16 @@ function bkHwCard(){const h=BK.st._hw;if(!h||h.d||!h.sent||Date.now()-h.sent>21*
  ${ids.length?step(++n,"Practice with review cards",`<button type=button class="bkbtn gh sm" data-hk=prac>🎯 Start (${Math.min(20,ids.length)} cards)</button>`):""}
  ${nx?step(++n,"Get ready for the next lesson",`<button type=button class="bkbtn gh sm" data-hk="ch:${nx.id}">${esc(nx.t)}</button>`):""}
  <div class=bkbtns style="margin-top:12px"><button type=button class=bkbtn data-hk=done>I've done my homework ✓</button></div></div>`}
-function bkHwInject(){try{if(tab!="home"||(typeof R!="undefined"&&R))return;const app=document.getElementById("app");if(!app||app.querySelector(".bkhw"))return;const h=bkHwCard();if(!h)return;const nav=app.querySelector("nav");(nav||app.firstChild).insertAdjacentHTML(nav?"afterend":"beforebegin",h)}catch(e){}}
+// students: the main review on Practice uses only what we covered together; the whole app moves to "Explore more"
+function bkLesIds(){try{if(typeof TCH!="undefined"&&TCH)return[];if(!BK._init&&!Object.keys(BK.st).length)bkLoad();bkChapters();return bkCovIds(null)}catch(e){return[]}}
+function bkLesInject(){try{if(tab!="home"||(typeof R!="undefined"&&R))return;const app=document.getElementById("app");if(!app||app.querySelector(".bkles"))return;const ids=bkLesIds();if(!ids.length)return;
+ const now=Date.now(),due=ids.filter(i=>store[i]&&store[i].d<=now).length,nw=ids.filter(i=>!store[i]).length,n=Math.min(20,due+nw);
+ const card=`<div class="today bkles"><div class=tl>Our lessons</div><div class=tn><b>${due}</b> due for review · <b>${nw>99?"99+":nw}</b> new</div><button class="btn go" data-hk=lesrev ${n?"":"disabled"}>${n?`Start review (${n} cards)`:"All done for today"}</button><div class=tsub>Only words and sentences from our lessons.<br>New ones come in as we cover more.</div></div>`;
+ const gen=app.querySelector(".tdy2")||app.querySelector(".today:not(.bkles)");
+ if(gen){const d=document.createElement("details");d.className="bkexp";d.innerHTML=`<summary>Explore more<small>All the app's verbs and phrases, also ones we haven't covered yet</small></summary>`;gen.parentNode.insertBefore(d,gen);d.appendChild(gen);d.insertAdjacentHTML("beforebegin",card)}
+ else{const nav=app.querySelector("nav");(nav||app.firstChild).insertAdjacentHTML(nav?"afterend":"beforebegin",card)}}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-hk=lesrev]");if(!b)return;e.stopPropagation();if(!bkLesIds().length)return;window.scrollTo(0,0);rvStart(()=>bkLesIds(),{from:"home",cap:20})},true);
+function bkHwInject(){try{bkLesInject();if(tab!="home"||(typeof R!="undefined"&&R))return;const app=document.getElementById("app");if(!app||app.querySelector(".bkhw"))return;const h=bkHwCard();if(!h)return;const nav=app.querySelector("nav");(nav||app.firstChild).insertAdjacentHTML(nav?"afterend":"beforebegin",h)}catch(e){}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-hk]");if(!b)return;const[a,arg]=b.dataset.hk.split(":"),h=BK.st._hw;
  if(a=="ch"){tab="book";BK.view="ch";BK.ch=arg;BK.here="";book();const x=document.querySelector(".bkhero");if(x)window.scrollTo(0,x.getBoundingClientRect().top+scrollY-70);return}
  if(a=="cov"){tab="book";BK.view="cov";book();window.scrollTo(0,0);return}
