@@ -818,7 +818,7 @@ function bkGloss(w,hv){const k=hwKey(w),e=LEX.get(k),vs=vfm().get(k)||[];const c
  if(hv&&hv!="*"){if(hv.startsWith("v:")){const[,t,i,x]=hv.split(":"),o=vs.find(o=>o.t==t&&o.i==+i);if(o){if(x&&o.v.id=="haya"){const w=t=="past"?(o.i>4?"were":"was"):"will be";return (o.i==4?"it (f.) ":o.i==3?"it ":"they ")+w}return cut(vgloss(o)).slice(0,22)}}
   if(hv.startsWith("lx:")&&e&&e.alts){const a=e.alts[+hv.slice(3)];if(a)return cut(a.g).slice(0,22)}
   if(typeof HOMV!="undefined"&&HOMV[hv])return cut(HOMV[hv][1]).slice(0,22)}
- if(hv=="*"&&vs.length&&vs[0].v.id=="haya"){const H={"היה":"he / it was","הייתה":"she / it (f.) was","יהיה":"he / it will be"};if(H[k])return H[k]}
+ if(hv=="*"&&vs.length&&vs[0].v.id=="haya"){const H={"היה":"he / it was","הייתה":"she / it (f.) was","יהיה":"he / it will be","תהיה":"she / it (f.) will be"};if(H[k])return H[k]}
  if(hv=="*"&&k=="אל")return"to / don't";if(hv=="*"&&k=="את")return"you (f.) / object marker";
  if(hv=="*"&&!e&&vs.length>1){const gs=[...new Set(vs.filter(o=>o.t!="imperative").map(o=>vgloss(o).split(/ — | · |, |;|\/| \(/)[0].trim().replace(/^You will/,"you (m.) will").replace(/^She /,"she ").replace(/^He /,"he ")))];if(gs.length==2){const[a,b]=gs,ra=a.split(" "),rb=b.split(" ");let n=0;while(n<ra.length&&n<rb.length&&ra[ra.length-1-n]==rb[rb.length-1-n])n++;if(n)return (ra.slice(0,ra.length-n).join(" ")+" / "+rb.slice(0,rb.length-n).join(" ")+" "+ra.slice(ra.length-n).join(" ")).slice(0,26)}}
  let g=e?(e.alts?e.alts[0].g:e.g):"";if(!g&&vs.length)g=vgloss(vs[0]);return cut(g).slice(0,28)}
