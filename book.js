@@ -229,6 +229,7 @@ body.notr .bktbl td.t{display:none}
 .bkhwp{background:var(--card);border:1px solid var(--bkrl,#ecd7ad);border-radius:16px;padding:16px 18px;margin:-6px 0 16px}
 .bkhwl{display:grid;gap:6px;margin:0 0 12px}.bkhwl label{display:flex;gap:8px;align-items:center;cursor:pointer}
 .bkhwp textarea{width:100%;font:inherit;border:1px solid var(--bd);border-radius:12px;padding:8px 12px;background:var(--bg);color:var(--fg)}
+.bkgd{margin-top:10px;background:none;border:0;color:inherit;opacity:.9;font:500 .9rem system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}#tourov .gsub{margin:-4px 0 12px;color:var(--mut);font-size:.95rem}
 .bkles{margin:0 0 16px}.bkexp{margin:0 0 18px;border:1px solid var(--bd);border-radius:18px;background:var(--card);padding:0}.bkexp>summary{cursor:pointer;list-style:none;padding:14px 20px;font:600 1rem system-ui,sans-serif;display:block}.bkexp>summary::-webkit-details-marker{display:none}.bkexp>summary:before{content:"＋ ";font-weight:400}.bkexp[open]>summary:before{content:"− "}.bkexp>summary small{display:block;margin:2px 0 0 1.25em;font:400 .85rem system-ui,sans-serif;color:var(--mut)}.bkexp>.today,.bkexp>.tdy2{margin:0 14px 14px}
 .bkhw{background:linear-gradient(135deg,#fff8ea,#fdf2dc);border:1px solid #ecd7ad;border-radius:20px;padding:20px 22px;margin:0 0 18px;color:#3a3223;box-shadow:var(--sh);font-family:"Calibri Light",Calibri,system-ui,sans-serif}
 :root[data-theme="dark"] .bkhw{background:linear-gradient(135deg,#332b18,#2c2616);border-color:#5a4a26;color:#f0e6cf}
@@ -893,10 +894,19 @@ function bkHwCard(){const h=BK.st._hw;if(!h||h.d||!h.sent||Date.now()-h.sent>21*
 function bkLesIds(){try{if(typeof TCH!="undefined"&&TCH)return[];if(!BK._init&&!Object.keys(BK.st).length)bkLoad();bkChapters();return bkCovIds(null)}catch(e){return[]}}
 function bkLesInject(){try{if(tab!="home"||(typeof R!="undefined"&&R))return;const app=document.getElementById("app");if(!app||app.querySelector(".bkles"))return;const ids=bkLesIds();if(!ids.length)return;
  const now=Date.now(),due=ids.filter(i=>store[i]&&store[i].d<=now).length,nw=ids.filter(i=>!store[i]).length,n=Math.min(20,due+nw);
- const card=`<div class="today bkles"><div class=tl>Our lessons</div><div class=tn><b>${due}</b> due for review · <b>${nw>99?"99+":nw}</b> new</div><button class="btn go" data-hk=lesrev ${n?"":"disabled"}>${n?`Start review (${n} cards)`:"All done for today"}</button><div class=tsub>Only words and sentences from our lessons.<br>New ones come in as we cover more.</div></div>`;
+ const card=`<div class="today bkles"><div class=tl>Our lessons</div><div class=tn><b>${due}</b> due for review · <b>${nw>99?"99+":nw}</b> new</div><button class="btn go" data-hk=lesrev ${n?"":"disabled"}>${n?`Start review (${n} cards)`:"All done for today"}</button><div class=tsub>Only words and sentences from our lessons.<br>New ones come in as we cover more.</div><button class=bkgd type=button data-guide>▶&nbsp;See how it works (1&nbsp;min)</button></div>`;
  const gen=app.querySelector(".tdy2")||app.querySelector(".today:not(.bkles)");
  if(gen){const d=document.createElement("details");d.className="bkexp";d.innerHTML=`<summary>Explore more<small>All the app's verbs and phrases, also ones we haven't covered yet</small></summary>`;gen.parentNode.insertBefore(d,gen);d.appendChild(gen);d.insertAdjacentHTML("beforebegin",card)}
  else{const nav=app.querySelector("nav");(nav||app.firstChild).insertAdjacentHTML(nav?"afterend":"beforebegin",card)}}catch(e){}}
+// "See how it works": a 1-minute guide for students; opens once by itself, and from a link on the Our lessons card
+function bkGuideOpen(){const old=document.getElementById('tourov');if(old)old.remove();const o=document.createElement('div');o.id='tourov';o.setAttribute('role','dialog');o.setAttribute('aria-label','See how it works');
+ o.innerHTML='<div class=tbox><button class=tx type=button aria-label=Close>×</button><h3>See how it works</h3><p class=gsub>A 1-minute guide to your homework, the Book and your&nbsp;review.</p><video controls playsinline preload=metadata poster="assets/guide-poster.jpg?v=1" src="assets/guide.mp4?v=1"></video></div>';
+ const esc=e=>{if(e.key==='Escape')cl()},cl=()=>{o.remove();document.removeEventListener('keydown',esc)};
+ o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.tx'))cl()});document.body.appendChild(o);document.addEventListener('keydown',esc);try{localStorage.setItem('hvp_guide1','1')}catch(e){}}
+function bkGuideAuto(){try{if(typeof TCH!="undefined"&&TCH)return;if(localStorage.getItem('hvp_guide1'))return;if(document.getElementById('tourov')||document.querySelector('.modal,.wov'))return;
+ if(!(bkLesIds().length||(BK.st&&BK.st._hw)))return;bkGuideOpen()}catch(e){}}
+[2500,6000,12000,25000].forEach(t=>setTimeout(bkGuideAuto,t));
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-guide]')){e.preventDefault();e.stopPropagation();bkGuideOpen()}},true);
 // every way back to Practice (after a review, buttons, links) shows the homework and "Our lessons" cards
 addEventListener("load",()=>{try{if(typeof home=="function"&&!home._w){const h=home;window.home=function(){const r=h.apply(this,arguments);try{bkHwInject()}catch(e){}return r};window.home._w=1}}catch(e){}});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-hk=lesrev]");if(!b)return;e.stopPropagation();if(!bkLesIds().length)return;window.scrollTo(0,0);rvStart(()=>bkLesIds(),{from:"home",cap:20})},true);
