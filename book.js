@@ -900,7 +900,7 @@ function bkLesInject(){try{if(tab!="home"||(typeof R!="undefined"&&R))return;con
  else{const nav=app.querySelector("nav");(nav||app.firstChild).insertAdjacentHTML(nav?"afterend":"beforebegin",card)}}catch(e){}}
 // "See how it works": a 1-minute guide for students; opens once by itself, and from a link on the Our lessons card
 function bkGuideOpen(){const old=document.getElementById('tourov');if(old)old.remove();const o=document.createElement('div');o.id='tourov';o.setAttribute('role','dialog');o.setAttribute('aria-label','See how it works');
- o.innerHTML='<div class=tbox><button class=tx type=button aria-label=Close>×</button><h3>See how it works</h3><p class=gsub>A 1-minute guide to your homework, the Book and your&nbsp;review.</p><video controls playsinline preload=metadata poster="assets/guide-poster.jpg?v=1" src="assets/guide.mp4?v=1"></video></div>';
+ o.innerHTML='<div class=tbox><button class=tx type=button aria-label=Close>×</button><h3>See how it works</h3><p class=gsub>A 1-minute guide to your homework, the Book and your&nbsp;review.</p><video controls playsinline preload=metadata poster="assets/guide-poster.jpg?v=1" src="assets/guide.mp4?v=2"></video></div>';
  const esc=e=>{if(e.key==='Escape')cl()},cl=()=>{o.remove();document.removeEventListener('keydown',esc)};
  o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.tx'))cl()});document.body.appendChild(o);document.addEventListener('keydown',esc);try{localStorage.setItem('hvp_guide1','1')}catch(e){}}
 function bkGuideAuto(){try{if(typeof TCH!="undefined"&&TCH)return;if(localStorage.getItem('hvp_guide1'))return;if(document.getElementById('tourov')||document.querySelector('.modal,.wov'))return;
