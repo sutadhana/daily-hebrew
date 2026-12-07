@@ -17738,9 +17738,9 @@ const BKSP = [
 "She has a test in Hebrew."
 ],
 [
-"{מָה|ma|what} {הִיא|hi|she} {תִּלְמַד|tilmad|you will learn (to a man)} {הַיּוֹם|hayom|today} {בָּעֶרֶב|ba'erev|in the evening}?",
+"{מָה|ma|what} {הִיא|hi|she} {תִּלְמַד|tilmad|she will learn} {הַיּוֹם|hayom|today} {בָּעֶרֶב|ba'erev|in the evening}?",
 "What will she learn tonight?",
-"{הִיא|hi|she} {תִּלְמַד|tilmad|you will learn (to a man)} {אֶת|et|(marks a definite object; not translated)} {הֶעָבָר|he'avar|the past (tense)}.",
+"{הִיא|hi|she} {תִּלְמַד|tilmad|she will learn} {אֶת|et|(marks a definite object; not translated)} {הֶעָבָר|he'avar|the past (tense)}.",
 "She'll learn the past."
 ],
 [
@@ -17750,9 +17750,9 @@ const BKSP = [
 "He'll close the door."
 ],
 [
-"{אֶת|et|(marks a definite object; not translated)} {מִי|mi|who} {דָּנָה|dana|Dana} {תִּשְׁאַל|tish'al|you will ask (to a man)}?",
+"{אֶת|et|(marks a definite object; not translated)} {מִי|mi|who} {דָּנָה|dana|Dana} {תִּשְׁאַל|tish'al|she will ask}?",
 "Who will Dana ask?",
-"{הִיא|hi|she} {תִּשְׁאַל|tish'al|you will ask (to a man)} {אֶת|et|(marks a definite object; not translated)} {מוֹר|mor|Mor, your teacher}.",
+"{הִיא|hi|she} {תִּשְׁאַל|tish'al|she will ask} {אֶת|et|(marks a definite object; not translated)} {מוֹר|mor|Mor, your teacher}.",
 "She'll ask Mor."
 ],
 [
@@ -19111,7 +19111,7 @@ const BKSP = [
 ],
 [
 "דוד",
-"{הִיא|hi|she} {תְּטַיֵּל|tetayel|you will travel (to a man)}. {וְבָּעֶרֶב|veba'erev|and in the evening} {נֵצֵא|netse|we will go out} {לְמִסְעָדָה|lemis'ada|to a restaurant}.",
+"{הִיא|hi|she} {תְּטַיֵּל|tetayel|she will travel}. {וְבָּעֶרֶב|veba'erev|and in the evening} {נֵצֵא|netse|we will go out} {לְמִסְעָדָה|lemis'ada|to a restaurant}.",
 "She'll walk around. And in the evening we'll go out to a restaurant."
 ],
 [

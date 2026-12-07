@@ -347,7 +347,7 @@ body{text-wrap:pretty}h1,h2,h3,h4,button,small,label,.bkci span{text-wrap:balanc
 <p><noscript>This app needs JavaScript to run. Please turn it on in your browser.</noscript></p>
 </section></main><div id="ov"></div>
 <footer class=appcredit><a href="https://resightit.com/?utm_source=practice-app&utm_medium=footer&utm_campaign=website-credit" target="_blank" rel="noopener"><svg width=18 height=18 viewBox="0 0 64 64" fill=none aria-hidden=true><circle cx=32 cy=32 r=29 fill="#E9E3DC" stroke="currentColor" stroke-width=3 /><path d="M23 46V18h10.5a8 8 0 0 1 0 16H23M33.5 34l8.5 12" stroke="currentColor" stroke-width=5 stroke-linecap=round stroke-linejoin=round /><circle cx=48.5 cy=45.5 r=4.5 fill="#B47B5E"/></svg><span>Website by <b>ReSight·it</b></span></a></footer>
-<script src="book-content.js?v=24"></script><script src="book.js?v=41"></script>
+<script src="book-content.js?v=25"></script><script src="book.js?v=41"></script>
 <script>
 // ---- teacher mode: practise as one of my students; each profile keeps its own progress on this device ----
 const PROFS=[["barbara","Barbara"],["david","David"],["diana","Diana"],["ezra","Ezra"],["sarah","Sarah"],["sarai","Sarai"],["valeria","Valeria"]];
@@ -4495,7 +4495,7 @@ const hwVt=(k,t)=>(vfm().get(k)||[]).some(o=>o.t==t);
 const hwN=x=>(x||"").toLowerCase().replace(/[^a-z]/g,"");
 const HWFEM={present:[1,3],past:[2,4,7],future:[2,4],imperative:[1]};
 // "there was / there will be" and "had / will have": a form of היה with no pronoun before it, followed by ל־ (לי, לו, לדני…) or opening the sentence's clause; it agrees with the thing, not the person
-function hwPronBefore(i,parts){for(let j=i-1,n=0;j>=0&&n<4;j--){const w=hwKey(parts[j]).replace(/^ו/,"");if(!w)continue;n++;if(/^(אני|אתה|הוא|היא|אנחנו|אתם|אתן|הם|הן)$/.test(w)||w=="את"&&hwVar("את",j,parts)=="at")return w}return""}
+function hwPronBefore(i,parts){for(let j=i-1,n=0;j>=0&&n<4;j--){const w=hwKey(parts[j]).replace(/^ו?ש(?=(אני|אתה|את|הוא|היא|אנחנו|אתם|אתן|הם|הן)$)/,"").replace(/^ו/,"");if(!w)continue;n++;if(/^(אני|אתה|הוא|היא|אנחנו|אתם|אתן|הם|הן)$/.test(w)||w=="את"&&hwVar("את",j,parts)=="at")return w}return""}
 function hwExist(o,i,parts){if(!o||!o.v||o.v.id!="haya"||hwPronBefore(i,parts))return false;const nx=hwNb(i,parts,1);return /^ל/.test(nx)&&nx!="לא"}
 // choose the one verb form that fits the sentence: after אל a "you" future, otherwise follow the nearest pronoun, else masculine
 function hwVbest(vs,i,parts,tr,ctx){const g0=hwGender(i,parts,ctx);
@@ -4505,7 +4505,7 @@ function hwVbest(vs,i,parts,tr,ctx){const g0=hwGender(i,parts,ctx);
   if(hwNb(i,parts,-1)=="אל"&&o.t=="future"&&[1,2,6].includes(o.i))s+=8;
   if(ex){if(third)s+=10}
   else if(en&&!hwPronBefore(i,parts)){if(you&&!hasYou)s-=6;if(you&&hasYou)s+=3}
-  let pr="";for(let j=i-1,n=0;j>=0&&n<4;j--){const w=hwKey(parts[j]).replace(/^ו/,"");if(!w)continue;n++;
+  let pr="";for(let j=i-1,n=0;j>=0&&n<4;j--){const w=hwKey(parts[j]).replace(/^ו?ש(?=(אני|אתה|את|הוא|היא|אנחנו|אתם|אתן|הם|הן)$)/,"").replace(/^ו/,"");if(!w)continue;n++;
    if(/^(אני|אתה|הוא|היא|אנחנו|אתם|אתן|הם|הן)$/.test(w)||w=="את"&&hwVar("את",j,parts)=="at"){pr=w;break}}
   if(pr){const L=PRON[o.t]&&PRON[o.t][o.i];if(L&&L.some(p=>p[0]==pr&&(!p[2]||!/f\./.test(p[2])||fem)))s+=4;
    if(/^(את|היא|אתן|הן)$/.test(pr)==fem)s+=2}
