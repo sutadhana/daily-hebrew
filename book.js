@@ -992,20 +992,30 @@ function bkLastCard(){const L=bkLessons(),days=bkLessonDays(L),who=bkWho();if(!d
 BK.prac=BK.prac||{};
 // practice data: signed-in students from their account (hebrew/{uid}), students kept on this device from local storage
 function bkPracSrc(){const s=BK.stu||"";
- if(s.startsWith("u:")){const uid=s.slice(2);if(!(uid in BK.prac)){BK.prac[uid]=null;bkPracLoad(uid)}return BK.prac[uid]}
- if(s.startsWith("p:")){let st={};try{st=JSON.parse(Storage.prototype.getItem.call(localStorage,"hvp1@"+s.slice(2))||"{}")||{}}catch(e){}return{st,act:null}}
+ if(s.startsWith("u:"))return bkPracGet(s.slice(2),0);
+ if(s.startsWith("p:")){const pid=s.slice(2),m=bkAcctFor(pid);
+  if(m)return bkPracGet(m.uid,1);
+  if(bkIsMor()&&!BK.studs)return null;// still loading the signed-in students
+  let st={};try{st=JSON.parse(Storage.prototype.getItem.call(localStorage,"hvp1@"+pid)||"{}")||{}}catch(e){}return{st,act:null}}
  return null}
-async function bkPracLoad(uid){let o={st:{},act:null,err:0};
+// the signed-in account that belongs to a student kept on this device (same first name in the name or email)
+function bkAcctFor(pid){const n=String(pid).toLowerCase();return(BK.studs||[]).find(x=>{const a=(x.name||"").toLowerCase(),e=(x.email||"").toLowerCase().split("@")[0];return a.split(/\s+/)[0]==n||a.includes(n)||e.includes(n)})||null}
+function bkPracGet(uid,withBook){const key=uid+(withBook?"+b":"");if(!(key in BK.prac)){BK.prac[key]=null;bkPracLoad(uid,withBook,key)}return BK.prac[key]}
+async function bkPracLoad(uid,withBook,key){let o={st:{},act:null,err:0,bst:null};
  try{const fb=await bkFb();if(fb){const d=await fb.fs.getDoc(fb.fs.doc(fb.db,"hebrew",uid)),x=d.exists()&&d.data().data||{};
-  try{o.st=JSON.parse(x.hvp1&&x.hvp1.v||"{}")||{}}catch(e){}try{o.act=JSON.parse(x.hvp_act&&x.hvp_act.v||"null")}catch(e){}}else o.err=1}catch(e){o.err=1}
- BK.prac[uid]=o;if(tab=="book"&&BK.stu=="u:"+uid&&BK.view=="home"){const y=scrollY;book();window.scrollTo(0,y)}}
-// one period: practice cards, time in the app, and Book exercises the student did alone (not ticked by the teacher)
-function bkPeriod(p,from,to){// from/to are day strings: after `from`, up to and including `to` ("" = open)
- const inR=d=>d>from&&(!to||d<=to),days={};
- const add=(d,f,n)=>{if(!inR(d))return;const x=days[d]=days[d]||{c:0,s:0,q:0,b:0};x[f]+=n};
- const cards=[];Object.entries(p&&p.st||{}).forEach(([k,r])=>{if(k=="_s"||!r||!r.l)return;const d=dstr(new Date(r.l));if(!inR(d))return;add(d,"c",1);cards.push([k,r])});
- if(p&&p.act&&p.act.d)Object.entries(p.act.d).forEach(([d,x])=>{if(x){add(d,"s",x.s||0);add(d,"q",x.q||0)}});
- const bch={};Object.entries(BK.st).forEach(([k,r])=>{if(k[0]=="_"||!r||!r.l||r.by=="t"||k.indexOf("|cov:")>0)return;const d=bkDayS(r.l);if(!inR(d))return;add(d,"b",1);const c=k.split("|")[0];if(BKMAP.get(c))bch[c]=(bch[c]||0)+1});
+  try{o.st=JSON.parse(x.hvp1&&x.hvp1.v||"{}")||{}}catch(e){}try{o.act=JSON.parse(x.hvp_act&&x.hvp_act.v||"null")}catch(e){}
+  if(withBook){try{const b=await fb.fs.getDoc(fb.fs.doc(fb.db,"hebrewbook",uid));o.bst=b.exists()&&b.data().items||{}}catch(e){}}}else o.err=1}catch(e){o.err=1}
+ BK.prac[key]=o;if(tab=="book"&&BK.stu&&BK.view=="home"){const y=scrollY;book();window.scrollTo(0,y)}}
+// when a lesson started and ended: the first and last "Covered" tick of that day
+function bkLesT(day){let a=0,z=0;Object.entries(BK.st).forEach(([k,r])=>{if(k.indexOf("|cov:")<0||!r||!r.d||r.by!="t")return;[r.t0,r.l].forEach(t=>{if(t&&bkDayS(t)==day){if(!a||t<a)a=t;if(t>z)z=t}})});
+ return{a:(a||bkDayT(day)-12*3600)*1000,z:(z||bkDayT(day)+12*3600)*1000}}
+// one period (times in ms): practice cards, time in the app, and Book exercises the student did alone (not ticked by the teacher)
+function bkPeriod(p,from,to){const inT=t=>t>from&&(!to||t<to),fd=from?dstr(new Date(from)):"",td=to?dstr(new Date(to)):"",days={};
+ const add=(d,f,n)=>{const x=days[d]=days[d]||{c:0,s:0,q:0,b:0};x[f]+=n};
+ const cards=[];Object.entries(p&&p.st||{}).forEach(([k,r])=>{if(k=="_s"||!r||!r.l||!inT(r.l))return;add(dstr(new Date(r.l)),"c",1);cards.push([k,r])});
+ // minutes are kept per day only, so count them for days fully inside the period
+ if(p&&p.act&&p.act.d)Object.entries(p.act.d).forEach(([d,x])=>{if(x&&d>fd&&(!td||d<td)){add(d,"s",x.s||0);add(d,"q",x.q||0)}});
+ const bch={},bst=p&&p.bst||BK.st;Object.entries(bst).forEach(([k,r])=>{if(k[0]=="_"||!r||!r.l||r.by=="t"||k.indexOf("|cov:")>0||!inT(r.l*1000))return;add(bkDayS(r.l),"b",1);const c=k.split("|")[0];if(BKMAP.get(c))bch[c]=(bch[c]||0)+1});
  const act=Object.keys(days).filter(d=>{const x=days[d];return x.c||x.b||x.s>=60}).sort();
  return{days,act,cards,bch}}
 function bkPeriodHtml(t,q,open){const n=q.act.length;
@@ -1019,15 +1029,16 @@ function bkPeriodHtml(t,q,open){const n=q.act.length;
 function bkBetween(days){const p=bkPracSrc(),who=bkWho()||"the student";
  if(!p)return `<div class=bkdays><span class=bklxh>Practice between lessons</span><p class=bkp style="color:var(--mut);margin:0">Loading what ${esc(who)} practised…</p></div>`;
  if(p.err)return `<div class=bkdays><span class=bklxh>Practice between lessons</span><p class=bkp style="color:var(--mut);margin:0">Couldn't load ${esc(who)}'s practice just now.</p></div>`;
- const d0=days[0],d1=days[1]||"",out=[];
- const since=bkPeriod(p,d0,"");if(since.act.length)out.push(bkPeriodHtml("Since the last lesson",since,1));
- out.push(bkPeriodHtml(d1?`Between ${bkDate(bkDayT(d1))} and ${bkDate(bkDayT(d0))}`:`Before ${bkDate(bkDayT(d0))}`,bkPeriod(p,d1,bkPrev(d0)),!since.act.length));
- return `<div class=bkdays><span class=bklxh>Practice between lessons</span>${out.join("")}</div>`}
+ const d0=days[0],d1=days[1]||"",t0=bkLesT(d0),t1=d1?bkLesT(d1):null,out=[];
+ const since=bkPeriod(p,t0.z,0);if(since.act.length)out.push(bkPeriodHtml("Since the last lesson",since,1));
+ out.push(bkPeriodHtml(d1?`Between ${bkDate(bkDayT(d1))} and ${bkDate(bkDayT(d0))}`:`Before ${bkDate(bkDayT(d0))}`,bkPeriod(p,t1?t1.z:0,t0.a),!since.act.length));
+ const acc=BK.stu.startsWith("p:")?bkAcctFor(BK.stu.slice(2)):null;
+ return `<div class=bkdays><span class=bklxh>Practice between lessons</span>${out.join("")}${acc?`<small style="color:var(--mut)">From ${esc(who)}'s own account (${esc(acc.email||acc.name)}).</small>`:BK.stu.startsWith("p:")?`<small style="color:var(--mut)">${esc(who)} hasn't signed in to the app yet, so only practice on this device shows here.</small>`:""}</div>`}
 // the day before a lesson day, so practice on the lesson day itself isn't counted as "between"
 function bkPrev(d){const t=new Date(bkDayT(d)*1000);t.setDate(t.getDate()-1);return dstr(t)}
 // the teacher's own overview: every student's last lesson, the newest first
 function bkMyStu(){if(!(typeof TCH!="undefined"&&TCH)||BK.stu)return"";
- const rows=[];(typeof PROFS!="undefined"?PROFS:[]).forEach(p=>{let st={};try{st=JSON.parse(bkGet("hvbk@p:"+p[0])||"{}")||{}}catch(e){}rows.push({v:p[0],name:p[1],st})});
+ const rows=[],mg=bkMerged();(typeof PROFS!="undefined"?PROFS:[]).forEach(p=>{if(mg[p[0]])return;let st={};try{st=JSON.parse(bkGet("hvbk@p:"+p[0])||"{}")||{}}catch(e){}rows.push({v:p[0],name:p[1],st})});
  (BK.studs||[]).forEach(x=>rows.push({v:"u:"+x.uid,name:x.name,st:BK.allSt?BK.allSt[x.uid]||{}:null}));
  if(!rows.length)return"";
  if(BK.studs&&BK.studs.length&&!BK.allSt&&!BK.allLd)setTimeout(bkLoadAll,0);
@@ -1222,8 +1233,19 @@ async function bkLocalSync(){if(!bkIsMor()||!BK.fb||typeof PROFS=="undefined")re
   let local={};try{local=JSON.parse(bkGet(k)||"{}")||{}}catch(e){}
   const m=bkMerge(cloud,local),up={};for(const x in m.o)if(!cloud[x]||(m.o[x].l||0)>(cloud[x].l||0))up[x]=m.o[x];
   if(JSON.stringify(m.o)!==JSON.stringify(local)){bkSet(k,JSON.stringify(m.o));if(BK.stu=="p:"+pid)BK.st=m.o}
-  if(Object.keys(up).length)await fs.setDoc(ref,{items:up,updated:Date.now(),name:pid},{merge:true})}catch(e){}}
+  if(Object.keys(up).length)await fs.setDoc(ref,{items:up,updated:Date.now(),name:pid},{merge:true});
+  await bkMergeAcct(pid,m.o)}catch(e){}}
  BK.allSt=BK.allSt;if(tab=="book"&&BK.view=="home"){const y=scrollY;book();window.scrollTo(0,y)}}
+// one student, not two: when a student kept on this device has signed in with their own account,
+// copy everything ticked for them into that account and show only the account (under the familiar name)
+async function bkMergeAcct(pid,items){const a=bkAcctFor(pid);if(!a)return;const{fs,db}=BK.fb,p=PROFS.find(x=>x[0]==pid);if(p)a.name=p[1];
+ const ref=fs.doc(db,"hebrewbook",a.uid),snap=await fs.getDoc(ref),cloud=(snap.exists()&&snap.data().items)||{},up={};
+ for(const k in items){if(k=="_pos"&&cloud._pos)continue;const x=items[k];if(x&&(!cloud[k]||(x.l||0)>(cloud[k].l||0)))up[k]=x}
+ if(Object.keys(up).length){await fs.setDoc(ref,{items:up,lesson:Date.now(),updated:Date.now()},{merge:true});if(BK.allSt)BK.allSt[a.uid]=Object.assign({},cloud,up)}
+ const mg=bkMerged();mg[pid]=a.uid;bkSet("hvbk_merged",JSON.stringify(mg));
+ if(BK.stu=="p:"+pid){BK.stu="u:"+a.uid;BK.items.clear();BK.built.clear();bkUiSave();bkLoad();await bkPull(1)}
+ if(typeof PROF!="undefined"&&PROF==pid){try{localStorage.removeItem("hvp_prof");sessionStorage.setItem("hvp_rtab","book")}catch(e){}location.reload()}}
+function bkMerged(){try{return JSON.parse(bkGet("hvbk_merged")||"{}")||{}}catch(e){return{}}}
 function bkPushSoon(){clearTimeout(BK.pt);BK.pt=setTimeout(bkFlush,1200)}
 async function bkFlush(){
  clearTimeout(BK.pt);const id=bkDocId(),ks=Object.keys(BK.dirty);if(!ks.length)return;if(!id||!BK.fb){BK.dirty={};return}
