@@ -1253,7 +1253,7 @@ async function bkPlayAll(){
  const a=new Audio();a.preload="auto";const url=URL.createObjectURL(new Blob(parts,{type:"audio/mpeg"}));a.src=url;a.defaultPlaybackRate=bkRate();a.playbackRate=bkRate();try{a.preservesPitch=true}catch(e){}
  BK.pl={el:a,url,T,K,ch:ch.id,i:-1,t:ch.t,ln:ch.ln};
  a.addEventListener("timeupdate",bkPlTick);a.addEventListener("play",bkPlUi);a.addEventListener("pause",bkPlUi);a.addEventListener("ended",()=>bkPlStop());
- if("mediaSession" in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:ch.t,artist:"Daily Hebrew"+(ch.ln?" · Lesson "+ch.ln:""),album:"The Daily Hebrew Book",artwork:[{src:"icon-512.png",sizes:"512x512",type:"image/png"}]});
+ if("mediaSession" in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:ch.t,artist:"Daily Hebrew"+(ch.ln?" · Lesson "+ch.ln:""),album:"The Daily Hebrew Book",artwork:[{src:"app-icon-512.png",sizes:"512x512",type:"image/png"}]});
   const S=navigator.mediaSession;S.setActionHandler("play",()=>a.play());S.setActionHandler("pause",()=>a.pause());S.setActionHandler("previoustrack",()=>bkPlJump(-1));S.setActionHandler("nexttrack",()=>bkPlJump(1));S.setActionHandler("stop",()=>bkPlStop())}catch(e){}}
  auStop();a.play().catch(()=>{});bkPlUi()}
 function bkPlJump(d){const p=BK.pl;if(!p)return;let i=p.i+d;if(d<0&&p.el.currentTime-p.T[Math.max(0,p.i)]>1.5)i=p.i;i=Math.max(0,Math.min(p.T.length-1,i));p.el.currentTime=p.T[i]+0.01;if(p.el.paused)p.el.play().catch(()=>{})}
