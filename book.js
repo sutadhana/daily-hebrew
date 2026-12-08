@@ -1196,16 +1196,18 @@ async function bkFb(){
  await new Promise(res=>{const un=au.onAuthStateChanged(auth,u=>{un();res()})});
  BK.fb={au,fs,auth,db};BK.user=auth.currentUser;return BK.fb}
 const bkIsMor=()=>!!(BK.user&&BK.user.email==TEACHER_EMAIL);
-const bkDocId=()=>BK.stu.startsWith("u:")?(bkIsMor()?BK.stu.slice(2):""):BK.stu===""&&BK.user?BK.user.uid:"";
+const bkDocId=()=>BK.stu.startsWith("u:")?(bkIsMor()?BK.stu.slice(2):""):BK.stu.startsWith("p:")?(bkIsMor()?"bk_"+BK.stu:""):BK.stu===""&&BK.user?BK.user.uid:"";
+// students kept on this device (p:…) are saved in Mor's own area (hebrewteach), so every browser where he signs in has the same lessons
+const bkRef=(fs,db,id)=>id.startsWith("bk_p:")?fs.doc(db,"hebrewteach",id.replace(":","_")):fs.doc(db,"hebrewbook",id);
 async function bkCloud(){
  try{const fb=await bkFb();if(!fb){if(typeof TCH!="undefined"&&TCH&&!BK.studs){BK.cerr="signin";if(tab=="book"&&BK.view=="home")book()}return}
   BK.user=fb.auth.currentUser;
-  if(typeof TCH!="undefined"&&TCH){if(bkIsMor()){const qs=await fb.fs.getDocs(fb.fs.collection(fb.db,"hebrew"));const L=[];qs.forEach(d=>{if(d.id==BK.user.uid)return;const x=d.data()||{};L.push({uid:d.id,name:x.name||(x.email||"Student").split("@")[0],email:x.email||""})});L.sort((a,b)=>a.name.localeCompare(b.name));BK.studs=L;setTimeout(()=>bkSyncAll(),3000)}else BK.cerr="signin"}
+  if(typeof TCH!="undefined"&&TCH){if(bkIsMor()){const qs=await fb.fs.getDocs(fb.fs.collection(fb.db,"hebrew"));const L=[];qs.forEach(d=>{if(d.id==BK.user.uid)return;const x=d.data()||{};L.push({uid:d.id,name:x.name||(x.email||"Student").split("@")[0],email:x.email||""})});L.sort((a,b)=>a.name.localeCompare(b.name));BK.studs=L;setTimeout(()=>bkSyncAll(),3000);await bkLocalSync()}else BK.cerr="signin"}
   await bkPull(1);if(tab=="book")book()}catch(e){if(tab=="book"&&typeof TCH!="undefined"&&TCH)book()}}
 function bkMerge(a,b){const o=Object.assign({},a);let ch=false;for(const k in b){const x=b[k];if(!x)continue;if(!o[k]||(x.l||0)>(o[k].l||0)){o[k]=x;ch=true}}return{o,ch}}
 async function bkPull(quiet){
  const id=bkDocId();if(!id||!BK.fb)return;const stu=BK.stu;
- try{const{fs,db}=BK.fb,snap=await fs.getDoc(fs.doc(db,"hebrewbook",id));if(stu!==BK.stu)return;
+ try{const{fs,db}=BK.fb,snap=await fs.getDoc(bkRef(fs,db,id));if(stu!==BK.stu)return;
   const cloud=(snap.exists()&&snap.data().items)||{},local=BK.st,m=bkMerge(cloud,local);
   // m.o = newest of both. Push what the cloud is missing.
   const up={};for(const k in m.o)if(!cloud[k]||(m.o[k].l||0)>(cloud[k].l||0))up[k]=m.o[k];
@@ -1214,13 +1216,21 @@ async function bkPull(quiet){
   if(Object.keys(up).length){Object.keys(up).forEach(k=>BK.dirty[k]=1);bkPushSoon()}
   if(changed&&!quiet&&tab=="book")book()}
  catch(e){BK.cerr=/permission/i.test((e&&e.code)||"")?"rules":"net";if(!quiet&&tab=="book"&&typeof TCH!="undefined"&&TCH)book()}}
+// every student kept on this device: merge this browser's copy with the saved one, both ways
+async function bkLocalSync(){if(!bkIsMor()||!BK.fb||typeof PROFS=="undefined")return;const{fs,db}=BK.fb;
+ for(const[pid]of PROFS){const k="hvbk@p:"+pid;try{const ref=fs.doc(db,"hebrewteach","bk_p_"+pid),snap=await fs.getDoc(ref),cloud=(snap.exists()&&snap.data().items)||{};
+  let local={};try{local=JSON.parse(bkGet(k)||"{}")||{}}catch(e){}
+  const m=bkMerge(cloud,local),up={};for(const x in m.o)if(!cloud[x]||(m.o[x].l||0)>(cloud[x].l||0))up[x]=m.o[x];
+  if(JSON.stringify(m.o)!==JSON.stringify(local)){bkSet(k,JSON.stringify(m.o));if(BK.stu=="p:"+pid)BK.st=m.o}
+  if(Object.keys(up).length)await fs.setDoc(ref,{items:up,updated:Date.now(),name:pid},{merge:true})}catch(e){}}
+ BK.allSt=BK.allSt;if(tab=="book"&&BK.view=="home"){const y=scrollY;book();window.scrollTo(0,y)}}
 function bkPushSoon(){clearTimeout(BK.pt);BK.pt=setTimeout(bkFlush,1200)}
 async function bkFlush(){
  clearTimeout(BK.pt);const id=bkDocId(),ks=Object.keys(BK.dirty);if(!ks.length)return;if(!id||!BK.fb){BK.dirty={};return}
  const items={};ks.forEach(k=>{if(BK.st[k])items[k]=BK.st[k]});BK.dirty={};
  try{const{fs,db}=BK.fb,own=BK.user&&id==BK.user.uid,doc={items,updated:Date.now()};
   if(own){doc.name=(typeof acName=="function"&&AC.user?acName():BK.user.displayName||"Student");doc.email=BK.user.email||""}else doc.lesson=Date.now();
-  await fs.setDoc(fs.doc(db,"hebrewbook",id),doc,{merge:true})}
+  await fs.setDoc(bkRef(fs,db,id),doc,{merge:true})}
  catch(e){ks.forEach(k=>BK.dirty[k]=1);BK.cerr=/permission/i.test((e&&e.code)||"")?"rules":"net"}}
 addEventListener("pagehide",()=>{bkFlush()});
 // a student who opens the app again sees what was recorded in the lesson
