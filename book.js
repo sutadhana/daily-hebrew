@@ -993,7 +993,7 @@ BK.prac=BK.prac||{};
 // practice data: signed-in students from their account (hebrew/{uid}), students kept on this device from local storage
 function bkPracSrc(){const s=BK.stu||"";
  if(s.startsWith("u:"))return bkPracGet(s.slice(2),0);
- if(s.startsWith("p:")){const pid=s.slice(2),m=bkAcctFor(pid);
+ if(s.startsWith("p:")){const pid=s.slice(2),m=BKMERGE.includes(pid)?bkAcctFor(pid):null;
   if(m)return bkPracGet(m.uid,1);
   if(bkIsMor()&&!BK.studs)return null;// still loading the signed-in students
   let st={};try{st=JSON.parse(Storage.prototype.getItem.call(localStorage,"hvp1@"+pid)||"{}")||{}}catch(e){}return{st,act:null}}
@@ -1032,7 +1032,7 @@ function bkBetween(days){const p=bkPracSrc(),who=bkWho()||"the student";
  const d0=days[0],d1=days[1]||"",t0=bkLesT(d0),t1=d1?bkLesT(d1):null,out=[];
  const since=bkPeriod(p,t0.z,0);if(since.act.length)out.push(bkPeriodHtml("Since the last lesson",since,1));
  out.push(bkPeriodHtml(d1?`Between ${bkDate(bkDayT(d1))} and ${bkDate(bkDayT(d0))}`:`Before ${bkDate(bkDayT(d0))}`,bkPeriod(p,t1?t1.z:0,t0.a),!since.act.length));
- const acc=BK.stu.startsWith("p:")?bkAcctFor(BK.stu.slice(2)):null;
+ const acc=BK.stu.startsWith("p:")&&BKMERGE.includes(BK.stu.slice(2))?bkAcctFor(BK.stu.slice(2)):null;
  return `<div class=bkdays><span class=bklxh>Practice between lessons</span>${out.join("")}${acc?`<small style="color:var(--mut)">From ${esc(who)}'s own account (${esc(acc.email||acc.name)}).</small>`:BK.stu.startsWith("p:")?`<small style="color:var(--mut)">${esc(who)} hasn't signed in to the app yet, so only practice on this device shows here.</small>`:""}</div>`}
 // the day before a lesson day, so practice on the lesson day itself isn't counted as "between"
 function bkPrev(d){const t=new Date(bkDayT(d)*1000);t.setDate(t.getDate()-1);return dstr(t)}
@@ -1213,7 +1213,7 @@ const bkRef=(fs,db,id)=>id.startsWith("bk_p:")?fs.doc(db,"hebrewteach",id.replac
 async function bkCloud(){
  try{const fb=await bkFb();if(!fb){if(typeof TCH!="undefined"&&TCH&&!BK.studs){BK.cerr="signin";if(tab=="book"&&BK.view=="home")book()}return}
   BK.user=fb.auth.currentUser;
-  if(typeof TCH!="undefined"&&TCH){if(bkIsMor()){const qs=await fb.fs.getDocs(fb.fs.collection(fb.db,"hebrew"));const L=[];qs.forEach(d=>{if(d.id==BK.user.uid)return;const x=d.data()||{};L.push({uid:d.id,name:x.name||(x.email||"Student").split("@")[0],email:x.email||""})});L.sort((a,b)=>a.name.localeCompare(b.name));BK.studs=L;setTimeout(()=>bkSyncAll(),3000);await bkLocalSync()}else BK.cerr="signin"}
+  if(typeof TCH!="undefined"&&TCH){if(bkIsMor()){const qs=await fb.fs.getDocs(fb.fs.collection(fb.db,"hebrew"));const L=[];qs.forEach(d=>{if(d.id==BK.user.uid)return;const x=d.data()||{};L.push({uid:d.id,name:x.name||(x.email||"Student").split("@")[0],email:x.email||""})});BK.studs=L;BKMERGE.forEach(pid=>{const a=bkAcctFor(pid),p=PROFS.find(x=>x[0]==pid);if(a&&p)a.name=p[1]});L.sort((a,b)=>a.name.localeCompare(b.name));setTimeout(()=>bkSyncAll(),3000);await bkLocalSync()}else BK.cerr="signin"}
   await bkPull(1);if(tab=="book")book()}catch(e){if(tab=="book"&&typeof TCH!="undefined"&&TCH)book()}}
 function bkMerge(a,b){const o=Object.assign({},a);let ch=false;for(const k in b){const x=b[k];if(!x)continue;if(!o[k]||(x.l||0)>(o[k].l||0)){o[k]=x;ch=true}}return{o,ch}}
 async function bkPull(quiet){
@@ -1238,7 +1238,9 @@ async function bkLocalSync(){if(!bkIsMor()||!BK.fb||typeof PROFS=="undefined")re
  BK.allSt=BK.allSt;if(tab=="book"&&BK.view=="home"){const y=scrollY;book();window.scrollTo(0,y)}}
 // one student, not two: when a student kept on this device has signed in with their own account,
 // copy everything ticked for them into that account and show only the account (under the familiar name)
-async function bkMergeAcct(pid,items){const a=bkAcctFor(pid);if(!a)return;const{fs,db}=BK.fb,p=PROFS.find(x=>x[0]==pid);if(p)a.name=p[1];
+// only students Mor asked to merge (Dec 2026: Barbara)
+const BKMERGE=["barbara"];
+async function bkMergeAcct(pid,items){if(!BKMERGE.includes(pid))return;const a=bkAcctFor(pid);if(!a)return;const{fs,db}=BK.fb,p=PROFS.find(x=>x[0]==pid);if(p)a.name=p[1];
  const ref=fs.doc(db,"hebrewbook",a.uid),snap=await fs.getDoc(ref),cloud=(snap.exists()&&snap.data().items)||{},up={};
  for(const k in items){if(k=="_pos"&&cloud._pos)continue;const x=items[k];if(x&&(!cloud[k]||(x.l||0)>(cloud[k].l||0)))up[k]=x}
  if(Object.keys(up).length){await fs.setDoc(ref,{items:up,lesson:Date.now(),updated:Date.now()},{merge:true});if(BK.allSt)BK.allSt[a.uid]=Object.assign({},cloud,up)}
