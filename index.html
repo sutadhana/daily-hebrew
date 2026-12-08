@@ -347,7 +347,7 @@ body{text-wrap:pretty}h1,h2,h3,h4,button,small,label,.bkci span{text-wrap:balanc
 <p><noscript>This app needs JavaScript to run. Please turn it on in your browser.</noscript></p>
 </section></main><div id="ov"></div>
 <footer class=appcredit><a href="https://resightit.com/?utm_source=practice-app&utm_medium=footer&utm_campaign=website-credit" target="_blank" rel="noopener"><svg width=18 height=18 viewBox="0 0 64 64" fill=none aria-hidden=true><circle cx=32 cy=32 r=29 fill="#E9E3DC" stroke="currentColor" stroke-width=3 /><path d="M23 46V18h10.5a8 8 0 0 1 0 16H23M33.5 34l8.5 12" stroke="currentColor" stroke-width=5 stroke-linecap=round stroke-linejoin=round /><circle cx=48.5 cy=45.5 r=4.5 fill="#B47B5E"/></svg><span>Website by <b>ReSight·it</b></span></a></footer>
-<script src="book-content.js?v=25"></script><script src="book.js?v=44"></script>
+<script src="book-content.js?v=25"></script><script src="book.js?v=45"></script>
 <script>
 // ---- teacher mode: practise as one of my students; each profile keeps its own progress on this device ----
 const PROFS=[["barbara","Barbara"],["david","David"],["diana","Diana"],["ezra","Ezra"],["sarah","Sarah"],["sarai","Sarai"],["valeria","Valeria"]];
@@ -5762,7 +5762,7 @@ async function acInit(){
  const app=a.initializeApp(FB_CFG),auth=au.getAuth(app),db=fs.getFirestore(app);AC.fb={au,fs,auth,db};
  au.getRedirectResult(auth).catch(()=>{});
  au.onAuthStateChanged(auth,async u=>{
-  const was=AC.user&&AC.user.uid;AC.user=u;if(u&&u.email==TEACHER_EMAIL){try{localStorage.setItem('hvp_nocount','1')}catch(e){}}try{localStorage.setItem("hvacct:on",u?"1":"0")}catch(e){}acRender();
+  const was=AC.user&&AC.user.uid;AC.user=u;if(u&&u.email==TEACHER_EMAIL){try{localStorage.setItem('hvp_nocount','1');if(!TCH&&localStorage.getItem('hvp_teach')!=='1'&&!sessionStorage.getItem('hvp_tauto')){localStorage.setItem('hvp_teach','1');sessionStorage.setItem('hvp_tauto','1');location.reload();return}}catch(e){}}try{localStorage.setItem("hvacct:on",u?"1":"0")}catch(e){}acRender();
   if(u&&u.uid!==was){try{await acSync();if(AC.reload&&!R){AC.reload=false;location.reload();return}}catch(e){AC.err="Couldn't reach your account just now."}}
   acRender()});
  if(au.isSignInWithEmailLink(auth,location.href)){let em="";try{em=localStorage.getItem("hvacct:email")||""}catch(e){}if(em)acFinish(em);else acModal("confirm")}
@@ -5812,7 +5812,7 @@ const LESK="hvp_lessons";
 const lesGet=k=>{try{return(JSON.parse(localStorage.getItem(LESK)||"{}")[k]||[]).slice().sort().reverse()}catch(e){return[]}};
 const lesSet=(k,a)=>{try{const o=JSON.parse(localStorage.getItem(LESK)||"{}");o[k]=a;localStorage.setItem(LESK,JSON.stringify(o))}catch(e){}};
 const hdate=d=>new Date(d+"T12:00:00").toLocaleDateString(undefined,{day:"numeric",month:"short"});
-function hsum(st,key){
+function hsum(st,key,bd){
  const ks=Object.keys(st||{}).filter(k=>k!="_s"&&st[k]&&st[k].l),days={};
  ks.forEach(k=>{const d=new Date(st[k].l),dk=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");(days[dk]=days[dk]||[]).push(k)});
  const order=Object.keys(days).sort().reverse(),started=ks.length,learned=ks.filter(k=>lrn(st[k])).length;
@@ -5823,7 +5823,7 @@ function hsum(st,key){
   hl=hard.slice(0,12).map(c=>`<span class="hv hd">${esc(c.k)}${c.w?` <small>${esc(c.w)}</small>`:""}</span>`).join("");
   return `${vl?`<div class=hl><em>Verbs</em>${vl}</div>`:""}${pl?`<div class=hl><em>Phrases, grammar and words</em>${pl}</div>`:""}${hl?`<div class=hl><em>Needed another try</em>${hl}</div>`:""}`};
  const dayBlock=d=>`<details class=hday><summary>${new Date(d+"T12:00:00").toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"})} · ${days[d].length} cards</summary>${agg(days[d])}</details>`;
- const L=lesGet(key),per=[];
+ const L=[...new Set([...lesGet(key),...(bd||[])])].sort().reverse(),per=[];
  if(!L.length)per.push({t:"All practice so far",ds:order});
  else{
   per.push({t:"Since your lesson on "+hdate(L[0]),ds:order.filter(d=>d>L[0])});
@@ -5846,16 +5846,23 @@ async function visitsHtml(fs,db){
  const sum=(n,f)=>days.slice(0,n).reduce((a,[,x])=>a+(x[f]||0),0);
  const row=(l,n)=>`<tr><td>${l}</td><td>${sum(n,"dev")}</td><td>${sum(n,"opens")}</td><td>${sum(n,"newdev")}</td><td>${sum(n,"app")}</td></tr>`;
  return `<div class=hcard><b>Visits</b><small>People who opened the app (not counting you)</small><table class=vt><tr><th></th><th>People</th><th>Opens</th><th>New</th><th>From home screen</th></tr>${row("Today",1)}${row("Last 7 days",7)}${row("Last 14 days",14)}<tr><td>All time</td><td>${T.dev||0}</td><td>${T.opens||0}</td><td>${T.newdev||0}</td><td>${T.app||0}</td></tr></table><small>"People" counts each phone or computer once per day; "New" is the first time a device ever opened the app.</small><details><summary>Day by day</summary><table class=vt><tr><th></th><th>People</th><th>Opens</th><th>New</th></tr>${days.map(([t,x])=>`<tr><td>${t}</td><td>${x.dev||0}</td><td>${x.opens||0}</td><td>${x.newdev||0}</td></tr>`).join("")}</table></details></div>`}
+// lesson days come from the Book automatically (the days "Covered" was ticked for that student), plus any "Lesson done today" taps
+function hBookDays(p){try{if(typeof bkLessons!="function")return[];let st=null;
+ if(p.uid&&typeof BK!="undefined"&&BK.allSt)st=BK.allSt[p.uid];
+ if(!st&&p.pid)st=JSON.parse(localStorage.getItem("hvbk@p:"+p.pid)||"null");
+ if(!st&&p.uid&&typeof bkFb=="function"&&!(HBK[p.uid])){HBK[p.uid]=1;bkFb().then(fb=>fb&&fb.fs.getDoc(fb.fs.doc(fb.db,"hebrewbook",p.uid))).then(d=>{if(d&&d.exists()){BK.allSt=BK.allSt||{};BK.allSt[p.uid]=d.data().items||{};if(tab=="hist")hist()}}).catch(()=>{})}
+ return st?bkLessonDays(bkLessons(st)):[]}catch(e){return[]}}
+const HBK={};
 async function hist(){
  tab="hist";R=null;let SH="";
  const mergeP=a=>{const o=[];a.forEach(p=>{const n=p.name.toLowerCase().trim(),m=o.find(q=>{const r=q.name.toLowerCase().trim();return r==n||r.split(/\s+/)[0]==n.split(/\s+/)[0]});if(!m){o.push(Object.assign({},p));return}const loc=m.pid?m:p,cl=m.pid?p:m;m.st=JSON.parse(acMerge(JSON.stringify(m.st),JSON.stringify(p.st)));m.pid=loc.pid||m.pid;m.key=loc.pid?loc.key:m.key;m.name=loc.pid?loc.name:m.name;m.src="on this device + signed in"+(cl.src.includes("·")?" ·"+cl.src.split("·").slice(1).join("·"):"")});return o};
- const draw=(people0,note)=>{const people=mergeP(people0);$("#app").innerHTML=`${tabs("hist")}${SH}<h2 style="margin:6px 0 4px">What each student practised</h2><p class=sub>Tap “Lesson done today” after each lesson. Practice is then grouped by lesson, so you can see what happened since the last one and a few lessons back.</p>${people.map(p=>{const s=hsum(p.st,p.key);return `<div class=hcard><div class=hh><div><b>${esc(p.name)}</b><small>${p.src}${s.last?" · last practised "+new Date(s.last+"T12:00:00").toLocaleDateString(undefined,{day:"numeric",month:"short"}):" · not started"}</small></div><span><button class="btn alt" data-ls="${esc(p.key)}">${s.L.includes(dstr(new Date()))?"Undo today’s lesson":"Lesson done today"}</button> ${p.pid?`<button class="btn alt" data-hp="${p.pid}">Practise as ${esc(p.name)}</button>`:""}</span></div><div class=hs>${s.started} cards started · ${s.learned} well learned</div>${s.html}</div>`}).join("")||"<p class=sub>No students yet.</p>"}${note||""}`};
+ const draw=(people0,note)=>{const people=mergeP(people0);$("#app").innerHTML=`${tabs("hist")}${SH}<h2 style="margin:6px 0 4px">What each student practised</h2><p class=sub>Tap “Lesson done today” after each lesson. Practice is then grouped by lesson, so you can see what happened since the last one and a few lessons back.</p>${people.map(p=>{const s=hsum(p.st,p.key,hBookDays(p));return `<div class=hcard><div class=hh><div><b>${esc(p.name)}</b><small>${p.src}${s.last?" · last practised "+new Date(s.last+"T12:00:00").toLocaleDateString(undefined,{day:"numeric",month:"short"}):" · not started"}</small></div><span><button class="btn alt" data-ls="${esc(p.key)}">${s.L.includes(dstr(new Date()))?"Undo today’s lesson":"Lesson done today"}</button> ${p.pid?`<button class="btn alt" data-hp="${p.pid}">Practise as ${esc(p.name)}</button>`:""}</span></div><div class=hs>${s.started} cards started · ${s.learned} well learned</div>${s.html}</div>`}).join("")||"<p class=sub>No students yet.</p>"}${note||""}`};
  const people=[];
  PROFS.forEach(([id,name])=>{let raw=null;try{raw=Storage.prototype.getItem.call(localStorage,"hvp1@"+id)}catch(e){}if(raw){try{people.push({name,key:id,src:"on this device",st:JSON.parse(raw),pid:id})}catch(e){}}});
  draw(people,"<p class=sub>Loading students who signed in…</p>");
  try{
   if(ACCT&&(localStorage.getItem("hvacct:on")==="1")){await acInit();
-   if(AC.user&&AC.user.email==TEACHER_EMAIL){const{fs,db}=AC.fb,qs=await fs.getDocs(fs.collection(db,"hebrew"));qs.forEach(d=>{if(d.id==AC.user.uid)return;const x=d.data()||{},h=x.data&&x.data.hvp1;if(!h)return;try{people.push({name:x.name||x.email||"Student",key:(x.email||d.id).toLowerCase(),src:"signed in"+(x.email?" · "+x.email:""),st:JSON.parse(h.v)})}catch(e){}});try{SH=await visitsHtml(fs,db)}catch(e){SH=`<div class=hcard><b>Visits</b><p class=sub>Couldn't load the visit numbers yet (${esc(e.code||e.message||"error")}). The Firestore rules for "stats" may still need publishing.</p></div>`}draw(people,"")}
+   if(AC.user&&AC.user.email==TEACHER_EMAIL){const{fs,db}=AC.fb,qs=await fs.getDocs(fs.collection(db,"hebrew"));qs.forEach(d=>{if(d.id==AC.user.uid)return;const x=d.data()||{},h=x.data&&x.data.hvp1;if(!h)return;try{people.push({uid:d.id,name:x.name||x.email||"Student",key:(x.email||d.id).toLowerCase(),src:"signed in"+(x.email?" · "+x.email:""),st:JSON.parse(h.v)})}catch(e){}});try{SH=await visitsHtml(fs,db)}catch(e){SH=`<div class=hcard><b>Visits</b><p class=sub>Couldn't load the visit numbers yet (${esc(e.code||e.message||"error")}). The Firestore rules for "stats" may still need publishing.</p></div>`}draw(people,"")}
    else draw(people,`<p class=sub>To also see students who signed in on their own phones, sign in with your own Google account (${TEACHER_EMAIL}) using the person icon at the top.</p>`)}
   else if(PROF)draw(people,`<div class=hcard><b>Sign in to see students on their own phones</b><br><small>You are practising as ${esc((PROFS.find(x=>x[0]==PROF)||[0,PROF])[1])}, and sign-in is switched off while you do.</small><p><button class=btn id=hme>Switch to my own progress</button></p><small>Then open History again and sign in with ${TEACHER_EMAIL}.</small></div>`)
   else draw(people,ACCT?`<p class=sub>To also see students who signed in on their own phones, sign in with your Google account (${TEACHER_EMAIL}) using the person icon at the top.</p>`:"");
@@ -6442,7 +6449,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&GRS.pop){GRS.pop=nul
 <script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script><script>
 // ---- automatic update: check a tiny version file when the app opens, when it comes back to the screen,
 // and every 30 minutes. Reload only when something changed, and only when the student is not in the middle of something.
-const APP_VER="v100";let verNew=0;
+const APP_VER="v101";let verNew=0;
 let verTo="";
 async function verCheck(){if(document.hidden||!navigator.onLine||!/^https?:$/.test(location.protocol))return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
  if(v&&v!==APP_VER){let tried="";try{tried=sessionStorage.getItem("hvp_vtry")||""}catch(e){}if(tried===v)return;verTo=v;verNew=1;verTry()}}catch(e){}}

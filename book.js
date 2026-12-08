@@ -176,6 +176,7 @@ body.notr .bktbl td.t{display:none}
 .bkleft .bkwhere{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .bkleft .bkbtn{font-size:.95rem;padding:10px 22px}
 .bkdays{margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--bd);display:grid;gap:8px}
+.bkbw{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;background:var(--card,#fff)}.bkbw summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.bkbw summary span{color:var(--mut);font-size:.9rem}.bkbw ul{margin:4px 0 8px;padding-left:20px}.bkbw li{margin:2px 0}.bkbw li small{color:var(--mut)}.bkbwd{display:grid;gap:4px;margin:8px 0}
 .bkday{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:.92rem}
 .bkday b{min-width:92px}
 .bkday .bkmi{color:var(--no)}
@@ -985,7 +986,45 @@ function bkLastCard(){const L=bkLessons(),days=bkLessonDays(L),who=bkWho();if(!d
  ${rev||hwl?`<div class=bklx>${rev?`<button type=button class="bkbtn gh sm" data-bk=rev>↺ ${rev} to review</button>`:""}${hwl?`<span>${hwl}</span>`:""}</div>`:""}
  ${lch?`<p class=bklstop>Where we stopped: <b>${esc(lch.t)}</b>${bkCovPart(last.c,last.p)?" · "+esc(bkCovPart(last.c,last.p)):""}</p>`:""}
  <div class=bkbtns style="margin-top:10px">${lch?`<button type=button class=bkbtn data-bk=contcov data-c="${last.c}">Continue →</button>`:""}<button type=button class="bkbtn gh" data-bk=covv>See the lesson in full</button></div>
+ ${bkBetween(days)}
  ${earlier.length?`<div class=bkdays><span class=bklxh>Lessons before</span>${earlier.join("")}</div>`:""}</div>`}
+/* ---------- the teacher's view: what the student did on their own between lessons ---------- */
+BK.prac=BK.prac||{};
+// practice data: signed-in students from their account (hebrew/{uid}), students kept on this device from local storage
+function bkPracSrc(){const s=BK.stu||"";
+ if(s.startsWith("u:")){const uid=s.slice(2);if(!(uid in BK.prac)){BK.prac[uid]=null;bkPracLoad(uid)}return BK.prac[uid]}
+ if(s.startsWith("p:")){let st={};try{st=JSON.parse(Storage.prototype.getItem.call(localStorage,"hvp1@"+s.slice(2))||"{}")||{}}catch(e){}return{st,act:null}}
+ return null}
+async function bkPracLoad(uid){let o={st:{},act:null,err:0};
+ try{const fb=await bkFb();if(fb){const d=await fb.fs.getDoc(fb.fs.doc(fb.db,"hebrew",uid)),x=d.exists()&&d.data().data||{};
+  try{o.st=JSON.parse(x.hvp1&&x.hvp1.v||"{}")||{}}catch(e){}try{o.act=JSON.parse(x.hvp_act&&x.hvp_act.v||"null")}catch(e){}}else o.err=1}catch(e){o.err=1}
+ BK.prac[uid]=o;if(tab=="book"&&BK.stu=="u:"+uid&&BK.view=="home"){const y=scrollY;book();window.scrollTo(0,y)}}
+// one period: practice cards, time in the app, and Book exercises the student did alone (not ticked by the teacher)
+function bkPeriod(p,from,to){// from/to are day strings: after `from`, up to and including `to` ("" = open)
+ const inR=d=>d>from&&(!to||d<=to),days={};
+ const add=(d,f,n)=>{if(!inR(d))return;const x=days[d]=days[d]||{c:0,s:0,q:0,b:0};x[f]+=n};
+ const cards=[];Object.entries(p&&p.st||{}).forEach(([k,r])=>{if(k=="_s"||!r||!r.l)return;const d=dstr(new Date(r.l));if(!inR(d))return;add(d,"c",1);cards.push([k,r])});
+ if(p&&p.act&&p.act.d)Object.entries(p.act.d).forEach(([d,x])=>{if(x){add(d,"s",x.s||0);add(d,"q",x.q||0)}});
+ const bch={};Object.entries(BK.st).forEach(([k,r])=>{if(k[0]=="_"||!r||!r.l||r.by=="t"||k.indexOf("|cov:")>0)return;const d=bkDayS(r.l);if(!inR(d))return;add(d,"b",1);const c=k.split("|")[0];if(BKMAP.get(c))bch[c]=(bch[c]||0)+1});
+ const act=Object.keys(days).filter(d=>{const x=days[d];return x.c||x.b||x.s>=60}).sort();
+ return{days,act,cards,bch}}
+function bkPeriodHtml(t,q,open){const n=q.act.length;
+ const mins=Math.round(q.act.reduce((a,d)=>a+q.days[d].s,0)/60);
+ const grp={},hard=[];q.cards.forEach(([id,r])=>{const c=typeof hcard=="function"?hcard(id):null;if(!c)return;const g=grp[c.k]=grp[c.k]||new Set;if(c.w)g.add(c.w);if(r.g<=2)hard.push(c.k+(c.w?" · "+c.w:""))});
+ const gl=Object.entries(grp).map(([k,s])=>`<li>${esc(k)}${s.size?` <small>${esc([...s].slice(0,6).join(", "))}</small>`:""}</li>`).join("");
+ const bl=bkChOrder(Object.keys(q.bch)).map(c=>`<li>${esc(BKMAP.get(c).t)} <small>${q.bch[c]} ${q.bch[c]==1?"exercise":"exercises"}</small></li>`).join("");
+ const dl=q.act.map(d=>{const x=q.days[d],bits=[x.c?x.c+" cards":"",x.b?x.b+" Book exercises":"",x.s>=60?Math.round(x.s/60)+" min":""].filter(Boolean).join(" · ");return `<div class=bkday><b>${new Date(bkDayT(d)*1000).toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})}</b><span style="color:var(--mut)">${bits}</span></div>`}).join("");
+ const head=n?`${n} ${n==1?"day":"days"} · ${q.cards.length} review cards${mins?" · about "+mins+" min":""}`:"nothing practised";
+ return `<details class=bkbw${open?" open":""}><summary><b>${t}</b><span>${head}</span></summary>${n?`${dl?`<div class=bkbwd>${dl}</div>`:""}${gl?`<p class=bklxh>Review cards</p><ul>${gl}</ul>`:""}${bl?`<p class=bklxh>Book exercises on their own</p><ul>${bl}</ul>`:""}${hard.length?`<p class=bklxh>Needed another try</p><ul>${hard.slice(0,10).map(h=>`<li>${esc(h)}</li>`).join("")}</ul>`:""}`:""}</details>`}
+function bkBetween(days){const p=bkPracSrc(),who=bkWho()||"the student";
+ if(!p)return `<div class=bkdays><span class=bklxh>Practice between lessons</span><p class=bkp style="color:var(--mut);margin:0">Loading what ${esc(who)} practised…</p></div>`;
+ if(p.err)return `<div class=bkdays><span class=bklxh>Practice between lessons</span><p class=bkp style="color:var(--mut);margin:0">Couldn't load ${esc(who)}'s practice just now.</p></div>`;
+ const d0=days[0],d1=days[1]||"",out=[];
+ const since=bkPeriod(p,d0,"");if(since.act.length)out.push(bkPeriodHtml("Since the last lesson",since,1));
+ out.push(bkPeriodHtml(d1?`Between ${bkDate(bkDayT(d1))} and ${bkDate(bkDayT(d0))}`:`Before ${bkDate(bkDayT(d0))}`,bkPeriod(p,d1,bkPrev(d0)),!since.act.length));
+ return `<div class=bkdays><span class=bklxh>Practice between lessons</span>${out.join("")}</div>`}
+// the day before a lesson day, so practice on the lesson day itself isn't counted as "between"
+function bkPrev(d){const t=new Date(bkDayT(d)*1000);t.setDate(t.getDate()-1);return dstr(t)}
 // the teacher's own overview: every student's last lesson, the newest first
 function bkMyStu(){if(!(typeof TCH!="undefined"&&TCH)||BK.stu)return"";
  const rows=[];(typeof PROFS!="undefined"?PROFS:[]).forEach(p=>{let st={};try{st=JSON.parse(bkGet("hvbk@p:"+p[0])||"{}")||{}}catch(e){}rows.push({v:p[0],name:p[1],st})});
