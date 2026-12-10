@@ -254,7 +254,7 @@ body.notr .bktbl td.t{display:none}
 .bkhwp textarea{width:100%;font:inherit;border:1px solid var(--bd);border-radius:12px;padding:8px 12px;background:var(--bg);color:var(--fg)}
 .bkgd{margin-top:10px;background:none;border:0;color:inherit;opacity:.9;font:500 .9rem system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}#tourov .gsub{margin:-4px 0 12px;color:var(--mut);font-size:.95rem}
 .bkles{margin:0 0 16px}.bkexp{margin:0 0 18px;border:1px solid var(--bd);border-radius:18px;background:var(--card);padding:0}.bkexp>summary{cursor:pointer;list-style:none;padding:14px 20px;font:600 1rem system-ui,sans-serif;display:block}.bkexp>summary::-webkit-details-marker{display:none}.bkexp>summary:before{content:"＋ ";font-weight:400}.bkexp[open]>summary:before{content:"− "}.bkexp>summary small{display:block;margin:2px 0 0 1.25em;font:400 .85rem system-ui,sans-serif;color:var(--mut)}.bkexp>.today,.bkexp>.tdy2{margin:0 14px 14px}
-.bkhw{background:linear-gradient(135deg,#fff8ea,#fdf2dc);border:1px solid #ecd7ad;border-radius:20px;padding:20px 22px;margin:0 0 18px;color:#3a3223;box-shadow:var(--sh);font-family:"Calibri Light",Calibri,system-ui,sans-serif}
+.bkgate{max-width:560px;margin:40px auto;text-align:center;background:var(--card,#fff);border:1px solid var(--line,#e5e2d8);border-radius:20px;padding:30px 26px;box-shadow:var(--sh);font-family:"Calibri Light",Calibri,system-ui,sans-serif}.bkgate h2{margin:10px 0 8px;font-weight:400}.bkgate p{color:var(--mut);margin:0 0 18px;line-height:1.55}.bkhw{background:linear-gradient(135deg,#fff8ea,#fdf2dc);border:1px solid #ecd7ad;border-radius:20px;padding:20px 22px;margin:0 0 18px;color:#3a3223;box-shadow:var(--sh);font-family:"Calibri Light",Calibri,system-ui,sans-serif}
 :root[data-theme="dark"] .bkhw{background:linear-gradient(135deg,#332b18,#2c2616);border-color:#5a4a26;color:#f0e6cf}
 .bkhw .bktag{color:#b8873b;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
 .bkhw h3{font-size:1.35rem;font-weight:400;margin:4px 0 10px}
@@ -421,6 +421,21 @@ const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.
 /* ---------- state ---------- */
 const BK={view:"home",ch:"",stu:"",st:{},ui:{side:1,open:{}},items:new Map(),built:new Map(),vs:{},fb:null,user:null,studs:null,cerr:"",dirty:{},pt:0,lastPos:[],pulled:"",here:"",vall:{}};
 const bkGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},bkSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+/* ---------- who may open the Book: Mor, and his students once they are signed in ----------
+   A student is someone Mor has chosen in his teacher view, ticked Covered for, or sent homework to. */
+function bkStuSt(){try{if(BK._init&&!BK.stu&&BK.st)return BK.st;return JSON.parse(bkGet("hvbk")||"{}")||{}}catch(e){return{}}}
+function bkHasLes(st){return !!(st._stu||st._hw||Object.keys(st).some(k=>k.indexOf("|cov:")>0&&st[k]&&st[k].d))}
+function bkAllowed(){
+ if(typeof TCH!="undefined"&&TCH)return true;
+ const u=typeof AC!="undefined"&&AC.user;
+ if(u&&typeof TEACHER_EMAIL!="undefined"&&u.email==TEACHER_EMAIL)return true;
+ if(!u&&bkGet("hvacct:on")!=="1")return false;
+ return bkHasLes(bkStuSt())}
+// show or hide the Book button when sign-in or the student's lessons arrive, without redrawing the page
+function bkNavFix(){try{const nav=document.querySelector(".tnav");if(!nav)return;const b=nav.querySelector("[data-tab=book]"),ok=bkAllowed();
+ if(!ok&&tab=="book"){book();return}
+ if(ok&&!b)nav.insertAdjacentHTML("afterbegin",`<button data-tab=book aria-pressed=false><i>📘</i>Book</button>`);else if(!ok&&b)b.remove()}catch(e){}}
+
 const bkKey=()=>"hvbk"+(BK.stu?"@"+BK.stu:"");
 // Mor's own students: anyone Mor did a lesson with in the Book (a record he made), or who got his homework link
 function bkMine(){try{if(localStorage.getItem("hvp_mine")=="1")return 1;if(Object.values(BK.st||{}).some(r=>r&&r.by=="t")){localStorage.setItem("hvp_mine","1");return 1}}catch(e){}return 0}
@@ -885,7 +900,7 @@ function bkStuBar(){
  const hws=hw&&hw.sent?`<span class=bkhws>Homework sent ${bkDate(hw.sent/1000|0)} · ${hw.d?"<b style='color:var(--ok)'>done ✓</b>":"not done yet"}</span>`:"";
  const warn=u&&BK.cerr?`<small>${BK.cerr=="rules"?"Saving to the student's account is not switched on yet, so this is kept on this device for now.":"Couldn't reach the student's account just now. Kept on this device."}</small>`:"";
  return `<div class=bkstu><button type=button class="bkbtn${BK.hwOpen?"":" gh"} sm" data-bk=hwopen>📌 Send ${esc(who)} what we covered</button>${hws}${warn}</div>${BK.hwOpen?bkHwPanel():""}`}
-function bkPick(v){bkFlush();BK.stu=v;BK.cerr="";bkLoad();BK.items.clear();BK.built.clear();bkUiSave();book();bkPull()}
+function bkPick(v){bkFlush();BK.stu=v;BK.cerr="";bkLoad();if(v.startsWith("u:")&&!BK.st._stu){BK.st._stu={d:1,l:bkNow()};BK.dirty._stu=1;bkSave()}BK.items.clear();BK.built.clear();bkUiSave();book();bkPull()}
 // chapters worked on in today's lesson (recorded by the teacher)
 function bkToday(){const d0=new Date();d0.setHours(0,0,0,0);const s=d0.getTime()/1000,o=[];Object.entries(BK.st).forEach(([k,r])=>{if(k[0]=="_"||!r||r.by!="t"||(r.l||0)<s)return;const c=k.split("|")[0];if(BKMAP.get(c)&&!o.includes(c))o.push(c)});return o}
 function bkNextCh(){const p=BK.st._pos,i=p?BKPATH.findIndex(c=>c.id==p.c):-1;for(let j=i+1;j<BKPATH.length;j++)if(!BKPATH[j].cp)return BKPATH[j];return null}
@@ -944,7 +959,8 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
  if(a=="prac"){bkChapters();const ids=h.cov&&h.cov.length?bkCovIds(null,h.cov):(h.ch||[]).map(c=>BKMAP.get(c)).filter(Boolean).flatMap(c=>bkPracIds(c));if(!ids.length)return;tab="home";document.body.classList.remove("bkm");window.scrollTo(0,0);return rvStart(bkShuf(ids),{from:"home",cap:20})}
  if(a=="done"){h.d=1;h.l=bkNow();BK.dirty._hw=1;bkSave();bkFlush();const c=b.closest(".bkhw");if(c){c.innerHTML=`<span class=bktag>Homework</span><h3>Well done! ✓</h3><p class=bkp style="margin:0">Mor will see that you finished it.</p>`;setTimeout(()=>c.remove(),4000)}return}});
 // a signed-in student: fetch the book (and any homework) when the app opens
-addEventListener("load",()=>setTimeout(async()=>{try{if(typeof TCH!="undefined"&&TCH)return;if(bkGet("hvacct:on")!=="1")return;const fb=await bkFb();if(!fb||!fb.auth.currentUser)return;BK.user=fb.auth.currentUser;if(!BK._init){BK.stu="";bkLoad()}await bkPull(1);try{const pd=JSON.parse(bkGet("hvbk_inpend")||"[]");if(pd.length){bkLoad();pd.forEach(k=>BK.dirty[k]=1);bkSet("hvbk_inpend","[]");bkFlush()}}catch(e){}bkHwInject();if(tab=="book"&&BK.view=="home")book()}catch(e){}},1200));
+async function bkStuSync(){try{if(typeof TCH!="undefined"&&TCH)return;if(bkGet("hvacct:on")!=="1"||BK.ssRun)return;BK.ssRun=1;const fb=await bkFb();if(!fb||!fb.auth.currentUser){BK.ssRun=0;return}BK.user=fb.auth.currentUser;if(!BK._init){BK.stu="";bkLoad()}await bkPull(1);try{const pd=JSON.parse(bkGet("hvbk_inpend")||"[]");if(pd.length){bkLoad();pd.forEach(k=>BK.dirty[k]=1);bkSet("hvbk_inpend","[]");bkFlush()}}catch(e){}bkHwInject();bkNavFix();if(tab=="book"&&BK.view=="home")book()}catch(e){}}
+addEventListener("load",()=>setTimeout(bkStuSync,1200));
 const bkDate=s=>new Date(s*1000).toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"});
 function bkSummary(){if(BK.stu||Object.keys(bkCovAll()).length||!(typeof TCH!="undefined"&&TCH))return bkCovSummary();return bkSummary0()}
 // "where we left off": only what was ticked as covered
@@ -1114,6 +1130,10 @@ function bkVerbTbl(v,t){const forms=t=="infinitive"?[v.infinitive]:t=="imperativ
  return `<h4>${(BKTN.find(x=>x[0]==t)||[])[1]} · <span dir=rtl>${(BKTN.find(x=>x[0]==t)||[])[2]}</span></h4><table>${forms.map((f,i)=>!al.includes(i)?"":`<tr><td class=e style="color:var(--mut)">${t=="infinitive"?esc(v.en[0]):elab(t,i)}</td><td class=h>${bkW(f.h,f.t,t=="infinitive"?v.en[0]:vgloss({v,t,i}))}</td>${t=="infinitive"||t=="imperative"?"":`<td class=pr>${hpn(t,i)}</td>`}</tr>`).join("")}</table>`}
 
 function book(){
+ if(!bkAllowed()){
+  if(!bkHasLes(bkStuSt())){tab="home";try{sessionStorage.removeItem("hvp_rbk")}catch(e){}return home()}
+  // a student opened Mor's homework link before signing in on this device
+  tab="book";R=null;$("#app").innerHTML=`${tabs("book")}<div class=bk><div class=bkgate><span class=bktag>Your Book</span><h2>Your lessons are waiting for you</h2><p>Sign in to open your Book<br>and see what we did in our lessons.</p><button type=button class=bkbtn data-ac=1>Sign in</button></div></div>`;return}
  tab="book";R=null;bkChapters();
  if(!BK._init){BK._init=1;bkSeed();try{const u=JSON.parse(bkGet("hvbk_ui")||"{}");if(u.open)BK.ui.open=u.open;if(u.side===0)BK.ui.side=0;if(u.vs)BK.vs=u.vs;if(typeof TCH!="undefined"&&TCH&&u.stu&&u.stu.startsWith("u:"))BK.stu=u.stu;if(sessionStorage.getItem("hvp_rbk")){sessionStorage.removeItem("hvp_rbk");if(u.view)BK.view=u.view;if(u.ch)BK.ch=u.ch}}catch(e){}if(BK.view=="cov")setTimeout(()=>scrollTo(0,0),80);
   if(!BK.stu.startsWith("u:"))BK.stu=typeof PROF!="undefined"&&PROF?"p:"+PROF:"";
@@ -1130,6 +1150,10 @@ function book(){
  bkUiSave()}
 function bkGo(view,ch,keep){BK.view=view;if(ch)BK.ch=ch;if(!keep)BK.here="";book();if(BK.here)return;const h=document.querySelector(".bkhero")||document.querySelector(".bkw");if(h)window.scrollTo(0,Math.max(0,h.getBoundingClientRect().top+scrollY-70))}
 
+// record the homework for the last lesson as sent (the same as "Send to the account")
+function bkHwMark(note){try{const L=bkLessons(),d0=bkLessonDays(L)[0];if(!d0||!BK.stu)return;const h=BK.st._hw;if(h&&h.sent&&h.dl==d0)return;
+ const ch=[...document.querySelectorAll(".bkhwc:checked")].map(x=>x.value),nx=(document.querySelector(".bkhwn:checked")||{}).value||"";
+ BK.st._hw={l:bkNow(),sent:Date.now(),ch:bkChOrder(Object.keys(L[d0])),next:nx,note:String(note||"").trim(),d:0,cov:bkLessonKeys(L[d0]),dl:d0,o:bkChOrder(Object.keys(L[d0]))};BK.dirty._hw=1;bkSave();bkFlush()}catch(e){}}
 /* ---------- clicks ---------- */
 document.addEventListener("click",e=>{
  const b=e.target.closest&&e.target.closest("[data-bk]");if(!b||tab!="book")return;
@@ -1141,7 +1165,7 @@ document.addEventListener("click",e=>{
  if(a=="nqx"){if(b.classList.contains("bknqo")&&e.target!==b)return;document.querySelectorAll(".bknqo").forEach(x=>x.remove());return}
  if(a=="bren"){const x=b.closest(".bkbr");x.classList.toggle("en");b.textContent=x.classList.contains("en")?"Hide the meaning":"Show the meaning";return}
  if(a=="hwopen"){BK.hwOpen=!BK.hwOpen;BK.hwLink="";const y=scrollY;book();window.scrollTo(0,y);return}
- if(a=="hwlink"||a=="hwshare"){const d=bkHwData(),url=bkHwUrl(d),note=d.m;BK.hwLink=url;
+ if(a=="hwlink"||a=="hwshare"){const d=bkHwData(),url=bkHwUrl(d),note=d.m;BK.hwLink=url;bkHwMark(note);
   if(a=="hwshare"){navigator.share({title:"Daily Hebrew",text:"Here is what we covered today"+(note?": "+note:"."),url}).catch(()=>{});return}
   const done=()=>{const y=scrollY;book();window.scrollTo(0,y);const bt=document.querySelector("[data-bk=hwlink]");if(bt)bt.textContent="Copied ✓ Paste it to "+bkWho()};
   try{navigator.clipboard.writeText(url).then(done,done)}catch(x){done()}return}
