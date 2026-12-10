@@ -14,6 +14,9 @@ for line in open('/home/claude/gen/um.py'):
     for w in re.findall(r'"([א-ת֑-ׇ]+)"',line): newv.add(P(w))
   if '":(' in line:
     for w in re.findall(r'"([א-ת֑-ׇ]+)(?:@[a-z]+)?":',line): newv.add(P(w))
+import json as _jj
+for _e in _jj.load(open('/home/claude/gen/pf.json')).values():
+  for _w in _e['p']+_e['f']: newv.add(P(_w))
 def prep(t,keep=()):
   t=re.sub(r'\s*\([A-Za-z ,]+\)','',t.replace('…','').replace(' · ',', '))
   out=[]
