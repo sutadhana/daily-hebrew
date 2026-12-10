@@ -925,9 +925,12 @@ function bkLesInject(){try{if(tab!="home"||(typeof R!="undefined"&&R))return;con
 function bkGuideOpen(){const old=document.getElementById('tourov');if(old)old.remove();const o=document.createElement('div');o.id='tourov';o.setAttribute('role','dialog');o.setAttribute('aria-label','See how it works');
  o.innerHTML='<div class=tbox><button class=tx type=button aria-label=Close>×</button><h3>See how it works</h3><p class=gsub>A 1-minute guide to your homework, the Book and your&nbsp;review.</p><video controls playsinline preload=metadata poster="assets/guide-poster.jpg?v=1" src="assets/guide.mp4?v=2"></video></div>';
  const esc=e=>{if(e.key==='Escape')cl()},cl=()=>{o.remove();document.removeEventListener('keydown',esc)};
- o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.tx'))cl()});document.body.appendChild(o);document.addEventListener('keydown',esc);try{localStorage.setItem('hvp_guide1','1')}catch(e){}}
-function bkGuideAuto(){try{if(typeof TCH!="undefined"&&TCH)return;if(localStorage.getItem('hvp_guide1'))return;if(document.getElementById('tourov')||document.querySelector('.modal,.wov'))return;
- if(!(bkLesIds().length||(BK.st&&BK.st._hw)))return;bkGuideOpen()}catch(e){}}
+ o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.tx'))cl()});document.body.appendChild(o);document.addEventListener('keydown',esc);try{localStorage.setItem('hvp_guide1','1')}catch(e){}
+ try{const g=BK.st&&BK.st._guide;if((typeof TCH=="undefined"||!TCH)&&g&&g.v>=1&&!g.done){BK.st._guide={l:Math.floor(Date.now()/1000),v:g.v,done:1};BK.dirty._guide=1;bkSave();bkPushSoon()}}catch(e){}}
+function bkGuideAuto(){try{if(typeof TCH!="undefined"&&TCH)return;if(document.getElementById('tourov')||document.querySelector('.modal,.wov'))return;
+ const g=BK.st&&BK.st._guide,again=!!(g&&g.v>=1&&!g.done);
+ if(!again){if(localStorage.getItem('hvp_guide1'))return;if(!(bkLesIds().length||(BK.st&&BK.st._hw)))return}
+ bkGuideOpen()}catch(e){}}
 [2500,6000,12000,25000].forEach(t=>setTimeout(bkGuideAuto,t));
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-guide]')){e.preventDefault();e.stopPropagation();bkGuideOpen()}},true);
 // every way back to Practice (after a review, buttons, links) shows the homework and "Our lessons" cards
@@ -1038,7 +1041,7 @@ function bkBetween(days){const p=bkPracSrc(),who=bkWho()||"the student";
 function bkPrev(d){const t=new Date(bkDayT(d)*1000);t.setDate(t.getDate()-1);return dstr(t)}
 // the teacher's own overview: every student's last lesson, the newest first
 function bkMyStu(){if(!(typeof TCH!="undefined"&&TCH)||BK.stu)return"";
- const rows=[],mg=bkMerged();(typeof PROFS!="undefined"?PROFS:[]).forEach(p=>{if(mg[p[0]])return;let st={};try{st=JSON.parse(bkGet("hvbk@p:"+p[0])||"{}")||{}}catch(e){}rows.push({v:p[0],name:p[1],st})});
+ const rows=[],mg=bkMerged();(typeof PROFS!="undefined"?PROFS:[]).forEach(p=>{if(mg[p[0]]||(BKMERGE.includes(p[0])&&bkAcctFor(p[0])))return;let st={};try{st=JSON.parse(bkGet("hvbk@p:"+p[0])||"{}")||{}}catch(e){}rows.push({v:p[0],name:p[1],st})});
  (BK.studs||[]).forEach(x=>rows.push({v:"u:"+x.uid,name:x.name,st:BK.allSt?BK.allSt[x.uid]||{}:null}));
  if(!rows.length)return"";
  if(BK.studs&&BK.studs.length&&!BK.allSt&&!BK.allLd)setTimeout(bkLoadAll,0);
@@ -1238,11 +1241,14 @@ async function bkLocalSync(){if(!bkIsMor()||!BK.fb||typeof PROFS=="undefined")re
  BK.allSt=BK.allSt;if(tab=="book"&&BK.view=="home"){const y=scrollY;book();window.scrollTo(0,y)}}
 // one student, not two: when a student kept on this device has signed in with their own account,
 // copy everything ticked for them into that account and show only the account (under the familiar name)
-// only students Mor asked to merge (Dec 2026: Barbara)
-const BKMERGE=["barbara"];
+// only students Mor asked to merge (Dec 2026: Barbara, Diana, Sarai)
+const BKMERGE=["barbara","diana","sarai"];
+// students who see the "See how it works" pop-up once more, the next time they open the app (Dec 2026)
+const BKGUIDE=["diana","sarai"];
 async function bkMergeAcct(pid,items){if(!BKMERGE.includes(pid))return;const a=bkAcctFor(pid);if(!a)return;const{fs,db}=BK.fb,p=PROFS.find(x=>x[0]==pid);if(p)a.name=p[1];
  const ref=fs.doc(db,"hebrewbook",a.uid),snap=await fs.getDoc(ref),cloud=(snap.exists()&&snap.data().items)||{},up={};
  for(const k in items){if(k=="_pos"&&cloud._pos)continue;const x=items[k];if(x&&(!cloud[k]||(x.l||0)>(cloud[k].l||0)))up[k]=x}
+ if(BKGUIDE.includes(pid)&&!(cloud._guide&&cloud._guide.v>=1))up._guide={l:Math.floor(Date.now()/1000),v:1};
  if(Object.keys(up).length){await fs.setDoc(ref,{items:up,lesson:Date.now(),updated:Date.now()},{merge:true});if(BK.allSt)BK.allSt[a.uid]=Object.assign({},cloud,up)}
  const mg=bkMerged();mg[pid]=a.uid;bkSet("hvbk_merged",JSON.stringify(mg));
  if(BK.stu=="p:"+pid){BK.stu="u:"+a.uid;BK.items.clear();BK.built.clear();bkUiSave();bkLoad();await bkPull(1)}
