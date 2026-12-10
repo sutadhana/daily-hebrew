@@ -446,7 +446,7 @@ const bkNow=()=>Math.floor(Date.now()/1000);
 const bkForStu=()=>typeof TCH!="undefined"&&TCH&&BK.stu!=="";
 function bkRec(k,p,pos){const r=Object.assign({},BK.st[k]||{},p);r.l=bkNow();if(bkForStu())r.by="t";else delete r.by;BK.st[k]=r;
  if(pos!==false){BK.st._pos={c:BK.ch,k,x:BK.ch&&BK.vs[BK.ch]?BK.vs[BK.ch].v+":"+BK.vs[BK.ch].t:"",l:r.l};BK.dirty._pos=1}
- bkSave();BK.dirty[k]=1;bkPushSoon();if(bkForStu())try{bkSyncSoon()}catch(e){}return r}
+ bkSave();BK.dirty[k]=1;bkPushSoon();if(bkForStu())try{bkSyncSoon()}catch(e){}if(String(k).indexOf("|cov:")>0)setTimeout(()=>{try{if(tab=="book"&&BK.view=="ch")bkProgDraw()}catch(e){}},0);return r}
 const bkDone=k=>!!(BK.st[k]&&BK.st[k].d);
 
 /* ---------- Hebrew helpers ---------- */
@@ -788,7 +788,13 @@ const bkPossIds=()=>WN.slice(0,9).map((_,i)=>wkey("poss",i,i%9));
 // chapter helpers
 function bkSecs(ch){if(!BK.built.has(ch.id))BK.built.set(ch.id,ch.secs?ch.secs():[]);return BK.built.get(ch.id)}
 function bkKeys(ch){return ch.verbs?Object.keys(BK.st).filter(k=>k.startsWith(ch.id+"|")):bkSecs(ch).flatMap(s=>s.keys)}
-function bkCount(ch){if(ch.verbs){const ks=bkKeys(ch).filter(bkDone);return{d:ks.length,n:0}}const ks=bkKeys(ch);return{d:ks.filter(bkDone).length,n:ks.length}}
+// lesson progress: a part counts when it was practised or ticked "Covered" in a lesson (the overview and the "Before you start" part count too)
+function bkDoneOrCov(k){return bkDone(k)||bkCovOn(bkCovKey(k))}
+function bkCount(ch){if(ch.verbs){const ks=bkKeys(ch).filter(bkDone);return{d:ks.length,n:0}}
+ if(ch.id=="alef"){const cv=(bkCovAll().alef||[]).length,n=22+Object.keys(typeof BKABR!="undefined"?BKABR:{}).length,ks=bkKeys(ch),dk=ks.filter(bkDone).length;
+  return ks.length&&dk/ks.length>cv/n?{d:dk,n:ks.length}:{d:Math.min(cv,n),n}}
+ const ks=bkKeys(ch),ex=[];if(ch.learn&&!ch.lt&&!ch.cp)ex.push(ch.id+"|cov:learn");if(ch.talk)ex.push(ch.id+"|cov:talk");
+ return{d:ks.filter(bkDoneOrCov).length+ex.filter(bkCovOn).length,n:ks.length+ex.length}}
 function bkItem(sec,k){if(!BK.items.has(k))BK.items.set(k,sec.make(k));return BK.items.get(k)}
 
 /* ---------- verbs ---------- */
