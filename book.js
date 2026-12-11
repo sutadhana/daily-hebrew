@@ -38,8 +38,11 @@ body.bkm main{max-width:1260px}
 .bkci.full small{color:var(--ok);font-weight:600}
 .bkci.on.full small{color:inherit}
 .bkdelta{color:var(--bkend);font-weight:700}.bkdeltal{margin:6px 0 4px;font-size:.85rem;color:var(--mut)}
-.bkcr{display:flex;align-items:center;gap:6px}.bkcr .bkci{flex:1;width:auto;min-width:0}
-.bks .bkdn{flex:0 0 22px;width:22px;height:22px;padding:0;border-radius:50%;border:1.5px solid var(--bd);background:var(--card);display:grid;place-items:center;font-size:.8rem;line-height:1;color:#fff}
+.bkcr{position:relative}
+.bks.bkst{background:none;border:0;box-shadow:none;padding:0 10px 12px 26px;margin-left:-26px;margin-right:-10px}
+.bks.bkst .bksin{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:10px;box-shadow:var(--sh)}
+@media (max-width:900px){.bks.bkst{margin:0;padding:10px 10px 10px 36px;background:var(--card);box-shadow:0 0 60px rgba(0,0,0,.35)}.bks.bkst .bksin{border:0;box-shadow:none;padding:0;background:none}}
+.bks .bkdn{position:absolute;left:-33px;top:50%;transform:translateY(-50%);width:16px;height:16px;padding:0;border-radius:50%;border:1.5px solid var(--bd);background:var(--card);display:grid;place-items:center;font-size:.6rem;line-height:1;color:#fff}
 .bks .bkdn:hover{border-color:var(--ok)}.bks .bkdn.on{background:var(--ok);border-color:var(--ok)}.bks .bkdn.nostu{border-color:var(--no);color:var(--no)}
 .bkm2{min-width:0}
 .bkbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
@@ -909,14 +912,14 @@ function bkSm(c,n){return n&&n.n&&!c.verbs?`<span class=bksm><i style="width:${M
 const bkDnOn=id=>!!(BK.st._done&&BK.st._done.c&&BK.st._done.c[id]);
 function bkTk(c){if(typeof TCH=="undefined"||!TCH)return"";const on=bkDnOn(c.id);return `<button type=button class="bkdn${on?" on":""}" data-bk=done data-id="${bkAttr(c.id)}" aria-pressed=${on} aria-label="Mark as done" title="Mark as done">${on?"✓":""}</button>`}
 function bkSide(){const G=bkChapters(),mi=bkMiss().filter(([k,r])=>!(r.d&&r.r&&!r.f)).length;
- return `<aside class=bks aria-label="Book contents"><div class=bksh><b>Contents</b><button type=button class=bkhide data-bk=side>Hide</button></div>
+ return `<aside class="bks${typeof TCH!="undefined"&&TCH?" bkst":""}" aria-label="Book contents"><div class=bksin><div class=bksh><b>Contents</b><button type=button class=bkhide data-bk=side>Hide</button></div>
  <button type=button class="bktop${BK.view=="home"?" on":""}" data-bk=home>📘 Overview</button>
  <button type=button class="bktop${BK.view=="rev"?" on":""}" data-bk=rev>↺ To review${mi?`<i>${mi}</i>`:""}</button>${Object.keys(bkCovAll()).length?`<button type=button class="bktop${BK.view=="cov"?" on":""}" data-bk=covv>✓ What we covered</button>`:""}
  <button type=button class=bkgh data-bk="grp:t" aria-expanded=${BK.ui.open.t===false?"false":"true"}>💬 Let's talk</button><div class=bkgl>${BKLTC.map(c=>{const n=bkCount(c);return `<div class=bkcr>${bkTk(c)}<button type=button class="bkci${BK.view=="ch"&&BK.ch==c.id?" on":""}${n.n&&n.d>=n.n?" full":""}" data-bk="ch:${c.id}"><span>${esc(c.t)}</span><small>${n.d?(n.d>=n.n?"✓":n.d+"/"+n.n):""}</small>${bkSm(c,n)}</button></div>`}).join("")}</div>
  <button type=button class=bkgh data-bk="grp:p" aria-expanded=${BK.ui.open.p===false?"false":"true"}>The path</button><div class=bkgl>${BKPATH.map(c=>{const n=bkCount(c);return `<div class=bkcr>${bkTk(c)}<button type=button class="bkci${BK.view=="ch"&&BK.ch==c.id?" on":""}${n.n&&n.d>=n.n?" full":""}${c.cp?" cp":""}" data-bk="ch:${c.id}"><span>${c.cp?"✓ ":`<i class=bkln>${c.ln}</i>`}${esc(c.t)}</span><small>${c.verbs?(n.d||""):n.d?(n.d>=n.n?"✓":n.d+"/"+n.n):""}</small>${bkSm(c,n)}</button></div>`}).join("")}</div>
  <div class=bkall>All topics</div>
  ${G.map((g,gi)=>{const open=BK.ui.open[gi]!==undefined?BK.ui.open[gi]:false;
-  return `<button type=button class=bkgh data-bk="grp:${gi}" aria-expanded=${open?"true":"false"}>${esc(g.t)}</button><div class=bkgl>${g.ch.map(c=>{const n=bkCount(c);return `<div class=bkcr>${bkTk(c)}<button type=button class="bkci${BK.view=="ch"&&BK.ch==c.id?" on":""}${n.n&&n.d>=n.n?" full":""}" data-bk="ch:${c.id}"><span>${esc(c.t)}</span><small>${c.verbs?(n.d||""):n.d?(n.d>=n.n?"✓":n.d+"/"+n.n):""}</small>${bkSm(c,n)}</button></div>`}).join("")}</div>`}).join("")}</aside>`}
+  return `<button type=button class=bkgh data-bk="grp:${gi}" aria-expanded=${open?"true":"false"}>${esc(g.t)}</button><div class=bkgl>${g.ch.map(c=>{const n=bkCount(c);return `<div class=bkcr>${bkTk(c)}<button type=button class="bkci${BK.view=="ch"&&BK.ch==c.id?" on":""}${n.n&&n.d>=n.n?" full":""}" data-bk="ch:${c.id}"><span>${esc(c.t)}</span><small>${c.verbs?(n.d||""):n.d?(n.d>=n.n?"✓":n.d+"/"+n.n):""}</small>${bkSm(c,n)}</button></div>`}).join("")}</div>`}).join("")}</div></aside>`}
 function bkStuBar(){
  if(typeof TCH=="undefined"||!TCH||!BK.stu)return"";
  const u=BK.stu.startsWith("u:"),hw=u?BK.st._hw:null,who=bkWho();
