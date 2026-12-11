@@ -7,9 +7,9 @@
 const css=`
 body.bkm main{max-width:1260px}
 .bk{font-family:"Calibri Light",Calibri,"Segoe UI",system-ui,sans-serif;font-weight:300;font-size:1rem;line-height:1.55;
- --bkgold:#b8873b;--bkgs:#f6ecd9;--bkrb:linear-gradient(135deg,#fff8ea,#fdf2dc);--bkrl:#ecd7ad;--bkrf:#3a3223;--bkhero:radial-gradient(1200px 420px at 82% -10%,#7d9479 0%,#56684f 55%,#3f4d3a 100%);--bkwhy:#eef1ea;--bkwf:#34402f}
-:root[data-theme="dark"] .bk{--bkgold:#d9b06a;--bkgs:#3a321f;--bkrb:linear-gradient(135deg,#332b18,#2c2616);--bkrl:#5a4a26;--bkrf:#f0e6cf;--bkhero:radial-gradient(1200px 420px at 82% -10%,#4d5f49 0%,#33402f 55%,#262f23 100%);--bkwhy:#2a302a;--bkwf:#d7e0d2}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bk{--bkgold:#d9b06a;--bkgs:#3a321f;--bkrb:linear-gradient(135deg,#332b18,#2c2616);--bkrl:#5a4a26;--bkrf:#f0e6cf;--bkhero:radial-gradient(1200px 420px at 82% -10%,#4d5f49 0%,#33402f 55%,#262f23 100%);--bkwhy:#2a302a;--bkwf:#d7e0d2}}
+ --bkend:#b8481f;--bkgold:#b8873b;--bkgs:#f6ecd9;--bkrb:linear-gradient(135deg,#fff8ea,#fdf2dc);--bkrl:#ecd7ad;--bkrf:#3a3223;--bkhero:radial-gradient(1200px 420px at 82% -10%,#7d9479 0%,#56684f 55%,#3f4d3a 100%);--bkwhy:#eef1ea;--bkwf:#34402f}
+:root[data-theme="dark"] .bk{--bkend:#ff9d6e;--bkgold:#d9b06a;--bkgs:#3a321f;--bkrb:linear-gradient(135deg,#332b18,#2c2616);--bkrl:#5a4a26;--bkrf:#f0e6cf;--bkhero:radial-gradient(1200px 420px at 82% -10%,#4d5f49 0%,#33402f 55%,#262f23 100%);--bkwhy:#2a302a;--bkwf:#d7e0d2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bk{--bkend:#ff9d6e;--bkgold:#d9b06a;--bkgs:#3a321f;--bkrb:linear-gradient(135deg,#332b18,#2c2616);--bkrl:#5a4a26;--bkrf:#f0e6cf;--bkhero:radial-gradient(1200px 420px at 82% -10%,#4d5f49 0%,#33402f 55%,#262f23 100%);--bkwhy:#2a302a;--bkwf:#d7e0d2}}
 .bk b,.bk strong{font-weight:600}
 .bk p,.bk li,.bk .bqw,.bk .bklead{text-wrap:pretty}
 .bk h2,.bk h3,.bk h4{text-wrap:balance;font-weight:400;margin:0;letter-spacing:0;color:var(--fg)}
@@ -37,6 +37,10 @@ body.bkm main{max-width:1260px}
 .bkci.on small{color:inherit;opacity:.85}
 .bkci.full small{color:var(--ok);font-weight:600}
 .bkci.on.full small{color:inherit}
+.bkdelta{color:var(--bkend);font-weight:700}.bkdeltal{margin:6px 0 4px;font-size:.85rem;color:var(--mut)}
+.bkcr{display:flex;align-items:center;gap:6px}.bkcr .bkci{flex:1;width:auto;min-width:0}
+.bks .bkdn{flex:0 0 22px;width:22px;height:22px;padding:0;border-radius:50%;border:1.5px solid var(--bd);background:var(--card);display:grid;place-items:center;font-size:.8rem;line-height:1;color:#fff}
+.bks .bkdn:hover{border-color:var(--ok)}.bks .bkdn.on{background:var(--ok);border-color:var(--ok)}.bks .bkdn.nostu{border-color:var(--no);color:var(--no)}
 .bkm2{min-width:0}
 .bkbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
 .bkbar .bkgrow{flex:1}
@@ -506,8 +510,8 @@ function bkNikud(L){const dg={"ב":"ּ","כ":"ּ","פ":"ּ"}[L]||"",c=L=="ש"?"�
  <div class=bknqn><div><span>Under <b>E</b>: the two dots one above the other (<b data-nonk=1 dir=rtl class=bknqi>${o}ְ</b>) are sometimes silent, with no vowel at all.</span></div></div></div></div>`}
 function bkBrk(n,rows){const ck="alef|cov:B"+n;const cb=bkCovBtn(ck);return `<div class=bkbrk data-covc="${ck}">${cb?`<div class=bkabtk>${cb}</div>`:""}<div class=bkabh><span class=bkabtop><span><h4>📖 Let's read</h4></span></span></div><p>Read each sentence out loud. Then tap to see what it means.</p><div class=bkbrs>${rows.map(([h,e])=>`<div class=bkbr><span class=bkhe dir=rtl>${bkTN(h)}</span><span class=bkbre>${esc(e)}</span><button type=button class=bkbrb data-bk=bren>Show the meaning</button></div>`).join("")}</div></div>`}
 // a word with its own vowels, transliteration and meaning: {הַבַּיִת|habayit|the house}
-function bkWN(he,tr,g,inl){const mk=he+"|"+tr+"|"+g;let id=BKHM.get(mk);if(!id){id="bk:"+(BKHV++);BKHM.set(mk,id);HOMV[id]=[tr||"",g||""]}const k=he.replace(/[\u0591-\u05C7]/g,""),sh=(typeof NKD=="undefined"||NKD)?he:k;
- return `<button type=button class="hw${inl?" hwi":""}" data-hw="${bkAttr(k)}" data-hv="${id}"><span data-nonk=1 dir=rtl>${esc(sh)}</span>${tr?`<small class=hwt>${esc(tr)}</small>`:""}</button>`}
+function bkWN(he,tr,g,inl,mark){const mk=he+"|"+tr+"|"+g;let id=BKHM.get(mk);if(!id){id="bk:"+(BKHV++);BKHM.set(mk,id);HOMV[id]=[tr||"",g||""]}const k=he.replace(/[\u0591-\u05C7]/g,""),sh=(typeof NKD=="undefined"||NKD)?he:k;
+ return `<button type=button class="hw${inl?" hwi":""}" data-hw="${bkAttr(k)}" data-hv="${id}"><span data-nonk=1 dir=rtl>${mark?mark(sh):esc(sh)}</span>${tr?`<small class=hwt>${esc(tr)}</small>`:""}</button>`}
 const bkTN=s=>String(s).replace(/\{([^{}|]+)\|([^{}|]*)\|([^{}]*)\}/g,(m,h,t,g)=>bkWN(h,t,g)).replace(/<span class=bkl>/g,"<span class=bkl data-nonk=1 dir=rtl>");
 const bkTNi=s=>String(s).replace(/\{([^{}|]+)\|([^{}|]*)\|([^{}]*)\}/g,(m,h,t,g)=>bkWN(h,t,g,1)).replace(/<span class=bkl>/g,"<span class=bkl data-nonk=1 dir=rtl>");
 // an explanation made easy to read: words inside the sentence stay small, and every "Hebrew = English" example gets its own line below
@@ -716,9 +720,18 @@ function bkParad(cells,nl){const c=i=>{const x=cells[i]||{};return `<div class="
  const blk=(n,o)=>`<div class=bkpgb><div class=bkpgl>${n}</div><div class=bkpgg>${c(o)}${c(o+1)}${c(o+2)}${c(o+3)}${c(o+4)}</div></div>`;
  return `<div class=bkpg><div class=bkpgk><span>masculine</span><span>feminine</span></div><div class="bkpgk k2"><span>masculine</span><span>feminine</span></div>${blk("Singular",0)}${blk("Plural",5)}</div>`}
 // cells from tokens: {he|tr|gloss} … ; the person part of the meaning is shown by the place, so it leaves the gloss
-function bkPCell(f){const T=[...String(f).matchAll(/\{([^{}|]+)\|([^{}|]*)\|([^{}]*)\}/g)];if(!T.length)return{h:esc(f)};
+// what changes from form to form: the ending (past), or the front letter and the ending (future). Coloured.
+const bkNormL=s=>String(s).replace(/[\u0591-\u05C7]/g,"").replace(/ך/g,"כ").replace(/ם/g,"מ").replace(/ן/g,"נ").replace(/ף/g,"פ").replace(/ץ/g,"צ");
+function bkChgMark(base,fut){const B=bkNormL(base);return w=>{const pos=[];for(let i=0;i<w.length;i++)if(/[\u05D0-\u05EA]/.test(w[i]))pos.push(i);
+  const L=pos.map(i=>bkNormL(w[i])).join(""),sp=x=>`<span class=bkdelta>${esc(x)}</span>`;if(L.length<2)return esc(w);
+  if(fut){const a=L[0]!=B[0]?1:0,last=L.length-1,ch=L[last],suf=last>a&&"יו".includes(ch)&&ch!=B[B.length-1]?pos[last]:-1,e1=a?pos[1]:0;
+   return (a?sp(w.slice(0,e1)):"")+(suf<0?esc(w.slice(e1)):esc(w.slice(e1,suf))+sp(w.slice(suf)))}
+  let p=0,q=0;while(p<L.length&&q<B.length){if(L[p]==B[q]){p++;q++}else if(B[q]=="י"&&q>0&&q<B.length-1)q++;else break}
+  return p>=L.length?esc(w):esc(w.slice(0,pos[p]))+sp(w.slice(pos[p]))}}
+function bkPChg(v){const fut=v.root=="future";if(!fut&&v.root!="past")return f=>bkPCell(f);const m=String(v.f[3]).match(/\{([^{}|]+)\|/),mk=m?bkChgMark(m[1],fut):null;return f=>bkPCell(f,mk)}
+function bkPCell(f,mark){const T=[...String(f).matchAll(/\{([^{}|]+)\|([^{}|]*)\|([^{}]*)\}/g)];if(!T.length)return{h:esc(f)};
  const g=T.length==1?T[0][3].split(" · ")[0].replace(/\s*\((to )?(a man|a woman|men, or a group|women|a group)\)/g,"").trim():"";
- return{h:T.map(t=>bkWN(t[1],"",t[3],1)).join(" "),t:T.map(t=>t[2]).join(" "),g}}
+ return{h:T.map(t=>bkWN(t[1],"",t[3],1,T.length==1?mark:null)).join(" "),t:T.map(t=>t[2]).join(" "),g}}
 // vowelled spelling of a plain word, by its sound: from the Book's own words, and a few checked by hand
 let BKVOWM=null;const BKVOW2={"איתך|itcha":"אִיתְּךָ","איתך|itach":"אִיתָּךְ","איתה|ita":"אִיתָּהּ","איתנו|itanu":"אִיתָּנוּ","איתכם|itchem":"אִיתְּכֶם","איתכן|itchen":"אִיתְּכֶן","איתם|itam":"אִיתָּם","איתן|itan":"אִיתָּן",
  "בי|bi":"בִּי","בך|becha":"בְּךָ","בך|bach":"בָּךְ","בה|ba":"בָּהּ","בנו|banu":"בָּנוּ","בכם|bachem":"בָּכֶם","בכן|bachen":"בָּכֶן","בהם|bahem":"בָּהֶם","בהן|bahen":"בָּהֶן",
@@ -739,7 +752,7 @@ const BKPRN=[["אֲנִי / אַתָּה / הוּא","a man"],["אֲנִי / א�
 function bkSpLearn(L){const gp=L.u&&BKUFIRST[L.u]==L.n?bkGoals(L.u,0):"";return gp+bkSpLearn0(L)}
 function bkSpLearn0(L){const w=L.w.length?`<div class=bkab><div class=bkabc><div class=bkabw dir=rtl style="border-top:0;margin-top:0">${L.w.map(w=>`<span class=bkabx>${bkWN(w[0],w[1],w[2])}<small>${esc(w[2].split(" · ")[0])}</small></span>`).join("")}</div></div></div>`:"";
  const r=`<div class=bkrule><span class=bktag>${L.w.length?"How to say it":"Where you are now"}</span>${L.p.map(x=>`<div class=bkpt>${bkProse(x)}</div>`).join("")}</div>`;
- const t=L.tb&&L.tb.length?`<div class=bkvtg>${L.tb.map(v=>`<div class="bkcard bkvt"><div class=bkvth><span class=bkhe dir=rtl>${bkTN(v.inf)}</span><small data-nonk=1 dir=rtl>${esc(v.root)}</small></div>${v.k=="x"&&v.f.length==10?bkParad(v.f.map(bkPCell)):`<table>${v.f.map((f,i)=>{const P=(v.k=="x"?BKPRX:BKPRN)[i]||["",""];return `<tr><td class=bkvtp><span data-nonk=1 dir=rtl>${P[0]}</span><small>${P[1]}</small></td><td class=bkvtf dir=rtl>${bkTN(f)}</td></tr>`}).join("")}</table>`}</div>`).join("")}</div>`:"";
+ const t=L.tb&&L.tb.length?`<div class=bkvtg>${L.tb.map(v=>`<div class="bkcard bkvt"><div class=bkvth><span class=bkhe dir=rtl>${bkTN(v.inf)}</span><small data-nonk=1 dir=rtl>${esc(v.root)}</small></div>${v.k=="x"&&v.f.length==10&&(v.root=="past"||v.root=="future")?`<p class=bkleg data-nonk=1>The <span class=bkdelta>coloured</span> part is ${v.root=="past"?"the ending. It is the only part that changes":"what changes: the letter in front, and the ending"}.</p>`:""}${v.k=="x"&&v.f.length==10?bkParad(v.f.map(bkPChg(v))):`<table>${v.f.map((f,i)=>{const P=(v.k=="x"?BKPRX:BKPRN)[i]||["",""];return `<tr><td class=bkvtp><span data-nonk=1 dir=rtl>${P[0]}</span><small>${P[1]}</small></td><td class=bkvtf dir=rtl>${bkTN(f)}</td></tr>`}).join("")}</table>`}</div>`).join("")}</div>`:"";
  return w+r+t}
 function bkTalkN(id,d){return `<section class=bksec><div class=bksh2><span class=bknum data-nonk=1>💬</span><h3>Read it together</h3><span style="margin-left:auto">${bkCovBtn(id+"|cov:talk")}</span></div><p class=bklead>A short conversation with the words you know. Read it out loud, one part each. Then swap.</p><div class="bkcard bktalk">${d.map(([w,h,e])=>`<div class=bktl><div class=bktw data-nonk=1>${esc(w)}</div><div class=bktb><div class=bkrow><span class=bkhe dir=rtl>${bkTN(h)}</span>${auBtn(bkPlainN(h))}</div><small>${esc(e)}</small></div></div>`).join("")}</div></section>`}
 // whose sentence is it: "f" when the speaker or the one spoken to is a woman, "m" for a man, "" when it doesn't matter
@@ -892,15 +905,18 @@ function bkProgDraw(){const ch=BKMAP&&BKMAP.get(BK.ch);const el=document.getElem
 /* ---------- sidebar, pages ---------- */
 function bkMiss(){return Object.entries(BK.st).filter(([k,r])=>k[0]!="_"&&r&&(r.m||r.f))}
 function bkSm(c,n){return n&&n.n&&!c.verbs?`<span class=bksm><i style="width:${Math.min(100,n.d/n.n*100)}%"></i></span>`:""}
+// teacher only: tick a lesson as done for the chosen student (even if we did not read everything in it)
+const bkDnOn=id=>!!(BK.st._done&&BK.st._done.c&&BK.st._done.c[id]);
+function bkTk(c){if(typeof TCH=="undefined"||!TCH)return"";const on=bkDnOn(c.id);return `<button type=button class="bkdn${on?" on":""}" data-bk=done data-id="${bkAttr(c.id)}" aria-pressed=${on} aria-label="Mark as done" title="Mark as done">${on?"✓":""}</button>`}
 function bkSide(){const G=bkChapters(),mi=bkMiss().filter(([k,r])=>!(r.d&&r.r&&!r.f)).length;
  return `<aside class=bks aria-label="Book contents"><div class=bksh><b>Contents</b><button type=button class=bkhide data-bk=side>Hide</button></div>
  <button type=button class="bktop${BK.view=="home"?" on":""}" data-bk=home>📘 Overview</button>
  <button type=button class="bktop${BK.view=="rev"?" on":""}" data-bk=rev>↺ To review${mi?`<i>${mi}</i>`:""}</button>${Object.keys(bkCovAll()).length?`<button type=button class="bktop${BK.view=="cov"?" on":""}" data-bk=covv>✓ What we covered</button>`:""}
- <button type=button class=bkgh data-bk="grp:t" aria-expanded=${BK.ui.open.t===false?"false":"true"}>💬 Let's talk</button><div class=bkgl>${BKLTC.map(c=>{const n=bkCount(c);return `<button type=button class="bkci${BK.view=="ch"&&BK.ch==c.id?" on":""}${n.n&&n.d>=n.n?" full":""}" data-bk="ch:${c.id}"><span>${esc(c.t)}</span><small>${n.d?(n.d>=n.n?"✓":n.d+"/"+n.n):""}</small>${bkSm(c,n)}</button>`}).join("")}</div>
- <button type=button class=bkgh data-bk="grp:p" aria-expanded=${BK.ui.open.p===false?"false":"true"}>The path</button><div class=bkgl>${BKPATH.map(c=>{const n=bkCount(c);return `<button type=button class="bkci${BK.view=="ch"&&BK.ch==c.id?" on":""}${n.n&&n.d>=n.n?" full":""}${c.cp?" cp":""}" data-bk="ch:${c.id}"><span>${c.cp?"✓ ":`<i class=bkln>${c.ln}</i>`}${esc(c.t)}</span><small>${c.verbs?(n.d||""):n.d?(n.d>=n.n?"✓":n.d+"/"+n.n):""}</small>${bkSm(c,n)}</button>`}).join("")}</div>
+ <button type=button class=bkgh data-bk="grp:t" aria-expanded=${BK.ui.open.t===false?"false":"true"}>💬 Let's talk</button><div class=bkgl>${BKLTC.map(c=>{const n=bkCount(c);return `<div class=bkcr>${bkTk(c)}<button type=button class="bkci${BK.view=="ch"&&BK.ch==c.id?" on":""}${n.n&&n.d>=n.n?" full":""}" data-bk="ch:${c.id}"><span>${esc(c.t)}</span><small>${n.d?(n.d>=n.n?"✓":n.d+"/"+n.n):""}</small>${bkSm(c,n)}</button></div>`}).join("")}</div>
+ <button type=button class=bkgh data-bk="grp:p" aria-expanded=${BK.ui.open.p===false?"false":"true"}>The path</button><div class=bkgl>${BKPATH.map(c=>{const n=bkCount(c);return `<div class=bkcr>${bkTk(c)}<button type=button class="bkci${BK.view=="ch"&&BK.ch==c.id?" on":""}${n.n&&n.d>=n.n?" full":""}${c.cp?" cp":""}" data-bk="ch:${c.id}"><span>${c.cp?"✓ ":`<i class=bkln>${c.ln}</i>`}${esc(c.t)}</span><small>${c.verbs?(n.d||""):n.d?(n.d>=n.n?"✓":n.d+"/"+n.n):""}</small>${bkSm(c,n)}</button></div>`}).join("")}</div>
  <div class=bkall>All topics</div>
  ${G.map((g,gi)=>{const open=BK.ui.open[gi]!==undefined?BK.ui.open[gi]:false;
-  return `<button type=button class=bkgh data-bk="grp:${gi}" aria-expanded=${open?"true":"false"}>${esc(g.t)}</button><div class=bkgl>${g.ch.map(c=>{const n=bkCount(c);return `<button type=button class="bkci${BK.view=="ch"&&BK.ch==c.id?" on":""}${n.n&&n.d>=n.n?" full":""}" data-bk="ch:${c.id}"><span>${esc(c.t)}</span><small>${c.verbs?(n.d||""):n.d?(n.d>=n.n?"✓":n.d+"/"+n.n):""}</small>${bkSm(c,n)}</button>`}).join("")}</div>`}).join("")}</aside>`}
+  return `<button type=button class=bkgh data-bk="grp:${gi}" aria-expanded=${open?"true":"false"}>${esc(g.t)}</button><div class=bkgl>${g.ch.map(c=>{const n=bkCount(c);return `<div class=bkcr>${bkTk(c)}<button type=button class="bkci${BK.view=="ch"&&BK.ch==c.id?" on":""}${n.n&&n.d>=n.n?" full":""}" data-bk="ch:${c.id}"><span>${esc(c.t)}</span><small>${c.verbs?(n.d||""):n.d?(n.d>=n.n?"✓":n.d+"/"+n.n):""}</small>${bkSm(c,n)}</button></div>`}).join("")}</div>`}).join("")}</aside>`}
 function bkStuBar(){
  if(typeof TCH=="undefined"||!TCH||!BK.stu)return"";
  const u=BK.stu.startsWith("u:"),hw=u?BK.st._hw:null,who=bkWho();
@@ -1165,6 +1181,11 @@ function bkHwMark(note){try{const L=bkLessons(),d0=bkLessonDays(L)[0];if(!d0||!B
 document.addEventListener("click",e=>{
  const b=e.target.closest&&e.target.closest("[data-bk]");if(!b||tab!="book")return;
  const[a,arg]=b.dataset.bk.split(":"),k=b.dataset.k,it=k?BK.items.get(k):null;
+
+ if(a=="done"){const id=b.dataset.id;if(typeof TCH=="undefined"||!TCH)return;
+  if(!BK.stu){b.classList.add("nostu");b.textContent="!";b.title="Choose the student at the top first";setTimeout(()=>{b.classList.remove("nostu");b.textContent=""},1400);return}
+  const cur=Object.assign({},(BK.st._done&&BK.st._done.c)||{});if(cur[id])delete cur[id];else cur[id]=1;
+  bkRec("_done",{c:cur},false);const on=!!cur[id];b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.textContent=on?"✓":"";return}
  if(a=="cov"){const ck=b.dataset.ck;if(!BK.stu){b.innerHTML="Choose the student at the top first";return}bkRec(ck,bkCovOn(ck)?{d:0,ds:[]}:{d:1,t0:bkNow(),ds:[bkDayS(bkNow())]});document.querySelectorAll(".bkcov").forEach(x=>{if(x.dataset.ck===ck){const d=document.createElement("div");d.innerHTML=bkCovBtn(ck);x.replaceWith(d.firstChild)}});const root=document.querySelector(".bkm2");if(root)bkStopMark(root);return}
  if(a=="goal"){if(typeof TCH!="undefined"&&TCH&&!BK.stu){b.querySelector("span").textContent="Choose the student at the top first";return}const gk=b.dataset.gk;bkRec(gk,{d:bkCovOn(gk)?0:1},false);const y=scrollY;book();window.scrollTo(0,y);return}
  if(a=="rlen"){const x=b.closest(".bkreal");x.classList.toggle("en");b.textContent=x.classList.contains("en")?"Hide the English":"Show the English";return}
