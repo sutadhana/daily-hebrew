@@ -4664,7 +4664,7 @@ function profBar(){
  const bk=tab=='book'&&typeof BK!='undefined',acc=(()=>{if(typeof BK=='undefined')return[];if(!(BK.studs&&BK.studs.length)){try{const c=JSON.parse(localStorage.getItem('hvbk_studs')||'null');if(Array.isArray(c)&&c.length)BK.studs=c}catch(e){}}return BK.studs&&BK.studs.length?BK.studs:[]})(),cu=bk&&BK.stu.startsWith('u:')?BK.stu:'';
  const cur=cu||PROF,on=!!cur,su=cu?acc.find(x=>'u:'+x.uid==cu):null,nm=su?su.name:PROF?PROFS.find(p=>p[0]==PROF)[1]:'';
  let mg={};try{mg=JSON.parse(localStorage.getItem("hvbk_merged")||"{}")||{}}catch(e){}
- const loc=PROFS.filter(p=>!mg[p[0]]&&!(typeof BKMERGE!="undefined"&&BKMERGE.includes(p[0])&&typeof bkAcctFor=="function"&&bkAcctFor(p[0]))).map(p=>`<option value="${p[0]}"${!cu&&p[0]==PROF?" selected":""}>${p[1]}</option>`).join("");
+ const loc=PROFS.filter(p=>!(acc.length&&mg[p[0]])&&!(typeof BKMERGE!="undefined"&&BKMERGE.includes(p[0])&&typeof bkAcctFor=="function"&&bkAcctFor(p[0]))).map(p=>`<option value="${p[0]}"${!cu&&p[0]==PROF?" selected":""}>${p[1]}</option>`).join("");
  return `<div class="profbar${on?" on":""}"><label>Practicing as <select id=profsel><option value="">Me (my own progress)</option>${acc.length?`<optgroup label="Signed-in students">${acc.map(x=>`<option value="u:${x.uid}"${cu=='u:'+x.uid?" selected":""}>${esc(x.name)}</option>`).join("")}</optgroup><optgroup label="On this device">${loc}</optgroup>`:loc}</select></label>${on?`<span>${esc(nm)}'s ${cu?"Book progress is saved to their account":"own progress is saved separately on this device"}</span>`:""}</div>`}
 function tabs(cur){
  document.body.classList.remove('rev');document.body.classList.toggle('bkm',cur=='book');
@@ -5768,9 +5768,10 @@ async function acInit(){
  const app=a.initializeApp(FB_CFG),auth=au.getAuth(app),db=fs.getFirestore(app);AC.fb={au,fs,auth,db};
  au.getRedirectResult(auth).catch(()=>{});
  au.onAuthStateChanged(auth,async u=>{
-  const was=AC.user&&AC.user.uid;AC.user=u;if(u&&u.email==TEACHER_EMAIL){try{localStorage.setItem('hvp_nocount','1');if(!TCH&&localStorage.getItem('hvp_teach')!=='1'&&!sessionStorage.getItem('hvp_tauto')){localStorage.setItem('hvp_teach','1');sessionStorage.setItem('hvp_tauto','1');location.reload();return}}catch(e){}}try{localStorage.setItem("hvacct:on",u?"1":"0")}catch(e){}acRender();
+  const was=AC.user&&AC.user.uid;AC.user=u;AC.ready=1;if(u&&u.email==TEACHER_EMAIL){try{localStorage.setItem('hvp_nocount','1');if(!TCH&&localStorage.getItem('hvp_teach')!=='1'&&!sessionStorage.getItem('hvp_tauto')){localStorage.setItem('hvp_teach','1');sessionStorage.setItem('hvp_tauto','1');location.reload();return}}catch(e){}}try{localStorage.setItem("hvacct:on",u?"1":"0")}catch(e){}acRender();
   if(u&&u.uid!==was){try{await acSync();if(AC.reload&&!R){AC.reload=false;location.reload();return}}catch(e){AC.err="Couldn't reach your account just now."}}
   if(u&&u.uid!==was&&typeof bkStuSync=='function')bkStuSync();
+  if(u&&u.email==TEACHER_EMAIL&&typeof BK!='undefined'&&BK._init&&!(BK.studs&&BK.studs.length)&&typeof bkCloud=='function'){BK.user=u;bkCloud()}
   acRender()});
  if(au.isSignInWithEmailLink(auth,location.href)){let em="";try{em=localStorage.getItem("hvacct:email")||""}catch(e){}if(em)acFinish(em);else acModal("confirm")}
  return AC.fb;
@@ -6456,7 +6457,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&GRS.pop){GRS.pop=nul
 <script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script><script>
 // ---- automatic update: check a tiny version file when the app opens, when it comes back to the screen,
 // and every 30 minutes. Reload only when something changed, and only when the student is not in the middle of something.
-const APP_VER="v115";let verNew=0;
+const APP_VER="v116";let verNew=0;
 let verTo="";
 async function verCheck(){if(document.hidden||!navigator.onLine||!/^https?:$/.test(location.protocol))return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
  if(v&&v!==APP_VER){let tried="";try{tried=sessionStorage.getItem("hvp_vtry")||""}catch(e){}if(tried===v)return;verTo=v;verNew=1;verTry()}}catch(e){}}

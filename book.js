@@ -1259,7 +1259,7 @@ document.addEventListener("input",e=>{if(e.target&&e.target.id=="bkvq"){BK.vq=e.
 async function bkFb(){
  if(BK.fb)return BK.fb;
  if(window.claude||!/^https?:$/.test(location.protocol)||bkGet("hvacct:on")!=="1")return null;
- if(typeof ACCT!="undefined"&&ACCT){await acInit();await new Promise(res=>{let n=0;const t=setInterval(()=>{if(AC.fb.auth.currentUser||n++>20){clearInterval(t);res()}},100)});BK.fb=AC.fb;BK.user=AC.fb.auth.currentUser;return BK.fb}
+ if(typeof ACCT!="undefined"&&ACCT){await acInit();await new Promise(res=>{let n=0;const t=setInterval(()=>{if(AC.fb.auth.currentUser||AC.ready||n++>150){clearInterval(t);res()}},100)});BK.fb=AC.fb;BK.user=AC.fb.auth.currentUser;return BK.fb}
  const B="https://www.gstatic.com/firebasejs/10.12.2/",[a,au,fs]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")]);
  const app=a.getApps().length?a.getApp():a.initializeApp(FB_CFG),auth=au.getAuth(app),db=fs.getFirestore(app);
  await new Promise(res=>{const un=au.onAuthStateChanged(auth,u=>{un();res()})});
@@ -1269,10 +1269,11 @@ const bkDocId=()=>BK.stu.startsWith("u:")?(bkIsMor()?BK.stu.slice(2):""):BK.stu.
 // students kept on this device (p:…) are saved in Mor's own area (hebrewteach), so every browser where he signs in has the same lessons
 const bkRef=(fs,db,id)=>id.startsWith("bk_p:")?fs.doc(db,"hebrewteach",id.replace(":","_")):fs.doc(db,"hebrewbook",id);
 async function bkCloud(){
+ if(BK.cRun)return;BK.cRun=1;
  try{const fb=await bkFb();if(!fb){if(typeof TCH!="undefined"&&TCH&&!BK.studs){BK.cerr="signin";if(tab=="book"&&BK.view=="home")book()}return}
   BK.user=fb.auth.currentUser;
   if(typeof TCH!="undefined"&&TCH){if(bkIsMor()){const qs=await fb.fs.getDocs(fb.fs.collection(fb.db,"hebrew"));const L=[];qs.forEach(d=>{if(d.id==BK.user.uid)return;const x=d.data()||{};L.push({uid:d.id,name:x.name||(x.email||"Student").split("@")[0],email:x.email||""})});BK.studs=L;BKMERGE.forEach(pid=>{const a=bkAcctFor(pid),p=PROFS.find(x=>x[0]==pid);if(a&&p)a.name=p[1]});L.sort((a,b)=>a.name.localeCompare(b.name));try{localStorage.setItem("hvbk_studs",JSON.stringify(L))}catch(e){}setTimeout(()=>bkSyncAll(),3000);await bkLocalSync()}else BK.cerr="signin"}
-  await bkPull(1);if(tab=="book")book()}catch(e){if(tab=="book"&&typeof TCH!="undefined"&&TCH)book()}}
+  await bkPull(1);if(tab=="book")book();else if(typeof show=="function"&&!R)show()}catch(e){if(tab=="book"&&typeof TCH!="undefined"&&TCH)book()}finally{BK.cRun=0}}
 function bkMerge(a,b){const o=Object.assign({},a);let ch=false;for(const k in b){const x=b[k];if(!x)continue;if(!o[k]||(x.l||0)>(o[k].l||0)){o[k]=x;ch=true}}return{o,ch}}
 async function bkPull(quiet){
  const id=bkDocId();if(!id||!BK.fb)return;const stu=BK.stu;
