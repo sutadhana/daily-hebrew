@@ -239,7 +239,7 @@ L(71.5,"The past: signed up, calmed down, ended","נרשמתי, נרגעתי, נ
  [("דנה","יוֹסִי, נִבְחַנְתָּ אֶתְמוֹל?","Yossi, did you take the test yesterday?"),("יוסי","כֵּן. הַמִּבְחָן נִמְשַׁךְ שְׁתֵּי שָׁעוֹת.","Yes. The test lasted two hours."),("דנה","וְאֵיךְ הָיָה?","And how was it?"),("יוסי","קוֹדֶם דָּאַגְתִּי, אֲבָל אָז נִרְגַּעְתִּי.","At first I was worried, but then I calmed down."),("דנה","יוֹפִי! וְנִרְשַׁמְתָּ לַקּוּרְס הַבָּא?","Great! And did you sign up for the next course?"),("יוסי","כֵּן, נִרְשַׁמְתִּי הַבֹּקֶר.","Yes, I signed up this morning.")],
  [("כַּמָּה זְמַן הַמִּבְחָן נִמְשַׁךְ?","How long did the test last?","שְׁתֵּי שָׁעוֹת.","Two hours."),
   ("יוֹסִי נִרְגַּע?","Did Yossi calm down?","כֵּן, הוּא נִרְגַּע.","Yes, he calmed down."),
-  ("מָתַי הַשִּׁיעוּר נִגְמַר אֶתְמוֹל?","When did the lesson end yesterday?","בְּשֶׁבַע וָחֵצִי.","At half past seven."),
+  ("מָתַי הַשִּׁיעוּר נִגְמַר אֶתְמוֹל?","When did the lesson end yesterday?","בְּשֶׁבַע וְחֵצִי.","At half past seven."),
   ("אֵיפֹה נִפְרַדְתֶּם?","Where did you (all) say goodbye?","נִפְרַדְנוּ בַּתַּחֲנָה.","We said goodbye at the stop."),
   ("מָתַי הַחֲנוּת נִפְתְּחָה הַבֹּקֶר?","When did the shop open this morning?","בְּשָׁעָה תֵּשַׁע.","At nine."),
   ("מָה נֶעֱלַם?","What went missing?","הַמַּפְתֵּחַ שֶׁל מִיכַל, עוֹד פַּעַם!","Michal's key, again!")],

@@ -65,7 +65,7 @@ L(39,"Me, you, him","אותי, אותך, אותו","אֶת with endings: I see y
   "[[אֲנִי רוֹאֶה אוֹתְךָ.]] = I see you. [[אַתָּה שׁוֹמֵעַ אוֹתִי?]] = Can you hear me? (Very useful on Zoom.)",
   "[[מַכִּיר]] = know a person or a place: [[אַתָּה מַכִּיר אֶת דָּנָה?]] (Knowing a fact is another verb. It comes next lesson.)",
   "<b>This</b> after a noun: [[הַסֵּפֶר הַזֶּה]], [[הַמּוּסִיקָה הַזֹּאת]]."],
- [("דוד","מִיכַל, אַתְּ שׁוֹמַעַת אוֹתִי?","Michal, can you hear me?"),("מיכל","כֵּן, אֲנִי שׁוֹמַעַת אוֹתְךָ טוֹב. וַאֲנִי גַּם רוֹאָה אוֹתְךָ!","Yes, I can hear you well. And I can see you too!"),("דוד","יוֹפִי. אַתְּ מַכִּירָה אֶת יוֹסִי?","Great. Do you know Yossi?"),("מיכל","כֵּן, אֲנִי מַכִּירָה אוֹתוֹ. לָמָּה?","Yes, I know him. Why?"),("דוד","הוּא מַזְמִין אוֹתָנוּ לִמְסִיבָּה בְּשִׁישִׁי.","He's inviting us to a party on Friday."),("מיכל","יוֹפִי! אֲנִי אוֹהֶבֶת מְסִיבּוֹת.","Great! I love parties.")],
+ [("דוד","מִיכַל, אַתְּ שׁוֹמַעַת אוֹתִי?","Michal, can you hear me?"),("מיכל","כֵּן, אֲנִי שׁוֹמַעַת אוֹתְךָ טוֹב. וְאֲנִי גַּם רוֹאָה אוֹתְךָ!","Yes, I can hear you well. And I can see you too!"),("דוד","יוֹפִי. אַתְּ מַכִּירָה אֶת יוֹסִי?","Great. Do you know Yossi?"),("מיכל","כֵּן, אֲנִי מַכִּירָה אוֹתוֹ. לָמָּה?","Yes, I know him. Why?"),("דוד","הוּא מַזְמִין אוֹתָנוּ לִמְסִיבָּה בְּשִׁישִׁי.","He's inviting us to a party on Friday."),("מיכל","יוֹפִי! אֲנִי אוֹהֶבֶת מְסִיבּוֹת.","Great! I love parties.")],
  [("מִיכַל שׁוֹמַעַת אֶת דָּוִד?","Can Michal hear David?","כֵּן, הִיא שׁוֹמַעַת אוֹתוֹ טוֹב.","Yes, she can hear him well."),
   ("מִיכַל מַכִּירָה אֶת יוֹסִי?","Does Michal know Yossi?","כֵּן, הִיא מַכִּירָה אוֹתוֹ.","Yes, she knows him."),
   ("מִי מַזְמִין אוֹתָם לִמְסִיבָּה?","Who is inviting them to a party?","יוֹסִי מַזְמִין אוֹתָם.","Yossi is inviting them."),
@@ -93,7 +93,7 @@ L(40,"I think that…","אני חושב ש…","Say what you think, know, say an
   ("אַתָּה חוֹשֵׁב שֶׁעִבְרִית קָשָׁה? // אַתְּ חוֹשֶׁבֶת שֶׁעִבְרִית קָשָׁה?","Do you think Hebrew is hard?","קְצָת, אֲבָל הִיא יָפָה!","A little, but it's beautiful!"),
   ("מָה אַתָּה מְקַוֶּה? // מָה אַתְּ מְקַוָּה?","What do you hope?","אֲנִי מְקַוֶּה לְדַבֵּר עִבְרִית טוֹב. // אֲנִי מְקַוָּה לְדַבֵּר עִבְרִית טוֹב.","I hope to speak Hebrew well."),
   ("נִרְאֶה לְךָ שֶׁזֶּה יָקָר? // נִרְאֶה לָךְ שֶׁזֶּה יָקָר?","Do you think it's expensive?","כֵּן, נִרְאֶה לִי שֶׁזֶּה יָקָר מְאוֹד.","Yes, I think it's very expensive."),
-  ("אַתֶּם יוֹדְעִים מָה הַשָּׁעָה?","Do you (all) know what time it is?","כֵּן, שָׁלוֹשׁ וָחֵצִי.","Yes, half past three.")],
+  ("אַתֶּם יוֹדְעִים מָה הַשָּׁעָה?","Do you (all) know what time it is?","כֵּן, שָׁלוֹשׁ וְחֵצִי.","Yes, half past three.")],
  [("Do you know where the station is?","אַתָּה יוֹדֵעַ אֵיפֹה הַתַּחֲנָה?"),("What do you think?","מָה אַתָּה חוֹשֵׁב?"),("Is that true?","זֶה נָכוֹן?")],
  [("I think that's a good idea.","נִרְאֶה לִי שֶׁזֶּה רַעְיוֹן טוֹב."),("I don't know.","אֲנִי לֹא יוֹדֵעַ. // אֲנִי לֹא יוֹדַעַת."),("She says that it's expensive.","הִיא אוֹמֶרֶת שֶׁזֶּה יָקָר."),("I hope you're coming.","אֲנִי מְקַוֶּה שֶׁאַתָּה בָּא. // אֲנִי מְקַוָּה שֶׁאַתָּה בָּא."),("It's not hard.","זֶה לֹא קָשֶׁה.")],
  cj=[("לָדַעַת · הִיא","הִיא יוֹדַעַת"),("לָדַעַת · אֲנַחְנוּ","אֲנַחְנוּ יוֹדְעִים"),("לְהַגִּיד · הוּא","הוּא אוֹמֵר"),("לְהַגִּיד · הֵן","הֵן אוֹמְרוֹת"),("לְקַוּוֹת · אֲנִי (a woman)","אֲנִי מְקַוָּה"),("לִמְצוֹא · הֵם","הֵם מוֹצְאִים")],u=6)

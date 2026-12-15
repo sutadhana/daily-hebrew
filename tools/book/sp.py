@@ -11,7 +11,7 @@ RAW={
 # 2
 "הוּא":("hu","he",2),"הִיא":("hi","she",2),"אוֹ":("o","or",2),"גַּם":("gam","also, too",2),
 "מוֹרֶה":("more","a teacher (a man)",2),"מוֹרָה":("mora","a teacher (a woman)",2),"סְטוּדֶנְט":("student","a student (a man)",2),"סְטוּדֶנְטִית":("studentit","a student (a woman)",2),
-"וְ":("ve","and",2),"וְאַתָּה":("ve'ata","and you (to a man)",2,"אַתָּה"),"וְאַתְּ":("ve'at","and you (to a woman)",2,"אַתְּ"),"וַאֲנִי":("va'ani","and I",2,"אֲנִי"),"וְהוּא":("vehu","and he",2,"הוּא"),"וְהִיא":("vehi","and she",2,"הִיא"),"וּמִי":("umi","and who",2,"מִי"),
+"וְ":("ve","and",2),"וְאַתָּה":("ve'ata","and you (to a man)",2,"אַתָּה"),"וְאַתְּ":("ve'at","and you (to a woman)",2,"אַתְּ"),"וְאֲנִי":("ve'ani","and I",2,"אֲנִי"),"וְהוּא":("vehu","and he",2,"הוּא"),"וְהִיא":("vehi","and she",2,"הִיא"),"וּמִי":("umi","and who",2,"מִי"),
 # 3
 "מֵאֵיפֹה":("me'eifo","where from",3),"מִ":("mi","from",3),"יִשְׂרָאֵל":("yisra'el","Israel",3),
 "מִיִּשְׂרָאֵל":("miyisra'el","from Israel",3,"יִשְׂרָאֵל"),"מֵאָמֶרִיקָה":("me'amerika","from America",3),"מֵאַנְגְלִיָּה":("me'angliya","from England",3),"מִקָּנָדָה":("mikanada","from Canada",3),
@@ -178,7 +178,7 @@ L(1,"Who are you?","מי אתה?","Your first words: hello, I, you, yes and no."
 
 L(2,"He, she, and, or, too","הוא והיא","Talk about other people, and join words together.",
  ["הוּא","הִיא","וְ","אוֹ","גַּם","מוֹרֶה","מוֹרָה","סְטוּדֶנְט","סְטוּדֶנְטִית"],
- ["[[וְ]] means <b>and</b>. It is not a word by itself. It sticks to the front of the next word: [[אַתָּה וַאֲנִי]] = you and I.",
+ ["[[וְ]] means <b>and</b>. It is not a word by itself. It sticks to the front of the next word: [[אַתָּה וְאֲנִי]] = you and I.",
   "[[גַּם]] means <b>also</b> or <b>too</b>. It comes first: [[גַּם אֲנִי סְטוּדֶנְט]] = I'm a student too.",
   "Every Hebrew word is masculine or feminine. A man is a [[מוֹרֶה]] or a [[סְטוּדֶנְט]]. A woman is a [[מוֹרָה]] or a [[סְטוּדֶנְטִית]].",
   "To make the feminine, Hebrew usually adds an ending: <b>-a</b> ([[מוֹרֶה]] → [[מוֹרָה]]) or <b>-it</b> ([[סְטוּדֶנְט]] → [[סְטוּדֶנְטִית]]). You already did it with [[אַתָּה]] → [[אַתְּ]]."],
@@ -186,12 +186,12 @@ L(2,"He, she, and, or, too","הוא והיא","Talk about other people, and join
  [("אַתָּה סְטוּדֶנְט? // אַתְּ סְטוּדֶנְטִית?","Are you a student?","כֵּן, אֲנִי סְטוּדֶנְט. // כֵּן, אֲנִי סְטוּדֶנְטִית.","Yes, I'm a student."),
   ("אֲנִי מוֹרֶה אוֹ סְטוּדֶנְט?","Am I a teacher or a student?","אַתָּה מוֹרֶה.","You're a teacher."),
   ("אַתָּה מוֹרֶה? // אַתְּ מוֹרָה?","Are you a teacher?","לֹא, אֲנִי לֹא מוֹרֶה. // לֹא, אֲנִי לֹא מוֹרָה.","No, I'm not a teacher."),
-  ("מִי מוֹרֶה, אֲנִי אוֹ אַתָּה? // מִי מוֹרֶה, אֲנִי אוֹ אַתְּ?","Who is a teacher, me or you?","אַתָּה מוֹרֶה, וַאֲנִי סְטוּדֶנְט. // אַתָּה מוֹרֶה, וַאֲנִי סְטוּדֶנְטִית.","You're a teacher, and I'm a student."),
+  ("מִי מוֹרֶה, אֲנִי אוֹ אַתָּה? // מִי מוֹרֶה, אֲנִי אוֹ אַתְּ?","Who is a teacher, me or you?","אַתָּה מוֹרֶה, וְאֲנִי סְטוּדֶנְט. // אַתָּה מוֹרֶה, וְאֲנִי סְטוּדֶנְטִית.","You're a teacher, and I'm a student."),
   ("מִיכַל מוֹרָה אוֹ סְטוּדֶנְטִית?","Is Michal a teacher or a student?","הִיא מוֹרָה.","She's a teacher."),
   ("דָּנָה סְטוּדֶנְטִית. וְדָוִד?","Dana is a student. And David?","גַּם הוּא סְטוּדֶנְט.","He's a student too."),
   ("מִי הוּא, דָּוִד אוֹ יוֹסִי?","Who is he, David or Yossi?","הוּא …","He's …")],
  [("Are you a teacher?","אַתָּה מוֹרֶה?"),("Who is she?","מִי הִיא?"),("Is he a student?","הוּא סְטוּדֶנְט?"),("And you? (to a man)","וְאַתָּה?"),("Is Michal a teacher too?","גַּם מִיכַל מוֹרָה?")],
- [("He's a teacher and I'm a student.","הוּא מוֹרֶה וַאֲנִי סְטוּדֶנְט. // הוּא מוֹרֶה וַאֲנִי סְטוּדֶנְטִית."),("She's a student too.","גַּם הִיא סְטוּדֶנְטִית."),("I'm not a teacher.","אֲנִי לֹא מוֹרֶה. // אֲנִי לֹא מוֹרָה."),("Dana or Michal?","דָּנָה אוֹ מִיכַל?"),("You and I. (to a man)","אַתָּה וַאֲנִי.")])
+ [("He's a teacher and I'm a student.","הוּא מוֹרֶה וְאֲנִי סְטוּדֶנְט. // הוּא מוֹרֶה וְאֲנִי סְטוּדֶנְטִית."),("She's a student too.","גַּם הִיא סְטוּדֶנְטִית."),("I'm not a teacher.","אֲנִי לֹא מוֹרֶה. // אֲנִי לֹא מוֹרָה."),("Dana or Michal?","דָּנָה אוֹ מִיכַל?"),("You and I. (to a man)","אַתָּה וְאֲנִי.")])
 
 L(3,"Where are you from?","מאיפה אתה?","Say where you are from, and meet someone new.",
  ["מֵאֵיפֹה","מִ","יִשְׂרָאֵל","מֵאָמֶרִיקָה","מֵאַנְגְלִיָּה","מִקָּנָדָה","נָעִים","מְאוֹד"],
@@ -244,7 +244,7 @@ L(6,"I want","אני רוצה","Say what you want and what you don't.",
  ["רוֹצֶה","רוֹצָה","סָלָט","לֶחֶם","מִיץ","רַק","אֲבָל"],
  ["Like [[גָּר]] and [[גָּרָה]]: a man says [[אֲנִי רוֹצֶה]], a woman says [[אֲנִי רוֹצָה]].",
   "[[רַק]] = only, just. [[אֲבָל]] = but."],
- [("יוסי","מָה אַתְּ רוֹצָה, דָּנָה?","What do you want, Dana?"),("דנה","אֲנִי רוֹצָה סָלָט וְלֶחֶם. וְאַתָּה?","I want a salad and bread. And you?"),("יוסי","אֲנִי רוֹצֶה רַק פָלָאפֶל.","I want just falafel."),("דנה","אַתָּה רוֹצֶה גַּם מִיץ?","Do you want juice too?"),("יוסי","לֹא, תּוֹדָה. אֲנִי רוֹצֶה מַיִם.","No, thanks. I want water."),("דנה","וַאֲנִי רוֹצָה קָפֶה!","And I want coffee!")],
+ [("יוסי","מָה אַתְּ רוֹצָה, דָּנָה?","What do you want, Dana?"),("דנה","אֲנִי רוֹצָה סָלָט וְלֶחֶם. וְאַתָּה?","I want a salad and bread. And you?"),("יוסי","אֲנִי רוֹצֶה רַק פָלָאפֶל.","I want just falafel."),("דנה","אַתָּה רוֹצֶה גַּם מִיץ?","Do you want juice too?"),("יוסי","לֹא, תּוֹדָה. אֲנִי רוֹצֶה מַיִם.","No, thanks. I want water."),("דנה","וְאֲנִי רוֹצָה קָפֶה!","And I want coffee!")],
  [("מָה אַתָּה רוֹצֶה, קָפֶה אוֹ תֵּה? // מָה אַתְּ רוֹצָה, קָפֶה אוֹ תֵּה?","What do you want, coffee or tea?","אֲנִי רוֹצֶה קָפֶה. // אֲנִי רוֹצָה קָפֶה.","I want coffee."),
   ("אַתָּה רוֹצֶה מַיִם? // אַתְּ רוֹצָה מַיִם?","Do you want water?","כֵּן, תּוֹדָה.","Yes, thanks."),
   ("אַתָּה רוֹצֶה סָלָט עַכְשָׁיו? // אַתְּ רוֹצָה סָלָט עַכְשָׁיו?","Do you want a salad now?","לֹא, עַכְשָׁיו אֲנִי לֹא רוֹצֶה סָלָט. // לֹא, עַכְשָׁיו אֲנִי לֹא רוֹצָה סָלָט.","No, I don't want a salad now."),
@@ -275,7 +275,7 @@ L(8,"I speak, I learn","אני לומד עברית","Two more verbs, and you can
  ["מְדַבֵּר","מְדַבֶּרֶת","לוֹמֵד","לוֹמֶדֶת","עִבְרִית","אַנְגְלִית","קְצָת"],
  ["Two more verbs. A man says [[אֲנִי לוֹמֵד]] and [[אֲנִי מְדַבֵּר]]. A woman says [[אֲנִי לוֹמֶדֶת]] and [[אֲנִי מְדַבֶּרֶת]].",
   "A third feminine ending: <b>-et</b>. So far you have three: <b>-a</b> [[גָּרָה]], <b>-it</b> [[סְטוּדֶנְטִית]], and now <b>-et</b> [[לוֹמֶדֶת]].",
-  "Now you can say a lot about yourself: [[אֲנִי מִקָּנָדָה, אֲנִי גָּר בְּלוֹנְדוֹן, וַאֲנִי לוֹמֵד עִבְרִית.]]"],
+  "Now you can say a lot about yourself: [[אֲנִי מִקָּנָדָה, אֲנִי גָּר בְּלוֹנְדוֹן, וְאֲנִי לוֹמֵד עִבְרִית.]]"],
  [("יוסי","דָּנָה, אַתְּ מְדַבֶּרֶת עִבְרִית?","Dana, do you speak Hebrew?"),("דנה","קְצָת. אֲנִי לוֹמֶדֶת עִבְרִית עַכְשָׁיו.","A little. I'm learning Hebrew now."),("יוסי","אֵיפֹה אַתְּ לוֹמֶדֶת?","Where do you study?"),("דנה","אֲנִי לוֹמֶדֶת פֹּה, בְּתֵל אָבִיב. וְאַתָּה, מָה אַתָּה לוֹמֵד?","I study here, in Tel Aviv. And you, what are you studying?"),("יוסי","אֲנִי לוֹמֵד אַנְגְלִית.","I'm learning English."),("דנה","מְצוּיָּן! אֲנִי מְדַבֶּרֶת אַנְגְלִית טוֹב מְאוֹד.","Great! I speak English very well.")],
  [("אַתָּה מְדַבֵּר עִבְרִית? // אַתְּ מְדַבֶּרֶת עִבְרִית?","Do you speak Hebrew?","קְצָת.","A little."),
   ("מָה אַתָּה לוֹמֵד עַכְשָׁיו? // מָה אַתְּ לוֹמֶדֶת עַכְשָׁיו?","What are you learning now?","עַכְשָׁיו אֲנִי לוֹמֵד עִבְרִית. // עַכְשָׁיו אֲנִי לוֹמֶדֶת עִבְרִית.","Now I'm learning Hebrew."),
@@ -286,14 +286,14 @@ L(8,"I speak, I learn","אני לומד עברית","Two more verbs, and you can
   ("אֵיפֹה אַתָּה לוֹמֵד עִבְרִית? // אֵיפֹה אַתְּ לוֹמֶדֶת עִבְרִית?","Where do you learn Hebrew?","אֲנִי לוֹמֵד עִבְרִית פֹּה. // אֲנִי לוֹמֶדֶת עִבְרִית פֹּה.","I learn Hebrew here."),
   ("מִי מְדַבֵּר עִבְרִית טוֹב מְאוֹד?","Who speaks Hebrew very well?","אַתָּה מְדַבֵּר עִבְרִית טוֹב מְאוֹד.","You speak Hebrew very well.")],
  [("Do you speak English?","אַתָּה מְדַבֵּר אַנְגְלִית?"),("What are you learning?","מָה אַתָּה לוֹמֵד?"),("Does she speak Hebrew?","הִיא מְדַבֶּרֶת עִבְרִית?"),("Who is learning Hebrew?","מִי לוֹמֵד עִבְרִית?")],
- [("I speak a little Hebrew.","אֲנִי מְדַבֵּר קְצָת עִבְרִית. // אֲנִי מְדַבֶּרֶת קְצָת עִבְרִית."),("I'm learning Hebrew now.","אֲנִי לוֹמֵד עִבְרִית עַכְשָׁיו. // אֲנִי לוֹמֶדֶת עִבְרִית עַכְשָׁיו."),("He doesn't speak English.","הוּא לֹא מְדַבֵּר אַנְגְלִית."),("She speaks Hebrew and English.","הִיא מְדַבֶּרֶת עִבְרִית וְאַנְגְלִית."),("I'm from …, I live in …, and I'm learning Hebrew.","אֲנִי מִ…, אֲנִי גָּר בְּ…, וַאֲנִי לוֹמֵד עִבְרִית. // אֲנִי מִ…, אֲנִי גָּרָה בְּ…, וַאֲנִי לוֹמֶדֶת עִבְרִית.")])
+ [("I speak a little Hebrew.","אֲנִי מְדַבֵּר קְצָת עִבְרִית. // אֲנִי מְדַבֶּרֶת קְצָת עִבְרִית."),("I'm learning Hebrew now.","אֲנִי לוֹמֵד עִבְרִית עַכְשָׁיו. // אֲנִי לוֹמֶדֶת עִבְרִית עַכְשָׁיו."),("He doesn't speak English.","הוּא לֹא מְדַבֵּר אַנְגְלִית."),("She speaks Hebrew and English.","הִיא מְדַבֶּרֶת עִבְרִית וְאַנְגְלִית."),("I'm from …, I live in …, and I'm learning Hebrew.","אֲנִי מִ…, אֲנִי גָּר בְּ…, וְאֲנִי לוֹמֵד עִבְרִית. // אֲנִי מִ…, אֲנִי גָּרָה בְּ…, וְאֲנִי לוֹמֶדֶת עִבְרִית.")])
 
 L(9,"All together now","מי, מה, איפה","No new words. Use everything you know in one real conversation.",
  [],
  ["You now know enough to meet someone, say who you are, where you are from and where you live, what you learn, and what you want. This lesson only mixes it all."],
  [("מיכל","שָׁלוֹם! מָה נִשְׁמָע?","Hello! What's up?"),("דנה","הַכֹּל בְּסֵדֶר, תּוֹדָה. מִי אַתְּ?","Everything's fine, thanks. Who are you?"),("מיכל","אֲנִי מִיכַל. אֲנִי מוֹרָה פֹּה. וְאַתְּ?","I'm Michal. I'm a teacher here. And you?"),("דנה","נָעִים מְאוֹד! אֲנִי דָּנָה. אֲנִי סְטוּדֶנְטִית.","Nice to meet you! I'm Dana. I'm a student."),("מיכל","מֵאֵיפֹה אַתְּ, דָּנָה? מֵאָמֶרִיקָה?","Where are you from, Dana? From America?"),("דנה","לֹא, אֲנִי מֵאַנְגְלִיָּה, אֲבָל עַכְשָׁיו אֲנִי גָּרָה בִּירוּשָׁלַיִם.","No, I'm from England, but now I live in Jerusalem."),("מיכל","אַתְּ מְדַבֶּרֶת עִבְרִית טוֹב מְאוֹד!","You speak Hebrew very well!"),("דנה","תּוֹדָה! אֲנִי מְדַבֶּרֶת רַק קְצָת.","Thanks! I speak only a little."),("מיכל","אַתְּ רוֹצָה קָפֶה אוֹ מִיץ?","Do you want coffee or juice?"),("דנה","מִיץ, בְּבַקָּשָׁה. וְגַם סָלָט וְלֶחֶם!","Juice, please. And also a salad and bread!")],
  [("מָה שְׁלוֹמְךָ? // מָה שְׁלוֹמֵךְ?","How are you?","טוֹב, תּוֹדָה. וְאַתָּה?","Good, thanks. And you?"),
-  ("מִי אַתָּה וּמֵאֵיפֹה אַתָּה? // מִי אַתְּ וּמֵאֵיפֹה אַתְּ?","Who are you and where are you from?","אֲנִי …, וַאֲנִי מִ…","I'm …, and I'm from…"),
+  ("מִי אַתָּה וּמֵאֵיפֹה אַתָּה? // מִי אַתְּ וּמֵאֵיפֹה אַתְּ?","Who are you and where are you from?","אֲנִי …, וְאֲנִי מִ…","I'm …, and I'm from…"),
   ("אַתָּה סְטוּדֶנְט אוֹ מוֹרֶה? // אַתְּ סְטוּדֶנְטִית אוֹ מוֹרָה?","Are you a student or a teacher?","אֲנִי סְטוּדֶנְט. // אֲנִי סְטוּדֶנְטִית.","I'm a student."),
   ("מִי מוֹרָה, מִיכַל אוֹ דָּנָה?","Who is a teacher, Michal or Dana?","מִיכַל מוֹרָה, וְדָנָה סְטוּדֶנְטִית.","Michal is a teacher, and Dana is a student."),
   ("דָּנָה מֵאָמֶרִיקָה?","Is Dana from America?","לֹא, הִיא מֵאַנְגְלִיָּה, אֲבָל עַכְשָׁיו הִיא גָּרָה בִּירוּשָׁלַיִם.","No, she's from England, but now she lives in Jerusalem."),
@@ -302,7 +302,7 @@ L(9,"All together now","מי, מה, איפה","No new words. Use everything you 
   ("אַתָּה מְדַבֵּר אַנְגְלִית וְעִבְרִית? // אַתְּ מְדַבֶּרֶת אַנְגְלִית וְעִבְרִית?","Do you speak English and Hebrew?","אֲנִי מְדַבֵּר אַנְגְלִית, אֲבָל רַק קְצָת עִבְרִית. // אֲנִי מְדַבֶּרֶת אַנְגְלִית, אֲבָל רַק קְצָת עִבְרִית.","I speak English, but only a little Hebrew."),
   ("הַכֹּל בְּסֵדֶר הַיּוֹם?","Is everything OK today?","כֵּן, הַכֹּל מְצוּיָּן!","Yes, everything is great!")],
  [("What's up?","מָה נִשְׁמָע?"),("Where do you live now?","אֵיפֹה אַתָּה גָּר עַכְשָׁיו?"),("Do you speak English?","אַתָּה מְדַבֵּר אַנְגְלִית?"),("What do you want, tea or coffee?","מָה אַתָּה רוֹצֶה, תֵּה אוֹ קָפֶה?"),("Are you from Israel?","אַתָּה מִיִּשְׂרָאֵל?")],
- [("Hello, nice to meet you.","שָׁלוֹם, נָעִים מְאוֹד."),("I'm a student, and I'm learning Hebrew.","אֲנִי סְטוּדֶנְט, וַאֲנִי לוֹמֵד עִבְרִית. // אֲנִי סְטוּדֶנְטִית, וַאֲנִי לוֹמֶדֶת עִבְרִית."),("I'm from …, but now I live in …","אֲנִי מִ…, אֲבָל עַכְשָׁיו אֲנִי גָּר בְּ… // אֲנִי מִ…, אֲבָל עַכְשָׁיו אֲנִי גָּרָה בְּ…"),("I speak English and a little Hebrew.","אֲנִי מְדַבֵּר אַנְגְלִית וּקְצָת עִבְרִית. // אֲנִי מְדַבֶּרֶת אַנְגְלִית וּקְצָת עִבְרִית."),("Everything is fine today.","הַיּוֹם הַכֹּל בְּסֵדֶר."),("I want a salad, bread and juice, please.","אֲנִי רוֹצֶה סָלָט, לֶחֶם וּמִיץ, בְּבַקָּשָׁה. // אֲנִי רוֹצָה סָלָט, לֶחֶם וּמִיץ, בְּבַקָּשָׁה.")])
+ [("Hello, nice to meet you.","שָׁלוֹם, נָעִים מְאוֹד."),("I'm a student, and I'm learning Hebrew.","אֲנִי סְטוּדֶנְט, וְאֲנִי לוֹמֵד עִבְרִית. // אֲנִי סְטוּדֶנְטִית, וְאֲנִי לוֹמֶדֶת עִבְרִית."),("I'm from …, but now I live in …","אֲנִי מִ…, אֲבָל עַכְשָׁיו אֲנִי גָּר בְּ… // אֲנִי מִ…, אֲבָל עַכְשָׁיו אֲנִי גָּרָה בְּ…"),("I speak English and a little Hebrew.","אֲנִי מְדַבֵּר אַנְגְלִית וּקְצָת עִבְרִית. // אֲנִי מְדַבֶּרֶת אַנְגְלִית וּקְצָת עִבְרִית."),("Everything is fine today.","הַיּוֹם הַכֹּל בְּסֵדֶר."),("I want a salad, bread and juice, please.","אֲנִי רוֹצֶה סָלָט, לֶחֶם וּמִיץ, בְּבַקָּשָׁה. // אֲנִי רוֹצָה סָלָט, לֶחֶם וּמִיץ, בְּבַקָּשָׁה.")])
 
 L(10,"We, you all, they","אנחנו, אתם, הם","Talk about more than one person. Every verb you know gets its four forms.",
  ["אֲנַחְנוּ","אַתֶּם","אַתֶּן","הֵם","הֵן","בְּיַחַד"],
@@ -349,7 +349,7 @@ L(12,"The רוצה family","שותה, רואה, עושה, קונה","The biggest
   "In the present, a man's form ends in <b>-e</b> and a woman's in <b>-a</b>: [[רוֹצֶה]] [[רוֹצָה]]. Both are written with the same letters. Only the sound changes.",
   "[[מָה אַתָּה עוֹשֶׂה?]] = What are you doing? One of the most useful questions in Hebrew.",
   "[[כָּל יוֹם]] = every day."],
- [("דנה","יוֹסִי, מָה אַתָּה עוֹשֶׂה בָּעֶרֶב?","Yossi, what are you doing in the evening?"),("יוסי","אֲנִי רוֹאֶה סֶרֶט. אַתְּ רוֹצָה לִרְאוֹת סֶרֶט בְּיַחַד?","I'm watching a movie. Do you want to watch a movie together?"),("דנה","כֵּן! מָה אֲנַחְנוּ שׁוֹתִים?","Yes! What are we drinking?"),("יוסי","אֲנִי קוֹנֶה מִיץ וּמַיִם.","I'm buying juice and water."),("דנה","וַאֲנִי קוֹנָה פָלָאפֶל!","And I'm buying falafel!"),("יוסי","מְצוּיָּן!","Great!")],
+ [("דנה","יוֹסִי, מָה אַתָּה עוֹשֶׂה בָּעֶרֶב?","Yossi, what are you doing in the evening?"),("יוסי","אֲנִי רוֹאֶה סֶרֶט. אַתְּ רוֹצָה לִרְאוֹת סֶרֶט בְּיַחַד?","I'm watching a movie. Do you want to watch a movie together?"),("דנה","כֵּן! מָה אֲנַחְנוּ שׁוֹתִים?","Yes! What are we drinking?"),("יוסי","אֲנִי קוֹנֶה מִיץ וּמַיִם.","I'm buying juice and water."),("דנה","וְאֲנִי קוֹנָה פָלָאפֶל!","And I'm buying falafel!"),("יוסי","מְצוּיָּן!","Great!")],
  [("מָה אַתָּה עוֹשֶׂה עַכְשָׁיו? // מָה אַתְּ עוֹשָׂה עַכְשָׁיו?","What are you doing now?","אֲנִי לוֹמֵד עִבְרִית. // אֲנִי לוֹמֶדֶת עִבְרִית.","I'm learning Hebrew."),
   ("מָה אַתָּה שׁוֹתֶה בַּבֹּקֶר? // מָה אַתְּ שׁוֹתָה בַּבֹּקֶר?","What do you drink in the morning?","בַּבֹּקֶר אֲנִי שׁוֹתֶה קָפֶה. // בַּבֹּקֶר אֲנִי שׁוֹתָה קָפֶה.","In the morning I drink coffee."),
   ("אַתָּה שׁוֹתֶה קָפֶה כָּל יוֹם? // אַתְּ שׁוֹתָה קָפֶה כָּל יוֹם?","Do you drink coffee every day?","כֵּן, כָּל יוֹם.","Yes, every day."),

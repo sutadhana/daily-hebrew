@@ -55,6 +55,9 @@ def fix_text(s):
         if nw!=w: n[0]+=1
         return nw
     s=re.sub(r'(?<![א-ת֑-ׇ])וּ[א-ת֑-ׇ]+',wordfix,s)
+    # and never "va": וַאֲנִי -> וְאֲנִי ve'ani
+    from va2ve import fix_text as _va
+    s,k=_va(s);n[0]+=k
     return s,n[0]
 if __name__=='__main__':
     for f in sys.argv[1:]:

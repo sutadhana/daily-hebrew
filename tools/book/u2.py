@@ -149,7 +149,7 @@ L(18,"How many? Numbers 1 to 10","כמה?","Count, and say how many brothers and
  [("How many brothers do you have?","כַּמָּה אַחִים יֵשׁ לְךָ?"),("How many sisters does she have?","כַּמָּה אֲחָיוֹת יֵשׁ לָהּ?"),("How much is three and four?","כַּמָּה זֶה, שָׁלוֹשׁ וְאַרְבַּע?")],
  [("I have two brothers.","יֵשׁ לִי שְׁנֵי אַחִים."),("She has one sister.","יֵשׁ לָהּ אָחוֹת אַחַת."),("There are five shops here.","יֵשׁ פֹּה חָמֵשׁ חֲנֻיּוֹת."),("We have three daughters.","יֵשׁ לָנוּ שָׁלוֹשׁ בָּנוֹת."),("Nine and one is ten.","תֵּשַׁע וְאַחַת זֶה עֶשֶׂר.")],u=2)
 
-add({"חֲדָרִים":("chadarim","rooms",19,"חֶדֶר"),"וַחֲנוּת":("vachanut","and a shop",19,"חֲנוּת"),"לַהוֹרִים":("lahorim","to the parents",19,"הוֹרִים")})
+add({"חֲדָרִים":("chadarim","rooms",19,"חֶדֶר"),"וְחֲנוּת":("vechanut","and a shop",19,"חֲנוּת"),"לַהוֹרִים":("lahorim","to the parents",19,"הוֹרִים")})
 L(19,"Unit 2 all together","הכול ביחד","No new words. A real conversation with everything from Unit 2.",
  [],
  ["You can now talk about more people, use four verb families, say yesterday's news, describe places, say what you have and whose it is, and count. This lesson mixes it all."],
@@ -159,7 +159,7 @@ L(19,"Unit 2 all together","הכול ביחד","No new words. A real conversatio
   ("לָמָּה אֵין לְיוֹסִי זְמַן מָחָר?","Why doesn't Yossi have time tomorrow?","כִּי הוּא טָס לְלוֹנְדוֹן.","Because he's flying to London."),
   ("מָה עָשִׂיתָ אֶתְמוֹל בָּעֶרֶב? // מָה עָשִׂית אֶתְמוֹל בָּעֶרֶב?","What did you do yesterday evening?","אֶתְמוֹל בָּעֶרֶב רָאִיתִי סֶרֶט.","Yesterday evening I watched a movie."),
   ("כַּמָּה חֲדָרִים יֵשׁ בַּדִּירָה שֶׁלְּךָ? // כַּמָּה חֲדָרִים יֵשׁ בַּדִּירָה שֶׁלָּךְ?","How many rooms are there in your apartment?","יֵשׁ שְׁלוֹשָׁה חֲדָרִים.".replace("שְׁלוֹשָׁה חֲדָרִים","שְׁנֵי חֲדָרִים"),"There are two rooms."),
-  ("מָה יֵשׁ לְיַד הַבַּיִת שֶׁלְּךָ? // מָה יֵשׁ לְיַד הַבַּיִת שֶׁלָּךְ?","What is there near your house?","יֵשׁ פַּארְק וְחֲנוּת קְטַנָּה.".replace("וְחֲנוּת","וַחֲנוּת"),"There's a park and a small shop."),
+  ("מָה יֵשׁ לְיַד הַבַּיִת שֶׁלְּךָ? // מָה יֵשׁ לְיַד הַבַּיִת שֶׁלָּךְ?","What is there near your house?","יֵשׁ פַּארְק וְחֲנוּת קְטַנָּה.".replace("וְחֲנוּת","וְחֲנוּת"),"There's a park and a small shop."),
   ("מָה אַתָּה שׁוֹתֶה בַּבֹּקֶר? // מָה אַתְּ שׁוֹתָה בַּבֹּקֶר?","What do you drink in the morning?","בַּבֹּקֶר אֲנִי שׁוֹתֶה תֵּה. // בַּבֹּקֶר אֲנִי שׁוֹתָה תֵּה.","In the morning I drink tea."),
   ("אַתֶּם רוֹצִים לָבוֹא מָחָר?","Do you (all) want to come tomorrow?","כֵּן, אֲנַחְנוּ רוֹצִים לָבוֹא!","Yes, we want to come!")],
  [("What did you do yesterday?","מָה עָשִׂיתָ אֶתְמוֹל?"),("Is your apartment big?","הַדִּירָה שֶׁלְּךָ גְּדוֹלָה?"),("How many children do they have?","כַּמָּה יְלָדִים יֵשׁ לָהֶם?"),("When do you get up?","מָתַי אַתָּה קָם?")],
