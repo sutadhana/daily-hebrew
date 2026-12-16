@@ -6101,7 +6101,7 @@ A|בֶּטַח.~betach~sure|לְכָאן~lechan~for here|אוֹ~o~or|לָקַח�
 B|לְכָאן.~lechan~for here|יֵשׁ לָכֶם~yesh lachem~do you (pl.) have|גַּם~gam~also|מַשֶּׁהוּ~mashehu~something|לֶאֱכוֹל?~le'echol~to eat
 A|כֵּן,~ken~yes|יֵשׁ~yesh~there is|כָּרִיךְ~karich~a sandwich|עִם~im~with|אָבוֹקָדוֹ~avokado~avocado|וְעַגְבָנִיָּה,~ve'agvaniya~and tomato~ועגבנייה|וְיֵשׁ~veyesh~and there is|סָלָט~salat~a salad|יְרָקוֹת.~yerakot~(of) vegetables
 B|כַּמָּה~kama~how much|עוֹלֶה~ole~costs (m.)|הַכָּרִיךְ?~hakarich~the sandwich
-A|שְׁלוֹשִׁים וֶשְׁתַּיִים~shloshim ushtayim~thirty-two|שֶׁקֶל.~shekel~shekels|הוּא~hu~it (m.)|מַמָּשׁ~mamash~really|טָעִים,~ta'im~tasty|אֲנִי~ani~I|מַבְטִיחַ.~mavti'ach~promise (m.)
+A|שְׁלוֹשִׁים וֶשְׁתַּיִים~shloshim veshtayim~thirty-two|שֶׁקֶל.~shekel~shekels|הוּא~hu~it (m.)|מַמָּשׁ~mamash~really|טָעִים,~ta'im~tasty|אֲנִי~ani~I|מַבְטִיחַ.~mavti'ach~promise (m.)
 B|אוֹקֵיי,~okei~OK|אֲנִי~ani~I|לוֹקַחַת~lokachat~take (f.)|אֶת~et~(marks a definite object)|הַכָּרִיךְ.~hakarich~the sandwich
 A|מַשֶּׁהוּ~mashehu~something|נוֹסָף?~nosaf~else, additional|אוּלַי~ulai~maybe|מַיִם?~mayim~water
 B|כֵּן,~ken~yes|בַּקְבּוּק~bakbuk~a bottle (of)|מַיִם~mayim~water|קָטָן.~katan~small|וְאֵיפֹה~ve'eifo~and where (are)|הַשֵּׁירוּתִים?~hasherutim~the restrooms
@@ -6457,7 +6457,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&GRS.pop){GRS.pop=nul
 <script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script><script>
 // ---- automatic update: check a tiny version file when the app opens, when it comes back to the screen,
 // and every 30 minutes. Reload only when something changed, and only when the student is not in the middle of something.
-const APP_VER="v118";let verNew=0;
+const APP_VER="v119";let verNew=0;
 let verTo="";
 async function verCheck(){if(document.hidden||!navigator.onLine||!/^https?:$/.test(location.protocol))return;try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.text()).trim();
  if(v&&v!==APP_VER){let tried="";try{tried=sessionStorage.getItem("hvp_vtry")||""}catch(e){}if(tried===v)return;verTo=v;verNew=1;verTry()}}catch(e){}}
