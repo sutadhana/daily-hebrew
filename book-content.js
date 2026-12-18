@@ -3234,7 +3234,7 @@ const BKSP = [
 "u": 2,
 "t": "We, you all, they",
 "he": "אנחנו, אתם, הם",
-"sub": "Talk about more than one person. Every verb you know gets its four forms.",
+"sub": "Talk about more than one person: we, you all, they.",
 "tb": [
 {
 "inf": "{גָּר|gar|live, lives (a man)}",
@@ -3246,39 +3246,6 @@ const BKSP = [
 "{גָּרוֹת|garot|live (women)}"
 ],
 "k": "p"
-},
-{
-"inf": "{רוֹצֶה|rotse|want, wants (a man)}",
-"root": "ר-צ-ה",
-"f": [
-"{רוֹצֶה|rotse|want, wants (a man)}",
-"{רוֹצָה|rotsa|want, wants (a woman)}",
-"{רוֹצִים|rotsim|want (men, or a group)}",
-"{רוֹצוֹת|rotsot|want (women)}"
-],
-"k": "p"
-},
-{
-"inf": "{לוֹמֵד|lomed|learn, study (a man)}",
-"root": "ל-מ-ד",
-"f": [
-"{לוֹמֵד|lomed|learn, study (a man)}",
-"{לוֹמֶדֶת|lomedet|learn, study (a woman)}",
-"{לוֹמְדִים|lomdim|learn, study (men, or a group)}",
-"{לוֹמְדוֹת|lomdot|learn, study (women)}"
-],
-"k": "p"
-},
-{
-"inf": "{מְדַבֵּר|medaber|speak, speaks (a man)}",
-"root": "ד-ב-ר",
-"f": [
-"{מְדַבֵּר|medaber|speak, speaks (a man)}",
-"{מְדַבֶּרֶת|medaberet|speak, speaks (a woman)}",
-"{מְדַבְּרִים|medabrim|speak (men, or a group)}",
-"{מְדַבְּרוֹת|medabrot|speak (women)}"
-],
-"k": "p"
 }
 ],
 "cj": [
@@ -3287,32 +3254,32 @@ const BKSP = [
 "{הֵן|hen|they (women)} {גָּרוֹת|garot|live (women)}"
 ],
 [
-"{רוֹצֶה|rotse|want, wants (a man)} · {אַתֶּם|atem|you (to men, or a group)}",
-"{אַתֶּם|atem|you (to men, or a group)} {רוֹצִים|rotsim|want (men, or a group)}"
+"{גָּר|gar|live, lives (a man)} · {אֲנַחְנוּ|anachnu|we}",
+"{אֲנַחְנוּ|anachnu|we} {גָּרִים|garim|live (men, or a group)}"
 ],
 [
-"{לוֹמֵד|lomed|learn, study (a man)} · {הִיא|hi|she}",
-"{הִיא|hi|she} {לוֹמֶדֶת|lomedet|learn, study (a woman)}"
+"{מוֹרֶה|more|a teacher (a man)} · {הֵם|hem|they (men, or a group)}",
+"{הֵם|hem|they (men, or a group)} {מוֹרִים|morim|teachers (men, or a group)}"
 ],
 [
-"{מְדַבֵּר|medaber|speak, speaks (a man)} · {אֲנַחְנוּ|anachnu|we}",
-"{אֲנַחְנוּ|anachnu|we} {מְדַבְּרִים|medabrim|speak (men, or a group)}"
+"{גָּר|gar|live, lives (a man)} · {אַתֶּן|aten|you (to women)}",
+"{אַתֶּן|aten|you (to women)} {גָּרוֹת|garot|live (women)}"
+],
+[
+"{סְטוּדֶנְט|student|a student (a man)} · {אֲנַחְנוּ|anachnu|we}",
+"{אֲנַחְנוּ|anachnu|we} {סְטוּדֶנְטִים|studentim|students (men, or a group)}"
+],
+[
+"{גָּר|gar|live, lives (a man)} · {הֵם|hem|they (men, or a group)}",
+"{הֵם|hem|they (men, or a group)} {גָּרִים|garim|live (men, or a group)}"
+],
+[
+"{מוֹרֶה|more|a teacher (a man)} · {הֵן|hen|they (women)}",
+"{הֵן|hen|they (women)} {מוֹרוֹת|morot|teachers (women)}"
 ],
 [
 "{גָּר|gar|live, lives (a man)} · {אַתֶּם|atem|you (to men, or a group)}",
 "{אַתֶּם|atem|you (to men, or a group)} {גָּרִים|garim|live (men, or a group)}"
-],
-[
-"{רוֹצֶה|rotse|want, wants (a man)} · {הֵן|hen|they (women)}",
-"{הֵן|hen|they (women)} {רוֹצוֹת|rotsot|want (women)}"
-],
-[
-"{לוֹמֵד|lomed|learn, study (a man)} · {הֵם|hem|they (men, or a group)}",
-"{הֵם|hem|they (men, or a group)} {לוֹמְדִים|lomdim|learn, study (men, or a group)}"
-],
-[
-"{מְדַבֵּר|medaber|speak, speaks (a man)} · {אַתֶּן|aten|you (to women)}",
-"{אַתֶּן|aten|you (to women)} {מְדַבְּרוֹת|medabrot|speak (women)}"
 ]
 ],
 "w": [
@@ -3349,7 +3316,7 @@ const BKSP = [
 ],
 "p": [
 "<span class=bkin dir=rtl>{אֲנַחְנוּ|anachnu|we}</span> = we. <span class=bkin dir=rtl>{אַתֶּם|atem|you (to men, or a group)}</span> = you, to men or a mixed group. <span class=bkin dir=rtl>{אַתֶּן|aten|you (to women)}</span> = you, to women. <span class=bkin dir=rtl>{הֵם|hem|they (men, or a group)}</span> = they, men or a mixed group. <span class=bkin dir=rtl>{הֵן|hen|they (women)}</span> = they, women.",
-"Every verb has four forms. For more than one person, add <b>-im</b> (men, or a mixed group) or <b>-ot</b> (women): <span class=bkin dir=rtl>{גָּר|gar|live, lives (a man)}</span> <span class=bkin dir=rtl>{גָּרָה|gara|live, lives (a woman)}</span> <span class=bkin dir=rtl>{גָּרִים|garim|live (men, or a group)}</span> <span class=bkin dir=rtl>{גָּרוֹת|garot|live (women)}</span>.",
+"For more than one person, the verb adds an ending:<br><b>‑im</b> for men or a mixed group, <b>‑ot</b> for women.<br>Here are the four forms of “live”: <span class=bkin dir=rtl>{גָּר|gar|live, lives (a man)}</span> <span class=bkin dir=rtl>{גָּרָה|gara|live, lives (a woman)}</span> <span class=bkin dir=rtl>{גָּרִים|garim|live (men, or a group)}</span> <span class=bkin dir=rtl>{גָּרוֹת|garot|live (women)}</span>.",
 "The same endings work for people: <span class=bkin dir=rtl>{מוֹרֶה|more|a teacher (a man)}</span> <span class=bkin dir=rtl>{מוֹרָה|mora|a teacher (a woman)}</span> <span class=bkin dir=rtl>{מוֹרִים|morim|teachers (men, or a group)}</span> <span class=bkin dir=rtl>{מוֹרוֹת|morot|teachers (women)}</span>."
 ],
 "d": [
@@ -3370,26 +3337,26 @@ const BKSP = [
 ],
 [
 "מיכל",
-"{כֵּן|ken|yes}, {וְהֵם|vehem|and they} {לוֹמְדִים|lomdim|learn, study (men, or a group)} {עִבְרִית|ivrit|Hebrew} {בְּיַחַד|beyachad|together}.",
-"Yes, and they study Hebrew together."
+"{כֵּן|ken|yes}, {הֵם|hem|they (men, or a group)} {גָּרִים|garim|live (men, or a group)} {פֹּה|po|here} {בְּיַחַד|beyachad|together}. {הֵם|hem|they (men, or a group)} {סְטוּדֶנְטִים|studentim|students (men, or a group)}.",
+"Yes, they live here together. They're students."
 ],
 [
 "יוסי",
-"{גַּם|gam|also, too} {אֲנַחְנוּ|anachnu|we} {לוֹמְדִים|lomdim|learn, study (men, or a group)} {עִבְרִית|ivrit|Hebrew}!",
-"We're learning Hebrew too!"
+"{גַּם|gam|also, too} {אֲנַחְנוּ|anachnu|we} {סְטוּדֶנְטִים|studentim|students (men, or a group)}!",
+"We're students too!"
 ],
 [
 "מיכל",
-"{כֵּן|ken|yes}, {וְעַכְשָׁיו|ve'achshav|and now} {אֲנַחְנוּ|anachnu|we} {מְדַבְּרִים|medabrim|speak (men, or a group)} {עִבְרִית|ivrit|Hebrew}!",
-"Yes, and now we're speaking Hebrew!"
+"{לֹא|lo|no, not}, {יוֹסִי|yosi|Yossi}. {אַתָּה|ata|you (to a man)} {סְטוּדֶנְט|student|a student (a man)}, {וְאֲנִי|ve'ani|and I} {מוֹרָה|mora|a teacher (a woman)}!",
+"No, Yossi. You're a student, and I'm a teacher!"
 ]
 ],
 "q": [
 [
-"{מִי|mi|who} {לוֹמֵד|lomed|learn, study (a man)} {עִבְרִית|ivrit|Hebrew} {בְּיַחַד|beyachad|together}?",
-"Who studies Hebrew together?",
-"{דָּוִד|david|David} {וְדָנָה|vedana|and Dana} {לוֹמְדִים|lomdim|learn, study (men, or a group)} {עִבְרִית|ivrit|Hebrew} {בְּיַחַד|beyachad|together}.",
-"David and Dana study Hebrew together."
+"{מִי|mi|who} {גָּר|gar|live, lives (a man)} {בְּתֵל|betel|in Tel} {אָבִיב|aviv|Aviv}?",
+"Who lives in Tel Aviv?",
+"{דָּוִד|david|David} {וְדָנָה|vedana|and Dana} {גָּרִים|garim|live (men, or a group)} {בְּתֵל|betel|in Tel} {אָבִיב|aviv|Aviv}.",
+"David and Dana live in Tel Aviv."
 ],
 [
 "{אֵיפֹה|eifo|where} {דָּוִד|david|David} {וְדָנָה|vedana|and Dana} {גָּרִים|garim|live (men, or a group)}?",
@@ -3404,10 +3371,10 @@ const BKSP = [
 "They're from England."
 ],
 [
-"{אֲנַחְנוּ|anachnu|we} {מְדַבְּרִים|medabrim|speak (men, or a group)} {עִבְרִית|ivrit|Hebrew} {עַכְשָׁיו|achshav|now}?",
-"Are we speaking Hebrew now?",
-"{כֵּן|ken|yes}, {אֲנַחְנוּ|anachnu|we} {מְדַבְּרִים|medabrim|speak (men, or a group)} {עִבְרִית|ivrit|Hebrew}.",
-"Yes, we're speaking Hebrew."
+"{דָּוִד|david|David} {וְדָנָה|vedana|and Dana} {סְטוּדֶנְטִים|studentim|students (men, or a group)}?",
+"Are David and Dana students?",
+"{כֵּן|ken|yes}, {הֵם|hem|they (men, or a group)} {סְטוּדֶנְטִים|studentim|students (men, or a group)}.",
+"Yes, they're students."
 ],
 [
 "{דָּנָה|dana|Dana} {וְמִיכַל|vemichal|and Michal} {סְטוּדֶנְטִיּוֹת|studentiyot|students (women)}?",
@@ -3416,22 +3383,22 @@ const BKSP = [
 "No. Dana is a student, and Michal is a teacher."
 ],
 [
-"{אַתֶּם|atem|you (to men, or a group)} {רוֹצִים|rotsim|want (men, or a group)} {קָפֶה|kafe|coffee} {אוֹ|o|or} {תֵּה|te|tea}?",
-"Do you (all) want coffee or tea?",
-"{אֲנַחְנוּ|anachnu|we} {רוֹצִים|rotsim|want (men, or a group)} {תֵּה|te|tea}, {בְּבַקָּשָׁה|bevakasha|please · also: here you go, you're welcome}.",
-"We want tea, please."
+"{אַתֶּם|atem|you (to men, or a group)} {גָּרִים|garim|live (men, or a group)} {פֹּה|po|here}?",
+"Do you (all) live here?",
+"{כֵּן|ken|yes}, {אֲנַחְנוּ|anachnu|we} {גָּרִים|garim|live (men, or a group)} {פֹּה|po|here} {בְּיַחַד|beyachad|together}.",
+"Yes, we live here together."
 ],
 [
-"{אַתֶּן|aten|you (to women)} {רוֹצוֹת|rotsot|want (women)} {מַיִם|mayim|water}?",
-"Do you (women) want water?",
-"{כֵּן|ken|yes}, {אֲנַחְנוּ|anachnu|we} {רוֹצוֹת|rotsot|want (women)} {מַיִם|mayim|water}, {תּוֹדָה|toda|thank you, thanks}.",
-"Yes, we want water, thanks."
+"{אַתֶּן|aten|you (to women)} {מוֹרוֹת|morot|teachers (women)}?",
+"Are you (women) teachers?",
+"{לֹא|lo|no, not}, {אֲנַחְנוּ|anachnu|we} {סְטוּדֶנְטִיּוֹת|studentiyot|students (women)}.",
+"No, we're students."
 ],
 [
-"{מָה|ma|what} {הֵן|hen|they (women)} {לוֹמְדוֹת|lomdot|learn, study (women)}?",
-"What are they (women) learning?",
-"{הֵן|hen|they (women)} {לוֹמְדוֹת|lomdot|learn, study (women)} {עִבְרִית|ivrit|Hebrew}.",
-"They're learning Hebrew."
+"{אֵיפֹה|eifo|where} {הֵן|hen|they (women)} {גָּרוֹת|garot|live (women)}?",
+"Where do they (women) live?",
+"{הֵן|hen|they (women)} {גָּרוֹת|garot|live (women)} {בִּירוּשָׁלַיִם|birushalayim|in Jerusalem}.",
+"They live in Jerusalem."
 ]
 ],
 "s": [
@@ -3444,12 +3411,12 @@ const BKSP = [
 "{אֵיפֹה|eifo|where} {אַתֶּם|atem|you (to men, or a group)} {גָּרִים|garim|live (men, or a group)}?"
 ],
 [
-"Do you (women) speak English?",
-"{אַתֶּן|aten|you (to women)} {מְדַבְּרוֹת|medabrot|speak (women)} {אַנְגְלִית|anglit|English}?"
+"Are you (women) students?",
+"{אַתֶּן|aten|you (to women)} {סְטוּדֶנְטִיּוֹת|studentiyot|students (women)}?"
 ],
 [
-"What do they want?",
-"{מָה|ma|what} {הֵם|hem|they (men, or a group)} {רוֹצִים|rotsim|want (men, or a group)}?"
+"Where are they from?",
+"{מֵאֵיפֹה|me'eifo|where from} {הֵם|hem|they (men, or a group)}?"
 ]
 ],
 "x": [
@@ -3462,12 +3429,12 @@ const BKSP = [
 "{הֵן|hen|they (women)} {מוֹרוֹת|morot|teachers (women)}."
 ],
 [
-"We want coffee.",
-"{אֲנַחְנוּ|anachnu|we} {רוֹצִים|rotsim|want (men, or a group)} {קָפֶה|kafe|coffee}."
+"We're students.",
+"{אֲנַחְנוּ|anachnu|we} {סְטוּדֶנְטִים|studentim|students (men, or a group)}."
 ],
 [
-"They speak a little Hebrew.",
-"{הֵם|hem|they (men, or a group)} {מְדַבְּרִים|medabrim|speak (men, or a group)} {קְצָת|ktsat|a little} {עִבְרִית|ivrit|Hebrew}."
+"They live in Israel.",
+"{הֵם|hem|they (men, or a group)} {גָּרִים|garim|live (men, or a group)} {בְּיִשְׂרָאֵל|beyisra'el|in Israel}."
 ],
 [
 "Are you students? (to a group)",
@@ -4930,8 +4897,8 @@ const BKSP = [
 [
 "{מָה|ma|what} {הַיְּלָדִים|hayeladim|the children} {שֶׁלָּהֶם|shelahem|their, theirs (men, or a group)} {עוֹשִׂים|osim|do (men, or a group)}?",
 "What are their children doing?",
-"{הֵם|hem|they (men, or a group)} {לוֹמְדִים|lomdim|learn, study (men, or a group)}.",
-"They're studying."
+"{הֵם|hem|they (men, or a group)} {רוֹאִים|ro'im|see (men, or a group)} {סֶרֶט|seret|a movie}.",
+"They're watching a movie."
 ]
 ],
 "s": [
