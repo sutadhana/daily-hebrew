@@ -3316,7 +3316,7 @@ const BKSP = [
 ],
 "p": [
 "<span class=bkin dir=rtl>{אֲנַחְנוּ|anachnu|we}</span> = we. <span class=bkin dir=rtl>{אַתֶּם|atem|you (to men, or a group)}</span> = you, to men or a mixed group. <span class=bkin dir=rtl>{אַתֶּן|aten|you (to women)}</span> = you, to women. <span class=bkin dir=rtl>{הֵם|hem|they (men, or a group)}</span> = they, men or a mixed group. <span class=bkin dir=rtl>{הֵן|hen|they (women)}</span> = they, women.",
-"For more than one person, the verb adds an ending:<br><b>‑im</b> for men or a mixed group, <b>‑ot</b> for women.<br>Here are the four forms of “live”: <span class=bkin dir=rtl>{גָּר|gar|live, lives (a man)}</span> <span class=bkin dir=rtl>{גָּרָה|gara|live, lives (a woman)}</span> <span class=bkin dir=rtl>{גָּרִים|garim|live (men, or a group)}</span> <span class=bkin dir=rtl>{גָּרוֹת|garot|live (women)}</span>.",
+"For more than one person, the verb adds an ending:<br><b>‑im</b> for men or a mixed group,<br><b>‑ot</b> for women.<br>Here are the four forms of “live”: <span class=bkin dir=rtl>{גָּר|gar|live, lives (a man)}</span> <span class=bkin dir=rtl>{גָּרָה|gara|live, lives (a woman)}</span> <span class=bkin dir=rtl>{גָּרִים|garim|live (men, or a group)}</span> <span class=bkin dir=rtl>{גָּרוֹת|garot|live (women)}</span>.",
 "The same endings work for people: <span class=bkin dir=rtl>{מוֹרֶה|more|a teacher (a man)}</span> <span class=bkin dir=rtl>{מוֹרָה|mora|a teacher (a woman)}</span> <span class=bkin dir=rtl>{מוֹרִים|morim|teachers (men, or a group)}</span> <span class=bkin dir=rtl>{מוֹרוֹת|morot|teachers (women)}</span>."
 ],
 "d": [
